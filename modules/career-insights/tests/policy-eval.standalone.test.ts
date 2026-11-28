@@ -6,6 +6,7 @@ import {
   computeExtractionMetrics,
   computeLinkPrecisionAtK,
   normalizeLabel,
+  selectDeterministicByPolicy,
   summarizeLabeledPool,
   wilsonInterval,
   type PolicyLabelSetV1,
@@ -298,4 +299,61 @@ test("空输入时评估池为 insufficient_data，所有计数为 0", () => {
   assert.equal(summary.related_rate_ci_high, null);
   assert.equal(summary.recall, null);
   assert.equal(summary.recall_note, POLICY_LINK_POOL_RECALL_NOTE);
+});
+
+function policyPair(policyItemId: string, jobId: string): { policy_item_id: string; job_id: string } {
+  return { policy_item_id: policyItemId, job_id: jobId };
+}
+
+test("按政策分层抽样：组间按政策 ID 升序、组内截断到 perPolicy", () => {
+  const items = [
+    ...["j1", "j2", "j3", "j4"].map((jobId) => policyPair("p2", jobId)),
+    ...["j1", "j2", "j3", "j4"].map((jobId) => policyPair("p1", jobId)),
+    ...["j1", "j2"].map((jobId) => policyPair("p10", jobId)),
+  ];
+
+  const selected = selectDeterministicByPolicy(items, 2);
+
+  assert.equal(selected.length, 6);
+  assert.deepEqual(
+    selected.map((item) => item.policy_item_id),
+    ["p1", "p1", "p10", "p10", "p2", "p2"],
+  );
+});
+
+test("按政策分层抽样对同一输入与逆序输入结果一致", () => {
+  const items = [
+    ...["j1", "j2", "j3", "j4", "j5"].map((jobId) => policyPair("p1", jobId)),
+    ...["j1", "j2", "j3"].map((jobId) => policyPair("p2", jobId)),
+  ];
+
+  const first = selectDeterministicByPolicy(items, 3);
+  const second = selectDeterministicByPolicy(items, 3);
+  const reversed = selectDeterministicByPolicy([...items].reverse(), 3);
+
+  assert.deepEqual(first, second);
+  assert.deepEqual(first, reversed);
+});
+
+test("组内不足 perPolicy 时全取", () => {
+  const items = [policyPair("p1", "j1"), policyPair("p1", "j2"), policyPair("p2", "j1")];
+
+  const selected = selectDeterministicByPolicy(items, 5);
+
+  assert.equal(selected.length, 3);
+  assert.deepEqual(
+    selected.map((item) => item.policy_item_id),
+    ["p1", "p1", "p2"],
+  );
+});
+
+test("空输入返回空数组", () => {
+  assert.deepEqual(selectDeterministicByPolicy([], 3), []);
+});
+
+test("非法 perPolicy 抛错", () => {
+  const items = [policyPair("p1", "j1")];
+  for (const invalid of [0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+    assert.throws(() => selectDeterministicByPolicy(items, invalid));
+  }
 });

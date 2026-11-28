@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 /**
  * 政策链路评估（0.1）：行业/职业/工具抽取的 precision/recall、链接 precision@k、证据覆盖率。
  *
@@ -287,6 +289,40 @@ export function computeLinkPrecisionAtK(
     precision_at_k: round4(confirmed / k),
     status: "ok",
   };
+}
+
+function pairDigest(policyItemId: string, jobId: string): string {
+  return createHash("sha256").update(`${policyItemId}\u0000${jobId}`).digest("hex");
+}
+
+/**
+ * 按政策分层确定性抽样：每条政策内按 sha256(policy_item_id + "\u0000" + job_id) 升序取前 perPolicy 条。
+ *
+ * - 输出先按 policy_item_id 升序分组，再按组内哈希顺序排列；与输入顺序无关，可跨运行复现。
+ * - 同组不足 perPolicy 时全取；空输入返回空数组。
+ * - perPolicy 必须是正整数，否则抛错，避免静默导出空集或全量。
+ */
+export function selectDeterministicByPolicy<
+  T extends { policy_item_id: string; job_id: string },
+>(items: readonly T[], perPolicy: number): T[] {
+  if (!Number.isInteger(perPolicy) || perPolicy <= 0) {
+    throw new Error("perPolicy 必须是正整数");
+  }
+  const groups = new Map<string, Array<{ item: T; digest: string; key: string }>>();
+  for (const item of items) {
+    const key = `${item.policy_item_id}\u0000${item.job_id}`;
+    const entry = { item, digest: pairDigest(item.policy_item_id, item.job_id), key };
+    const group = groups.get(item.policy_item_id);
+    if (group === undefined) groups.set(item.policy_item_id, [entry]);
+    else group.push(entry);
+  }
+  const selected: T[] = [];
+  for (const policyItemId of [...groups.keys()].sort()) {
+    const group = groups.get(policyItemId) ?? [];
+    group.sort((left, right) => left.digest.localeCompare(right.digest) || left.key.localeCompare(right.key));
+    for (const entry of group.slice(0, perPolicy)) selected.push(entry.item);
+  }
+  return selected;
 }
 
 export interface EvidenceCoverageV1 {
