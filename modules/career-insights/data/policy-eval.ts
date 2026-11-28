@@ -267,6 +267,72 @@ export interface EvidenceCoverageV1 {
   status: "ok" | "insufficient_data";
 }
 
+/** 评估池行的来源：页面已展示的链接，或从真实 excluded 候选里确定性抽出的负样本。 */
+export type PolicyLinkEvalOriginV1 = "displayed" | "sampled_negative";
+
+export interface PolicyLinkEvalLabelRowV1 {
+  policy_item_id: string;
+  job_id: string;
+  origin: PolicyLinkEvalOriginV1;
+  confirmed: boolean;
+}
+
+export interface DisplayedPoolBucketV1 {
+  labelled: number;
+  confirmed: number;
+  rejected: number;
+}
+
+export interface SampledNegativePoolBucketV1 extends DisplayedPoolBucketV1 {
+  /** 负样本中被判为误报的占比；没有负样本标注时为 null。 */
+  rejection_rate: number | null;
+}
+
+export interface LabeledPoolSummaryV1 {
+  status: "ok" | "insufficient_data";
+  displayed: DisplayedPoolBucketV1;
+  sampled_negative: SampledNegativePoolBucketV1;
+  recall: null;
+  recall_note: string;
+}
+
+export const POLICY_LINK_POOL_RECALL_NOTE = "未对全部政策-岗位对穷举标注，无法计算召回";
+
+/**
+ * 评估池汇总：同时看已展示链接与从 excluded 候选抽出的负样本。
+ *
+ * 口径：
+ * - 只有展示行和负样本行都至少标注一条时才 status=ok 并给出比例；否则一律 insufficient_data。
+ * - 没有负样本就不知道模型漏掉了什么，因此绝不输出召回率，只给固定的 recall_note。
+ * - rejected = labelled - confirmed；负样本的 rejection_rate 表示“这些候选确实是误报”的比例。
+ */
+export function summarizeLabeledPool(
+  rows: readonly PolicyLinkEvalLabelRowV1[],
+): LabeledPoolSummaryV1 {
+  const countBucket = (origin: PolicyLinkEvalOriginV1) => {
+    const subset = rows.filter((row) => row.origin === origin);
+    const confirmed = subset.filter((row) => row.confirmed).length;
+    return { labelled: subset.length, confirmed, rejected: subset.length - confirmed };
+  };
+
+  const displayed = countBucket("displayed");
+  const sampledNegative = countBucket("sampled_negative");
+  const status: "ok" | "insufficient_data" =
+    displayed.labelled > 0 && sampledNegative.labelled > 0 ? "ok" : "insufficient_data";
+
+  return {
+    status,
+    displayed,
+    sampled_negative: {
+      ...sampledNegative,
+      rejection_rate:
+        status === "ok" ? round4(sampledNegative.rejected / sampledNegative.labelled) : null,
+    },
+    recall: null,
+    recall_note: POLICY_LINK_POOL_RECALL_NOTE,
+  };
+}
+
 /** 证据句覆盖率：链接中至少有一条非空政策原文证据的占比，目标 100%。 */
 export function computeEvidenceCoverage(
   links: ReadonlyArray<{ evidence_quotes: readonly string[] }>,

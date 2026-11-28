@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  POLICY_LINK_POOL_RECALL_NOTE,
   computeEvidenceCoverage,
   computeExtractionMetrics,
   computeLinkPrecisionAtK,
   normalizeLabel,
+  summarizeLabeledPool,
   type PolicyLabelSetV1,
+  type PolicyLinkEvalLabelRowV1,
 } from "../data/policy-eval.ts";
 
 const GOLD: PolicyLabelSetV1[] = [
@@ -168,4 +171,87 @@ test("证据覆盖率目标 100%，空输入为证据不足", () => {
     coverage: null,
     status: "insufficient_data",
   });
+});
+
+function poolRow(
+  origin: "displayed" | "sampled_negative",
+  confirmed: boolean,
+  index: number,
+): PolicyLinkEvalLabelRowV1 {
+  return {
+    policy_item_id: `policy-${origin}-${index}`,
+    job_id: `job-${origin}-${index}`,
+    origin,
+    confirmed,
+  };
+}
+
+test("评估池同时有展示行与负样本时给出确认占比与否决率", () => {
+  const summary = summarizeLabeledPool([
+    poolRow("displayed", true, 1),
+    poolRow("displayed", false, 2),
+    poolRow("sampled_negative", true, 1),
+    poolRow("sampled_negative", false, 2),
+    poolRow("sampled_negative", false, 3),
+  ]);
+
+  assert.equal(summary.status, "ok");
+  assert.deepEqual(summary.displayed, { labelled: 2, confirmed: 1, rejected: 1 });
+  assert.deepEqual(summary.sampled_negative, {
+    labelled: 3,
+    confirmed: 1,
+    rejected: 2,
+    rejection_rate: 0.6667,
+  });
+  assert.equal(summary.recall, null);
+  assert.equal(summary.recall_note, POLICY_LINK_POOL_RECALL_NOTE);
+});
+
+test("没有负样本时评估池为 insufficient_data，不输出比例", () => {
+  const summary = summarizeLabeledPool([
+    poolRow("displayed", true, 1),
+    poolRow("displayed", false, 2),
+  ]);
+
+  assert.equal(summary.status, "insufficient_data");
+  assert.deepEqual(summary.displayed, { labelled: 2, confirmed: 1, rejected: 1 });
+  assert.deepEqual(summary.sampled_negative, {
+    labelled: 0,
+    confirmed: 0,
+    rejected: 0,
+    rejection_rate: null,
+  });
+  assert.equal(summary.recall, null);
+  assert.equal(summary.recall_note, "未对全部政策-岗位对穷举标注，无法计算召回");
+});
+
+test("全确认与全误报分别得到 0 与 1 的负样本否决率", () => {
+  const allConfirmed = summarizeLabeledPool([
+    poolRow("displayed", true, 1),
+    poolRow("sampled_negative", true, 1),
+  ]);
+  assert.equal(allConfirmed.status, "ok");
+  assert.equal(allConfirmed.sampled_negative.rejection_rate, 0);
+
+  const allRejected = summarizeLabeledPool([
+    poolRow("displayed", true, 1),
+    poolRow("sampled_negative", false, 1),
+  ]);
+  assert.equal(allRejected.status, "ok");
+  assert.equal(allRejected.sampled_negative.rejection_rate, 1);
+});
+
+test("空输入时评估池为 insufficient_data，所有计数为 0", () => {
+  const summary = summarizeLabeledPool([]);
+
+  assert.equal(summary.status, "insufficient_data");
+  assert.deepEqual(summary.displayed, { labelled: 0, confirmed: 0, rejected: 0 });
+  assert.deepEqual(summary.sampled_negative, {
+    labelled: 0,
+    confirmed: 0,
+    rejected: 0,
+    rejection_rate: null,
+  });
+  assert.equal(summary.recall, null);
+  assert.equal(summary.recall_note, POLICY_LINK_POOL_RECALL_NOTE);
 });
