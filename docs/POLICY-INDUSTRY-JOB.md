@@ -119,6 +119,7 @@
 - [ ] 企业行业标签；
 - [x] 政策-岗位候选链接打分与阈值（`data/policy-job-match.ts`，行业链 0.45/链级 0.25 + 职族 0.25 + 技能 ≤0.15 + 时间窗 0.10 + 人才政策 0.05，确认 0.60、复核 0.25）；
 - [x] 候选链接落库（`career_policy_job_links` + `backend/policy-job-links.ts`，按政策整体替换，只落可复核链接）；
+- [x] 精度闸门：公示/名单/结果类标题不参与链接；岗位链节点必须标题命中（技能只加分）；ASCII 关键词按词边界匹配；职业证据需岗位标题含职业词或与政策同链；
 - [x] 没有行业/职业证据、没有原文证据句的链接不展示（`selectDisplayableMatches`）；
 - [ ] 页面展示“政策证据句 → 产业链节点 → 岗位证据”，并标注置信度（规则已就绪，待接入页面）。
 
@@ -158,6 +159,8 @@
 | 评估指标 | `modules/career-insights/data/policy-eval.ts` | `tests/policy-eval.standalone.test.ts` | 抽取 precision/recall/F1、链接 precision@k、证据覆盖率 |
 
 接入顺序建议：先建 `career_policy_industry_links` / `career_policy_job_links` 落库，再把 `selectDisplayableMatches` 接到政策页与岗位页；页面展示必须带政策证据句与链节点，不展示 `excluded` 链接。
+
+运行快照（2026-11-28，本地库）：11 条政策中 7 条有全文并完成抽取；生成 34 条复核链接，全部为“新型储能政策 × 储能/BMS/电芯/电力电子岗位”，无确认候选（岗位发布时间均早于政策，未计时间窗加分）。
 
 ## 5. 准确率口径
 

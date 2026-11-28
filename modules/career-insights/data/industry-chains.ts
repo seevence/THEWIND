@@ -233,7 +233,7 @@ export const INDUSTRY_CHAINS: readonly IndustryChainV1[] = [
         aliases: ["ems", "能量管理系统", "能量管理"],
         role_families: ["ai_application_development", "hardware_engineering"],
         skills: ["cpp", "python", "data_analysis"],
-        title_keywords: ["ems", "能量管理"],
+        title_keywords: ["ems", "能量管理系统", "储能能量管理"],
       },
       {
         node_id: "system_integration",
@@ -241,7 +241,7 @@ export const INDUSTRY_CHAINS: readonly IndustryChainV1[] = [
         aliases: ["储能系统集成", "储能系统", "系统集成"],
         role_families: ["hardware_engineering", "manufacturing_quality"],
         skills: [],
-        title_keywords: ["系统集成", "储能系统", "集成工程师"],
+        title_keywords: ["储能系统集成", "储能系统", "储能集成"],
       },
       {
         node_id: "station_operation",
@@ -455,7 +455,17 @@ export interface IndustryChainMatchV1 {
 
 function includesAlias(text: string, alias: string): boolean {
   const normalized = alias.trim().toLowerCase();
-  return normalized.length > 0 && text.includes(normalized);
+  if (normalized.length === 0) return false;
+  // 纯 ASCII 关键词要求词边界，避免 MEMS 命中 EMS、PCBA 命中 PCS。
+  if (!/^[a-z0-9+#./ -]+$/.test(normalized)) return text.includes(normalized);
+  let index = text.indexOf(normalized);
+  while (index !== -1) {
+    const before = text[index - 1] ?? "";
+    const after = text[index + normalized.length] ?? "";
+    if (!/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after)) return true;
+    index = text.indexOf(normalized, index + 1);
+  }
+  return false;
 }
 
 /**
@@ -513,8 +523,8 @@ export interface JobChainNodeMatchV1 {
 }
 
 /**
- * 岗位 → 产业链节点。职族必须命中节点职族，且标题或技能至少再命中一项，
- * 只靠职族不建立链路，避免泛化岗位被误挂到具体产业。
+ * 岗位 → 产业链节点。职族必须命中节点职族，且标题必须命中节点标题词；
+ * 技能只加分，不能单独建立链路（否则「C++量化开发」会被技能 cpp 误挂到 BMS/EMS）。
  */
 export function matchJobChainNodes(job: {
   title: string;
@@ -529,8 +539,8 @@ export function matchJobChainNodes(job: {
     for (const node of chain.nodes) {
       if (!node.role_families.includes(job.role_family)) continue;
       const titleMatches = node.title_keywords.filter((keyword) => includesAlias(title, keyword));
+      if (titleMatches.length === 0) continue;
       const skillMatches = node.skills.filter((skillId) => skills.has(skillId));
-      if (titleMatches.length === 0 && skillMatches.length === 0) continue;
       matches.push({
         chain_id: chain.chain_id,
         chain_name: chain.name,

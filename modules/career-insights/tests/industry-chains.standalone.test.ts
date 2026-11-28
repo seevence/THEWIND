@@ -97,6 +97,37 @@ test("职族不匹配时不建立链节点，即使标题关键词命中", () =>
   assert.equal(matches.some((match) => match.node_id === "pcs"), false);
 });
 
+test("只有技能命中、标题没有链节点词时不建立链路", () => {
+  assert.deepEqual(
+    matchJobChainNodes({
+      title: "C++量化开发岗",
+      role_family: "ai_application_development",
+      skills: ["cpp"],
+    }),
+    [],
+  );
+});
+
+test("ASCII 关键词按词边界匹配，MEMS 不算 EMS", () => {
+  assert.deepEqual(
+    matchJobChainNodes({
+      title: "MEMS声学工程师",
+      role_family: "hardware_engineering",
+      skills: [],
+    }),
+    [],
+  );
+});
+
+test("泛化的“系统集成”不再挂到储能链", () => {
+  const matches = matchJobChainNodes({
+    title: "自动化系统集成工程师",
+    role_family: "hardware_engineering",
+    skills: [],
+  });
+  assert.equal(matches.some((match) => match.chain_id === "power_electronics_storage"), false);
+});
+
 test("职族 → 候选产业链提示", () => {
   assert.deepEqual(industryChainsForRoleFamily("ai_algorithm"), [
     "ai",

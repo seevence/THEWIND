@@ -1,4 +1,5 @@
-import type { Db } from "@aihot/backend/db";
+import { sql as postgresSql, type Db } from "@aihot/backend/db";
+import type { JSONValue } from "postgres";
 import {
   POLICY_EXTRACTION_SCHEMA_VERSION,
   type PolicyExtractionV1,
@@ -363,7 +364,7 @@ export async function savePolicyExtraction(db: Db, extraction: PolicyExtractionV
       confidence, extracted_at
     ) VALUES (
       ${extraction.policy_item_id}, ${extraction.policy_title},
-      ${JSON.stringify(extraction)}::jsonb, ${extraction.model_version},
+      ${postgresSql.json(extraction as unknown as JSONValue)}::jsonb, ${extraction.model_version},
       ${extraction.prompt_version}, ${extraction.overall_confidence},
       ${extraction.extracted_at}::timestamptz
     )

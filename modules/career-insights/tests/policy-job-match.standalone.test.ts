@@ -85,6 +85,46 @@ test("职业文本映射职族：优先复用标题词典，再补职业写法",
   assert.equal(resolveRoleFamilyFromText("量子占星师"), null);
 });
 
+test("公示/名单类政策不参与链接", () => {
+  const match = matchPolicyToJob(
+    policy({
+      title: "2026年湖南省基础教育创新案例入选名单公示",
+      industries: [industry("人工智能")],
+    }),
+    job({ title: "算法工程师", role_family: "ai_algorithm", published_at: "2026-02-01" }),
+  );
+  assert.equal(match.status, "excluded");
+  assert.equal(match.score, 0);
+  assert.ok(match.reasons[0]?.includes("公示"));
+});
+
+test("技能命中但岗位标题没有链节点词时不建链", () => {
+  const match = matchPolicyToJob(
+    policy({ industries: [industry("新型储能")] }),
+    job({
+      title: "C++量化开发岗",
+      role_family: "ai_application_development",
+      skills: ["cpp"],
+      published_at: "2026-02-01",
+    }),
+  );
+  assert.equal(match.status, "excluded");
+  assert.equal(match.evidence.job_chain_nodes.length, 0);
+});
+
+test("职族一致但岗位标题没有职业词时，不构成职业证据", () => {
+  const match = matchPolicyToJob(
+    policy({ occupations: [occupation("中药饮片生产")] }),
+    job({
+      title: "厂建安全工程师",
+      role_family: "manufacturing_quality",
+      published_at: "2026-02-01",
+    }),
+  );
+  assert.equal(match.status, "excluded");
+  assert.deepEqual(match.evidence.occupation_role_families, []);
+});
+
 test("行业链节点 + 职业职族 + 时间窗 = 确认候选，证据路径完整", () => {
   const match = matchPolicyToJob(
     policy({

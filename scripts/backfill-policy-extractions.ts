@@ -19,7 +19,7 @@ import { careerStepModel } from "../modules/career-insights/backend/models.ts";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 500;
-const LLM_MAX_TOKENS = 2_000;
+const LLM_MAX_TOKENS = 4_000;
 const LLM_TIMEOUT_MS = 120_000;
 const MAX_ATTEMPTS = 3;
 const RETRY_BASE_DELAY_MS = 1_500;

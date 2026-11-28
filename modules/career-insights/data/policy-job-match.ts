@@ -212,11 +212,79 @@ function policyNodeSkills(matches: readonly IndustryChainMatchV1[]): string[] {
   return skillIds;
 }
 
+/** 公示、名单、评选结果类标题不是产业政策，不参与政策-岗位链接。 */
+const POLICY_LINK_TITLE_EXCLUSIONS: readonly string[] = [
+  "公示",
+  "名单",
+  "入选",
+  "评选",
+  "表彰",
+  "结果",
+  "招聘公告",
+  "招录公告",
+  "招标",
+  "中标",
+  "采购公告",
+];
+
+export function isPolicyEligibleForLinking(title: string): boolean {
+  return !POLICY_LINK_TITLE_EXCLUSIONS.some((keyword) => title.includes(keyword));
+}
+
+const OCCUPATION_GENERIC_SUFFIX =
+  /(工程技术人员|工程师|技术人员|技术员|管理师|设计师|分析师|操作员|运维员|训练师|程序员|专员|经理|人员|岗位|方向|师)$/;
+
+/**
+ * 职业名与岗位标题的字面重合：先比全名，再剥掉“工程师/经理”等泛化后缀比核心词。
+ * 职族一致但标题没有职业词时，不构成职业证据（否则「中药饮片生产」会连到所有制造岗位）。
+ */
+export function occupationMatchesJobTitle(
+  occupations: readonly PolicyOccupationLinkV1[],
+  jobTitle: string,
+): boolean {
+  const title = jobTitle.toLowerCase();
+  for (const occupation of occupations) {
+    if (occupation.confidence < POLICY_MATCH_MIN_FIELD_CONFIDENCE) continue;
+    const name = occupation.occupation_name.trim().toLowerCase();
+    if (name.length >= 2 && title.includes(name)) return true;
+    for (const token of name.split(/[\s、，,；;：:（）()《》\/\\\-—·]+/)) {
+      if (token.length < 2) continue;
+      const stripped = token.replace(OCCUPATION_GENERIC_SUFFIX, "");
+      if (stripped.length >= 2 && title.includes(stripped)) return true;
+    }
+  }
+  return false;
+}
+
 /** 单条政策 × 单个岗位，返回完整证据路径与状态。 */
 export function matchPolicyToJob(
   policy: PolicyMatchInputV1,
   job: JobMatchInputV1,
 ): PolicyJobMatchV1 {
+  if (!isPolicyEligibleForLinking(policy.title)) {
+    return {
+      policy_item_id: policy.policy_item_id,
+      job_id: job.id,
+      score: 0,
+      status: "excluded",
+      reasons: ["政策标题属于公示/名单/结果类，不参与政策-岗位链接"],
+      evidence: {
+        policy_quotes: [],
+        industry_chain: [],
+        job_chain_nodes: [],
+        occupation_role_families: [],
+        shared_skills: [],
+      },
+      time_window: {
+        policy_date: policy.published_at,
+        job_date: job.published_at,
+        days: null,
+        in_window: false,
+      },
+      limitations: ["政策标题是公示/名单/结果类，跳过链接计算"],
+    };
+  }
+
   const limitations: string[] = [];
   const chainMatches = policyChainMatches(policy, limitations);
   const roleFamilies = occupationRoleFamilies(policy, limitations);
@@ -236,6 +304,7 @@ export function matchPolicyToJob(
   const chainOverlap = chainMatches.find((policyMatch) =>
     jobNodes.some((jobNode) => jobNode.chain_id === policyMatch.chain_id),
   );
+  const hasIndustryEvidence = nodeOverlap !== undefined || chainOverlap !== undefined;
 
   if (nodeOverlap !== undefined) {
     score += POLICY_JOB_MATCH_WEIGHTS.industry_node;
@@ -249,7 +318,11 @@ export function matchPolicyToJob(
   }
 
   const occupationOverlap = roleFamilies.find((roleFamily) => roleFamily === job.role_family);
-  if (occupationOverlap !== undefined) {
+  const occupationTitleHit = occupationMatchesJobTitle(policy.occupations, job.title);
+  // 职族一致但标题没有职业词、行业也不同链时，不构成职业证据。
+  const hasOccupationEvidence =
+    occupationOverlap !== undefined && (occupationTitleHit || hasIndustryEvidence);
+  if (hasOccupationEvidence) {
     score += POLICY_JOB_MATCH_WEIGHTS.occupation_role_family;
     reasons.push(`职业职族一致：${job.role_family}`);
   }
@@ -292,7 +365,7 @@ export function matchPolicyToJob(
     reasons.push("人才政策 × 校招/实习岗位");
   }
 
-  const hasFieldEvidence = nodeOverlap !== undefined || chainOverlap !== undefined || occupationOverlap !== undefined;
+  const hasFieldEvidence = hasIndustryEvidence || hasOccupationEvidence;
   const rounded = Math.min(1, Math.round(score * 100) / 100);
 
   let status: PolicyJobMatchStatusV1;
@@ -325,7 +398,7 @@ export function matchPolicyToJob(
       ),
       industry_chain: chainMatches,
       job_chain_nodes: jobNodes,
-      occupation_role_families: roleFamilies,
+      occupation_role_families: hasOccupationEvidence ? roleFamilies : [],
       shared_skills: sharedSkills,
     },
     time_window: {

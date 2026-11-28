@@ -11,9 +11,3 @@ CREATE TABLE IF NOT EXISTS career_policy_extractions (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
-
-CREATE INDEX IF NOT EXISTS career_policy_extractions_confidence_idx
-  ON career_policy_extractions (confidence DESC, extracted_at DESC);
-
-CREATE INDEX IF NOT EXISTS career_policy_extractions_gin_idx
-  ON career_policy_extractions USING gin (extraction);

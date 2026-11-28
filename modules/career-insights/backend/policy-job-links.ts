@@ -1,4 +1,5 @@
-import type { Db } from "@aihot/backend/db";
+import { sql as postgresSql, type Db } from "@aihot/backend/db";
+import type { JSONValue } from "postgres";
 import type {
   EmploymentType,
   PolicyExtractionV1,
@@ -237,8 +238,10 @@ export async function replacePolicyJobLinks(
           reasons, evidence, time_window, limitations, computed_at
         ) VALUES (
           ${row.policy_item_id}, ${row.job_id}::uuid, ${row.score}, ${row.status}, ${row.match_version},
-          ${JSON.stringify(row.reasons)}::jsonb, ${JSON.stringify(row.evidence)}::jsonb,
-          ${JSON.stringify(row.time_window)}::jsonb, ${JSON.stringify(row.limitations)}::jsonb,
+          ${postgresSql.json(row.reasons as unknown as JSONValue)}::jsonb,
+          ${postgresSql.json(row.evidence as unknown as JSONValue)}::jsonb,
+          ${postgresSql.json(row.time_window as unknown as JSONValue)}::jsonb,
+          ${postgresSql.json(row.limitations as unknown as JSONValue)}::jsonb,
           ${row.computed_at}::timestamptz
         )
         ON CONFLICT (policy_item_id, job_id) DO UPDATE SET
