@@ -1,7 +1,7 @@
 import { INDUSTRY_CHAINS, type IndustryChainId } from "./industry-chains.ts";
 
 /**
- * 公司行业推断（0.1）：公司名 → 可能所属的产业链。
+ * 公司行业推断（0.2）：公司名 → 可能所属的产业链。
  *
  * 口径：
  * - 只为「推断层」提供公司行业线索，不构成政策原文证据。
@@ -9,8 +9,9 @@ import { INDUSTRY_CHAINS, type IndustryChainId } from "./industry-chains.ts";
  *   没有把握时返回空数组，绝不猜测。
  * - 显式白名单优先于通用关键词；白名单命中后不再叠加关键词结果，
  *   避免公司名中的后缀词（如「软件」）把主营业态带偏。
+ * - 白名单只收主营行业明确的公司；名字里的泛词不构成收录理由。
  */
-export const COMPANY_INDUSTRY_RULES_VERSION = "0.1" as const;
+export const COMPANY_INDUSTRY_RULES_VERSION = "0.2" as const;
 
 /** 显式白名单：已知主营行业，覆盖优先。 */
 const COMPANY_CHAIN_OVERRIDES: ReadonlyArray<{
@@ -25,6 +26,74 @@ const COMPANY_CHAIN_OVERRIDES: ReadonlyArray<{
   { keyword: "江铃汽车", chains: ["automotive_electronics"] },
   { keyword: "优必选", chains: ["robotics"] },
   { keyword: "联影医疗", chains: ["medical_electronics"] },
+
+  // 半导体/集成电路
+  { keyword: "长鑫存储", chains: ["semiconductor"] },
+  { keyword: "长江存储", chains: ["semiconductor"] },
+  { keyword: "佰维存储", chains: ["semiconductor"] },
+  { keyword: "江波龙", chains: ["semiconductor"] },
+  { keyword: "拓荆科技", chains: ["semiconductor"] },
+  { keyword: "华海清科", chains: ["semiconductor"] },
+  { keyword: "集创北方", chains: ["semiconductor"] },
+  { keyword: "艾为电子", chains: ["semiconductor"] },
+  { keyword: "恒玄科技", chains: ["semiconductor"] },
+  { keyword: "杰华特", chains: ["semiconductor"] },
+  // 车规芯片：同时属于半导体与汽车电子。
+  { keyword: "杰发科技", chains: ["semiconductor", "automotive_electronics"] },
+
+  // 电力电子/新型储能
+  { keyword: "德业股份", chains: ["power_electronics_storage"] },
+  { keyword: "首航新能源", chains: ["power_electronics_storage"] },
+  { keyword: "禾望电气", chains: ["power_electronics_storage"] },
+  { keyword: "金升阳", chains: ["power_electronics_storage"] },
+  { keyword: "英飞源", chains: ["power_electronics_storage"] },
+  { keyword: "领储宇能", chains: ["power_electronics_storage"] },
+  // 变频器/伺服/工业自动化，兼有电力电子属性。
+  { keyword: "英威腾", chains: ["power_electronics_storage", "manufacturing"] },
+
+  // 机器人
+  { keyword: "宇树科技", chains: ["robotics"] },
+  { keyword: "埃夫特", chains: ["robotics"] },
+  { keyword: "石头科技", chains: ["robotics"] },
+  { keyword: "追觅科技", chains: ["robotics"] },
+  // 伺服、工业机器人与自动化产线。
+  { keyword: "汇川技术", chains: ["robotics", "manufacturing"] },
+
+  // 医疗电子/医疗器械
+  { keyword: "迈瑞医疗", chains: ["medical_electronics"] },
+  { keyword: "理邦仪器", chains: ["medical_electronics"] },
+  { keyword: "新产业生物", chains: ["medical_electronics"] },
+  { keyword: "麦科田医疗", chains: ["medical_electronics"] },
+
+  // 人工智能
+  { keyword: "科大讯飞", chains: ["ai"] },
+  { keyword: "云知声", chains: ["ai"] },
+  { keyword: "中科曙光", chains: ["ai"] },
+  { keyword: "明略科技", chains: ["ai", "software"] },
+  { keyword: "百度", chains: ["ai", "software"] },
+
+  // 软件与信息服务（含互联网服务）
+  { keyword: "腾讯", chains: ["software"] },
+  { keyword: "美团", chains: ["software"] },
+  { keyword: "网易", chains: ["software"] },
+  { keyword: "滴滴", chains: ["software"] },
+  { keyword: "哈啰", chains: ["software"] },
+  { keyword: "爱奇艺", chains: ["software"] },
+  { keyword: "神州数码", chains: ["software"] },
+  { keyword: "北森", chains: ["software"] },
+  { keyword: "纷享销客", chains: ["software"] },
+  { keyword: "宇信科技", chains: ["software"] },
+  { keyword: "智慧芽", chains: ["software"] },
+  { keyword: "万兴科技", chains: ["software"] },
+  { keyword: "UCloud", chains: ["software"] },
+  { keyword: "启明星辰", chains: ["software"] },
+  { keyword: "天融信", chains: ["software"] },
+  { keyword: "迪普科技", chains: ["software"] },
+
+  // 智能制造/工业自动化
+  { keyword: "三一重工", chains: ["manufacturing"] },
+  { keyword: "信捷电气", chains: ["manufacturing"] },
+  { keyword: "研华科技", chains: ["manufacturing"] },
 ];
 
 /**
