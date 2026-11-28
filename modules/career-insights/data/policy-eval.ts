@@ -158,6 +158,35 @@ function round4(value: number | null): number | null {
 }
 
 /**
+ * 二项比例的 95% Wilson 置信区间（z=1.96）。
+ * total<=0、非整数计数、successes 越界等非法输入返回 null；结果截断到 [0,1] 并四舍五入 4 位。
+ */
+export function wilsonInterval(
+  successes: number,
+  total: number,
+): { low: number; high: number } | null {
+  if (
+    !Number.isInteger(successes) ||
+    !Number.isInteger(total) ||
+    total <= 0 ||
+    successes < 0 ||
+    successes > total
+  ) {
+    return null;
+  }
+  const z = 1.96;
+  const z2 = z * z;
+  const p = successes / total;
+  const denominator = 1 + z2 / total;
+  const center = (p + z2 / (2 * total)) / denominator;
+  const half =
+    (z * Math.sqrt((p * (1 - p)) / total + z2 / (4 * total * total))) / denominator;
+  const low = Math.max(0, center - half);
+  const high = Math.min(1, center + half);
+  return { low: round4(low) as number, high: round4(high) as number };
+}
+
+/**
  * 抽取指标：按 policy_item_id 对齐 gold 与 predicted；gold 中不存在的政策，
  * 其预测全部计为 FP（说明模型多抽了未标注政策）。
  */
@@ -292,6 +321,11 @@ export interface LabeledPoolSummaryV1 {
   status: "ok" | "insufficient_data";
   displayed: DisplayedPoolBucketV1;
   sampled_negative: SampledNegativePoolBucketV1;
+  /** sampled_negative 中 confirmed / labelled：被排除但实际相关的比例；没有足够标注时为 null。 */
+  related_rate: number | null;
+  /** related_rate 的 95% Wilson 置信区间。 */
+  related_rate_ci_low: number | null;
+  related_rate_ci_high: number | null;
   recall: null;
   recall_note: string;
 }
@@ -305,6 +339,7 @@ export const POLICY_LINK_POOL_RECALL_NOTE = "未对全部政策-岗位对穷举�
  * - 只有展示行和负样本行都至少标注一条时才 status=ok 并给出比例；否则一律 insufficient_data。
  * - 没有负样本就不知道模型漏掉了什么，因此绝不输出召回率，只给固定的 recall_note。
  * - rejected = labelled - confirmed；负样本的 rejection_rate 表示“这些候选确实是误报”的比例。
+ * - related_rate 与 rejection_rate 互补：负样本中被人工确认真实相关的占比，附 Wilson 95% CI。
  */
 export function summarizeLabeledPool(
   rows: readonly PolicyLinkEvalLabelRowV1[],
@@ -319,6 +354,8 @@ export function summarizeLabeledPool(
   const sampledNegative = countBucket("sampled_negative");
   const status: "ok" | "insufficient_data" =
     displayed.labelled > 0 && sampledNegative.labelled > 0 ? "ok" : "insufficient_data";
+  const relatedInterval =
+    status === "ok" ? wilsonInterval(sampledNegative.confirmed, sampledNegative.labelled) : null;
 
   return {
     status,
@@ -328,6 +365,10 @@ export function summarizeLabeledPool(
       rejection_rate:
         status === "ok" ? round4(sampledNegative.rejected / sampledNegative.labelled) : null,
     },
+    related_rate:
+      status === "ok" ? round4(sampledNegative.confirmed / sampledNegative.labelled) : null,
+    related_rate_ci_low: relatedInterval?.low ?? null,
+    related_rate_ci_high: relatedInterval?.high ?? null,
     recall: null,
     recall_note: POLICY_LINK_POOL_RECALL_NOTE,
   };

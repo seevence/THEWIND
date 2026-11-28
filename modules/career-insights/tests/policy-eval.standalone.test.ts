@@ -7,6 +7,7 @@ import {
   computeLinkPrecisionAtK,
   normalizeLabel,
   summarizeLabeledPool,
+  wilsonInterval,
   type PolicyLabelSetV1,
   type PolicyLinkEvalLabelRowV1,
 } from "../data/policy-eval.ts";
@@ -173,6 +174,38 @@ test("证据覆盖率目标 100%，空输入为证据不足", () => {
   });
 });
 
+test("Wilson 95% 区间覆盖 3/100、0/10、1/1 三个边界", () => {
+  assert.deepEqual(wilsonInterval(3, 100), { low: 0.0103, high: 0.0845 });
+  assert.deepEqual(wilsonInterval(0, 10), { low: 0, high: 0.2775 });
+  assert.deepEqual(wilsonInterval(1, 1), { low: 0.2065, high: 1 });
+});
+
+test("Wilson 区间总是包含点估计且 low<=high", () => {
+  for (const [successes, total] of [
+    [0, 1],
+    [1, 3],
+    [5, 8],
+    [9, 10],
+    [10, 10],
+    [50, 100],
+  ] as const) {
+    const interval = wilsonInterval(successes, total);
+    assert.ok(interval !== null);
+    const point = successes / total;
+    assert.ok(interval.low <= point && point <= interval.high);
+    assert.ok(interval.low <= interval.high);
+  }
+});
+
+test("Wilson 区间对非法输入返回 null", () => {
+  assert.equal(wilsonInterval(0, 0), null);
+  assert.equal(wilsonInterval(1, 0), null);
+  assert.equal(wilsonInterval(2, 1), null);
+  assert.equal(wilsonInterval(-1, 10), null);
+  assert.equal(wilsonInterval(1.5, 10), null);
+  assert.equal(wilsonInterval(1, 2.5), null);
+});
+
 function poolRow(
   origin: "displayed" | "sampled_negative",
   confirmed: boolean,
@@ -205,6 +238,11 @@ test("评估池同时有展示行与负样本时给出确认占比与否决率",
   });
   assert.equal(summary.recall, null);
   assert.equal(summary.recall_note, POLICY_LINK_POOL_RECALL_NOTE);
+  // 负样本 1 条被确认真实相关 / 共 3 条，与被否决率互补。
+  assert.equal(summary.related_rate, 0.3333);
+  const relatedInterval = wilsonInterval(1, 3);
+  assert.equal(summary.related_rate_ci_low, relatedInterval?.low);
+  assert.equal(summary.related_rate_ci_high, relatedInterval?.high);
 });
 
 test("没有负样本时评估池为 insufficient_data，不输出比例", () => {
@@ -221,6 +259,9 @@ test("没有负样本时评估池为 insufficient_data，不输出比例", () =>
     rejected: 0,
     rejection_rate: null,
   });
+  assert.equal(summary.related_rate, null);
+  assert.equal(summary.related_rate_ci_low, null);
+  assert.equal(summary.related_rate_ci_high, null);
   assert.equal(summary.recall, null);
   assert.equal(summary.recall_note, "未对全部政策-岗位对穷举标注，无法计算召回");
 });
@@ -252,6 +293,9 @@ test("空输入时评估池为 insufficient_data，所有计数为 0", () => {
     rejected: 0,
     rejection_rate: null,
   });
+  assert.equal(summary.related_rate, null);
+  assert.equal(summary.related_rate_ci_low, null);
+  assert.equal(summary.related_rate_ci_high, null);
   assert.equal(summary.recall, null);
   assert.equal(summary.recall_note, POLICY_LINK_POOL_RECALL_NOTE);
 });

@@ -240,6 +240,19 @@ async function run(): Promise<void> {
       status_counts: statusCounts,
     };
 
+    // 侧车 meta：评估脚本据此把负样本相关率外推到全部 excluded 候选（粗估，不是召回率）。
+    const meta = {
+      generated_at: new Date().toISOString(),
+      out: outPath,
+      displayed: summary.displayed,
+      sampled_negative: summary.sampled_negative,
+      excluded_available: summary.excluded_available,
+      candidates: summary.candidates,
+      status_counts: summary.status_counts,
+      sampling: { method: "sha256" },
+    };
+    writeFileSync(`${fullPath}.meta.json`, JSON.stringify(meta, null, 2) + "\n", "utf8");
+
     if (jsonMode) {
       process.stdout.write(JSON.stringify(summary) + "\n");
     } else {
@@ -250,6 +263,7 @@ async function run(): Promise<void> {
       console.log(
         `已导出展示链接 ${summary.displayed} 条 · 负样本 ${summary.sampled_negative}/${summary.excluded_available} 条 → ${outPath}`,
       );
+      console.log(`抽样元数据 → ${outPath}.meta.json`);
       console.log("把每行 confirmed 改成 true / false（略过不想标的行），再运行：");
       console.log(`  node scripts/eval-policy-job-links.ts --gold ${outPath} --k 10`);
     }

@@ -122,7 +122,40 @@ interface Summary {
   evidence_total: number;
   evidence_with_quotes: number;
   pool: LabeledPoolSummaryV1;
+  extrapolation: ExtrapolationV1 | null;
   error?: string;
+}
+
+interface ExtrapolationV1 {
+  excluded_available: number;
+  related_rate: number;
+  estimated_related_excluded: number;
+  estimated_related_excluded_low: number;
+  estimated_related_excluded_high: number;
+  assumption: string;
+}
+
+const EXTRAPOLATION_ASSUMPTION = "均匀抽样 excluded 候选；不是召回率，也不是全量穷举";
+
+/** 读取导出脚本写的同名侧车 meta；缺失返回 null，存在但内容非法直接失败。 */
+function readExcludedAvailable(fullPath: string): number | null {
+  const metaPath = `${fullPath}.meta.json`;
+  if (!existsSync(metaPath)) return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(readFileSync(metaPath, "utf8"));
+  } catch {
+    throw new Error(`meta 文件 ${metaPath} 不是合法 JSON`);
+  }
+  const value = (parsed as Record<string, unknown> | null)?.excluded_available;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+    throw new Error(`${metaPath} 的 excluded_available 必须是非负整数`);
+  }
+  return value;
+}
+
+function round2(value: number): number {
+  return Math.round(value * 100) / 100;
 }
 
 async function run(): Promise<void> {
@@ -139,6 +172,7 @@ async function run(): Promise<void> {
     );
   }
   const { labels, rows, unlabelled } = parseGoldJsonl(readFileSync(fullPath, "utf8"));
+  const excludedAvailable = readExcludedAvailable(fullPath);
 
   const { sql, closeDb } = await import("../packages/backend/src/db.ts");
   try {
@@ -171,6 +205,22 @@ async function run(): Promise<void> {
         confirmed,
       })),
     );
+    // 外推：用负样本相关率 × 全部 excluded 候选数，粗估“被排除但实际相关”的链接量。
+    const extrapolation: ExtrapolationV1 | null =
+      pool.status === "ok" &&
+      excludedAvailable !== null &&
+      pool.related_rate !== null &&
+      pool.related_rate_ci_low !== null &&
+      pool.related_rate_ci_high !== null
+        ? {
+            excluded_available: excludedAvailable,
+            related_rate: pool.related_rate,
+            estimated_related_excluded: round2(pool.related_rate * excludedAvailable),
+            estimated_related_excluded_low: round2(pool.related_rate_ci_low * excludedAvailable),
+            estimated_related_excluded_high: round2(pool.related_rate_ci_high * excludedAvailable),
+            assumption: EXTRAPOLATION_ASSUMPTION,
+          }
+        : null;
 
     const summary: Summary = {
       ok: precision.status === "ok",
@@ -188,6 +238,7 @@ async function run(): Promise<void> {
       evidence_total: coverage.total,
       evidence_with_quotes: coverage.with_evidence,
       pool,
+      extrapolation,
     };
 
     if (jsonMode) {
@@ -210,6 +261,18 @@ async function run(): Promise<void> {
             `负样本 ${pool.sampled_negative.labelled} 条（确认 ${pool.sampled_negative.confirmed} / 否决 ${pool.sampled_negative.rejected}，否决率 ${pool.sampled_negative.rejection_rate}）`
           : `insufficient_data（展示已标注 ${pool.displayed.labelled} 条，负样本已标注 ${pool.sampled_negative.labelled} 条）`;
       console.log(`评估池指标：${poolText}`);
+      if (pool.status === "ok" && pool.related_rate !== null) {
+        const percent = (value: number) => `${round2(value * 100)}%`;
+        const relatedText =
+          `被排除候选的相关率：${percent(pool.related_rate)}` +
+          `（95% CI ${percent(pool.related_rate_ci_low ?? 0)}–${percent(pool.related_rate_ci_high ?? 0)}）`;
+        const extrapolationText =
+          extrapolation === null
+            ? "；缺少 .meta.json，未做外推"
+            : `；按均匀抽样粗估可能漏链 ${extrapolation.estimated_related_excluded} 条` +
+              `（${extrapolation.estimated_related_excluded_low}–${extrapolation.estimated_related_excluded_high}），不是召回率`;
+        console.log(`${relatedText}${extrapolationText}`);
+      }
       console.log(`召回：${pool.recall_note}`);
     }
     if (precision.status !== "ok") process.exitCode = 1;
