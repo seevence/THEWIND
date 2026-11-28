@@ -317,6 +317,7 @@ test("the daily report sums today's runs per source and shares the summary unkno
         official_url: "https://www.ndrc.gov.cn/policy-1",
         theme_ids: ["employment_promotion"],
         evidence_excerpt: "政策摘录",
+        body_text: "政策摘录",
         content_hash: digest("policy-1"),
         collector_version: "test-collector-1",
         fetched_at: seededAt,

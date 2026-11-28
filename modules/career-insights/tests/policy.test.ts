@@ -30,6 +30,7 @@ function policy(overrides: Partial<PolicyItemInputV1> = {}): PolicyItemInputV1 {
     official_url: "https://www.gov.cn/zhengce/test-policy",
     theme_ids: ["artificial_intelligence"],
     evidence_excerpt: "支持人工智能人才培养。",
+    body_text: "支持人工智能人才培养。",
     content_hash: "b".repeat(64),
     collector_version: "test-collector-1",
     fetched_at: FETCHED_AT,

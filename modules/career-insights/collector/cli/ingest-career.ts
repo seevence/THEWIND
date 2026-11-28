@@ -148,6 +148,8 @@ export async function ingestPolicySources(): Promise<PolicyRoundRecord[]> {
         official_url: policy.official_url,
         theme_ids: [...policy.theme_ids],
         evidence_excerpt: policy.evidence_excerpt,
+        // 采集适配器的公开证据契约只携带摘录；完整正文由导入路径写入，采集路径待契约扩展后补齐。
+        body_text: policy.evidence_excerpt,
         content_hash: policyContentHash({
           source_key: result.source_key,
           policy_item_id: policy.policy_item_id,

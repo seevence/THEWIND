@@ -130,6 +130,7 @@ async function seedPolicy(fetchedAt: string, itemId: string, title: string): Pro
         official_url: `https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/${itemId}.html`,
         theme_ids: ["employment_promotion"],
         evidence_excerpt: "政策文本",
+        body_text: "政策文本",
         content_hash: digest(itemId),
         collector_version: "test-collector-1",
         fetched_at: fetchedAt,
