@@ -1,0 +1,365 @@
+import type {
+  EmploymentType,
+  PolicyIndustryLinkV1,
+  PolicyInstrumentV1,
+  PolicyOccupationLinkV1,
+  RoleFamily,
+} from "../contracts/index.ts";
+import { ROLE_FAMILY_KEYWORDS } from "./dictionaries.ts";
+import {
+  INDUSTRY_CHAINS,
+  matchIndustryChain,
+  matchJobChainNodes,
+  type IndustryChainMatchV1,
+  type JobChainNodeMatchV1,
+} from "./industry-chains.ts";
+
+/**
+ * 政策—岗位候选链接打分（0.1）。
+ *
+ * 只做「可解释的加权证据」，不训练模型、不输出因果：
+ * - 必须有行业或职业交集，否则一律 excluded；技能/时间只能加分，不能单独建立链接。
+ * - 行业命中具体链节点记 0.45，只命中链名记 0.25；职业职族命中记 0.25。
+ * - 技能交集最多 0.15（每个 0.05），政策发布后一年内记 0.10，人才政策 × 校招/实习记 0.05。
+ * - 抽取置信度低于 0.5 的行业/职业字段直接忽略，并在 limitations 中披露。
+ * - 分数只用于排序与人工复核队列，页面必须同时展示证据路径。
+ */
+export const POLICY_JOB_MATCH_VERSION = "0.1" as const;
+
+export const POLICY_JOB_MATCH_WEIGHTS = {
+  industry_node: 0.45,
+  industry_chain: 0.25,
+  occupation_role_family: 0.25,
+  shared_skill: 0.05,
+  shared_skill_max: 0.15,
+  time_window: 0.1,
+  talent_campus: 0.05,
+} as const;
+
+export const POLICY_JOB_MATCH_CONFIRM_THRESHOLD = 0.6;
+/** 单一字段证据（链级 0.25 或职族 0.25）即可进入人工复核队列。 */
+export const POLICY_JOB_MATCH_REVIEW_THRESHOLD = 0.25;
+export const POLICY_JOB_MATCH_TIME_WINDOW_DAYS = 365;
+export const POLICY_MATCH_MIN_FIELD_CONFIDENCE = 0.5;
+
+export type PolicyJobMatchStatusV1 = "confirmed_candidate" | "review" | "excluded";
+
+export interface PolicyMatchInputV1 {
+  policy_item_id: string;
+  title: string;
+  published_at: string | null;
+  industries: readonly PolicyIndustryLinkV1[];
+  occupations: readonly PolicyOccupationLinkV1[];
+  instruments: readonly PolicyInstrumentV1[];
+}
+
+export interface JobMatchInputV1 {
+  id: string;
+  title: string;
+  company_name: string;
+  role_family: RoleFamily;
+  skills: readonly string[];
+  employment_type: EmploymentType;
+  published_at: string | null;
+  official_url: string;
+}
+
+export interface PolicyJobMatchV1 {
+  policy_item_id: string;
+  job_id: string;
+  score: number;
+  status: PolicyJobMatchStatusV1;
+  /** 人可读的证据路径，按固定顺序输出，便于页面直接展示。 */
+  reasons: string[];
+  evidence: {
+    policy_quotes: string[];
+    industry_chain: IndustryChainMatchV1[];
+    job_chain_nodes: JobChainNodeMatchV1[];
+    occupation_role_families: RoleFamily[];
+    shared_skills: string[];
+  };
+  time_window: {
+    policy_date: string | null;
+    job_date: string | null;
+    days: number | null;
+    in_window: boolean;
+  };
+  limitations: string[];
+}
+
+/**
+ * 职业文本 → 职族。先复用岗位标题词典，再补职业名称里常见的写法
+ * （如「嵌入式软件工程师」不在标题词典里）。无法确定时返回 null，不猜测。
+ */
+const OCCUPATION_ROLE_FAMILY_EXTRAS: ReadonlyArray<{
+  role_family: Exclude<RoleFamily, "unknown">;
+  keywords: readonly string[];
+}> = [
+  {
+    role_family: "ai_algorithm",
+    keywords: ["算法", "机器学习", "深度学习", "计算机视觉", "自然语言", "大模型", "llm"],
+  },
+  {
+    role_family: "ai_application_development",
+    keywords: ["嵌入式软件", "软件开发", "开发工程师", "后端", "前端", "全栈", "测试开发"],
+  },
+  { role_family: "data", keywords: ["数据分析", "数据开发", "数据工程", "数据科学"] },
+  { role_family: "ai_product_operations", keywords: ["产品经理", "产品运营"] },
+  {
+    role_family: "hardware_engineering",
+    keywords: ["嵌入式", "电力电子", "电气", "电子", "硬件", "电路", "机械", "结构", "射频", "fpga", "芯片", "光学"],
+  },
+  {
+    role_family: "manufacturing_quality",
+    keywords: ["工艺", "制造", "质量", "设备", "生产", "装配", "技师", "技工"],
+  },
+  { role_family: "sales_business", keywords: ["销售", "商务", "市场", "客户"] },
+  { role_family: "corporate_functions", keywords: ["财务", "人力", "行政", "采购", "法务", "供应链"] },
+];
+
+const ROLE_FAMILY_IDS: readonly RoleFamily[] = [
+  "ai_algorithm",
+  "ai_application_development",
+  "data",
+  "ai_product_operations",
+  "hardware_engineering",
+  "manufacturing_quality",
+  "sales_business",
+  "corporate_functions",
+  "unknown",
+];
+
+export function resolveRoleFamilyFromText(text: string): RoleFamily | null {
+  const haystack = text.trim().toLowerCase();
+  if (haystack.length === 0) return null;
+  // 模型可能直接输出枚举值（hardware_engineering），先按枚举识别。
+  const direct = ROLE_FAMILY_IDS.find((roleFamily) => roleFamily === haystack);
+  if (direct !== undefined) return direct;
+  for (const [roleFamily, keywords] of Object.entries(ROLE_FAMILY_KEYWORDS)) {
+    if (keywords.some((keyword) => haystack.includes(keyword.toLowerCase()))) {
+      return roleFamily as RoleFamily;
+    }
+  }
+  for (const entry of OCCUPATION_ROLE_FAMILY_EXTRAS) {
+    if (entry.keywords.some((keyword) => haystack.includes(keyword.toLowerCase()))) {
+      return entry.role_family;
+    }
+  }
+  return null;
+}
+
+function parseTime(value: string | null): number | null {
+  if (value === null) return null;
+  const ms = Date.parse(value);
+  return Number.isNaN(ms) ? null : ms;
+}
+
+function dedupe(values: readonly string[]): string[] {
+  return [...new Set(values.filter((value) => value.trim().length > 0))];
+}
+
+function policyChainMatches(policy: PolicyMatchInputV1, limitations: string[]): IndustryChainMatchV1[] {
+  const matches: IndustryChainMatchV1[] = [];
+  for (const industry of policy.industries) {
+    if (industry.confidence < POLICY_MATCH_MIN_FIELD_CONFIDENCE) {
+      limitations.push(`已忽略低置信度行业「${industry.industry_name}」(${industry.confidence})`);
+      continue;
+    }
+    const texts = [industry.industry_name, industry.chain_node ?? ""];
+    for (const text of texts) {
+      for (const match of matchIndustryChain(text)) {
+        const key = `${match.chain_id}\u0000${match.node_id ?? ""}`;
+        if (matches.some((item) => `${item.chain_id}\u0000${item.node_id ?? ""}` === key)) continue;
+        matches.push(match);
+      }
+    }
+  }
+  return matches;
+}
+
+function occupationRoleFamilies(
+  policy: PolicyMatchInputV1,
+  limitations: string[],
+): RoleFamily[] {
+  const roleFamilies: RoleFamily[] = [];
+  for (const occupation of policy.occupations) {
+    if (occupation.confidence < POLICY_MATCH_MIN_FIELD_CONFIDENCE) {
+      limitations.push(`已忽略低置信度职业「${occupation.occupation_name}」(${occupation.confidence})`);
+      continue;
+    }
+    const roleFamily =
+      resolveRoleFamilyFromText(occupation.role_family ?? "") ??
+      resolveRoleFamilyFromText(occupation.occupation_name);
+    if (roleFamily === null) {
+      limitations.push(`职业「${occupation.occupation_name}」未映射到职族`);
+      continue;
+    }
+    if (!roleFamilies.includes(roleFamily)) roleFamilies.push(roleFamily);
+  }
+  return roleFamilies;
+}
+
+function policyNodeSkills(matches: readonly IndustryChainMatchV1[]): string[] {
+  const skillIds: string[] = [];
+  for (const match of matches) {
+    if (match.node_id === null) continue;
+    const chain = INDUSTRY_CHAINS.find((item) => item.chain_id === match.chain_id);
+    const node = chain?.nodes.find((item) => item.node_id === match.node_id);
+    for (const skillId of node?.skills ?? []) {
+      if (!skillIds.includes(skillId)) skillIds.push(skillId);
+    }
+  }
+  return skillIds;
+}
+
+/** 单条政策 × 单个岗位，返回完整证据路径与状态。 */
+export function matchPolicyToJob(
+  policy: PolicyMatchInputV1,
+  job: JobMatchInputV1,
+): PolicyJobMatchV1 {
+  const limitations: string[] = [];
+  const chainMatches = policyChainMatches(policy, limitations);
+  const roleFamilies = occupationRoleFamilies(policy, limitations);
+  const jobNodes = matchJobChainNodes(job);
+
+  const reasons: string[] = [];
+  let score = 0;
+
+  const nodeOverlap = chainMatches.find(
+    (policyMatch) =>
+      policyMatch.node_id !== null &&
+      jobNodes.some(
+        (jobNode) =>
+          jobNode.chain_id === policyMatch.chain_id && jobNode.node_id === policyMatch.node_id,
+      ),
+  );
+  const chainOverlap = chainMatches.find((policyMatch) =>
+    jobNodes.some((jobNode) => jobNode.chain_id === policyMatch.chain_id),
+  );
+
+  if (nodeOverlap !== undefined) {
+    score += POLICY_JOB_MATCH_WEIGHTS.industry_node;
+    reasons.push(`行业链节点一致：${nodeOverlap.chain_name} / ${nodeOverlap.node_name}`);
+  } else if (chainOverlap !== undefined) {
+    score += POLICY_JOB_MATCH_WEIGHTS.industry_chain;
+    reasons.push(`产业链一致：${chainOverlap.chain_name}`);
+    if (chainOverlap.scope === "chain") {
+      limitations.push("政策只定位到产业链，未细化到具体环节");
+    }
+  }
+
+  const occupationOverlap = roleFamilies.find((roleFamily) => roleFamily === job.role_family);
+  if (occupationOverlap !== undefined) {
+    score += POLICY_JOB_MATCH_WEIGHTS.occupation_role_family;
+    reasons.push(`职业职族一致：${job.role_family}`);
+  }
+
+  const jobSkills = new Set(job.skills);
+  const sharedSkills = policyNodeSkills(chainMatches).filter((skillId) => jobSkills.has(skillId));
+  if (sharedSkills.length > 0) {
+    score += Math.min(
+      POLICY_JOB_MATCH_WEIGHTS.shared_skill_max,
+      sharedSkills.length * POLICY_JOB_MATCH_WEIGHTS.shared_skill,
+    );
+    reasons.push(`技能交集：${sharedSkills.join("、")}`);
+  }
+
+  const policyMs = parseTime(policy.published_at);
+  const jobMs = parseTime(job.published_at);
+  let days: number | null = null;
+  let inWindow = false;
+  if (policyMs !== null && jobMs !== null) {
+    days = Math.round((jobMs - policyMs) / 86_400_000);
+    inWindow = days >= 0 && days <= POLICY_JOB_MATCH_TIME_WINDOW_DAYS;
+    if (inWindow) {
+      score += POLICY_JOB_MATCH_WEIGHTS.time_window;
+      reasons.push(`岗位发布于政策后 ${days} 天内`);
+    } else if (days < 0) {
+      reasons.push("岗位早于政策发布，不计时间窗");
+    } else {
+      reasons.push(`岗位距政策 ${days} 天，超出时间窗`);
+    }
+  } else {
+    limitations.push("政策或岗位发布日期缺失，未计入时间窗");
+  }
+
+  const hasTalentInstrument = policy.instruments.some(
+    (instrument) => instrument.type === "talent",
+  );
+  const isStudentRole = job.employment_type === "campus" || job.employment_type === "internship";
+  if (hasTalentInstrument && isStudentRole) {
+    score += POLICY_JOB_MATCH_WEIGHTS.talent_campus;
+    reasons.push("人才政策 × 校招/实习岗位");
+  }
+
+  const hasFieldEvidence = nodeOverlap !== undefined || chainOverlap !== undefined || occupationOverlap !== undefined;
+  const rounded = Math.min(1, Math.round(score * 100) / 100);
+
+  let status: PolicyJobMatchStatusV1;
+  if (!hasFieldEvidence) {
+    status = "excluded";
+    reasons.push("没有行业或职业证据，不建立链接");
+  } else if (rounded >= POLICY_JOB_MATCH_CONFIRM_THRESHOLD) {
+    status = "confirmed_candidate";
+  } else if (rounded >= POLICY_JOB_MATCH_REVIEW_THRESHOLD) {
+    status = "review";
+  } else {
+    status = "excluded";
+    reasons.push("低于复核阈值，仅保留为弱信号");
+  }
+
+  if (chainMatches.length === 0) limitations.push("政策未解析出可映射的行业");
+  if (roleFamilies.length === 0) limitations.push("政策未解析出可映射的职业");
+
+  return {
+    policy_item_id: policy.policy_item_id,
+    job_id: job.id,
+    score: rounded,
+    status,
+    reasons,
+    evidence: {
+      policy_quotes: dedupe(
+        [...policy.industries, ...policy.occupations]
+          .filter((link) => link.confidence >= POLICY_MATCH_MIN_FIELD_CONFIDENCE)
+          .map((link) => link.evidence_quote),
+      ),
+      industry_chain: chainMatches,
+      job_chain_nodes: jobNodes,
+      occupation_role_families: roleFamilies,
+      shared_skills: sharedSkills,
+    },
+    time_window: {
+      policy_date: policy.published_at,
+      job_date: job.published_at,
+      days,
+      in_window: inWindow,
+    },
+    limitations: dedupe(limitations),
+  };
+}
+
+/** 批量打分，按分数降序、岗位 ID 升序稳定排序。 */
+export function matchPolicyToJobs(
+  policy: PolicyMatchInputV1,
+  jobs: readonly JobMatchInputV1[],
+): PolicyJobMatchV1[] {
+  return jobs
+    .map((job) => matchPolicyToJob(policy, job))
+    .sort((left, right) => right.score - left.score || left.job_id.localeCompare(right.job_id));
+}
+
+/**
+ * 页面可展示的链接：状态非 excluded、且有行业或职业证据、且至少一条政策原文证据。
+ * 没有证据路径的链接一律不展示。
+ */
+export function selectDisplayableMatches(
+  matches: readonly PolicyJobMatchV1[],
+): PolicyJobMatchV1[] {
+  return matches.filter(
+    (match) =>
+      match.status !== "excluded" &&
+      match.evidence.policy_quotes.length > 0 &&
+      (match.evidence.industry_chain.length > 0 ||
+        match.evidence.occupation_role_families.length > 0),
+  );
+}

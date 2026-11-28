@@ -43,6 +43,8 @@ export interface PolicyItemInputV1 {
   official_url: string;
   theme_ids: string[];
   evidence_excerpt: string;
+  /** 政策正文全文；历史行为空串，重新采集/导入后写入。 */
+  body_text: string;
   content_hash: string;
   collector_version: string;
   fetched_at: string;
@@ -126,6 +128,9 @@ function validatePolicy(item: PolicyItemInputV1, index: number): string | null {
   if (item.evidence_excerpt.trim() === "" || item.content_hash.trim() === "") {
     return `${index}.evidence_excerpt: excerpt and content hash are required`;
   }
+  if (typeof item.body_text !== "string") {
+    return `${index}.body_text: must be a string (empty only for legacy rows)`;
+  }
   return null;
 }
 
@@ -189,12 +194,12 @@ export async function writePolicyBatch(db: Db, batch: PolicyBatchInputV1): Promi
           await tx`
             INSERT INTO career_policies (
               policy_item_id, source_key, source_tier, title, issuer, published_at, official_url,
-              theme_ids, evidence_excerpt, content_hash, collector_version, data_origin,
+              theme_ids, evidence_excerpt, body_text, content_hash, collector_version, data_origin,
               fetched_at, first_seen_at, last_seen_at
             ) VALUES (
               ${item.policy_item_id}, ${item.source_key}, ${item.source_tier}, ${item.title}, ${item.issuer},
               ${item.published_at}, ${item.official_url}, ${jsonThemes(item.theme_ids)}::jsonb,
-              ${item.evidence_excerpt.slice(0, EXCERPT_LIMIT)}, ${item.content_hash},
+              ${item.evidence_excerpt.slice(0, EXCERPT_LIMIT)}, ${item.body_text}, ${item.content_hash},
               ${item.collector_version}, ${batch.data_origin},
               ${item.fetched_at}::timestamptz, ${item.fetched_at}::timestamptz, ${item.fetched_at}::timestamptz
             )`;
@@ -215,6 +220,7 @@ export async function writePolicyBatch(db: Db, batch: PolicyBatchInputV1): Promi
               official_url = ${item.official_url},
               theme_ids = ${jsonThemes(item.theme_ids)}::jsonb,
               evidence_excerpt = ${item.evidence_excerpt.slice(0, EXCERPT_LIMIT)},
+              body_text = ${item.body_text},
               content_hash = ${item.content_hash},
               collector_version = ${item.collector_version},
               data_origin = ${batch.data_origin},

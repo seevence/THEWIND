@@ -38,6 +38,7 @@ function collectorItem(legacyHash = false): PolicyItemInputV1 {
     official_url: URL,
     theme_ids: ["artificial_intelligence"],
     evidence_excerpt: EXCERPT,
+    body_text: EXCERPT,
     content_hash: legacyHash
       ? createHash("sha256").update(`${URL}\n${EXCERPT}`).digest("hex")
       : policyContentHash({

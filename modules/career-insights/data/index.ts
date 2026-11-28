@@ -65,3 +65,104 @@ export type {
   SampleInspectionV1,
   SkillCoverageV1,
 } from "./quality.ts";
+
+export {
+  INDUSTRY_CHAINS,
+  INDUSTRY_CHAIN_DICTIONARY_VERSION,
+  industryChainsForRoleFamily,
+  matchIndustryChain,
+  matchJobChainNodes,
+} from "./industry-chains.ts";
+export type {
+  IndustryChainId,
+  IndustryChainMatchV1,
+  IndustryChainNodeV1,
+  IndustryChainV1,
+  JobChainNodeMatchV1,
+} from "./industry-chains.ts";
+
+export {
+  INDUSTRY_VOCABULARY,
+  INDUSTRY_VOCABULARY_VERSION,
+  formatIndustryVocabularyForPrompt,
+  normalizeIndustryTerm,
+  resolveIndustryVocabulary,
+} from "./industry-vocabulary.ts";
+export type {
+  IndustryVocabularyEntryV1,
+  IndustryVocabularyMatchV1,
+} from "./industry-vocabulary.ts";
+
+export {
+  OCCUPATION_VOCABULARY,
+  OCCUPATION_VOCABULARY_VERSION,
+  formatOccupationVocabularyForPrompt,
+  resolveOccupationVocabulary,
+} from "./occupation-vocabulary.ts";
+export type {
+  OccupationVocabularyEntryV1,
+  OccupationVocabularyMatchV1,
+} from "./occupation-vocabulary.ts";
+
+export {
+  POLICY_JOB_MATCH_CONFIRM_THRESHOLD,
+  POLICY_JOB_MATCH_REVIEW_THRESHOLD,
+  POLICY_JOB_MATCH_TIME_WINDOW_DAYS,
+  POLICY_JOB_MATCH_VERSION,
+  POLICY_JOB_MATCH_WEIGHTS,
+  POLICY_MATCH_MIN_FIELD_CONFIDENCE,
+  matchPolicyToJob,
+  matchPolicyToJobs,
+  resolveRoleFamilyFromText,
+  selectDisplayableMatches,
+} from "./policy-job-match.ts";
+export type {
+  JobMatchInputV1,
+  PolicyJobMatchStatusV1,
+  PolicyJobMatchV1,
+  PolicyMatchInputV1,
+} from "./policy-job-match.ts";
+
+export {
+  POLICY_EVENT_DEFAULT_POST_WEEKS,
+  POLICY_EVENT_DEFAULT_PRE_WEEKS,
+  POLICY_EVENT_MIN_POST_WEEKS,
+  POLICY_EVENT_MIN_PRE_WEEKS,
+  POLICY_EVENT_MIN_TREATMENT_JOBS,
+  POLICY_EVENT_STUDY_VERSION,
+  aggregateWeeklyJobCounts,
+  aggregateWeeklySkillCounts,
+  isoWeekStart,
+  runPlaceboTest,
+  runPolicyEventStudy,
+  shiftIsoDate,
+} from "./policy-event-study.ts";
+export type {
+  AggregateWeeklyOptionsV1,
+  JobWeekSourceV1,
+  PlaceboTestResultV1,
+  PolicyEventStudyInputV1,
+  PolicyEventStudyResultV1,
+  WeeklyPointV1,
+  WeeklySeriesPointV1,
+} from "./policy-event-study.ts";
+
+export {
+  POLICY_EVAL_VERSION,
+  POLICY_LABEL_FIELDS,
+  computeEvidenceCoverage,
+  computeExtractionMetrics,
+  computeLinkPrecisionAtK,
+  normalizeLabel,
+} from "./policy-eval.ts";
+export type {
+  EvidenceCoverageV1,
+  FieldScoreV1,
+  LabelCanonicalizerV1,
+  LinkLabelV1,
+  LinkPrecisionAtKV1,
+  PolicyEvalOptionsV1,
+  PolicyExtractionMetricsV1,
+  PolicyLabelFieldV1,
+  PolicyLabelSetV1,
+} from "./policy-eval.ts";

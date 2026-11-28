@@ -9,15 +9,25 @@ import { installModules } from "@aihot/backend/modules";
 import { LLM_PURPOSE } from "../../../scripts/backfill-normalizer-llm.ts";
 import { CAREER_MODEL_STEPS, careerStepModel, type CareerModelStep } from "../backend/models.ts";
 
-const STEPS: CareerModelStep[] = ["career.brief", "career.daily-comment", "career.llm-normalize"];
-const ENV_KEYS = ["CAREER_BRIEF_MODEL", "CAREER_DAILY_COMMENT_MODEL", "CAREER_LLM_NORMALIZE_MODEL"];
+const STEPS: CareerModelStep[] = [
+  "career.brief",
+  "career.daily-comment",
+  "career.llm-normalize",
+  "career.policy-extract",
+];
+const ENV_KEYS = [
+  "CAREER_BRIEF_MODEL",
+  "CAREER_DAILY_COMMENT_MODEL",
+  "CAREER_LLM_NORMALIZE_MODEL",
+  "CAREER_POLICY_EXTRACT_MODEL",
+];
 
 afterEach(() => {
   installModules([]);
   for (const key of ENV_KEYS) delete process.env[key];
 });
 
-test("三个 career 步骤注册成 engine 的模型步骤，默认值来自 site/models.ts", () => {
+test("四个 career 步骤注册成 engine 的模型步骤，默认值来自 site/models.ts", () => {
   assert.deepEqual(Object.keys(CAREER_MODEL_STEPS).sort(), [...STEPS].sort());
   installModules([{ name: "career-insights", models: CAREER_MODEL_STEPS }]);
   const steps = capabilities();
@@ -29,9 +39,11 @@ test("三个 career 步骤注册成 engine 的模型步骤，默认值来自 sit
   assert.deepEqual(steps["career.llm-normalize"]?.purposes, [LLM_PURPOSE]);
   assert.deepEqual(steps["career.brief"]?.purposes, ["career-brief"]);
   assert.deepEqual(steps["career.daily-comment"]?.purposes, ["career-daily-comment"]);
+  assert.equal(steps["career.policy-extract"]?.env, "CAREER_POLICY_EXTRACT_MODEL");
+  assert.deepEqual(steps["career.policy-extract"]?.purposes, ["policy-extract"]);
 });
 
-test("步骤未配置时回退 site DEFAULTS：三个步骤都解析为 default", async () => {
+test("步骤未配置时回退 site DEFAULTS：四个步骤都解析为 default", async () => {
   for (const step of STEPS) assert.equal(await careerStepModel(step), "default");
 });
 

@@ -7,6 +7,8 @@ import { InvalidParameterError } from "./errors.ts";
 import type { PolicyBatchInputV1, PolicyItemInputV1 } from "./policy-repository.ts";
 
 const EXCERPT_LIMIT = 500;
+/** 单条政策正文上限，防止异常页面把整站 HTML 写进库；正常公文远小于该值。 */
+const MAX_BODY_TEXT_CHARS = 200_000;
 
 /**
  * Envelope fields the collector does not carry. `source_issuer` is the real issuing authority for
@@ -66,6 +68,7 @@ export function policyItemFromDraft(draft: PolicyDetailDraft, envelope: PolicyIm
     official_url: draft.url,
     theme_ids: detectPolicyThemes(title, body),
     evidence_excerpt: body.slice(0, EXCERPT_LIMIT),
+    body_text: draft.bodyRaw.trim().slice(0, MAX_BODY_TEXT_CHARS),
     content_hash: policyContentHash({
       source_key: envelope.source_key,
       policy_item_id: policyItemId,

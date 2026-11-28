@@ -17,6 +17,7 @@ import { modelFor } from "@aihot/backend/editorial/models";
 import { DEFAULTS } from "@aihot/site/models";
 import { CAREER_BRIEF_PURPOSE } from "./brief.ts";
 import { CAREER_DAILY_COMMENT_PURPOSE } from "./career-daily-comment.ts";
+import { POLICY_EXTRACTION_PURPOSE } from "./policy-extraction.ts";
 
 /** scripts/backfill-normalizer-llm.ts 的 LLM_PURPOSE；模块不反向 import scripts，这里同步一份。 */
 const CAREER_LLM_NORMALIZE_PURPOSE = "career-normalize";
@@ -40,6 +41,11 @@ export const CAREER_MODEL_STEPS = {
     label: "岗位归一化兜底（职族、技能与学生友好度）",
     env: "CAREER_LLM_NORMALIZE_MODEL",
     purposes: [CAREER_LLM_NORMALIZE_PURPOSE],
+  },
+  "career.policy-extract": {
+    label: "政策结构化抽取（行业、职业/岗位方向、政策工具与证据句）",
+    env: "CAREER_POLICY_EXTRACT_MODEL",
+    purposes: [POLICY_EXTRACTION_PURPOSE],
   },
 } satisfies Record<string, ModelStep>;
 

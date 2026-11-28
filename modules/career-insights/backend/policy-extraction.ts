@@ -1,0 +1,390 @@
+import type { Db } from "@aihot/backend/db";
+import {
+  POLICY_EXTRACTION_SCHEMA_VERSION,
+  type PolicyExtractionV1,
+  type PolicyIndustryLinkV1,
+  type PolicyInstrumentType,
+  type PolicyInstrumentV1,
+  type PolicyOccupationLinkV1,
+} from "../contracts/policy-extraction.ts";
+import {
+  formatIndustryVocabularyForPrompt,
+  resolveIndustryVocabulary,
+} from "../data/industry-vocabulary.ts";
+import {
+  formatOccupationVocabularyForPrompt,
+  resolveOccupationVocabulary,
+} from "../data/occupation-vocabulary.ts";
+import type { PolicySourceTier } from "./policy-repository.ts";
+
+export const POLICY_EXTRACTION_PROMPT_VERSION = "policy-extraction/2";
+export const POLICY_EXTRACTION_PURPOSE = "policy-extract";
+
+const MAX_PROMPT_BODY_CHARS = 20_000;
+const MAX_INDUSTRIES = 8;
+const MAX_OCCUPATIONS = 12;
+const MAX_INSTRUMENTS = 6;
+const MAX_LIMITATIONS = 5;
+const MAX_TEXT_CHARS = 200;
+
+const INSTRUMENT_TYPES: readonly PolicyInstrumentType[] = [
+  "subsidy",
+  "tax",
+  "planning",
+  "standard",
+  "talent",
+  "procurement",
+  "finance",
+  "other",
+];
+
+export interface PolicyExtractionInputV1 {
+  policy_item_id: string;
+  title: string;
+  issuer: string;
+  published_at: string | null;
+  source_tier: PolicySourceTier;
+  body_text: string;
+}
+
+export interface PolicyExtractionCaller {
+  (input: {
+    subject: string;
+    system: string;
+    user: string;
+    purpose: string;
+  }): Promise<{ draft: unknown; model?: string; receipt_id?: number }>;
+}
+
+export class PolicyExtractionValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PolicyExtractionValidationError";
+  }
+}
+
+function normalizedForQuote(text: string): string {
+  return text.replace(/\s+/g, "").trim();
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function text(value: unknown, field: string, max = MAX_TEXT_CHARS): string {
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new PolicyExtractionValidationError(`${field} must be a non-empty string`);
+  }
+  return value.trim().slice(0, max);
+}
+
+function optionalText(value: unknown, field: string): string | null {
+  if (value === null || value === undefined) return null;
+  if (typeof value !== "string") {
+    throw new PolicyExtractionValidationError(`${field} must be a string or null`);
+  }
+  const trimmed = value.trim();
+  return trimmed === "" ? null : trimmed.slice(0, MAX_TEXT_CHARS);
+}
+
+function confidence(value: unknown, field: string): number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1) {
+    throw new PolicyExtractionValidationError(`${field} must be a number between 0 and 1`);
+  }
+  return Math.round(value * 1000) / 1000;
+}
+
+function evidenceQuote(value: unknown, field: string, bodyText: string): string {
+  const quote = text(value, `${field}.evidence_quote`, 500);
+  if (!normalizedForQuote(bodyText).includes(normalizedForQuote(quote))) {
+    throw new PolicyExtractionValidationError(`${field}.evidence_quote is not present in policy body`);
+  }
+  return quote;
+}
+
+function parseIndustry(value: unknown, index: number, bodyText: string): PolicyIndustryLinkV1 {
+  if (!isRecord(value)) throw new PolicyExtractionValidationError(`industries[${index}] must be an object`);
+  const rawName = text(value["industry_name"], `industries[${index}].industry_name`);
+  const modelCode = optionalText(value["industry_code"], `industries[${index}].industry_code`);
+  const resolved = resolveIndustryVocabulary(rawName);
+  return {
+    // 命中受控词表时以词表代码为准，避免模型自带代码与名称不一致。
+    industry_code: resolved?.industry_code ?? modelCode,
+    industry_name: resolved?.industry_name ?? rawName,
+    chain_node: optionalText(value["chain_node"], `industries[${index}].chain_node`),
+    confidence: confidence(value["confidence"], `industries[${index}].confidence`),
+    evidence_quote: evidenceQuote(value["evidence_quote"], `industries[${index}]`, bodyText),
+  };
+}
+
+function parseOccupation(value: unknown, index: number, bodyText: string): PolicyOccupationLinkV1 {
+  if (!isRecord(value)) throw new PolicyExtractionValidationError(`occupations[${index}] must be an object`);
+  const rawName = text(value["occupation_name"], `occupations[${index}].occupation_name`);
+  const modelCode = optionalText(value["occupation_code"], `occupations[${index}].occupation_code`);
+  const modelRoleFamily = optionalText(value["role_family"], `occupations[${index}].role_family`);
+  const resolved = resolveOccupationVocabulary(rawName);
+  return {
+    occupation_code: resolved?.occupation_code ?? modelCode,
+    // 保留模型给出的具体岗位名称（如“储能系统工程师”），编码负责归一。
+    occupation_name: rawName,
+    role_family: modelRoleFamily ?? resolved?.occupation_name ?? null,
+    confidence: confidence(value["confidence"], `occupations[${index}].confidence`),
+    evidence_quote: evidenceQuote(value["evidence_quote"], `occupations[${index}]`, bodyText),
+  };
+}
+
+function parseInstrument(value: unknown, index: number, bodyText: string): PolicyInstrumentV1 {
+  if (!isRecord(value)) throw new PolicyExtractionValidationError(`instruments[${index}] must be an object`);
+  const type = text(value["type"], `instruments[${index}].type`) as PolicyInstrumentType;
+  if (!INSTRUMENT_TYPES.includes(type)) {
+    throw new PolicyExtractionValidationError(`instruments[${index}].type is not supported`);
+  }
+  return {
+    type,
+    description: text(value["description"], `instruments[${index}].description`, 300),
+    effective_date: optionalText(value["effective_date"], `instruments[${index}].effective_date`),
+    strength: optionalText(value["strength"], `instruments[${index}].strength`),
+    evidence_quote: evidenceQuote(value["evidence_quote"], `instruments[${index}]`, bodyText),
+  };
+}
+
+function parseArray(value: unknown, field: string): unknown[] {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) throw new PolicyExtractionValidationError(`${field} must be an array`);
+  return value;
+}
+
+/** 去掉模型常见的 ```json 包裹，只接受一个 JSON 对象。 */
+function parseJsonObject(raw: string): Record<string, unknown> {
+  const trimmed = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(trimmed);
+  } catch {
+    throw new PolicyExtractionValidationError("model response is not valid JSON");
+  }
+  if (!isRecord(parsed)) throw new PolicyExtractionValidationError("model response must be a JSON object");
+  return parsed;
+}
+
+export interface PolicyExtractionParseOptions {
+  model_version?: string;
+  now?: () => Date;
+}
+
+/**
+ * 校验并组装抽取结果：任何一条判断缺少原文证据句都会被拒绝，而不是静默丢弃，
+ * 便于批量任务把失败归因到具体政策并重试。
+ */
+export function parsePolicyExtraction(
+  raw: string,
+  input: PolicyExtractionInputV1,
+  options: PolicyExtractionParseOptions = {},
+): PolicyExtractionV1 {
+  const parsed = parseJsonObject(raw);
+  const industries = parseArray(parsed["industries"], "industries").map((item, index) =>
+    parseIndustry(item, index, input.body_text),
+  );
+  const occupations = parseArray(parsed["occupations"], "occupations").map((item, index) =>
+    parseOccupation(item, index, input.body_text),
+  );
+  const instruments = parseArray(parsed["instruments"], "instruments").map((item, index) =>
+    parseInstrument(item, index, input.body_text),
+  );
+
+  const seenIndustries = new Set<string>();
+  const uniqueIndustries = industries.filter((item) => {
+    const key = `${item.industry_name}\n${item.chain_node ?? ""}`;
+    if (seenIndustries.has(key)) return false;
+    seenIndustries.add(key);
+    return true;
+  });
+  const seenOccupations = new Set<string>();
+  const uniqueOccupations = occupations.filter((item) => {
+    const key = item.occupation_name;
+    if (seenOccupations.has(key)) return false;
+    seenOccupations.add(key);
+    return true;
+  });
+  const seenInstruments = new Set<string>();
+  const uniqueInstruments = instruments.filter((item) => {
+    const key = `${item.type}\n${item.description}`;
+    if (seenInstruments.has(key)) return false;
+    seenInstruments.add(key);
+    return true;
+  });
+
+  const limitations = parseArray(parsed["limitations"], "limitations")
+    .slice(0, MAX_LIMITATIONS)
+    .map((item, index) => text(item, `limitations[${index}]`, MAX_TEXT_CHARS));
+
+  return {
+    schema_version: POLICY_EXTRACTION_SCHEMA_VERSION,
+    policy_item_id: input.policy_item_id,
+    policy_title: input.title,
+    model_version: options.model_version ?? "unknown",
+    prompt_version: POLICY_EXTRACTION_PROMPT_VERSION,
+    extracted_at: (options.now ?? (() => new Date()))().toISOString(),
+    industries: uniqueIndustries.slice(0, MAX_INDUSTRIES),
+    occupations: uniqueOccupations.slice(0, MAX_OCCUPATIONS),
+    instruments: uniqueInstruments.slice(0, MAX_INSTRUMENTS),
+    overall_confidence: confidence(parsed["overall_confidence"], "overall_confidence"),
+    limitations,
+  };
+}
+
+export function buildPolicyExtractionPrompt(input: PolicyExtractionInputV1): {
+  system: string;
+  user: string;
+} {
+  const body =
+    input.body_text.length > MAX_PROMPT_BODY_CHARS
+      ? input.body_text.slice(0, MAX_PROMPT_BODY_CHARS)
+      : input.body_text;
+  const truncated = input.body_text.length > MAX_PROMPT_BODY_CHARS;
+  const system = [
+    "你是政策研究员。任务：从中国政策原文中抽取“政策工具、目标行业、目标职业/岗位方向”，供就业趋势分析使用。",
+    "只依据给定原文，不补充外部知识，不猜测，不评价政策好坏。",
+    "每条判断必须附 evidence_quote，且必须是原文中逐字出现的一句话或短语；找不到原文依据就不要输出该条。",
+    "industries 表示政策直接支持/规范的行业及其产业链环节；occupations 表示政策直接提及或明确指向的职业/岗位方向。",
+    "industry_name 必须优先使用下方受控行业词表的规范名，并填对应 industry_code；不在词表内时保留原文行业名、industry_code 填 null，禁止编造代码。",
+    "occupation_name 必须优先使用下方受控职业词表；能匹配时填对应 occupation_code，不能匹配时 occupation_code 填 null。",
+    "受控行业词表（industry_code  规范名）：",
+    formatIndustryVocabularyForPrompt(),
+    "受控职业词表（occupation_code  规范名）：",
+    formatOccupationVocabularyForPrompt(),
+    "instrument.type 只能取 subsidy、tax、planning、standard、talent、procurement、finance、other。",
+    "confidence 是 0 到 1 的自评，仅表示文本证据强度，不代表因果或统计显著性。",
+    "只输出一个 JSON 对象，不要输出 Markdown、解释或多余文字。",
+  ].join("\n");
+  const user = [
+    `政策标题：${input.title}`,
+    `发布机构：${input.issuer}`,
+    `发布日期：${input.published_at ?? "未标注"}`,
+    truncated ? "正文（超长，仅提供前 20000 字）：" : "正文：",
+    body,
+    "输出 JSON 结构：",
+    JSON.stringify(
+      {
+        industries: [
+          {
+            industry_code: null,
+            industry_name: "行业名称",
+            chain_node: "产业链环节或 null",
+            confidence: 0.8,
+            evidence_quote: "原文证据句",
+          },
+        ],
+        occupations: [
+          {
+            occupation_code: null,
+            occupation_name: "职业/岗位方向",
+            role_family: "岗位方向或 null",
+            confidence: 0.8,
+            evidence_quote: "原文证据句",
+          },
+        ],
+        instruments: [
+          {
+            type: "planning",
+            description: "政策工具说明",
+            effective_date: "YYYY-MM-DD 或 null",
+            strength: "力度或 null",
+            evidence_quote: "原文证据句",
+          },
+        ],
+        overall_confidence: 0.8,
+        limitations: ["模型自述的抽取局限"],
+      },
+      null,
+      2,
+    ),
+  ].join("\n");
+  return { system, user };
+}
+
+export async function extractPolicyStructure(
+  input: PolicyExtractionInputV1,
+  callLlm: PolicyExtractionCaller,
+  options: PolicyExtractionParseOptions & { purpose?: string } = {},
+): Promise<PolicyExtractionV1> {
+  const prompt = buildPolicyExtractionPrompt(input);
+  const result = await callLlm({
+    subject: input.policy_item_id,
+    system: prompt.system,
+    user: prompt.user,
+    purpose: options.purpose ?? POLICY_EXTRACTION_PURPOSE,
+  });
+  const raw = typeof result.draft === "string" ? result.draft : JSON.stringify(result.draft);
+  return parsePolicyExtraction(raw, input, {
+    ...(result.model === undefined ? {} : { model_version: result.model }),
+    ...(options.now === undefined ? {} : { now: options.now }),
+  });
+}
+
+export async function listPoliciesForExtraction(
+  db: Db,
+  limit = 50,
+): Promise<PolicyExtractionInputV1[]> {
+  const rows = await db<
+    {
+      policy_item_id: string;
+      title: string;
+      issuer: string;
+      published_at: Date | string | null;
+      source_tier: PolicySourceTier;
+      body_text: string;
+    }[]
+  >`
+    SELECT policy_item_id, title, issuer, published_at, source_tier, body_text
+    FROM career_policies
+    WHERE body_text <> '' AND published_at IS NOT NULL
+    ORDER BY published_at DESC, policy_item_id ASC
+    LIMIT ${Math.min(Math.max(limit, 0), 500)}`;
+  return rows.map((row) => ({
+    policy_item_id: row.policy_item_id,
+    title: row.title,
+    issuer: row.issuer,
+    published_at:
+      row.published_at === null
+        ? null
+        : typeof row.published_at === "string"
+          ? row.published_at.slice(0, 10)
+          : new Date(row.published_at).toISOString().slice(0, 10),
+    source_tier: row.source_tier,
+    body_text: row.body_text,
+  }));
+}
+
+export async function savePolicyExtraction(db: Db, extraction: PolicyExtractionV1): Promise<void> {
+  await db`
+    INSERT INTO career_policy_extractions (
+      policy_item_id, policy_title, extraction, model_version, prompt_version,
+      confidence, extracted_at
+    ) VALUES (
+      ${extraction.policy_item_id}, ${extraction.policy_title},
+      ${JSON.stringify(extraction)}::jsonb, ${extraction.model_version},
+      ${extraction.prompt_version}, ${extraction.overall_confidence},
+      ${extraction.extracted_at}::timestamptz
+    )
+    ON CONFLICT (policy_item_id) DO UPDATE SET
+      policy_title = EXCLUDED.policy_title,
+      extraction = EXCLUDED.extraction,
+      model_version = EXCLUDED.model_version,
+      prompt_version = EXCLUDED.prompt_version,
+      confidence = EXCLUDED.confidence,
+      extracted_at = EXCLUDED.extracted_at,
+      updated_at = now()`;
+}
+
+export async function listPolicyExtractions(
+  db: Db,
+  limit = 50,
+): Promise<PolicyExtractionV1[]> {
+  const rows = await db<{ extraction: PolicyExtractionV1 }[]>`
+    SELECT extraction
+    FROM career_policy_extractions
+    ORDER BY extracted_at DESC, policy_item_id ASC
+    LIMIT ${Math.min(Math.max(limit, 0), 500)}`;
+  return rows.map((row) => row.extraction);
+}

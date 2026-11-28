@@ -86,6 +86,7 @@ function policy(overrides: Partial<PolicyItemInputV1> = {}): PolicyItemInputV1 {
     official_url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/policy-1.html",
     theme_ids: ["employment_promotion"],
     evidence_excerpt: "政策摘录",
+    body_text: "政策摘录",
     content_hash: "a".repeat(64),
     collector_version: "test-collector-1",
     fetched_at: FETCHED_AT,
