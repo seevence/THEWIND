@@ -21,6 +21,8 @@ const DEFAULT_LIMIT = 20;
 const MAX_LIMIT = 500;
 const LLM_MAX_TOKENS = 2_000;
 const LLM_TIMEOUT_MS = 120_000;
+const MAX_ATTEMPTS = 3;
+const RETRY_BASE_DELAY_MS = 1_500;
 
 /** 只校验“模型返回了 JSON 对象”，逐条证据句校验交给 parsePolicyExtraction。 */
 const draftSchema = z.object({
@@ -61,8 +63,13 @@ interface Summary {
   scanned: number;
   extracted: number;
   failed: number;
+  retried: number;
   skipped_empty_body: number;
   error?: string;
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 function emit(summary: Summary, jsonMode: boolean): void {
@@ -82,7 +89,7 @@ async function run(): Promise<void> {
   if (!config.modelCallsEnabled) {
     const message = "MODEL_CALLS_ENABLED 为 false。本脚本会真实调用模型；请设置 MODEL_CALLS_ENABLED=true 后再运行。";
     emit(
-      { ok: false, dry_run: dryRun, model: null, scanned: 0, extracted: 0, failed: 0, skipped_empty_body: 0, error: message },
+      { ok: false, dry_run: dryRun, model: null, scanned: 0, extracted: 0, failed: 0, retried: 0, skipped_empty_body: 0, error: message },
       jsonMode,
     );
     process.exitCode = 1;
@@ -100,28 +107,41 @@ async function run(): Promise<void> {
     const policies = await listPoliciesForExtraction(sql, limit);
     let extracted = 0;
     let failed = 0;
+    let retried = 0;
     for (const policy of policies) {
-      try {
-        const extraction = await extractPolicyStructure(policy, async (input) => {
-          const result = await chatJson({
-            model,
-            purpose: POLICY_EXTRACTION_PURPOSE,
-            subject: input.subject,
-            promptVersion: POLICY_EXTRACTION_PROMPT_VERSION,
-            system: input.system,
-            user: input.user,
-            schema: draftSchema,
-            temperature: 0.1,
-            maxTokens: LLM_MAX_TOKENS,
-            timeoutMs: LLM_TIMEOUT_MS,
+      // 模型超时/网络抖动按指数退避重试；写库是 upsert，重复执行不会产生重复行。
+      for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+        try {
+          const extraction = await extractPolicyStructure(policy, async (input) => {
+            const result = await chatJson({
+              model,
+              purpose: POLICY_EXTRACTION_PURPOSE,
+              subject: input.subject,
+              promptVersion: POLICY_EXTRACTION_PROMPT_VERSION,
+              system: input.system,
+              user: input.user,
+              schema: draftSchema,
+              temperature: 0.1,
+              maxTokens: LLM_MAX_TOKENS,
+              timeoutMs: LLM_TIMEOUT_MS,
+            });
+            return { draft: result.data, model: result.model };
           });
-          return { draft: result.data, model: result.model };
-        });
-        if (!dryRun) await savePolicyExtraction(sql, extraction);
-        extracted += 1;
-      } catch (error) {
-        failed += 1;
-        console.error(`${policy.policy_item_id}: ${describeError(error)}`);
+          if (!dryRun) await savePolicyExtraction(sql, extraction);
+          extracted += 1;
+          if (attempt > 1) retried += 1;
+          break;
+        } catch (error) {
+          if (attempt >= MAX_ATTEMPTS) {
+            failed += 1;
+            console.error(`${policy.policy_item_id}: ${describeError(error)}`);
+            break;
+          }
+          console.error(
+            `${policy.policy_item_id}: 第 ${attempt} 次失败，${RETRY_BASE_DELAY_MS * attempt}ms 后重试：${describeError(error)}`,
+          );
+          await sleep(RETRY_BASE_DELAY_MS * attempt);
+        }
       }
     }
 
@@ -132,6 +152,7 @@ async function run(): Promise<void> {
       scanned: policies.length,
       extracted,
       failed,
+      retried,
       skipped_empty_body: skippedEmptyBody,
     };
     emit(summary, jsonMode);
