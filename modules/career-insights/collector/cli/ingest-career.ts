@@ -13,6 +13,9 @@ import {
 } from "../../backend/policy-repository.ts";
 import { sql } from "../../../../packages/backend/src/db.ts";
 
+/** 与导入路径一致：单条政策正文上限，防止异常页面把整站 HTML 写进库。 */
+const MAX_POLICY_BODY_CHARS = 200_000;
+
 interface JobRoundRecord {
   readonly source: string;
   readonly phase: "jobs";
@@ -148,8 +151,8 @@ export async function ingestPolicySources(): Promise<PolicyRoundRecord[]> {
         official_url: policy.official_url,
         theme_ids: [...policy.theme_ids],
         evidence_excerpt: policy.evidence_excerpt,
-        // 采集适配器的公开证据契约只携带摘录；完整正文由导入路径写入，采集路径待契约扩展后补齐。
-        body_text: policy.evidence_excerpt,
+        // 适配器已解析详情页正文；旧适配器没有 body_text 时退回摘录，不阻断入库。
+        body_text: (policy.body_text ?? policy.evidence_excerpt).trim().slice(0, MAX_POLICY_BODY_CHARS),
         content_hash: policyContentHash({
           source_key: result.source_key,
           policy_item_id: policy.policy_item_id,

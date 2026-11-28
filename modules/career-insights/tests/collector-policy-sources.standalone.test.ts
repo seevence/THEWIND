@@ -82,6 +82,7 @@ test("国务院政策适配器复用 PolicyEvidenceRefV1，产出 3 条", async 
     assert.ok(Array.isArray(policy.theme_ids));
     assert.ok(policy.evidence_excerpt.length > 0);
     assert.ok(policy.evidence_excerpt.length <= 200);
+    assert.ok((policy.body_text ?? "").length >= policy.evidence_excerpt.length);
   }
 });
 
@@ -99,6 +100,7 @@ test("发改委政策适配器产出 3 条且发布机关固定", async () => {
     assert.match(policy.published_at, /^\d{4}-\d{2}-\d{2}$/);
     assert.match(policy.official_url, /^https:\/\/www\.ndrc\.gov\.cn\/xxgk\/zcfb\/tz\//);
     assert.ok(policy.evidence_excerpt.length > 0);
+    assert.ok((policy.body_text ?? "").length >= policy.evidence_excerpt.length);
   }
 });
 
@@ -127,6 +129,7 @@ test("教育部政策适配器复用 PolicyEvidenceRefV1，产出 3 条", async 
     assert.match(policy.published_at, /^\d{4}-\d{2}-\d{2}$/);
     assert.match(policy.official_url, /^https:\/\/www\.moe\.gov\.cn\//);
     assert.ok(policy.evidence_excerpt.length > 0);
+    assert.ok((policy.body_text ?? "").length >= policy.evidence_excerpt.length);
   }
 });
 function govStub(listHtml: string, detailHtml: string): FetchTransport {

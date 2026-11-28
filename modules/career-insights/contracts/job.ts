@@ -94,4 +94,9 @@ export interface PolicyEvidenceRefV1 {
   source_tier: string;
   theme_ids: string[];
   evidence_excerpt: string;
+  /**
+   * 政策正文全文（采集适配器已解析的纯文本）。
+   * 可选：旧数据/外部导入可能没有；落库时不得用摘录覆盖更长的正文。
+   */
+  body_text?: string;
 }

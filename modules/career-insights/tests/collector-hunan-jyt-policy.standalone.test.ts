@@ -285,6 +285,7 @@ test("离线回放：列表 + 3 份详情样本产出 3 条 PolicyEvidenceRefV1"
     assert.ok(policy.evidence_excerpt.length > 0);
     assert.ok(policy.evidence_excerpt.length <= 200);
     assert.equal(containsPersonalData(policy.evidence_excerpt), false);
+    assert.equal(containsPersonalData(policy.body_text ?? ""), false);
   }
   assert.ok(
     policies.some(

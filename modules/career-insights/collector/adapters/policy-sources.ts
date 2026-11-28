@@ -100,6 +100,7 @@ function toPolicyRef(draft: PolicyDetailDraft, issuer: string, sourceTier: strin
     source_tier: sourceTier,
     theme_ids: resolveThemes(draft),
     evidence_excerpt: draft.bodyRaw.replace(/\s+/g, " ").slice(0, EXCERPT_LENGTH).trim(),
+    body_text: draft.bodyRaw.trim(),
   };
 }
 

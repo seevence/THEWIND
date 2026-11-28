@@ -207,7 +207,12 @@ export async function writePolicyBatch(db: Db, batch: PolicyBatchInputV1): Promi
         } else if (row.content_hash === item.content_hash) {
           await tx`
             UPDATE career_policies
-            SET last_seen_at = GREATEST(last_seen_at, ${item.fetched_at}::timestamptz), updated_at = now()
+            SET body_text = CASE
+                  WHEN length(${item.body_text}) > length(body_text) THEN ${item.body_text}
+                  ELSE body_text
+                END,
+                last_seen_at = GREATEST(last_seen_at, ${item.fetched_at}::timestamptz),
+                updated_at = now()
             WHERE id = ${row.id}`;
           counts.duplicates += 1;
         } else {
@@ -220,7 +225,10 @@ export async function writePolicyBatch(db: Db, batch: PolicyBatchInputV1): Promi
               official_url = ${item.official_url},
               theme_ids = ${jsonThemes(item.theme_ids)}::jsonb,
               evidence_excerpt = ${item.evidence_excerpt.slice(0, EXCERPT_LIMIT)},
-              body_text = ${item.body_text},
+              body_text = CASE
+                WHEN length(${item.body_text}) >= length(body_text) THEN ${item.body_text}
+                ELSE body_text
+              END,
               content_hash = ${item.content_hash},
               collector_version = ${item.collector_version},
               data_origin = ${batch.data_origin},

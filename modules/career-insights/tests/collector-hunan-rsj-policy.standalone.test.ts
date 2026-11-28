@@ -269,6 +269,8 @@ test("真实 detail-1 正文取整个容器、段落数 > 1，摘录落在公告
   assert.ok(excerpt.includes("根据《关于印发"), `摘录未落在正文首段：${excerpt}`);
   assert.ok(!excerpt.includes("联系电话"), `摘录落在联系方式段落：${excerpt}`);
   assert.ok(excerpt.length > 0 && excerpt.length <= 200);
+  assert.ok((policies[0]?.body_text ?? "").includes("根据《关于印发"), "全文应包含正文首段");
+  assert.ok((policies[0]?.body_text ?? "").length >= excerpt.length);
 });
 
 test("采集列表 + 详情产出 PolicyEvidenceRefV1，详情间 sleep(1000)", async () => {

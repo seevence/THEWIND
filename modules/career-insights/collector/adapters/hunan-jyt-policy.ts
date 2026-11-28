@@ -221,6 +221,8 @@ export function toHunanJytPolicyRef(detail: HunanJytPolicyDetail): PolicyEvidenc
     evidence_excerpt: redactHunanJytPersonalData(detail.bodyRaw.replace(/\s+/g, " "))
       .slice(0, EXCERPT_LENGTH)
       .trim(),
+    // 全文同样脱敏，避免内部库出现个人联系方式。
+    body_text: redactHunanJytPersonalData(detail.bodyRaw).trim(),
   };
 }
 

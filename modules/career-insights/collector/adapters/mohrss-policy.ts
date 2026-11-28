@@ -225,6 +225,7 @@ export function toMohrssPolicyRef(detail: MohrssPolicyDetail): PolicyEvidenceRef
     source_tier: "government_official",
     theme_ids: resolveThemeIds(detail),
     evidence_excerpt: detail.bodyRaw.replace(/\s+/g, " ").slice(0, EXCERPT_LENGTH).trim(),
+    body_text: detail.bodyRaw.trim(),
   };
 }
 

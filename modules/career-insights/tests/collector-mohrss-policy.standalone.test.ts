@@ -155,6 +155,7 @@ test("离线回放：列表 + 详情样本产出 3 条 PolicyEvidenceRefV1", asy
     assert.ok(policy.theme_ids.length <= 3);
     assert.ok(policy.evidence_excerpt.length > 0);
     assert.ok(policy.evidence_excerpt.length <= 200);
+    assert.ok((policy.body_text ?? "").length >= policy.evidence_excerpt.length);
   }
   assert.deepEqual(
     policies.map((policy) => policy.issuer),

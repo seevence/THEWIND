@@ -208,6 +208,7 @@ function toPolicyRef(draft: PolicyDetailDraft): PolicyEvidenceRefV1 {
     source_tier: "government_official",
     theme_ids: resolveThemes(draft),
     evidence_excerpt: excerptFrom(draft.bodyRaw),
+    body_text: draft.bodyRaw.trim(),
   };
 }
 

@@ -245,6 +245,8 @@ export function toChangshaRsjPolicyRef(detail: ChangshaRsjPolicyDetail): PolicyE
     evidence_excerpt: redactChangshaRsjPersonalData(detail.bodyRaw.replace(/\s+/g, " "))
       .slice(0, EXCERPT_LENGTH)
       .trim(),
+    // 全文同样脱敏，避免内部库出现个人联系方式。
+    body_text: redactChangshaRsjPersonalData(detail.bodyRaw).trim(),
   };
 }
 
