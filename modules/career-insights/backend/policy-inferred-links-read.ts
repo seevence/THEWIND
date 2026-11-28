@@ -1,9 +1,11 @@
 import { sql, type Db } from "@aihot/backend/db";
 import type {
   PolicyInferredAdjacencyV1,
+  PolicyInferredBasisV1,
   PolicyInferredLinkFiltersV1,
   PolicyInferredLinkItemV1,
   PolicyInferredLinkListResponseV1,
+  PolicyInferredPolicyFacetV1,
   PolicyInferredTargetChainV1,
 } from "../contracts/index.ts";
 import type { RoleFamily } from "../contracts/job.ts";
@@ -260,7 +262,32 @@ export async function listPolicyInferredLinks(
       left.job_id.localeCompare(right.job_id),
   );
 
-  const all = counted.map((entry) => entry.item);
+  // facets 统计全部推断条目，不受 basis / policy_id 影响；筛选只缩小 items 与 total。
+  const basisCounts: Record<PolicyInferredBasisV1, number> = { company_industry: 0, chain_adjacency: 0 };
+  const policyCounts = new Map<string, PolicyInferredPolicyFacetV1>();
+  for (const entry of counted) {
+    basisCounts[entry.item.basis] += 1;
+    const existing = policyCounts.get(entry.policy_id);
+    if (existing === undefined) {
+      policyCounts.set(entry.policy_id, {
+        policy_item_id: entry.policy_id,
+        title: entry.item.policy.title,
+        count: 1,
+      });
+    } else {
+      existing.count += 1;
+    }
+  }
+  const policies = [...policyCounts.values()].sort(
+    (left, right) => right.count - left.count || left.policy_item_id.localeCompare(right.policy_item_id),
+  );
+
+  const filtered = counted.filter(
+    (entry) =>
+      (filters.basis === undefined || entry.item.basis === filters.basis) &&
+      (filters.policy_id === undefined || entry.policy_id === filters.policy_id),
+  );
+  const all = filtered.map((entry) => entry.item);
   const offset = (filters.page - 1) * filters.page_size;
 
   return {
@@ -271,7 +298,8 @@ export async function listPolicyInferredLinks(
     page: filters.page,
     page_size: filters.page_size,
     total: all.length,
-    filters: { page: filters.page, page_size: filters.page_size },
+    filters: { ...filters, page: filters.page, page_size: filters.page_size },
+    facets: { policies, bases: basisCounts },
     limitations: [...LIMITATIONS],
   };
 }

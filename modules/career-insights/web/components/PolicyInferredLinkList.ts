@@ -17,6 +17,42 @@ export const POLICY_INFERRED_BASIS_LABELS: Readonly<Record<PolicyInferredBasisV1
 
 const BANNER_TEXT = "推断图层：非政策原文证据";
 
+const CHIP_CLASS = "inline-flex h-11 items-center rounded-full border px-3 text-[12px] font-medium break-words sm:h-8";
+const CHIP_ACTIVE_CLASS = `${CHIP_CLASS} border-accent bg-accent text-accent-contrast`;
+const CHIP_IDLE_CLASS = `${CHIP_CLASS} border-line-strong text-ink-2`;
+
+const BASIS_OPTIONS: ReadonlyArray<PolicyInferredBasisV1> = ["company_industry", "chain_adjacency"];
+/** 政策标题在 chip 里截到 18 字，超出补省略号；完整标题仍在列表条目里。 */
+const POLICY_CHIP_TITLE_LENGTH = 18;
+
+function policyChipLabel(title: string, count: number): string {
+  const short = title.length > POLICY_CHIP_TITLE_LENGTH ? `${title.slice(0, POLICY_CHIP_TITLE_LENGTH)}…` : title;
+  return `${short}（${count}）`;
+}
+
+/** 筛选 chip：dataAttr 用变量传入，避免把自定义 data-* 直接写进 Link 的已知属性。 */
+function filterChip(options: {
+  key: string;
+  label: string;
+  href: string;
+  active: boolean;
+  dataAttr: "data-inferred-basis-filter" | "data-inferred-policy-filter";
+  dataValue: string;
+}): ReactElement {
+  const { key, label, href, active, dataAttr, dataValue } = options;
+  return h(
+    Link,
+    {
+      key,
+      to: href,
+      [dataAttr]: dataValue,
+      "aria-current": active ? "page" : undefined,
+      className: active ? CHIP_ACTIVE_CLASS : CHIP_IDLE_CLASS,
+    },
+    label,
+  );
+}
+
 function ExternalLink({ href, className, children }: {
   href: string;
   className: string;
@@ -120,6 +156,9 @@ export function PolicyInferredLinkList({ links, filters }: {
   const outOfRange = links.items.length === 0 && links.total > 0;
   const hrefForPage = (target: number) =>
     buildPolicyInferredLinksHref({ ...filters, page: target, page_size: links.page_size });
+  // 切换一组 chip 时保留另一组筛选；筛选只改结果集，页码回到第 1 页。
+  const hrefForFilter = (next: Partial<PolicyInferredLinkFilters>) =>
+    buildPolicyInferredLinksHref({ page: 1, page_size: links.page_size, ...next });
 
   return h(
     Fragment,
@@ -137,6 +176,60 @@ export function PolicyInferredLinkList({ links, filters }: {
         { className: "text-[12px] leading-relaxed text-ink-3" },
         "本页展示的是推断关联：公司行业来自名称规则/白名单，产业链相邻来自维护的邻接表，政策原文未逐条支持该岗位。",
         "这些条目不是政策原文证据，也不表示因果；只覆盖已接入信源的岗位。",
+      ),
+    ),
+    h(
+      "section",
+      {
+        "aria-labelledby": "policy-inferred-link-filters",
+        className: "space-y-3 rounded-card border border-line bg-surface p-4",
+      },
+      h("h2", { id: "policy-inferred-link-filters", className: "text-[16px] font-semibold text-ink" }, "筛选推断关联"),
+      h(
+        "div",
+        { "data-filter-group": "依据", className: "flex flex-wrap items-baseline gap-x-2 gap-y-2" },
+        h("span", { className: "text-[12px] text-ink-4" }, "依据"),
+        filterChip({
+          key: "all",
+          label: "全部",
+          href: hrefForFilter({ policy_id: filters.policy_id }),
+          active: filters.basis === undefined,
+          dataAttr: "data-inferred-basis-filter",
+          dataValue: "all",
+        }),
+        ...BASIS_OPTIONS.map((basis) =>
+          filterChip({
+            key: basis,
+            label: `${POLICY_INFERRED_BASIS_LABELS[basis]}（${links.facets.bases[basis]}）`,
+            href: hrefForFilter({ policy_id: filters.policy_id, basis }),
+            active: filters.basis === basis,
+            dataAttr: "data-inferred-basis-filter",
+            dataValue: basis,
+          }),
+        ),
+      ),
+      h(
+        "div",
+        { "data-filter-group": "政策", className: "flex flex-wrap items-baseline gap-x-2 gap-y-2" },
+        h("span", { className: "text-[12px] text-ink-4" }, "政策"),
+        filterChip({
+          key: "all",
+          label: "全部政策",
+          href: hrefForFilter({ basis: filters.basis }),
+          active: filters.policy_id === undefined,
+          dataAttr: "data-inferred-policy-filter",
+          dataValue: "all",
+        }),
+        ...links.facets.policies.map((facet) =>
+          filterChip({
+            key: facet.policy_item_id,
+            label: policyChipLabel(facet.title, facet.count),
+            href: hrefForFilter({ basis: filters.basis, policy_id: facet.policy_item_id }),
+            active: filters.policy_id === facet.policy_item_id,
+            dataAttr: "data-inferred-policy-filter",
+            dataValue: facet.policy_item_id,
+          }),
+        ),
       ),
     ),
     h(

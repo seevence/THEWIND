@@ -188,6 +188,7 @@ export function readOnlyRepository(overrides: Partial<CareerRepository> = {}): C
       page_size: filters.page_size,
       total: 0,
       filters,
+      facets: { policies: [], bases: { company_industry: 0, chain_adjacency: 0 } },
       limitations: [],
     }),
     listPolicyEventStudies: async (): Promise<PolicyEventStudyResponseV1> => ({

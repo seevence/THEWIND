@@ -53,8 +53,25 @@ export interface PolicyInferredLinkItemV1 {
 }
 
 export interface PolicyInferredLinkFiltersV1 {
+  /** 只看某类推断依据；不带则两类都返回。 */
+  basis?: PolicyInferredBasisV1;
+  /** 只看某条政策（policy_item_id）的推断关联；不带则返回全部政策。 */
+  policy_id?: string;
   page: number;
   page_size: number;
+}
+
+/** 政策分面：统计全部推断条目（不随当前筛选变化），按 count 降序、同数按 policy_item_id 升序。 */
+export interface PolicyInferredPolicyFacetV1 {
+  policy_item_id: string;
+  title: string;
+  count: number;
+}
+
+export interface PolicyInferredLinkFacetsV1 {
+  policies: PolicyInferredPolicyFacetV1[];
+  /** 两类推断依据的全量计数；即使 0 也保留键。 */
+  bases: Record<PolicyInferredBasisV1, number>;
 }
 
 export interface PolicyInferredLinkListResponseV1 {
@@ -66,6 +83,8 @@ export interface PolicyInferredLinkListResponseV1 {
   page_size: number;
   total: number;
   filters: PolicyInferredLinkFiltersV1;
+  /** 全量分面：不受 basis / policy_id / page / page_size 影响，用于筛选 chips。 */
+  facets: PolicyInferredLinkFacetsV1;
   /** 固定口径说明：推断来源、非证据、非因果与覆盖范围。 */
   limitations: string[];
 }

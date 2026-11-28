@@ -115,13 +115,97 @@ test("分页筛选解析：默认值、合法分页与非法参数", () => {
   for (const size of ["0", "abc", "101"]) assertLoaderRejects400(`page_size=${size}`, "page_size");
 });
 
-test("地址与 API 路径使用同一份分页序列化", () => {
+test("basis 与 policy_id 筛选解析：合法值、非法值与长度上限", () => {
+  assert.deepEqual(
+    parsePolicyInferredLinkFilters(
+      new URLSearchParams("policy_id=synthetic-policy-007&basis=company_industry&page=2&page_size=5"),
+    ),
+    { ok: true, filters: { policy_id: "synthetic-policy-007", basis: "company_industry", page: 2, page_size: 5 } },
+  );
+  for (const basis of ["other", ""]) assertLoaderRejects400(`basis=${basis}`, "basis");
+  assertLoaderRejects400("policy_id=", "policy_id");
+  assertLoaderRejects400("policy_id=%20%20", "policy_id");
+  assertLoaderRejects400(`policy_id=${"a".repeat(201)}`, "policy_id");
+});
+
+test("地址与 API 路径使用同一份筛选序列化，顺序为 policy_id,basis,page,page_size", () => {
   const filters: PolicyInferredLinkFilters = { page: 3, page_size: 50 };
   const href = new URL(buildPolicyInferredLinksHref(filters), "http://site.local");
   assert.equal(href.pathname, POLICY_INFERRED_LINKS_PATH);
   assert.equal(href.searchParams.get("page"), "3");
   assert.equal(href.searchParams.get("page_size"), "50");
   assert.equal(policyInferredLinkApiPath(filters), "/policy-inferred-links?page=3&page_size=50");
+
+  const filtered: PolicyInferredLinkFilters = {
+    policy_id: "synthetic-policy-007",
+    basis: "chain_adjacency",
+    page: 3,
+    page_size: 50,
+  };
+  assert.equal(
+    policyInferredLinkApiPath(filtered),
+    "/policy-inferred-links?policy_id=synthetic-policy-007&basis=chain_adjacency&page=3&page_size=50",
+  );
+});
+
+test("依据 chips 带全量 count，切换时保留政策筛选并标出当前项", () => {
+  const html = render(FIXTURE_POLICY_INFERRED_LINKS_V1, {
+    page: 1,
+    page_size: 20,
+    policy_id: "synthetic-policy-007",
+  });
+
+  assert.equal(html('[data-inferred-basis-filter="company_industry"]').text(), "公司行业命中（1）");
+  assert.equal(html('[data-inferred-basis-filter="chain_adjacency"]').text(), "产业链相邻（1）");
+  assert.equal(html('[data-inferred-basis-filter="all"]').attr("aria-current"), "page");
+  assert.equal(html('[data-inferred-basis-filter="company_industry"]').attr("aria-current"), undefined);
+
+  const adjacentHref = new URL(
+    html('[data-inferred-basis-filter="chain_adjacency"]').attr("href")!,
+    "http://site.local",
+  );
+  assert.equal(adjacentHref.searchParams.get("basis"), "chain_adjacency");
+  assert.equal(adjacentHref.searchParams.get("policy_id"), "synthetic-policy-007", "切换依据时保留政策筛选");
+  assert.equal(adjacentHref.searchParams.get("page"), "1");
+  assert.equal(adjacentHref.searchParams.get("page_size"), "20");
+
+  const allHref = new URL(html('[data-inferred-basis-filter="all"]').attr("href")!, "http://site.local");
+  assert.equal(allHref.searchParams.get("policy_id"), "synthetic-policy-007");
+  assert.equal(allHref.searchParams.get("basis"), null);
+});
+
+test("政策 chips 截断标题并带 count，切换时保留依据筛选", () => {
+  const longTitle = "示例政策：这是一个非常非常长的政策标题用于验证截断（虚构）";
+  const links = {
+    ...FIXTURE_POLICY_INFERRED_LINKS_V1,
+    facets: {
+      policies: [{ policy_item_id: "synthetic-policy-long", title: longTitle, count: 7 }],
+      bases: FIXTURE_POLICY_INFERRED_LINKS_V1.facets.bases,
+    },
+  };
+  const html = render(links, { page: 2, page_size: 20, basis: "chain_adjacency" });
+
+  const chip = html('[data-inferred-policy-filter="synthetic-policy-long"]');
+  assert.equal(chip.text(), `${longTitle.slice(0, 18)}…（7）`);
+  assert.ok(chip.text().endsWith("…（7）"), "超长标题截到 18 字再补省略号");
+  assert.equal(html('[data-inferred-policy-filter="all"]').text(), "全部政策");
+  assert.equal(html('[data-inferred-policy-filter="all"]').attr("aria-current"), "page");
+
+  const href = new URL(chip.attr("href")!, "http://site.local");
+  assert.equal(href.searchParams.get("policy_id"), "synthetic-policy-long");
+  assert.equal(href.searchParams.get("basis"), "chain_adjacency", "切换政策时保留依据筛选");
+  assert.equal(href.searchParams.get("page"), "1");
+
+  const marked = render(FIXTURE_POLICY_INFERRED_LINKS_V1, {
+    page: 1,
+    page_size: 20,
+    basis: "chain_adjacency",
+    policy_id: "synthetic-policy-008",
+  });
+  assert.equal(marked('[data-inferred-basis-filter="chain_adjacency"]').attr("aria-current"), "page");
+  assert.equal(marked('[data-inferred-policy-filter="synthetic-policy-008"]').attr("aria-current"), "page");
+  assert.equal(marked('[data-inferred-policy-filter="synthetic-policy-007"]').attr("aria-current"), undefined);
+  assert.equal(marked('[data-inferred-policy-filter="synthetic-policy-007"]').text(), "示例政策：新型储能规模化发展（虚构）（1）");
 });
 
 test("fixture API 按分页切片并记录 loader 的请求参数", async () => {
@@ -144,4 +228,30 @@ test("fixture API 按分页切片并记录 loader 的请求参数", async () => 
   assert.equal(badPage.status, 400);
   const badParam = await fetch(`${FIXTURE_ORIGIN}/api/site/career-insights/policy-inferred-links?status=review`);
   assert.equal(badParam.status, 400);
+});
+
+test("fixture API 按 basis/policy_id 过滤且 facets 保持全量", async () => {
+  const response = await fetch(
+    `${FIXTURE_ORIGIN}/api/site/career-insights/policy-inferred-links?basis=chain_adjacency&policy_id=synthetic-policy-008&page=1&page_size=5`,
+  );
+  assert.equal(response.status, 200);
+  const body = (await response.json()) as PolicyInferredLinkListResponseV1;
+  assert.equal(body.items.length, 1);
+  assert.equal(body.items[0]?.basis, "chain_adjacency");
+  assert.equal(body.items[0]?.policy_item_id, "synthetic-policy-008");
+  assert.equal(body.total, 1);
+  assert.deepEqual(body.facets, FIXTURE_POLICY_INFERRED_LINKS_V1.facets, "facets 不随筛选变化");
+  assert.deepEqual(body.filters, {
+    policy_id: "synthetic-policy-008",
+    basis: "chain_adjacency",
+    page: 1,
+    page_size: 5,
+  });
+  assert.equal(policyInferredLinkRequests.at(-1)?.get("basis"), "chain_adjacency");
+  assert.equal(policyInferredLinkRequests.at(-1)?.get("policy_id"), "synthetic-policy-008");
+
+  for (const query of ["basis=other", "basis=", "policy_id=", `policy_id=${"a".repeat(201)}`]) {
+    const bad = await fetch(`${FIXTURE_ORIGIN}/api/site/career-insights/policy-inferred-links?${query}`);
+    assert.equal(bad.status, 400, query);
+  }
 });

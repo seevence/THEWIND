@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { beijingDate, isValidDate } from "@aihot/contracts/time";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { ApiErrorResponseV1, JobFiltersV1 } from "../contracts/api.ts";
-import type { EmploymentType, PolicyInferredLinkFiltersV1, PolicyJobLinkFiltersV1, PolicyJobLinkStatusV1, RoleFamily, StudentFriendly } from "../contracts/index.ts";
+import type { EmploymentType, PolicyInferredBasisV1, PolicyInferredLinkFiltersV1, PolicyJobLinkFiltersV1, PolicyJobLinkStatusV1, RoleFamily, StudentFriendly } from "../contracts/index.ts";
 import { CAREER_SOURCE_DEFINITIONS } from "../collector/sources.ts";
 import { THEME_KEYWORDS } from "../data/dictionaries.ts";
 import { CareerApiError, InvalidParameterError, NotFoundError } from "./errors.ts";
@@ -39,7 +39,8 @@ const FILTER_KEYS = new Set(["role_family", "company", "city", "employment_type"
 const MAX_JOB_QUERY_LENGTH = 100;
 const POLICY_FILTER_KEYS = new Set(["source_key", "theme", "page", "page_size"]);
 const POLICY_JOB_LINK_FILTER_KEYS = new Set(["policy_id", "status", "page", "page_size"]);
-const POLICY_INFERRED_LINK_FILTER_KEYS = new Set(["page", "page_size"]);
+const POLICY_INFERRED_LINK_FILTER_KEYS = new Set(["basis", "policy_id", "page", "page_size"]);
+const POLICY_INFERRED_BASES: readonly PolicyInferredBasisV1[] = ["company_industry", "chain_adjacency"];
 /** policy_item_id 是政府 URL 的最后一段，正常远小于 200；超过按参数错误拒绝，不静默截断。 */
 const MAX_POLICY_ID_LENGTH = 200;
 const POLICY_JOB_LINK_STATUSES: readonly PolicyJobLinkStatusV1[] = ["confirmed_candidate", "review"];
@@ -199,14 +200,31 @@ function parsePolicyJobLinkFilters(query: unknown): PolicyJobLinkFiltersV1 {
 }
 
 /**
- * 政策—岗位推断关联只接受分页参数：推断层没有状态/政策筛选，未知参数一律 400。
+ * 政策—岗位推断关联的筛选：basis / policy_id / page / page_size，未知参数一律 400。
+ * policy_id 是精确筛选，空值属于参数错误（与关键词 q 的「空即不筛选」不同）。
  */
 function parsePolicyInferredLinkFilters(query: unknown): PolicyInferredLinkFiltersV1 {
   const input = queryRecord(query);
   const unsupported = Object.keys(input).find((key) => !POLICY_INFERRED_LINK_FILTER_KEYS.has(key));
   if (unsupported !== undefined) throw invalidParameter(unsupported, `Unsupported query parameter: ${unsupported}.`);
 
+  const basis = optionalEnum<PolicyInferredBasisV1>(input, "basis", POLICY_INFERRED_BASES);
+
+  let policyId: string | undefined;
+  const rawPolicyId = input.policy_id;
+  if (rawPolicyId !== undefined) {
+    if (typeof rawPolicyId !== "string" || rawPolicyId.trim() === "") {
+      throw invalidParameter("policy_id", "Query parameter must be a non-empty string: policy_id.");
+    }
+    policyId = rawPolicyId.trim();
+    if (policyId.length > MAX_POLICY_ID_LENGTH) {
+      throw invalidParameter("policy_id", `Query parameter must be at most ${MAX_POLICY_ID_LENGTH} characters: policy_id.`);
+    }
+  }
+
   return {
+    ...(basis === undefined ? {} : { basis }),
+    ...(policyId === undefined ? {} : { policy_id: policyId }),
     page: pageNumber(input, "page", 1, MAX_PAGE),
     page_size: pageNumber(input, "page_size", DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE),
   };

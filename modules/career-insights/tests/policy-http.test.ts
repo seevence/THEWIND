@@ -62,6 +62,7 @@ function policyInferredLinkResponse(filters: PolicyInferredLinkFiltersV1): Polic
     page_size: filters.page_size,
     total: 0,
     filters,
+    facets: { policies: [], bases: { company_industry: 0, chain_adjacency: 0 } },
     limitations: [],
   };
 }
@@ -198,23 +199,37 @@ test("the policy-job-links route rejects excluded, unknown and malformed paramet
   await app.close();
 });
 
-test("the policy-inferred-links route passes paging to the repository", async () => {
+test("the policy-inferred-links route passes basis, policy and paging to the repository", async () => {
   let seen: PolicyInferredLinkFiltersV1 | undefined;
   const app = await build(
     fakeRepository({ listPolicyInferredLinks: async (filters) => ((seen = filters), policyInferredLinkResponse(filters)) }),
   );
-  const response = await app.inject({ url: "/api/site/career-insights/policy-inferred-links?page=3&page_size=50" });
+  const response = await app.inject({
+    url: "/api/site/career-insights/policy-inferred-links?basis=chain_adjacency&policy_id=synthetic-policy-008&page=2&page_size=5",
+  });
   await app.close();
 
   assert.equal(response.statusCode, 200);
-  assert.deepEqual(seen, { page: 3, page_size: 50 });
+  assert.deepEqual(seen, { basis: "chain_adjacency", policy_id: "synthetic-policy-008", page: 2, page_size: 5 });
   assert.equal(response.headers["cache-control"], "public, max-age=60, stale-while-revalidate=300");
   assert.match(String(response.headers.etag), /^W\/"career-policy-inferred-links-/);
 });
 
 test("the policy-inferred-links route rejects unknown and malformed parameters", async () => {
   const app = await build(fakeRepository());
-  for (const query of ["policy_id=policy-1", "status=review", "basis=company_industry", "page=0", "page=10001", "page_size=0", "page_size=101"]) {
+  for (const query of [
+    "status=review",
+    "sort=count",
+    "basis=unknown",
+    "basis=",
+    "policy_id=",
+    "policy_id=%20%20",
+    `policy_id=${"a".repeat(201)}`,
+    "page=0",
+    "page=10001",
+    "page_size=0",
+    "page_size=101",
+  ]) {
     const response = await app.inject({ url: `/api/site/career-insights/policy-inferred-links?${query}` });
     assert.equal(response.statusCode, 400, query);
     assert.equal(response.json().error.code, "invalid_parameter", query);

@@ -423,6 +423,13 @@ export const FIXTURE_POLICY_INFERRED_LINKS_V1: PolicyInferredLinkListResponseV1 
   page_size: 20,
   total: 2,
   filters: { page: 1, page_size: 20 },
+  facets: {
+    policies: [
+      { policy_item_id: "synthetic-policy-007", title: "示例政策：新型储能规模化发展（虚构）", count: 1 },
+      { policy_item_id: "synthetic-policy-008", title: "示例政策：先进制造业集群建设（虚构）", count: 1 },
+    ],
+    bases: { company_industry: 1, chain_adjacency: 1 },
+  },
   limitations: [
     "推断层：公司行业来自名称规则/白名单，产业链相邻来自维护的邻接表；政策原文未逐条支持该岗位。",
     "不作为政策原文证据或因果结论。",

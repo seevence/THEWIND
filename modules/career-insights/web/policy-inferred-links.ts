@@ -1,5 +1,6 @@
 import { data } from "react-router";
 import type {
+  PolicyInferredBasisV1,
   PolicyInferredLinkFiltersV1,
   PolicyInferredLinkListResponseV1,
 } from "@aihot/career-insights/contracts";
@@ -11,11 +12,13 @@ export const POLICY_INFERRED_LINK_PAGE_SIZE = 20;
 
 const MAX_PAGE = 10_000;
 const MAX_PAGE_SIZE = 100;
+/** policy_item_id 是政府 URL 的最后一段，与后端一致按 200 字符拒绝，不静默截断。 */
+const MAX_POLICY_ID_LENGTH = 200;
 
 export type PolicyInferredLinkFilters = PolicyInferredLinkFiltersV1;
 export type PolicyInferredLinkListResponse = PolicyInferredLinkListResponseV1;
 
-export type PolicyInferredLinkFilterParameter = "page" | "page_size";
+export type PolicyInferredLinkFilterParameter = "basis" | "policy_id" | "page" | "page_size";
 
 export type PolicyInferredLinkFiltersResult =
   | { ok: true; filters: PolicyInferredLinkFilters }
@@ -38,7 +41,23 @@ export function parsePolicyInferredLinkFilters(search: URLSearchParams): PolicyI
   if (page === null) return invalid("page");
   const pageSize = parseBoundedInteger(search.get("page_size"), POLICY_INFERRED_LINK_PAGE_SIZE, MAX_PAGE_SIZE);
   if (pageSize === null) return invalid("page_size");
-  return { ok: true, filters: { page, page_size: pageSize } };
+
+  const filters: PolicyInferredLinkFilters = { page, page_size: pageSize };
+
+  const basis = search.get("basis");
+  if (basis !== null) {
+    if (basis !== "company_industry" && basis !== "chain_adjacency") return invalid("basis");
+    filters.basis = basis as PolicyInferredBasisV1;
+  }
+
+  const rawPolicyId = search.get("policy_id");
+  if (rawPolicyId !== null) {
+    const policyId = rawPolicyId.trim();
+    if (policyId === "" || policyId.length > MAX_POLICY_ID_LENGTH) return invalid("policy_id");
+    filters.policy_id = policyId;
+  }
+
+  return { ok: true, filters };
 }
 
 /** loader 用：非法分页与 API 同语义返回 400，交给 ErrorBoundary 显示错误页。 */
@@ -50,7 +69,7 @@ export function parsePolicyInferredLinkFiltersOrThrow(search: URLSearchParams): 
 
 export function serializePolicyInferredLinkFilters(filters: Partial<PolicyInferredLinkFilters>): string {
   const params = new URLSearchParams();
-  const keys = ["page", "page_size"] as const;
+  const keys = ["policy_id", "basis", "page", "page_size"] as const;
   for (const key of keys) {
     const value = filters[key];
     if (value !== undefined) params.set(key, String(value));

@@ -57,7 +57,7 @@ export const policyRequests: URLSearchParams[] = [];
 /** 测试读取最近一次政策—岗位证据链请求的参数（loader 的地址与筛选）。 */
 export const policyJobLinkRequests: URLSearchParams[] = [];
 
-/** 测试读取最近一次政策—岗位推断关联请求的参数（只允许 page / page_size）。 */
+/** 测试读取最近一次政策—岗位推断关联请求的参数（basis / policy_id / page / page_size）。 */
 export const policyInferredLinkRequests: URLSearchParams[] = [];
 
 /** 测试读取最近一次政策事件研究请求的参数（该端点不接受任何查询参数）。 */
@@ -189,19 +189,38 @@ export const fixtureServer = createServer((req, res) => {
 
     if (pathname === "/api/site/career-insights/policy-inferred-links") {
       policyInferredLinkRequests.push(new URLSearchParams(searchParams));
-      const unsupported = unsupportedQuery(searchParams, ["page", "page_size"]);
+      const unsupported = unsupportedQuery(searchParams, ["basis", "policy_id", "page", "page_size"]);
       const page = positiveInteger(searchParams.get("page"), 1, MAX_PAGE);
       const pageSize = positiveInteger(searchParams.get("page_size"), 20, MAX_PAGE_SIZE);
-      if (unsupported !== undefined || page === null || pageSize === null) {
+      const basis = searchParams.get("basis");
+      const rawPolicyId = searchParams.get("policy_id");
+      const policyId = rawPolicyId === null ? null : rawPolicyId.trim();
+      if (
+        unsupported !== undefined ||
+        page === null ||
+        pageSize === null ||
+        (basis !== null && basis !== "company_industry" && basis !== "chain_adjacency") ||
+        (policyId !== null && (policyId === "" || policyId.length > 200))
+      ) {
         sendError(res, 400, "invalid_parameter", "invalid_policy_inferred_link_query");
         return;
       }
+      // facets 来自全量 fixture，不随筛选变化；total 与 items 都按 basis / policy_id 过滤后再分页。
+      const items = FIXTURE_POLICY_INFERRED_LINKS_V1.items
+        .filter((item) => basis === null || item.basis === basis)
+        .filter((item) => policyId === null || item.policy_item_id === policyId);
       send(res, 200, {
         ...FIXTURE_POLICY_INFERRED_LINKS_V1,
-        items: FIXTURE_POLICY_INFERRED_LINKS_V1.items.slice((page - 1) * pageSize, page * pageSize),
+        items: items.slice((page - 1) * pageSize, page * pageSize),
+        total: items.length,
         page,
         page_size: pageSize,
-        filters: { page, page_size: pageSize },
+        filters: {
+          ...(policyId === null ? {} : { policy_id: policyId }),
+          ...(basis === null ? {} : { basis }),
+          page,
+          page_size: pageSize,
+        },
       });
       return;
     }
