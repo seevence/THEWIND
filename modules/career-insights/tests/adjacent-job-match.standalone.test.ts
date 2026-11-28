@@ -198,9 +198,9 @@ test("无行业命中、或只与无关链相邻时返回空数组", () => {
     [
       job({
         id: "job-6",
-        title: "机器人算法工程师",
-        company_name: "深圳市优必选科技股份有限公司",
-        role_family: "ai_algorithm",
+        title: "云计算平台开发工程师",
+        company_name: "某某广告有限公司",
+        role_family: "ai_application_development",
       }),
     ],
     new Set(),

@@ -6,7 +6,7 @@ import { INDUSTRY_CHAINS, type IndustryChainId } from "./industry-chains.ts";
  * 口径：
  * - 只服务「推断层」，用于解释政策目标行业与公司/岗位所属行业相邻；
  *   邻接关系不构成政策原文证据，不能进入政策—岗位证据链。
- * - 显式维护，不做通用图推导；首批只覆盖确有上下游关系的链对。
+ * - 显式维护，不做通用图推导；只覆盖确有上下游/供应关系的链对。
  * - from 是目标链、to 是相邻链；direction 描述 to 相对 from 的位置：
  *   upstream 表示 to 是 from 的上游，downstream 表示 to 是 from 的下游。
  */
@@ -27,6 +27,48 @@ export const INDUSTRY_ADJACENCY_EDGES: readonly IndustryAdjacencyEdgeV1[] = [
     to_chain: "semiconductor",
     direction: "upstream",
     relation: "功率器件、模拟/电源管理芯片",
+  },
+  {
+    from_chain: "automotive_electronics",
+    to_chain: "semiconductor",
+    direction: "upstream",
+    relation: "车规级 MCU、功率器件、车载传感器与存储芯片",
+  },
+  {
+    from_chain: "robotics",
+    to_chain: "semiconductor",
+    direction: "upstream",
+    relation: "运动控制 MCU/SoC、电机驱动与视觉感知芯片",
+  },
+  {
+    from_chain: "medical_electronics",
+    to_chain: "semiconductor",
+    direction: "upstream",
+    relation: "医学影像前端 AFE、监护仪主控与模拟信号链芯片",
+  },
+  {
+    from_chain: "ai",
+    to_chain: "semiconductor",
+    direction: "upstream",
+    relation: "GPU/NPU 算力芯片、HBM 高带宽存储与 AI 服务器加速卡",
+  },
+  {
+    from_chain: "automotive_electronics",
+    to_chain: "power_electronics_storage",
+    direction: "upstream",
+    relation: "动力电池电芯、BMS 电池管理系统",
+  },
+  {
+    from_chain: "robotics",
+    to_chain: "power_electronics_storage",
+    direction: "upstream",
+    relation: "整机电池包、BMS 与 DC-DC 电源模块",
+  },
+  {
+    from_chain: "manufacturing",
+    to_chain: "robotics",
+    direction: "upstream",
+    relation: "工业机器人本体、自动化产线与系统集成方案",
   },
 ];
 
