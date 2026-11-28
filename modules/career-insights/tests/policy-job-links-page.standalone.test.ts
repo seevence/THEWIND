@@ -107,22 +107,42 @@ test("筛选解析：默认值、合法状态与非法参数", () => {
     ok: true,
     filters: { status: "confirmed_candidate", page: 2, page_size: 50 },
   });
+  assert.deepEqual(parsePolicyJobLinkFilters(new URLSearchParams("policy_id=%20synthetic-policy-001%20")), {
+    ok: true,
+    filters: { policy_id: "synthetic-policy-001", page: 1, page_size: POLICY_JOB_LINK_PAGE_SIZE },
+  });
 
   for (const status of ["excluded", "confirmed", "__proto__", "constructor", "toString", "REVIEW"]) {
     assertLoaderRejects400(`status=${status}`, "status");
   }
   for (const page of ["0", "abc", "10001"]) assertLoaderRejects400(`page=${page}`, "page");
   for (const size of ["0", "abc", "101"]) assertLoaderRejects400(`page_size=${size}`, "page_size");
+  assertLoaderRejects400("policy_id=", "policy_id");
+  assertLoaderRejects400(`policy_id=${"a".repeat(201)}`, "policy_id");
 });
 
 test("地址与 API 路径使用同一份筛选序列化", () => {
-  const filters: PolicyJobLinkFilters = { status: "review", page: 3, page_size: 50 };
+  const filters: PolicyJobLinkFilters = { policy_id: "synthetic-policy-001", status: "review", page: 3, page_size: 50 };
   const href = new URL(buildPolicyJobLinksHref(filters), "http://site.local");
   assert.equal(href.pathname, POLICY_JOB_LINKS_PATH);
+  assert.equal(href.searchParams.get("policy_id"), "synthetic-policy-001");
   assert.equal(href.searchParams.get("status"), "review");
   assert.equal(href.searchParams.get("page"), "3");
   assert.equal(href.searchParams.get("page_size"), "50");
-  assert.equal(policyJobLinkApiPath(filters), "/policy-job-links?status=review&page=3&page_size=50");
+  assert.equal(policyJobLinkApiPath(filters), "/policy-job-links?policy_id=synthetic-policy-001&status=review&page=3&page_size=50");
+});
+
+test("按政策筛选时提示所选政策，并可一键回到全部政策", () => {
+  const html = render(FIXTURE_POLICY_JOB_LINKS_V1, { ...FILTERS, policy_id: "synthetic-policy-001", status: "review" });
+  const notice = html("[data-policy-filter]");
+  assert.equal(notice.attr("data-policy-filter"), "synthetic-policy-001");
+  assert.match(notice.text(), /仅显示所选政策的证据链/);
+
+  const clear = notice.find("a").filter((_, element) => html(element).text() === "查看全部政策").first();
+  assert.ok(clear.length > 0, "a clear-filter link is shown");
+  const clearHref = new URL(clear.attr("href") ?? "", "http://site.local");
+  assert.equal(clearHref.searchParams.get("policy_id"), null);
+  assert.equal(clearHref.searchParams.get("status"), "review", "clearing the policy keeps the status filter");
 });
 
 test("fixture API 按状态过滤并记录 loader 的请求参数", async () => {
@@ -139,6 +159,13 @@ test("fixture API 按状态过滤并记录 loader 的请求参数", async () => 
   assert.equal(reviewBody.total, 1);
   assert.deepEqual(reviewBody.filters, { status: "review", page: 2, page_size: 20 });
   assert.equal(policyJobLinkRequests.at(-1)?.get("status"), "review");
+
+  const byPolicy = await fetch(`${FIXTURE_ORIGIN}/api/site/career-insights/policy-job-links?policy_id=synthetic-policy-002`);
+  assert.equal(byPolicy.status, 200);
+  const byPolicyBody = (await byPolicy.json()) as PolicyJobLinkListResponseV1;
+  assert.equal(byPolicyBody.items.length, 1);
+  assert.equal(byPolicyBody.items[0]?.policy_item_id, "synthetic-policy-002");
+  assert.deepEqual(byPolicyBody.filters, { policy_id: "synthetic-policy-002", page: 1, page_size: 20 });
 
   const badStatus = await fetch(`${FIXTURE_ORIGIN}/api/site/career-insights/policy-job-links?status=excluded`);
   assert.equal(badStatus.status, 400);

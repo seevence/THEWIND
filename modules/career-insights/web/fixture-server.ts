@@ -145,29 +145,36 @@ export const fixtureServer = createServer((req, res) => {
 
     if (pathname === "/api/site/career-insights/policy-job-links") {
       policyJobLinkRequests.push(new URLSearchParams(searchParams));
-      const unsupported = unsupportedQuery(searchParams, ["status", "page", "page_size"]);
+      const unsupported = unsupportedQuery(searchParams, ["policy_id", "status", "page", "page_size"]);
       const page = positiveInteger(searchParams.get("page"), 1, MAX_PAGE);
       const pageSize = positiveInteger(searchParams.get("page_size"), 20, MAX_PAGE_SIZE);
+      const policyId = searchParams.get("policy_id")?.trim() || null;
       const status = searchParams.get("status");
       if (
         unsupported !== undefined ||
         page === null ||
         pageSize === null ||
+        (policyId !== null && policyId.length > 200) ||
         (status !== null && status !== "confirmed_candidate" && status !== "review")
       ) {
         sendError(res, 400, "invalid_parameter", "invalid_policy_job_link_query");
         return;
       }
-      const items = status === null
-        ? FIXTURE_POLICY_JOB_LINKS_V1.items
-        : FIXTURE_POLICY_JOB_LINKS_V1.items.filter((item) => item.status === status);
+      const items = FIXTURE_POLICY_JOB_LINKS_V1.items
+        .filter((item) => policyId === null || item.policy_item_id === policyId)
+        .filter((item) => status === null || item.status === status);
       send(res, 200, {
         ...FIXTURE_POLICY_JOB_LINKS_V1,
         items,
         total: items.length,
         page,
         page_size: pageSize,
-        filters: { page, page_size: pageSize, ...(status === null ? {} : { status }) },
+        filters: {
+          page,
+          page_size: pageSize,
+          ...(policyId === null ? {} : { policy_id: policyId }),
+          ...(status === null ? {} : { status }),
+        },
       });
       return;
     }

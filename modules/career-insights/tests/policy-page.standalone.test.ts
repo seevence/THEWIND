@@ -78,6 +78,21 @@ test("the list renders every policy with its issuer, date and official link", ()
   assert.match(html("[data-policy-item]").first().text(), /主题：人工智能、人才培养/);
 });
 
+test("每条政策都链接到该政策的岗位证据链", () => {
+  const html = render(FIXTURE_POLICY_LIST_V1, FILTERS);
+  const links = html("[data-policy-job-links]");
+  assert.equal(links.length, 6);
+  const first = links.first();
+  assert.equal(first.attr("data-policy-job-links"), "synthetic-policy-001");
+  const link = first.find("a").first();
+  assert.equal(link.text(), "查看该政策的岗位证据链");
+  const href = new URL(link.attr("href") ?? "", "http://site.local");
+  assert.equal(href.pathname, "/career-insights/policy-job-links");
+  assert.equal(href.searchParams.get("policy_id"), "synthetic-policy-001");
+  assert.equal(href.searchParams.get("page"), "1");
+  assert.equal(href.searchParams.get("page_size"), "20");
+});
+
 test("source and theme filters link to the page with the other filter kept", () => {
   const html = render(FIXTURE_POLICY_LIST_V1, { ...FILTERS, source_key: "ndrc-policy" });
   const source = hrefOf(html, "国家发展改革委政策发布");

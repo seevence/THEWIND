@@ -69,6 +69,8 @@ export interface PolicyJobLinkItemV1 {
 }
 
 export interface PolicyJobLinkFiltersV1 {
+  /** 只看某条政策（policy_item_id）的证据链；不带则返回全部政策。 */
+  policy_id?: string;
   status?: PolicyJobLinkStatusV1;
   page: number;
   page_size: number;

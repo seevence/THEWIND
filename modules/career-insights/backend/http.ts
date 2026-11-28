@@ -38,7 +38,9 @@ const FILTER_KEYS = new Set(["role_family", "company", "city", "employment_type"
 /** 岗位关键词的上限：前端输入框同样限制 100，超过按参数错误返回 400，不静默截断。 */
 const MAX_JOB_QUERY_LENGTH = 100;
 const POLICY_FILTER_KEYS = new Set(["source_key", "theme", "page", "page_size"]);
-const POLICY_JOB_LINK_FILTER_KEYS = new Set(["status", "page", "page_size"]);
+const POLICY_JOB_LINK_FILTER_KEYS = new Set(["policy_id", "status", "page", "page_size"]);
+/** policy_item_id 是政府 URL 的最后一段，正常远小于 200；超过按参数错误拒绝，不静默截断。 */
+const MAX_POLICY_ID_LENGTH = 200;
 const POLICY_JOB_LINK_STATUSES: readonly PolicyJobLinkStatusV1[] = ["confirmed_candidate", "review"];
 
 const HOT_FILTER_KEYS = new Set(["limit", "window_days"]);
@@ -165,7 +167,7 @@ function parsePolicyFilters(query: unknown): PolicyFiltersV1 {
 }
 
 /**
- * 政策—岗位证据链的筛选：只允许 status / page / page_size。
+ * 政策—岗位证据链的筛选：只允许 policy_id / status / page / page_size。
  * excluded 从未落库，因此 status 只接受 confirmed_candidate 与 review。
  */
 function parsePolicyJobLinkFilters(query: unknown): PolicyJobLinkFiltersV1 {
@@ -173,8 +175,10 @@ function parsePolicyJobLinkFilters(query: unknown): PolicyJobLinkFiltersV1 {
   const unsupported = Object.keys(input).find((key) => !POLICY_JOB_LINK_FILTER_KEYS.has(key));
   if (unsupported !== undefined) throw invalidParameter(unsupported, `Unsupported query parameter: ${unsupported}.`);
 
+  const policyId = optionalKeyword(input, "policy_id", MAX_POLICY_ID_LENGTH);
   const status = optionalEnum<PolicyJobLinkStatusV1>(input, "status", POLICY_JOB_LINK_STATUSES);
   return {
+    ...(policyId === undefined ? {} : { policy_id: policyId }),
     ...(status === undefined ? {} : { status }),
     page: pageNumber(input, "page", 1, MAX_PAGE),
     page_size: pageNumber(input, "page_size", DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE),

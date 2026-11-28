@@ -119,7 +119,10 @@ export async function listPolicyJobLinks(
 ): Promise<PolicyJobLinkListResponseV1> {
   assertPaging(filters);
   const { page, page_size: pageSize } = filters;
-  const condition = filters.status === undefined ? sql`` : sql`AND l.status = ${filters.status}`;
+  const condition = sql`
+    ${filters.policy_id === undefined ? sql`` : sql`AND l.policy_item_id = ${filters.policy_id}`}
+    ${filters.status === undefined ? sql`` : sql`AND l.status = ${filters.status}`}
+  `;
 
   const [rows, totals, latest, origins] = await Promise.all([
     db<PolicyJobLinkReadRow[]>`

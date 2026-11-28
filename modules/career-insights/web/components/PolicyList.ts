@@ -1,6 +1,7 @@
 import { Fragment, createElement as h, type ReactElement } from "react";
 import { Link } from "react-router";
 import { buildPoliciesHref, type PolicyListResponse, type PolicyPageFilters } from "../policy.ts";
+import { buildPolicyJobLinksHref } from "../policy-job-links.ts";
 import { POLICY_SOURCE_OPTIONS, POLICY_SOURCE_TIER_LABELS, THEME_LABELS, policySourceLabel } from "../labels.ts";
 import { CareerDate } from "../time.ts";
 
@@ -71,6 +72,18 @@ function PolicyRow({ policy }: { policy: PolicyListResponse["items"][number] }):
           { className: "mt-2 break-words text-[11px] text-ink-4" },
           `主题：${policy.theme_ids.map((themeId) => THEME_LABELS[themeId] ?? themeId).join("、")}`,
         ),
+    h(
+      "div",
+      { "data-policy-job-links": policy.policy_item_id, className: "mt-2" },
+      h(
+        Link,
+        {
+          to: buildPolicyJobLinksHref({ policy_id: policy.policy_item_id, page: 1, page_size: 20 }),
+          className: "inline-flex text-[12px] font-medium text-accent hover:underline",
+        },
+        "查看该政策的岗位证据链",
+      ),
+    ),
   );
 }
 

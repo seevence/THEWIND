@@ -131,18 +131,18 @@ test("the policy route rejects unsupported and malformed parameters", async () =
   await app.close();
 });
 
-test("the policy-job-links route passes status and paging to the repository", async () => {
+test("the policy-job-links route passes policy, status and paging to the repository", async () => {
   let seen: PolicyJobLinkFiltersV1 | undefined;
   const app = await build(
     fakeRepository({ listPolicyJobLinks: async (filters) => ((seen = filters), policyJobLinkResponse(filters)) }),
   );
   const response = await app.inject({
-    url: "/api/site/career-insights/policy-job-links?status=review&page=2&page_size=5",
+    url: "/api/site/career-insights/policy-job-links?policy_id=synthetic-policy-001&status=review&page=2&page_size=5",
   });
   await app.close();
 
   assert.equal(response.statusCode, 200);
-  assert.deepEqual(seen, { status: "review", page: 2, page_size: 5 });
+  assert.deepEqual(seen, { policy_id: "synthetic-policy-001", status: "review", page: 2, page_size: 5 });
   assert.equal(response.headers["cache-control"], "public, max-age=60, stale-while-revalidate=300");
 });
 
@@ -152,6 +152,8 @@ test("the policy-job-links route rejects excluded, unknown and malformed paramet
     "status=excluded",
     "status=confirmed",
     "sort=score",
+    "policy_id=",
+    `policy_id=${"a".repeat(201)}`,
     "page=0",
     "page=10001",
     "page_size=0",

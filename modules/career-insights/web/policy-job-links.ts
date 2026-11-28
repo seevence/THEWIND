@@ -12,12 +12,13 @@ export const POLICY_JOB_LINK_PAGE_SIZE = 20;
 
 const MAX_PAGE = 10_000;
 const MAX_PAGE_SIZE = 100;
+const MAX_POLICY_ID_LENGTH = 200;
 const STATUSES: readonly PolicyJobLinkStatusV1[] = ["confirmed_candidate", "review"];
 
 export type PolicyJobLinkFilters = PolicyJobLinkFiltersV1;
 export type PolicyJobLinkListResponse = PolicyJobLinkListResponseV1;
 
-export type PolicyJobLinkFilterParameter = "status" | "page" | "page_size";
+export type PolicyJobLinkFilterParameter = "policy_id" | "status" | "page" | "page_size";
 
 export type PolicyJobLinkFiltersResult =
   | { ok: true; filters: PolicyJobLinkFilters }
@@ -46,6 +47,14 @@ export function parsePolicyJobLinkFilters(search: URLSearchParams): PolicyJobLin
   if (pageSize === null) return invalid("page_size");
 
   const filters: PolicyJobLinkFilters = { page, page_size: pageSize };
+
+  const policyId = search.get("policy_id");
+  if (policyId !== null) {
+    const trimmed = policyId.trim();
+    if (trimmed === "" || trimmed.length > MAX_POLICY_ID_LENGTH) return invalid("policy_id");
+    filters.policy_id = trimmed;
+  }
+
   const status = search.get("status");
   if (status !== null) {
     if (!isPolicyJobLinkStatus(status)) return invalid("status");
@@ -63,7 +72,7 @@ export function parsePolicyJobLinkFiltersOrThrow(search: URLSearchParams): Polic
 
 export function serializePolicyJobLinkFilters(filters: Partial<PolicyJobLinkFilters>): string {
   const params = new URLSearchParams();
-  const keys = ["status", "page", "page_size"] as const;
+  const keys = ["policy_id", "status", "page", "page_size"] as const;
   for (const key of keys) {
     const value = filters[key];
     if (value !== undefined) params.set(key, String(value));

@@ -180,6 +180,28 @@ export function PolicyJobLinkList({ links, filters }: {
       "section",
       { "aria-labelledby": "policy-job-link-filters", className: "space-y-3 rounded-card border border-line bg-surface p-4" },
       h("h2", { id: "policy-job-link-filters", className: "text-[16px] font-semibold text-ink" }, "筛选证据链"),
+      filters.policy_id === undefined
+        ? null
+        : h(
+            "div",
+            {
+              "data-policy-filter": filters.policy_id,
+              className: "flex flex-wrap items-center justify-between gap-2 rounded-control bg-bg-sunk px-3 py-2 text-[12px] leading-relaxed text-ink-3",
+            },
+            h(
+              "span",
+              { className: "break-words" },
+              `仅显示所选政策的证据链${links.items[0] === undefined ? "" : `：${links.items[0].policy.title}`}`,
+            ),
+            h(
+              Link,
+              {
+                to: buildPolicyJobLinksHref({ page: 1, page_size: filters.page_size, status: filters.status }),
+                className: "whitespace-nowrap text-accent hover:underline",
+              },
+              "查看全部政策",
+            ),
+          ),
       h(
         "div",
         { className: "flex flex-wrap items-baseline gap-x-2 gap-y-2", "data-filter-group": "状态" },
@@ -189,7 +211,12 @@ export function PolicyJobLinkList({ links, filters }: {
             Link,
             {
               key: option.value ?? "all",
-              to: buildPolicyJobLinksHref({ page: 1, page_size: filters.page_size, status: option.value }),
+              to: buildPolicyJobLinksHref({
+                page: 1,
+                page_size: filters.page_size,
+                policy_id: filters.policy_id,
+                status: option.value,
+              }),
               "aria-current": filters.status === option.value ? "page" : undefined,
               className: filters.status === option.value ? CHIP_ACTIVE_CLASS : CHIP_IDLE_CLASS,
             },
