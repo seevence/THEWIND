@@ -168,6 +168,7 @@ function parsePolicyFilters(query: unknown): PolicyFiltersV1 {
 
 /**
  * 政策—岗位证据链的筛选：只允许 policy_id / status / page / page_size。
+ * policy_id 是精确筛选，空值属于参数错误（与关键词 q 的「空即不筛选」不同）。
  * excluded 从未落库，因此 status 只接受 confirmed_candidate 与 review。
  */
 function parsePolicyJobLinkFilters(query: unknown): PolicyJobLinkFiltersV1 {
@@ -175,7 +176,18 @@ function parsePolicyJobLinkFilters(query: unknown): PolicyJobLinkFiltersV1 {
   const unsupported = Object.keys(input).find((key) => !POLICY_JOB_LINK_FILTER_KEYS.has(key));
   if (unsupported !== undefined) throw invalidParameter(unsupported, `Unsupported query parameter: ${unsupported}.`);
 
-  const policyId = optionalKeyword(input, "policy_id", MAX_POLICY_ID_LENGTH);
+  let policyId: string | undefined;
+  const rawPolicyId = input.policy_id;
+  if (rawPolicyId !== undefined) {
+    if (typeof rawPolicyId !== "string" || rawPolicyId.trim() === "") {
+      throw invalidParameter("policy_id", "Query parameter must be a non-empty string: policy_id.");
+    }
+    policyId = rawPolicyId.trim();
+    if (policyId.length > MAX_POLICY_ID_LENGTH) {
+      throw invalidParameter("policy_id", `Query parameter must be at most ${MAX_POLICY_ID_LENGTH} characters: policy_id.`);
+    }
+  }
+
   const status = optionalEnum<PolicyJobLinkStatusV1>(input, "status", POLICY_JOB_LINK_STATUSES);
   return {
     ...(policyId === undefined ? {} : { policy_id: policyId }),
