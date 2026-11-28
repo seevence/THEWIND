@@ -117,6 +117,7 @@
 - [x] 行业输出受控词表（`data/industry-vocabulary.ts`，GB/T 4754 门类/大类 + 8 链别名；命中时回填 `industry_code` 并归一行业名，词表外保留原文、不编造代码）；
 - [x] 职业编码与职族映射（`data/occupation-vocabulary.ts`，《职业分类大典（2022 年版）》数字职业/工程职业编码；电力电子/储能使用 2-02-11 小类，未核对到编码的职业返回 null）；
 - [x] 企业行业标签（推断层）：`data/company-industry.ts` 关键词规则 + 59 条白名单（覆盖半导体、储能/电池、汽车电子、机器人、医疗电子、AI/软件、智能制造），真实库公司覆盖率 66/95（69.5%）、岗位覆盖率 2702/3503（77.1%）；`scripts/audit-company-industry.ts` 可输出未覆盖公司排行。仅用于推断层，不进入证据链；
+- [x] 公司行业标签后台表：`career_company_industries`（迁移 0173/0174）+ 后台 `/admin/career/company-industries` 与 `GET/PUT/DELETE /api/admin/career/company-industries`；后台覆盖优先于内置规则，删除覆盖即回落；页面与推断层分开，不改证据链；
 - [x] 政策-岗位候选链接打分与阈值（`data/policy-job-match.ts`，行业链 0.45/链级 0.25 + 职族 0.25 + 职业标题命中 0.15 + 技能 ≤0.15 + 时间窗 0.10 + 人才政策 0.05，确认 0.60、复核 0.50）；只使用 `is_primary=true` 的行业/职业，顺带提及不建链；
 - [x] 推断关联图层（**非证据**）：`data/company-industry.ts` 公司名 → 行业、`data/industry-adjacency.ts` 8 条产业链上下游邻接（储能/汽车/机器人/医疗/AI ← 半导体；汽车/机器人 ← 储能；智能制造 ← 机器人）、`data/adjacent-job-match.ts` 生成 `company_industry` / `chain_adjacency` 两类推断；页面 `/career-insights/policy-inferred-links` 与证据链分开，显著标注“非政策原文证据”，只收技术/制造职族且标题含技术词；支持按依据与政策筛选/分面（facets 为全量计数）；
 - [x] 候选链接落库（`career_policy_job_links` + `backend/policy-job-links.ts`，按政策整体替换，只落可复核链接）；
@@ -144,6 +145,7 @@
 - [x] 指标：行业/职业抽取 precision/recall、链接 precision@k、证据句覆盖率（`data/policy-eval.ts`，无金标时返回 `insufficient_data`）；
 - [x] 复核清单导出与评估脚本：`scripts/export-policy-job-link-review.ts` 导出带证据句的 JSONL（`confirmed` 留空待人工标注），`scripts/eval-policy-job-links.ts` 按展示顺序算 precision@k 与证据覆盖率；未标注不足 k 条时退出码 1，不输出数字；
 - [x] 负样本评估池：`scripts/export-policy-link-eval-pool.ts` 从真实 `excluded` 候选中按 `sha256(policy_item_id+job_id)` 确定性抽样，与已展示链接一起导出；评估脚本汇总展示行与负样本、输出负样本否决率；召回率始终为 `null` 并说明未穷举标注；
+- [x] 分层负样本与可读复核集：导出脚本支持 `--per-policy N`（每条政策各 N 条，与 `--negatives` 互斥）、`--carry-labels`（携带已确认的展示链接）与 `--markdown`；已导出 9 条政策 × 20 条负样本（206 行，其中 26 条展示链接沿用既有确认）到 `.data`，等待人工标注；`selectDeterministicByPolicy` 有单测保证可复现；
 - [x] 负样本首轮标注：100 条抽样中 3 条被判相关（否决率 0.97；约 3%，95% 置信区间约 1.0%–8.5%）。其中 1 条在政策明确支持的电池行业内（电池热安全），2 条为半导体供应链相邻，但政策原文未出现“半导体”；后者是否纳入金标取决于“产业链相邻”是否算相关，当前按用户口径记为相关；
 - [ ] 人工复核队列与误报回流（目前为线下标注 JSONL，站内队列未建）；
 - [ ] 模型/prompt 版本变更必须跑回归评估。
@@ -174,6 +176,8 @@
 负样本首轮复核（100 条抽样，来自 30,259 条 excluded 候选）：97 条确实无关、3 条被判相关，负样本否决率 97%；被排除候选的相关率 3.0%（95% Wilson CI 1.03%–8.45%）。按均匀抽样粗估，30,259 条 excluded 候选里约 908 条可能相关（CI 312–2,557 条）——这**不是召回率**，只是对“被排除候选”的抽样外推，样本只有 100 条、区间很宽。3 条相关样本中 1 条属于政策明确支持的电池行业（热安全工程师），另外 2 条是半导体公司岗位，与储能存在供应链相邻关系但政策原文未出现“半导体”。
 
 按“相邻算相关、但单独图层”的口径，已上线推断关联图层 `/career-insights/policy-inferred-links` 与 `GET /api/site/career-insights/policy-inferred-links`：公司行业命中政策目标行业，或公司/岗位属于维护的相邻产业链（当前 8 条边），分别标 `company_industry` / `chain_adjacency`；页面显著标注“非政策原文证据”，只收技术/制造职族且标题含技术词，已在证据链中的岗位不重复出现，并支持按依据/政策筛选与分面。真实库当前 3,130 条（一老一小 971、全面节约战略 893、新型储能 843、守信激励 225、城乡就业 198；`company_industry` 956 / `chain_adjacency` 2,174），上述 3 条用户标注样本都在其中。该图层只作浏览线索，不进入证据链，也不改变 precision@k 的口径；公司行业来自名称规则与 59 条白名单（岗位覆盖 77.1%），推断层规模大、精度低于证据链，需结合政策与依据筛选浏览。
+
+公司行业标签已落成后台可维护的数据表（迁移 0173/0174）：后台 `/admin/career/company-industries` 可搜索、编辑与删除覆盖，`career_company_industries` 优先于内置规则，删除覆盖即回落；已用“珠海冠宇”做端到端验证（改成 software 后热安全工程师从推断层消失，删除后恢复）。负样本另导出分层复核集（9 条政策 × 20 条，206 行，展示链接 26 条已携带既有确认），待人工标注后可把相关率区间收窄到每条政策。
 
 ## 5. 准确率口径
 
