@@ -121,7 +121,7 @@
 - [x] 候选链接落库（`career_policy_job_links` + `backend/policy-job-links.ts`，按政策整体替换，只落可复核链接）；
 - [x] 精度闸门：公示/名单/结果类标题不参与链接；岗位链节点必须标题命中（技能只加分）；ASCII 关键词按词边界匹配；职业证据需岗位标题含职业词或与政策同链；
 - [x] 没有行业/职业证据、没有原文证据句的链接不展示（`selectDisplayableMatches`）；
-- [ ] 页面展示“政策证据句 → 产业链节点 → 岗位证据”，并标注置信度（规则已就绪，待接入页面）。
+- [x] 页面展示“政策证据句 → 产业链节点 → 岗位证据”，并标注置信度（页面 `/career-insights/policy-job-links`，读侧 API `GET /api/site/career-insights/policy-job-links`，支持 status / page / page_size）
 
 验收：人工抽查 100 条链接，误报率可量化；每条链接都能点回原文。
 
@@ -139,7 +139,8 @@
 
 - [ ] 标注集：200 条政策 + 500 个岗位，覆盖“顺带提及”“法规名标题”“多行业政策”等难例；
 - [x] 指标：行业/职业抽取 precision/recall、链接 precision@k、证据句覆盖率（`data/policy-eval.ts`，无金标时返回 `insufficient_data`）；
-- [ ] 人工复核队列与误报回流；
+- [x] 复核清单导出与评估脚本：`scripts/export-policy-job-link-review.ts` 导出带证据句的 JSONL（`confirmed` 留空待人工标注），`scripts/eval-policy-job-links.ts` 按展示顺序算 precision@k 与证据覆盖率；未标注不足 k 条时退出码 1，不输出数字；
+- [ ] 人工复核队列与误报回流（目前为线下标注 JSONL，站内队列未建）；
 - [ ] 模型/prompt 版本变更必须跑回归评估。
 
 验收：每次规则或模型升级都有评估报告；指标不下降才允许上线。
@@ -159,9 +160,9 @@
 | 事件研究 | `modules/career-insights/data/policy-event-study.ts` | `tests/policy-event-study.standalone.test.ts` | 周度聚合、前后均值、双重差分、安慰剂、证据不足 |
 | 评估指标 | `modules/career-insights/data/policy-eval.ts` | `tests/policy-eval.standalone.test.ts` | 抽取 precision/recall/F1、链接 precision@k、证据覆盖率 |
 
-接入顺序建议：先建 `career_policy_industry_links` / `career_policy_job_links` 落库，再把 `selectDisplayableMatches` 接到政策页与岗位页；页面展示必须带政策证据句与链节点，不展示 `excluded` 链接。
+接入状态：`career_policy_job_links` 已落库并接入 `/career-insights/policy-job-links`；页面只展示已落库的 `confirmed_candidate` / `review`，每条带政策证据句与链节点，`excluded` 不落库也不展示。`career_policy_industry_links` 尚未建表。
 
-运行快照（2026-11-28，本地库）：9 条政策有全文并完成抽取（其中 4 条并入 PDF 附件正文）；生成 26 条链接，全部为“新型储能政策 × 电芯/BMS/电力电子/储能系统岗位”，其中 9 条确认候选、17 条复核；其他政策（教育公示、中医药、一老一小、节约战略等）不再产生跨行业误报。
+运行快照（2026-11-28，本地库）：9 条政策有全文并完成抽取（其中 4 条并入 PDF 附件正文）；生成 26 条链接，全部为“新型储能政策 × 电芯/BMS/电力电子/储能系统岗位”，其中 9 条确认候选、17 条复核；其他政策（教育公示、中医药、一老一小、节约战略等）不再产生跨行业误报。页面 `/career-insights/policy-job-links` 已按“政策证据句 → 产业链节点 → 岗位证据”展示同一批链接；26 条链接的证据句覆盖率为 100%。链接准确率尚未宣称：复核清单已可导出，但人工标注未完成，评估脚本在标注不足时只返回 `insufficient_data`。
 
 ## 5. 准确率口径
 

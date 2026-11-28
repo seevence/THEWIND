@@ -95,6 +95,20 @@ function assertPaging(filters: PolicyJobLinkFiltersV1): void {
   }
 }
 
+/** 列表与导出共用的字段/连接：政策与岗位都必须存在，链接才有可展示的证据路径。 */
+const LINK_SELECT = sql`
+  SELECT l.policy_item_id, l.job_id::text AS job_id, l.score, l.status,
+         l.reasons, l.evidence, l.time_window, l.limitations, l.computed_at,
+         p.title AS policy_title, p.issuer AS policy_issuer,
+         p.published_at AS policy_published_at, p.official_url AS policy_official_url,
+         j.title AS job_title, j.company_name AS job_company_name,
+         j.published_at AS job_published_at, j.official_url AS job_official_url
+  FROM career_policy_job_links l
+  JOIN career_policies p ON p.policy_item_id = l.policy_item_id
+  JOIN career_jobs j ON j.id = l.job_id`;
+
+const LINK_ORDER = sql`ORDER BY l.score DESC, l.computed_at DESC, l.policy_item_id ASC, l.job_id ASC`;
+
 /**
  * 政策—岗位证据链列表：按分数倒序，带上政策原文证据句、产业链节点与岗位信息。
  * 只读 career_policy_job_links 中已落库的 confirmed_candidate / review，excluded 从不出现。
@@ -109,17 +123,9 @@ export async function listPolicyJobLinks(
 
   const [rows, totals, latest, origins] = await Promise.all([
     db<PolicyJobLinkReadRow[]>`
-      SELECT l.policy_item_id, l.job_id::text AS job_id, l.score, l.status,
-             l.reasons, l.evidence, l.time_window, l.limitations, l.computed_at,
-             p.title AS policy_title, p.issuer AS policy_issuer,
-             p.published_at AS policy_published_at, p.official_url AS policy_official_url,
-             j.title AS job_title, j.company_name AS job_company_name,
-             j.published_at AS job_published_at, j.official_url AS job_official_url
-      FROM career_policy_job_links l
-      JOIN career_policies p ON p.policy_item_id = l.policy_item_id
-      JOIN career_jobs j ON j.id = l.job_id
+      ${LINK_SELECT}
       WHERE TRUE ${condition}
-      ORDER BY l.score DESC, l.computed_at DESC, l.policy_item_id ASC, l.job_id ASC
+      ${LINK_ORDER}
       LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`,
     db<{ total: number }[]>`
       SELECT COUNT(*)::int AS total
@@ -154,4 +160,23 @@ export async function listPolicyJobLinks(
     total: totals[0]?.total ?? 0,
     filters: { ...filters, page, page_size: pageSize },
   };
+}
+
+const DEFAULT_EXPORT_LIMIT = 2_000;
+const MAX_EXPORT_LIMIT = 5_000;
+
+/**
+ * 评估/复核导出专用：按与页面相同的展示顺序读取全部链接（不分页）。
+ * 上限防止误拉整库；需要更多时显式传 limit。
+ */
+export async function listAllPolicyJobLinks(
+  db: Db,
+  options: { limit?: number } = {},
+): Promise<PolicyJobLinkItemV1[]> {
+  const limit = Math.min(Math.max(options.limit ?? DEFAULT_EXPORT_LIMIT, 1), MAX_EXPORT_LIMIT);
+  const rows = await db<PolicyJobLinkReadRow[]>`
+    ${LINK_SELECT}
+    ${LINK_ORDER}
+    LIMIT ${limit}`;
+  return rows.map(fromPolicyJobLinkRow);
 }
