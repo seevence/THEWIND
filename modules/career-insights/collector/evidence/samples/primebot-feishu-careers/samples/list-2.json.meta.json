@@ -1,0 +1,14 @@
+{
+  "sample_id": "f585654fba7a62de",
+  "request_key": "POST https://primebot.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#d78895c2a30d8146",
+  "request_url": "https://primebot.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://primebot.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f585654fba7a62de84ecd70648229b99001891482d0290ae5b4340a082b8fc94",
+  "captured_at": "2026-11-28T11:45:40.248Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "primebot-feishu-careers/samples/list-2.json"
+}

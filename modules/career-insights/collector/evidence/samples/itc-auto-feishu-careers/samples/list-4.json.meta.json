@@ -1,0 +1,14 @@
+{
+  "sample_id": "e1a487bbf139e634",
+  "request_key": "POST https://itc-auto.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=6&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#7a80369014224c02",
+  "request_url": "https://itc-auto.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=6&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://itc-auto.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=6&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e1a487bbf139e6344dfbf200aa7d8d905b9f4dc3d1c0de5e5e981368c8cb4642",
+  "captured_at": "2026-11-28T11:45:03.356Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "itc-auto-feishu-careers/samples/list-4.json"
+}

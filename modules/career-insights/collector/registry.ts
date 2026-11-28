@@ -23,6 +23,10 @@ import {
   createZhiyeOfficialCareersAdapter,
   ZHIYE_SOURCE_SPECS,
 } from "./adapters/zhiye-official-careers.ts";
+import {
+  createFeishuOfficialCareersAdapter,
+  FEISHU_SOURCE_SPECS,
+} from "./adapters/feishu-official-careers.ts";
 import { CAREER_SOURCE_DEFINITIONS } from "./sources.ts";
 
 export interface CareerAdapterSet {
@@ -40,6 +44,20 @@ export function createCareerAdapters(transport: FetchTransport): CareerAdapterSe
   const policies: PolicySourceAdapter[] = [];
   for (const definition of CAREER_SOURCE_DEFINITIONS) {
     if (!definition.enabled) {
+      continue;
+    }
+    const feishuSpec = FEISHU_SOURCE_SPECS.find(
+      (spec) => spec.sourceKey === definition.source_key,
+    );
+    if (feishuSpec) {
+      jobs.push(
+        createFeishuOfficialCareersAdapter(transport, {
+          tenant: feishuSpec.tenant,
+          sourceKey: feishuSpec.sourceKey,
+          companyName: feishuSpec.companyName,
+          definition,
+        }),
+      );
       continue;
     }
     const zhiyeSpec = ZHIYE_SOURCE_SPECS.find(

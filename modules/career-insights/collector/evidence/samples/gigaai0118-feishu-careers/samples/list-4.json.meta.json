@@ -1,0 +1,14 @@
+{
+  "sample_id": "b42950c84f5a2e14",
+  "request_key": "POST https://gigaai0118.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=15&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#d65893f72af0c673",
+  "request_url": "https://gigaai0118.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=15&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://gigaai0118.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=15&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b42950c84f5a2e147b7c681f35e2ce2e696330e715f4573dc3743b61f1c1f88f",
+  "captured_at": "2026-11-28T11:51:28.662Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "gigaai0118-feishu-careers/samples/list-4.json"
+}

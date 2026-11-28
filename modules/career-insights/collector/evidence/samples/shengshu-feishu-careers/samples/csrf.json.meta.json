@@ -1,0 +1,14 @@
+{
+  "sample_id": "bb0edfdeacd68000",
+  "request_key": "POST https://shengshu.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://shengshu.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://shengshu.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bb0edfdeacd680001c01526f0ce30fc78babb34e886a702ba505a3bf6337af5d",
+  "captured_at": "2026-11-28T11:45:06.266Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "shengshu-feishu-careers/samples/csrf.json"
+}

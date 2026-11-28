@@ -1,0 +1,14 @@
+{
+  "sample_id": "193f23ab1182d7c3",
+  "request_key": "POST https://doctor-glasses.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://doctor-glasses.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://doctor-glasses.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "193f23ab1182d7c340a8bf453d9f5fd8a9ce308d08ca2b3d3b8b3e819c3a5689",
+  "captured_at": "2026-11-28T11:49:56.238Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "doctor-glasses-feishu-careers/samples/csrf.json"
+}

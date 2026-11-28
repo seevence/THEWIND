@@ -16,7 +16,19 @@ import {
   zhiyeSiteUrl,
 } from "../adapters/zhiye-official-careers.ts";
 import type { ZhiyeSourceSpec } from "../adapters/zhiye-official-careers.ts";
-import { ConfigError } from "../fetch/errors.ts";
+import {
+  FEISHU_COLLECTOR_VERSION,
+  FEISHU_CSRF_PATH,
+  FEISHU_LIST_PATH,
+  FEISHU_SOURCE_SPECS,
+  buildFeishuListBody,
+  buildFeishuListQuery,
+  feishuSiteUrl,
+  parseFeishuCsrf,
+  parseFeishuListLenient,
+} from "../adapters/feishu-official-careers.ts";
+import type { FeishuSourceSpec } from "../adapters/feishu-official-careers.ts";
+import { ConfigError, EmptyResultError } from "../fetch/errors.ts";
 import { HttpTransport } from "../fetch/http-transport.ts";
 import { computeRequestKey } from "../fetch/replay-transport.ts";
 import { createPageRequest } from "../fetch/transport.ts";
@@ -32,6 +44,8 @@ const REQUEST_INTERVAL_MS = 1000;
 const PAGE_TIMEOUT_MS = 20_000;
 const ZHIYE_PAGE_SIZE = 20;
 const ZHIYE_PAGE_COUNT = 5;
+const FEISHU_PAGE_SIZE = 20;
+const FEISHU_PAGE_COUNT = 5;
 const HUNAN_RSJ_DETAIL_COUNT = 2;
 // hunan-rsj 适配器未导出采集器版本常量，证据元信息沿用政策源基线。
 const HUNAN_RSJ_COLLECTOR_VERSION = "collector/0.1.0";
@@ -70,6 +84,7 @@ interface CaptureInput {
 interface CaptureResult {
   readonly ref: ManifestSampleRef;
   readonly body: Buffer;
+  readonly headers: Readonly<Record<string, string>>;
 }
 
 /** 打码记录与 false_positive 只写 stderr；只有样本缺口/请求失败才影响退出码。 */
@@ -187,7 +202,7 @@ async function capture(
     body_file: input.bodyFile,
   });
   await store.save(sample, input.bodyFile);
-  return { ref: toManifestRef(sample.meta), body: sanitizedBody };
+  return { ref: toManifestRef(sample.meta), body: sanitizedBody, headers: response.headers };
 }
 
 function messageOf(error: unknown): string {
@@ -282,6 +297,145 @@ async function captureZhiyeSource(
   const required = zhiyeRequiredSamples(spec, probedCount);
   if (samples.length < required) {
     log.gaps.push(`${spec.sourceKey}: 仅取得 ${samples.length}/${required} 份列表样本，证据缺口`);
+  }
+  return { source_key: spec.sourceKey, kind: "job", sample_count: samples.length, samples };
+}
+
+function planFeishuPageSize(count: number | null): number {
+  if (count === null || count <= 0) {
+    return FEISHU_PAGE_SIZE;
+  }
+  const fitting = Math.floor((count - 1) / FEISHU_PAGE_COUNT);
+  return Math.min(FEISHU_PAGE_SIZE, Math.max(1, fitting));
+}
+
+function feishuListHeaders(csrf: { token: string; cookie: string }): Record<string, string> {
+  return {
+    "content-type": "application/json",
+    accept: "application/json",
+    cookie: csrf.cookie,
+    "x-csrf-token": csrf.token,
+  };
+}
+
+async function probeFeishuCount(
+  transport: FetchTransport,
+  listUrl: string,
+  csrf: { token: string; cookie: string },
+  sourceKey: string,
+  log: CaptureLog,
+): Promise<number | null> {
+  try {
+    const response = await transport.fetchPage(
+      createPageRequest({
+        url: listUrl,
+        method: "POST",
+        headers: feishuListHeaders(csrf),
+        pageTimeoutMs: PAGE_TIMEOUT_MS,
+        sourceKey,
+        body: JSON.stringify(buildFeishuListBody(0, FEISHU_PAGE_SIZE)),
+      }),
+    );
+    return parseFeishuListLenient(response.body).total;
+  } catch (error) {
+    if (error instanceof EmptyResultError) {
+      return 0;
+    }
+    log.gaps.push(`${sourceKey} 在招数探测失败：${messageOf(error)}`);
+    return null;
+  }
+}
+
+async function captureFeishuSource(
+  store: SampleStore,
+  transport: FetchTransport,
+  spec: FeishuSourceSpec,
+  log: CaptureLog,
+  claimedByBody: Map<string, string>,
+): Promise<ManifestSource | null> {
+  const siteUrl = feishuSiteUrl(spec.tenant);
+  const seenBodies = new Map<string, string>();
+  await sleep(REQUEST_INTERVAL_MS);
+
+  let csrfResult: CaptureResult | null;
+  try {
+    csrfResult = await capture(
+      store,
+      transport,
+      {
+        url: `${siteUrl}${FEISHU_CSRF_PATH}`,
+        method: "POST",
+        headers: { accept: "application/json" },
+        sourceKey: spec.sourceKey,
+        extractionRef: "csrf",
+        bodyFile: `${spec.sourceKey}/samples/csrf.json`,
+        collectorVersion: FEISHU_COLLECTOR_VERSION,
+      },
+      log,
+      seenBodies,
+      claimedByBody,
+    );
+  } catch (error) {
+    log.gaps.push(`${spec.sourceKey} CSRF：${messageOf(error)}`);
+    return null;
+  }
+  if (csrfResult === null) {
+    log.gaps.push(`${spec.sourceKey}: CSRF 样本缺失，证据缺口`);
+    return null;
+  }
+  let csrf: { token: string; cookie: string };
+  try {
+    csrf = parseFeishuCsrf(csrfResult.body, csrfResult.headers);
+  } catch (error) {
+    log.gaps.push(`${spec.sourceKey} CSRF 解析失败：${messageOf(error)}`);
+    return null;
+  }
+
+  const samples: ManifestSampleRef[] = [csrfResult.ref];
+  const probeUrl = `${siteUrl}${FEISHU_LIST_PATH}?${buildFeishuListQuery(FEISHU_PAGE_SIZE)}`;
+  const count = await probeFeishuCount(transport, probeUrl, csrf, spec.sourceKey, log);
+  const pageSize = planFeishuPageSize(count);
+  const listUrl = `${siteUrl}${FEISHU_LIST_PATH}?${buildFeishuListQuery(pageSize)}`;
+  for (let pageIndex = 0; pageIndex < FEISHU_PAGE_COUNT; pageIndex += 1) {
+    await sleep(REQUEST_INTERVAL_MS);
+    try {
+      const result = await capture(
+        store,
+        transport,
+        {
+          url: listUrl,
+          method: "POST",
+          headers: feishuListHeaders(csrf),
+          body: JSON.stringify(buildFeishuListBody(pageIndex * pageSize, pageSize)),
+          sourceKey: spec.sourceKey,
+          extractionRef: `list-${pageIndex + 1}`,
+          bodyFile: `${spec.sourceKey}/samples/list-${pageIndex + 1}.json`,
+          collectorVersion: FEISHU_COLLECTOR_VERSION,
+        },
+        log,
+        seenBodies,
+        claimedByBody,
+      );
+      if (result !== null) {
+        samples.push(result.ref);
+      }
+    } catch (error) {
+      log.gaps.push(
+        `${spec.sourceKey} PageIndex=${pageIndex} PageSize=${pageSize}: ${messageOf(error)}`,
+      );
+    }
+  }
+  const listSamples = samples.length - 1;
+  if (listSamples === 0) {
+    log.gaps.push(`${spec.sourceKey}: 未取得任何列表样本，证据缺口`);
+    return null;
+  }
+  const required =
+    spec.sparseJobCount === undefined && count === null
+      ? FEISHU_PAGE_COUNT
+      : Math.min(FEISHU_PAGE_COUNT, Math.max(1, spec.sparseJobCount ?? count ?? FEISHU_PAGE_COUNT));
+  if (listSamples < required) {
+    log.gaps.push(`${spec.sourceKey}: 仅取得 ${listSamples}/${required} 份列表样本，证据缺口`);
   }
   return { source_key: spec.sourceKey, kind: "job", sample_count: samples.length, samples };
 }
@@ -403,6 +557,16 @@ async function main(): Promise<void> {
       continue;
     }
     const source = await captureZhiyeSource(store, transport, spec, log, claimedByBody);
+    if (source !== null) {
+      captured.push(source);
+    }
+  }
+
+  for (const spec of FEISHU_SOURCE_SPECS) {
+    if (only !== null && !only.has(spec.sourceKey)) {
+      continue;
+    }
+    const source = await captureFeishuSource(store, transport, spec, log, claimedByBody);
     if (source !== null) {
       captured.push(source);
     }

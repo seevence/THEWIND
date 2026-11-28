@@ -1,0 +1,14 @@
+{
+  "sample_id": "487c5cdd7dce9cf6",
+  "request_key": "POST https://modelbest.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://modelbest.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://modelbest.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "487c5cdd7dce9cf65ed2971d732a0157dcc2d6fabaadfa26cde232a5fffdd65b",
+  "captured_at": "2026-11-28T11:46:07.044Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "modelbest-feishu-careers/samples/csrf.json"
+}

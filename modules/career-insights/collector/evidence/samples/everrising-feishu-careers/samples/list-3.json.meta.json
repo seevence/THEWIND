@@ -1,0 +1,14 @@
+{
+  "sample_id": "01721535df845e0b",
+  "request_key": "POST https://everrising.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#0b007db878526cd3",
+  "request_url": "https://everrising.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://everrising.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "01721535df845e0be29b9131c1e3787da62691da2eab9596153b3788be573294",
+  "captured_at": "2026-11-28T11:45:31.877Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "everrising-feishu-careers/samples/list-3.json"
+}

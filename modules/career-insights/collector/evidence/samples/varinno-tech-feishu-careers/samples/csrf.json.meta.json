@@ -1,0 +1,14 @@
+{
+  "sample_id": "dbbbfea75eaafc8f",
+  "request_key": "POST https://varinno-tech.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://varinno-tech.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://varinno-tech.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "dbbbfea75eaafc8f51cd5ffc484a3280f83655c0d005798dfd9465c7c8697415",
+  "captured_at": "2026-11-28T11:45:16.188Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "varinno-tech-feishu-careers/samples/csrf.json"
+}

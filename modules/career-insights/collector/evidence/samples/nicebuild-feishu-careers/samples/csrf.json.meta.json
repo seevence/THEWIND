@@ -1,0 +1,14 @@
+{
+  "sample_id": "88bfdc0463467040",
+  "request_key": "POST https://nicebuild.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://nicebuild.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://nicebuild.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "88bfdc04634670402e7e4e88aa46c93db896667233da5a2547717ecc9d632178",
+  "captured_at": "2026-11-28T11:44:02.246Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "nicebuild-feishu-careers/samples/csrf.json"
+}

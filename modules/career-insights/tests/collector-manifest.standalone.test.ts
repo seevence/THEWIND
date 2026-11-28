@@ -16,16 +16,16 @@ import { UNKNOWN_CONTENT_TYPE, createSample, sha256Hex } from "../collector/evid
 import { SampleRejectedError } from "../collector/fetch/errors.ts";
 import { redactPersonalData } from "../collector/evidence/sanitizer.ts";
 import { ZHIYE_SOURCES, ZHIYE_SOURCE_SPECS } from "../collector/adapters/zhiye-official-careers.ts";
+import { FEISHU_SOURCE_SPECS } from "../collector/adapters/feishu-official-careers.ts";
 
 const SAMPLES = join(dirname(fileURLToPath(import.meta.url)), "../collector/evidence/samples");
 /** 439 个 zhiye 源：只用它们验收个人数据打码，不把既有 8 个岗位源算进来。 */
 const ZHIYE_SOURCE_KEYS = new Set(ZHIYE_SOURCES.map((source) => source.source_key));
 /** 实测在招条数 < 5 的稀疏源；配额按 min(5, max(1, Count)) 收缩。 */
 const SPARSE_JOB_COUNTS: Readonly<Record<string, number>> = Object.fromEntries(
-  ZHIYE_SOURCE_SPECS.filter((spec) => spec.sparseJobCount !== undefined).map((spec) => [
-    spec.sourceKey,
-    spec.sparseJobCount as number,
-  ]),
+  [...ZHIYE_SOURCE_SPECS, ...FEISHU_SOURCE_SPECS]
+    .filter((spec) => spec.sparseJobCount !== undefined)
+    .map((spec) => [spec.sourceKey, spec.sparseJobCount as number]),
 );
 
 async function loadManifest(): Promise<SampleManifest> {
@@ -55,7 +55,7 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
   const quota = evaluateManifestQuota(manifest, SPARSE_JOB_COUNTS);
   assert.equal(quota.status, "ok");
   assert.deepEqual(quota.gaps, []);
-  assert.equal(Object.keys(SPARSE_JOB_COUNTS).length, 59);
+  assert.equal(Object.keys(SPARSE_JOB_COUNTS).length, 61);
   for (const sourceKey of [
     "risen-official-careers",
     "apsystems-official-careers",
@@ -69,21 +69,21 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
   const sparseItems = quotaItemsFromManifest(manifest, SPARSE_JOB_COUNTS).filter(
     (item) => item.sparse_job_count !== undefined,
   );
-  assert.equal(sparseItems.length, 59);
+  assert.equal(sparseItems.length, 61);
   for (const item of sparseItems) {
     const count = SPARSE_JOB_COUNTS[item.source_key];
     assert.equal(item.sparse_job_count, count);
     assert.ok(item.sample_count >= Math.min(5, Math.max(1, count)));
   }
 
-  assert.equal(manifest.sources.length, 454);
+  assert.equal(manifest.sources.length, 505);
   assert.equal(
     manifest.sources.reduce((sum, source) => sum + source.sample_count, 0),
-    2106,
+    2412,
   );
 
   const jobSources = manifest.sources.filter((source) => source.kind === "job");
-  assert.equal(jobSources.length, 447);
+  assert.equal(jobSources.length, 498);
   assert.deepEqual(
     new Set(jobSources.map((source) => source.source_key)),
     new Set([
@@ -95,6 +95,7 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
       "didi-official-careers",
       "honor-official-careers",
       "cscec-official-careers",
+      ...FEISHU_SOURCE_SPECS.map((spec) => spec.sourceKey),
       ...ZHIYE_SOURCE_SPECS.map((spec) => spec.sourceKey),
     ]),
   );

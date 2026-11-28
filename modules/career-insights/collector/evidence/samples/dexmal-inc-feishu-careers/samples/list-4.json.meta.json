@@ -1,0 +1,14 @@
+{
+  "sample_id": "8b88b2bb425309e2",
+  "request_key": "POST https://dexmal-inc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=13&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#ddca70d836fda6c5",
+  "request_url": "https://dexmal-inc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=13&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://dexmal-inc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=13&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8b88b2bb425309e2443014cc666a46b57d33cab43e7a11b7ec871dcf540b398c",
+  "captured_at": "2026-11-28T11:46:56.303Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "dexmal-inc-feishu-careers/samples/list-4.json"
+}

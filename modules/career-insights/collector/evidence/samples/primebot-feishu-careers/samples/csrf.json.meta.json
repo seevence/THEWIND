@@ -1,0 +1,14 @@
+{
+  "sample_id": "689fea8fa33a5bef",
+  "request_key": "POST https://primebot.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://primebot.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://primebot.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "689fea8fa33a5beffdc1425d6c31a7afba18795b5c3094370923b6ba87ac5f01",
+  "captured_at": "2026-11-28T11:45:36.544Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "primebot-feishu-careers/samples/csrf.json"
+}

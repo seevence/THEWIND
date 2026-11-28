@@ -1,0 +1,14 @@
+{
+  "sample_id": "0a07289028e22df1",
+  "request_key": "POST https://wdh.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=14&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#030fe9f9d24ea87d",
+  "request_url": "https://wdh.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=14&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://wdh.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=14&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0a07289028e22df13133d5d97a971a140af73bf9e1b70dda83811b91c2b72959",
+  "captured_at": "2026-11-28T11:50:23.204Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "wdh-feishu-careers/samples/list-3.json"
+}

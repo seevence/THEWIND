@@ -1,0 +1,14 @@
+{
+  "sample_id": "cf2185254dcf81fe",
+  "request_key": "POST https://wdh.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://wdh.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://wdh.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cf2185254dcf81fe352649e7d5d64b487535e74ee38111cb6348e226b9a2d041",
+  "captured_at": "2026-11-28T11:50:17.147Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "wdh-feishu-careers/samples/csrf.json"
+}

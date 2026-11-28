@@ -1,0 +1,14 @@
+{
+  "sample_id": "b81f981256136e65",
+  "request_key": "POST https://nio.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://nio.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://nio.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b81f981256136e65e73a82efe97181c18ac0108b2363a488380dd9971099520c",
+  "captured_at": "2026-11-28T11:40:14.461Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "nio-feishu-careers/samples/csrf.json"
+}

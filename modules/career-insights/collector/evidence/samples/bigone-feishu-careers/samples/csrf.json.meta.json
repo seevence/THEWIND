@@ -1,0 +1,14 @@
+{
+  "sample_id": "4081b6e221dc6d4f",
+  "request_key": "POST https://bigone.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://bigone.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://bigone.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4081b6e221dc6d4fe04fe67fba3643facc3d79721883826421395dfaa28509e1",
+  "captured_at": "2026-11-28T11:49:14.949Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "bigone-feishu-careers/samples/csrf.json"
+}

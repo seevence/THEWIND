@@ -1,0 +1,14 @@
+{
+  "sample_id": "0ace102a13194efd",
+  "request_key": "POST https://awaken-intelligence.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://awaken-intelligence.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://awaken-intelligence.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0ace102a13194efd8889ce28cc7e6a53d598c83feb483073bc92728018b6240c",
+  "captured_at": "2026-11-28T11:48:23.368Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "awaken-intelligence-feishu-careers/samples/csrf.json"
+}

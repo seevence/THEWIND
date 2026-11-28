@@ -1,0 +1,14 @@
+{
+  "sample_id": "9130c60d84f5f6fd",
+  "request_key": "POST https://xtool.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://xtool.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://xtool.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9130c60d84f5f6fdc98bd1cddb916774109befc166dba27e2ee8cc6cb6f3e4bf",
+  "captured_at": "2026-11-28T11:44:44.355Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "xtool-feishu-careers/samples/csrf.json"
+}

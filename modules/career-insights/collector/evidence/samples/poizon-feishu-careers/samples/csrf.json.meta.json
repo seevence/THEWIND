@@ -1,0 +1,14 @@
+{
+  "sample_id": "5c6611276ca48cdb",
+  "request_key": "POST https://poizon.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://poizon.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://poizon.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5c6611276ca48cdbfd4195ff6ffcaa1df312638aed9e8d3c12de4164fea5f0db",
+  "captured_at": "2026-11-28T11:50:58.175Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "poizon-feishu-careers/samples/csrf.json"
+}

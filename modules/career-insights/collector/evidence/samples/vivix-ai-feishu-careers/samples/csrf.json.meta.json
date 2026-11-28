@@ -1,0 +1,14 @@
+{
+  "sample_id": "fc162059baabaea9",
+  "request_key": "POST https://vivix-ai.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://vivix-ai.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://vivix-ai.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fc162059baabaea94d0f04eeaeaba9e21471d6909f0e244ad9f854c63fd852b1",
+  "captured_at": "2026-11-28T11:48:43.424Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "vivix-ai-feishu-careers/samples/csrf.json"
+}

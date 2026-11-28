@@ -29,7 +29,7 @@ background and cached, so pages never call a model.
 
 ## Data sources & license
 
-- Jobs (447 sources): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
+- Jobs (498 sources): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
   Construction, plus iFLYTEK, Dahua, Inovance, Sunwoda, BOE, Sugon, H3C, Mindray, United Imaging, INVT, SANY,
   Venustech, Xinje, Roborock, Dreame, AAC Technologies, Piotech, SIASUN, EFORT, Hopewind, SofarSolar, Deye,
   Chipone, Mornsun and Unitree, and 27 new companies (public pages, linked back):
@@ -64,6 +64,10 @@ background and cached, so pages never call a model.
     Innosilicon, BESI Semiconductor (屹唐半导体), BPSemi, Centec, SMEE, CFMEE, Fullsemi, CALB, Kaijin, Pudu Robotics,
     Jouav, Lyncon, Kingsoft Cloud, BJSASC, Samsung China, Cnsszn, T-Ray, CIQTEK, Shanghai Sansi, Yaskawa China,
     Dongfeng Nissan, Raytrontek and Luxshare Tech;
+- Feishu Hire portals (51 sources): public Feishu Hire (ATS-X) job JSON with an anonymous CSRF token — no signature,
+  no CAPTCHA, no reverse engineering. Companies include NIO, Li Auto, XPENG, J&T Express, Haidilao, Poizon, Dongchedi,
+  Qunar, Bambu Lab, AGIBOT, ModelBest, Shengshu, AsiaInfo Security, Nations Technologies, AlphaESS and 36 more
+  (full list in `FEISHU_SOURCE_SPECS`);
 - Policies (7 sources): public documents from the Chinese government portal, NDRC, Ministry of Education, the MOHRSS
   "China Employment Network", Changsha Human Resources and Social Security Bureau, Hunan Provincial Department of
   Education, and the Hunan Provincial Human Resources and Social Security Department notices;

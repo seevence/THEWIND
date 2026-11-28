@@ -1,0 +1,14 @@
+{
+  "sample_id": "2fdb7dc1d246e0c9",
+  "request_key": "POST https://yonghui.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://yonghui.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://yonghui.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2fdb7dc1d246e0c947fb50fcb09487e75f14ee640b9b3827099a405f12622445",
+  "captured_at": "2026-11-28T11:50:48.379Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "yonghui-feishu-careers/samples/csrf.json"
+}

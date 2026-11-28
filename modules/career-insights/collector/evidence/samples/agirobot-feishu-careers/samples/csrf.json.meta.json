@@ -1,0 +1,14 @@
+{
+  "sample_id": "f0f7690ca80aaa9a",
+  "request_key": "POST https://agirobot.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://agirobot.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://agirobot.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f0f7690ca80aaa9a44701096da62cc791f5b861603af847c7b028becfa0df900",
+  "captured_at": "2026-11-28T11:46:37.873Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "agirobot-feishu-careers/samples/csrf.json"
+}

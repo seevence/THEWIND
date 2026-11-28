@@ -1,0 +1,14 @@
+{
+  "sample_id": "4b9804d03e1d5484",
+  "request_key": "POST https://xiaopeng.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://xiaopeng.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://xiaopeng.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4b9804d03e1d5484a004a035694f8df87b9870c61dc07d382995ac940b1be1b0",
+  "captured_at": "2026-11-28T11:40:37.929Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "xiaopeng-feishu-careers/samples/csrf.json"
+}

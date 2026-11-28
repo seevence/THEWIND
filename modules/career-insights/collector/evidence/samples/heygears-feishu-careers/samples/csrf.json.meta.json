@@ -1,0 +1,14 @@
+{
+  "sample_id": "169224e2f5f96d7d",
+  "request_key": "POST https://heygears.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://heygears.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://heygears.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "169224e2f5f96d7d1673fed60ebb319d0a6c2a724db3486fb5346d2de0f5e06b",
+  "captured_at": "2026-11-28T11:45:57.118Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "heygears-feishu-careers/samples/csrf.json"
+}

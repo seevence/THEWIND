@@ -1,0 +1,14 @@
+{
+  "sample_id": "899b70e2d304febb",
+  "request_key": "POST https://everrising.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://everrising.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://everrising.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "899b70e2d304febbc9b8b7c919334e9257b584cd78ac0e384b9ac7d3965d99e0",
+  "captured_at": "2026-11-28T11:45:25.763Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "everrising-feishu-careers/samples/csrf.json"
+}

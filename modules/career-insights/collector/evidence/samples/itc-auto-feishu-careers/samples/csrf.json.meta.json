@@ -1,0 +1,14 @@
+{
+  "sample_id": "99b6f221795a233e",
+  "request_key": "POST https://itc-auto.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://itc-auto.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://itc-auto.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "99b6f221795a233e631e0c11a66bb68a78e01f53e453c5d8a40722c7626239aa",
+  "captured_at": "2026-11-28T11:44:54.747Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "itc-auto-feishu-careers/samples/csrf.json"
+}

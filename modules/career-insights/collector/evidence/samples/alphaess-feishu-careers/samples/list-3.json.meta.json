@@ -1,0 +1,14 @@
+{
+  "sample_id": "38737a3cb69f662d",
+  "request_key": "POST https://alphaess.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=17&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#138febe77d6a17e4",
+  "request_url": "https://alphaess.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=17&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://alphaess.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=17&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "38737a3cb69f662df8790aa4ae86bac7cbba606c6f54bb71310c9b4edaca9982",
+  "captured_at": "2026-11-28T11:48:59.731Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "alphaess-feishu-careers/samples/list-3.json"
+}

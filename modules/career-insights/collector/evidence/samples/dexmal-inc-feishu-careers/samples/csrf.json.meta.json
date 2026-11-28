@@ -1,0 +1,14 @@
+{
+  "sample_id": "2bde4ad48464fdc6",
+  "request_key": "POST https://dexmal-inc.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://dexmal-inc.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://dexmal-inc.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2bde4ad48464fdc66ae18fa7df068d5f3df12500c772892c3c9607b6c2f5d968",
+  "captured_at": "2026-11-28T11:46:49.466Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "dexmal-inc-feishu-careers/samples/csrf.json"
+}

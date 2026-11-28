@@ -1,0 +1,14 @@
+{
+  "sample_id": "06a782060f22cfc9",
+  "request_key": "POST https://tranxmart.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://tranxmart.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://tranxmart.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "06a782060f22cfc97a31cdf38262fa6884feef70ff79cc56e9d87bf94008f6fb",
+  "captured_at": "2026-11-28T11:43:52.968Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "tranxmart-feishu-careers/samples/csrf.json"
+}

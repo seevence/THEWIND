@@ -1,0 +1,14 @@
+{
+  "sample_id": "93e98edcd5723245",
+  "request_key": "POST https://booster.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://booster.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://booster.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "93e98edcd5723245d9e7805d0fa32c685a5560cade87486c4da2c776be9aa9c0",
+  "captured_at": "2026-11-28T11:46:27.290Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "booster-feishu-careers/samples/csrf.json"
+}

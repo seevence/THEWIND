@@ -1,0 +1,14 @@
+{
+  "sample_id": "61b9cec84e0ed7fa",
+  "request_key": "POST https://gigaai0118.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://gigaai0118.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://gigaai0118.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "61b9cec84e0ed7fae3653414c9745e9601caa053e341cdbd9ac693f0a7b416e9",
+  "captured_at": "2026-11-28T11:51:21.518Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "gigaai0118-feishu-careers/samples/csrf.json"
+}

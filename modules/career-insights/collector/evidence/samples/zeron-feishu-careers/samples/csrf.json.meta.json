@@ -1,0 +1,14 @@
+{
+  "sample_id": "a82c4456a156b2be",
+  "request_key": "POST https://zeron.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://zeron.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://zeron.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a82c4456a156b2be9b0e83b05fe1b07b1d864590957f50255ee44730bb508ba5",
+  "captured_at": "2026-11-28T11:50:06.500Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "zeron-feishu-careers/samples/csrf.json"
+}

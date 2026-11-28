@@ -1,0 +1,14 @@
+{
+  "sample_id": "95cee4c65a217f95",
+  "request_key": "POST https://houmo.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://houmo.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://houmo.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "95cee4c65a217f95e0831dd3c979df9fa50a8490ec6722cb3bd1ae9b27e4b3ed",
+  "captured_at": "2026-11-28T11:47:19.938Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "houmo-feishu-careers/samples/csrf.json"
+}

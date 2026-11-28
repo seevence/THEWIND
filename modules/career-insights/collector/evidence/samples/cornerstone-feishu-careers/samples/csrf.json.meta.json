@@ -1,0 +1,14 @@
+{
+  "sample_id": "76f87e762763dd08",
+  "request_key": "POST https://cornerstone.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://cornerstone.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://cornerstone.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "76f87e762763dd08c0f1fe427953b2216a66ab3fa709e8cf80f153b565383516",
+  "captured_at": "2026-11-28T11:49:35.920Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "cornerstone-feishu-careers/samples/csrf.json"
+}

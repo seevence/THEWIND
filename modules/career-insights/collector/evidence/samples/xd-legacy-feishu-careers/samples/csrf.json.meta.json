@@ -1,0 +1,14 @@
+{
+  "sample_id": "e28d24a08a9b4de2",
+  "request_key": "POST https://xd-legacy.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://xd-legacy.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://xd-legacy.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e28d24a08a9b4de2923f5b4c7f418efbef245a207b0d335d17e1b49fb4677b18",
+  "captured_at": "2026-11-28T11:51:31.613Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "xd-legacy-feishu-careers/samples/csrf.json"
+}
