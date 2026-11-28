@@ -1,0 +1,14 @@
+{
+  "sample_id": "72b287d47e231f4b",
+  "request_key": "POST https://govy.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#1530b8633241796a",
+  "request_url": "https://govy.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://govy.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "72b287d47e231f4b99a11154574da36256846ea264c26d47e656e7b864742ee8",
+  "captured_at": "2026-11-28T11:56:33.718Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "govy-feishu-careers/samples/list-3.json"
+}

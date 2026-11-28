@@ -1,0 +1,14 @@
+{
+  "sample_id": "d78e8eff8ab580f5",
+  "request_key": "POST https://rigolportal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#863914e08ec64215",
+  "request_url": "https://rigolportal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://rigolportal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d78e8eff8ab580f551cc5c34fd0e0ec1537e75d28f91fef675ff7a1ec7c233bc",
+  "captured_at": "2026-11-28T11:57:31.003Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "rigolportal-feishu-careers/samples/list-2.json"
+}

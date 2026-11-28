@@ -1,0 +1,14 @@
+{
+  "sample_id": "b51d367f3b0b42c4",
+  "request_key": "POST https://ai2robotics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=5&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#547454ecacef3c97",
+  "request_url": "https://ai2robotics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=5&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://ai2robotics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=5&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b51d367f3b0b42c4fd0fd5c639b362767c686fc35f5348341d7d29c11329249d",
+  "captured_at": "2026-11-28T11:55:27.052Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "ai2robotics-feishu-careers/samples/list-5.json"
+}

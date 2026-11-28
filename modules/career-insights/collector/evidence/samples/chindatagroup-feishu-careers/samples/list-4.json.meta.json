@@ -1,0 +1,14 @@
+{
+  "sample_id": "23c90b66c05dc093",
+  "request_key": "POST https://chindatagroup.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=16&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#bdfb7d3dbef13d69",
+  "request_url": "https://chindatagroup.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=16&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://chindatagroup.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=16&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "23c90b66c05dc0939726f855a9ff3aaa8eba805543fda3dbad9519026557d78d",
+  "captured_at": "2026-11-28T11:58:26.784Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "chindatagroup-feishu-careers/samples/list-4.json"
+}

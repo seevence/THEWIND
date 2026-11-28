@@ -1,0 +1,14 @@
+{
+  "sample_id": "c0e9f63d779648ea",
+  "request_key": "POST https://ideaoptics.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://ideaoptics.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://ideaoptics.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c0e9f63d779648ea50d119e1b70142d494a3b75ce421ab58c3c33855bf18262b",
+  "captured_at": "2026-11-28T11:56:08.723Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "ideaoptics-feishu-careers/samples/csrf.json"
+}

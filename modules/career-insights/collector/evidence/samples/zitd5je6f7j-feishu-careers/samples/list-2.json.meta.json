@@ -1,0 +1,14 @@
+{
+  "sample_id": "5c9c9f6c551e5886",
+  "request_key": "POST https://zitd5je6f7j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=7&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#d8bcb29245f17d88",
+  "request_url": "https://zitd5je6f7j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=7&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://zitd5je6f7j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=7&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5c9c9f6c551e58867a213c0df1cca58eef835311fbc9d13671b51de8b41db56f",
+  "captured_at": "2026-11-28T11:59:23.476Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "zitd5je6f7j-feishu-careers/samples/list-2.json"
+}

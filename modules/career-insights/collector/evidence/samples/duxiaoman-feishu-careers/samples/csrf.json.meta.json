@@ -1,0 +1,14 @@
+{
+  "sample_id": "9d51b24a46e16b60",
+  "request_key": "POST https://duxiaoman.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://duxiaoman.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://duxiaoman.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9d51b24a46e16b607d9902475bddc96173e275b5d402db0e376ed97a68d9ceba",
+  "captured_at": "2026-11-28T11:57:48.310Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "duxiaoman-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "44904826ac46f955",
+  "request_key": "POST https://fastbase.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://fastbase.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://fastbase.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "44904826ac46f9554e1d8a20e1bcc0489b0287c93358cc4a0323c7633fe8388d",
+  "captured_at": "2026-11-28T11:58:59.784Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "fastbase-feishu-careers/samples/csrf.json"
+}

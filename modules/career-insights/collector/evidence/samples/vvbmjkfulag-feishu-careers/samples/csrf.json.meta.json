@@ -1,0 +1,14 @@
+{
+  "sample_id": "43eac86721086fdc",
+  "request_key": "POST https://vvbmjkfulag.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://vvbmjkfulag.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://vvbmjkfulag.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "43eac86721086fdc3874ea7bb6f3e3f4a275c4c47fcb5f27c425c109b6d983bd",
+  "captured_at": "2026-11-28T11:59:59.766Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "vvbmjkfulag-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "1ce9ed704a85daf9",
+  "request_key": "POST https://infinigence.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://infinigence.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://infinigence.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1ce9ed704a85daf9052fd45e701e5e9572935b87b7c249877245016f163fc1b6",
+  "captured_at": "2026-11-28T11:59:39.421Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "infinigence-feishu-careers/samples/csrf.json"
+}

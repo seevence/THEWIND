@@ -1,0 +1,14 @@
+{
+  "sample_id": "11305ffbd66dce7f",
+  "request_key": "POST https://weworkchina.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://weworkchina.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://weworkchina.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "11305ffbd66dce7f19469cc810960395b01e44fba48f9640dd810368685a860a",
+  "captured_at": "2026-11-28T11:55:58.068Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "weworkchina-feishu-careers/samples/csrf.json"
+}

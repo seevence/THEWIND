@@ -1,0 +1,14 @@
+{
+  "sample_id": "af992881954a8333",
+  "request_key": "POST https://hailiang.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://hailiang.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://hailiang.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "af992881954a833335adbdffdface59e172d66d043e0a76564eb30ec1ea1cb46",
+  "captured_at": "2026-11-28T11:57:37.878Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "hailiang-feishu-careers/samples/csrf.json"
+}

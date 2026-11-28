@@ -1,0 +1,14 @@
+{
+  "sample_id": "7a049f51e7019e74",
+  "request_key": "POST https://everfir.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://everfir.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://everfir.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7a049f51e7019e7445a32101e475c375435b3f2f99a91789b44ca7cdc9f20b4b",
+  "captured_at": "2026-11-28T11:56:38.169Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "everfir-feishu-careers/samples/csrf.json"
+}

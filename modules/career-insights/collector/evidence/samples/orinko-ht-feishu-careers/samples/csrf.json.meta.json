@@ -1,0 +1,14 @@
+{
+  "sample_id": "28a084c56cfca709",
+  "request_key": "POST https://orinko-ht.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://orinko-ht.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://orinko-ht.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "28a084c56cfca7098596aae0bc4b00ad138052e3774833966e708ad37bb5e5b3",
+  "captured_at": "2026-11-28T11:54:40.147Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "orinko-ht-feishu-careers/samples/csrf.json"
+}

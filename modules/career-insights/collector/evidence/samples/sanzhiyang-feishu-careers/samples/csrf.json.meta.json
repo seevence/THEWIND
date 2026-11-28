@@ -1,0 +1,14 @@
+{
+  "sample_id": "73efe0f7d0736c7a",
+  "request_key": "POST https://sanzhiyang.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://sanzhiyang.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://sanzhiyang.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "73efe0f7d0736c7a645c42f29ad6c319c7780218ff559df150e64a44db969ae2",
+  "captured_at": "2026-11-28T11:55:39.168Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "sanzhiyang-feishu-careers/samples/csrf.json"
+}

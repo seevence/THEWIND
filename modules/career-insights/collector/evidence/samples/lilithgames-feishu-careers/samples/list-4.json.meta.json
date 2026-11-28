@@ -1,0 +1,14 @@
+{
+  "sample_id": "0c0d73c7366bf396",
+  "request_key": "POST https://lilithgames.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=17&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#583b036bdbe2ff5c",
+  "request_url": "https://lilithgames.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=17&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://lilithgames.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=17&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0c0d73c7366bf396154731db71d9056e399d72deac1e258476b1bb76649e01e1",
+  "captured_at": "2026-11-28T11:55:35.747Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "lilithgames-feishu-careers/samples/list-4.json"
+}

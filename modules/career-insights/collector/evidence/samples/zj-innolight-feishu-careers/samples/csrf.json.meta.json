@@ -1,0 +1,14 @@
+{
+  "sample_id": "8216eabfca4917ff",
+  "request_key": "POST https://zj-innolight.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://zj-innolight.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://zj-innolight.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8216eabfca4917ff41b8de3fb90f817f39327767a828e9390f19d375b3b83cc1",
+  "captured_at": "2026-11-28T11:56:18.487Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "zj-innolight-feishu-careers/samples/csrf.json"
+}

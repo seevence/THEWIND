@@ -1,0 +1,14 @@
+{
+  "sample_id": "6539d741dd31bac4",
+  "request_key": "POST https://lilithgames.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://lilithgames.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://lilithgames.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6539d741dd31bac4b387f486cfac96c08772844e27babde239cd8754aeb6fde6",
+  "captured_at": "2026-11-28T11:55:28.386Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "lilithgames-feishu-careers/samples/csrf.json"
+}

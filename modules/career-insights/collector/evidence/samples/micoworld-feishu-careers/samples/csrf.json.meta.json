@@ -1,0 +1,14 @@
+{
+  "sample_id": "469bf4e42bfd1d16",
+  "request_key": "POST https://micoworld.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://micoworld.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://micoworld.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "469bf4e42bfd1d1624facacbb9dec061cc187ac16c1ebe23c487b7236633c4be",
+  "captured_at": "2026-11-28T11:58:49.655Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "micoworld-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "09c9db57aff81d14",
+  "request_key": "POST https://rigolportal.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://rigolportal.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://rigolportal.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "09c9db57aff81d14ffed53d527e8c5c25bfef91e51957459338f9f19594c3c51",
+  "captured_at": "2026-11-28T11:57:26.745Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "rigolportal-feishu-careers/samples/csrf.json"
+}

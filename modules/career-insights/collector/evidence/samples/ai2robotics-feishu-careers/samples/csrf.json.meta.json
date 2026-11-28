@@ -1,0 +1,14 @@
+{
+  "sample_id": "9826a9aa30a863f0",
+  "request_key": "POST https://ai2robotics.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://ai2robotics.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://ai2robotics.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9826a9aa30a863f0b8c395306008948eee3fb6b19ed6d3b4f136f164e7c271e8",
+  "captured_at": "2026-11-28T11:55:18.756Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "ai2robotics-feishu-careers/samples/csrf.json"
+}

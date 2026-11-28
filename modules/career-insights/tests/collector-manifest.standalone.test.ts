@@ -55,7 +55,7 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
   const quota = evaluateManifestQuota(manifest, SPARSE_JOB_COUNTS);
   assert.equal(quota.status, "ok");
   assert.deepEqual(quota.gaps, []);
-  assert.equal(Object.keys(SPARSE_JOB_COUNTS).length, 61);
+  assert.equal(Object.keys(SPARSE_JOB_COUNTS).length, 63);
   for (const sourceKey of [
     "risen-official-careers",
     "apsystems-official-careers",
@@ -69,21 +69,21 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
   const sparseItems = quotaItemsFromManifest(manifest, SPARSE_JOB_COUNTS).filter(
     (item) => item.sparse_job_count !== undefined,
   );
-  assert.equal(sparseItems.length, 61);
+  assert.equal(sparseItems.length, 63);
   for (const item of sparseItems) {
     const count = SPARSE_JOB_COUNTS[item.source_key];
     assert.equal(item.sparse_job_count, count);
     assert.ok(item.sample_count >= Math.min(5, Math.max(1, count)));
   }
 
-  assert.equal(manifest.sources.length, 505);
+  assert.equal(manifest.sources.length, 539);
   assert.equal(
     manifest.sources.reduce((sum, source) => sum + source.sample_count, 0),
-    2412,
+    2616,
   );
 
   const jobSources = manifest.sources.filter((source) => source.kind === "job");
-  assert.equal(jobSources.length, 498);
+  assert.equal(jobSources.length, 532);
   assert.deepEqual(
     new Set(jobSources.map((source) => source.source_key)),
     new Set([

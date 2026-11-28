@@ -1,0 +1,14 @@
+{
+  "sample_id": "528ff24456509c81",
+  "request_key": "POST https://lingxinai.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://lingxinai.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://lingxinai.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "528ff24456509c81e878fb3b4fcf2ae7e307749a38444ceda8587d153d5a77bf",
+  "captured_at": "2026-11-28T11:59:50.124Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "lingxinai-feishu-careers/samples/csrf.json"
+}

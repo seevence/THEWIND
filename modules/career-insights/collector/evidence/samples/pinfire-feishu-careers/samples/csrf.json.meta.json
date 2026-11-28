@@ -1,0 +1,14 @@
+{
+  "sample_id": "1ceae34648064a55",
+  "request_key": "POST https://pinfire.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://pinfire.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://pinfire.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1ceae34648064a554cda362aa0dd022d7fbb423bf9e519cee54ae840fc090e27",
+  "captured_at": "2026-11-28T11:56:47.346Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "pinfire-feishu-careers/samples/csrf.json"
+}

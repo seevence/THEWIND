@@ -1,0 +1,14 @@
+{
+  "sample_id": "11be99c6da109d56",
+  "request_key": "POST https://govy.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://govy.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://govy.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "11be99c6da109d563059fac39b82260779ccc2afa07d1e1ce8698a54dcc89d54",
+  "captured_at": "2026-11-28T11:56:28.467Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "govy-feishu-careers/samples/csrf.json"
+}
