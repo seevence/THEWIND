@@ -142,12 +142,12 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
 
 /** 主题 ID → 识别关键词。政策与职位共用同一套 theme_id。 */
 export const THEME_KEYWORDS: Readonly<Record<string, readonly string[]>> = {
-  artificial_intelligence: ["人工智能", "artificial intelligence", "ai", "通用人工智能", "生成式"],
+  artificial_intelligence: ["人工智能", "artificial intelligence", "ai技术", "ai产业", "ai应用", "通用人工智能", "生成式"],
   ai_innovation: ["人工智能创新", "技术创新", "ai创新", "大模型", "智能体"],
   digital_economy: ["数字经济", "数字化发展", "数字产业"],
   industrial_digitalization: ["产业数字化", "智能制造", "数智化", "产业升级", "新型工业化"],
   data_infrastructure: ["数据基础设施", "数据要素", "算力", "智算", "数据中心", "数据流通"],
-  talent_development: ["人才培养", "人才政策", "职业技能", "高校人才", "招才引智"],
+  talent_development: ["人才", "人才培养", "人才政策", "职业技能", "高校人才", "招才引智"],
   employment_promotion: ["就业", "高校毕业生", "稳就业", "就业促进", "就业创业"],
 };
 
@@ -451,8 +451,6 @@ export const ROLE_FAMILY_THEMES: Readonly<Partial<Record<RoleFamily, readonly st
   ai_application_development: ["ai_innovation", "industrial_digitalization"],
   data: ["data_infrastructure", "digital_economy"],
   ai_product_operations: ["ai_innovation", "digital_economy"],
-  hardware_engineering: ["industrial_digitalization"],
-  manufacturing_quality: ["industrial_digitalization"],
 };
 
 /** 岗位标题 → 主题。技能与职族画像产不出的人才培养、就业促进方向靠标题补齐。 */

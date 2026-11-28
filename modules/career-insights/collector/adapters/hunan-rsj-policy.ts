@@ -5,7 +5,7 @@ import { EmptyResultError, ParseFailedError } from "../fetch/errors.ts";
 import type { FetchTransport, PageRequest } from "../fetch/transport.ts";
 import { loadHtmlDocument } from "../html/parse.ts";
 import type { HtmlDocument } from "../html/parse.ts";
-import { THEME_KEYWORDS } from "../../data/dictionaries.ts";
+import { detectPolicyThemes } from "../../data/policy-themes.ts";
 import { policyItemIdFromUrl } from "./policy-id.ts";
 import type { PolicyDetailDraft } from "./policy-parse.ts";
 import type { PolicySourceAdapter } from "./policy-sources.ts";
@@ -192,15 +192,7 @@ export function parseHunanRsjDetail(
 }
 
 function resolveThemes(draft: PolicyDetailDraft): string[] {
-  const haystack = `${draft.title}\n${draft.bodyRaw}`.toLowerCase();
-  const themes: string[] = [];
-  for (const [themeId, keywords] of Object.entries(THEME_KEYWORDS)) {
-    if (themes.length >= MAX_THEMES) break;
-    if (keywords.some((keyword) => haystack.includes(keyword.toLowerCase()))) {
-      themes.push(themeId);
-    }
-  }
-  return themes;
+  return detectPolicyThemes(draft.title, draft.bodyRaw, MAX_THEMES);
 }
 
 function toPolicyRef(draft: PolicyDetailDraft): PolicyEvidenceRefV1 {

@@ -2,7 +2,7 @@ import type { PolicyDetailDraft } from "../collector/index.ts";
 import type { DataOrigin } from "../contracts/index.ts";
 import { policyItemIdFromUrl, policyItemPathSegment } from "../collector/adapters/policy-id.ts";
 import { policyContentHash } from "../collector/adapters/policy-fingerprint.ts";
-import { THEME_KEYWORDS } from "../data/dictionaries.ts";
+import { detectPolicyThemes } from "../data/policy-themes.ts";
 import { InvalidParameterError } from "./errors.ts";
 import type { PolicyBatchInputV1, PolicyItemInputV1 } from "./policy-repository.ts";
 
@@ -42,13 +42,6 @@ export function policyItemIdFromDraft(draft: PolicyDetailDraft): string {
   return policyItemIdFromUrl(draft.url);
 }
 
-export function detectPolicyThemes(text: string): string[] {
-  const haystack = text.toLowerCase();
-  return Object.entries(THEME_KEYWORDS)
-    .filter(([, keywords]) => keywords.some((keyword) => haystack.includes(keyword.toLowerCase())))
-    .map(([theme]) => theme);
-}
-
 export function policyItemFromDraft(draft: PolicyDetailDraft, envelope: PolicyImportEnvelopeV1): PolicyItemInputV1 {
   if (draft.sourceKey !== envelope.source_key) {
     throw new InvalidParameterError(`Draft source ${draft.sourceKey} does not match ${envelope.source_key}.`, {
@@ -71,7 +64,7 @@ export function policyItemFromDraft(draft: PolicyDetailDraft, envelope: PolicyIm
     issuer: normalizedText(issuer),
     published_at: publishedAt,
     official_url: draft.url,
-    theme_ids: detectPolicyThemes(`${title}\n${body}`),
+    theme_ids: detectPolicyThemes(title, body),
     evidence_excerpt: body.slice(0, EXCERPT_LIMIT),
     content_hash: policyContentHash({
       source_key: envelope.source_key,

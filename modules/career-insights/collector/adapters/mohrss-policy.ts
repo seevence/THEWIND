@@ -4,7 +4,7 @@ import { CAREER_SOURCE_DEFINITIONS } from "../sources.ts";
 import { EmptyResultError, ParseFailedError, SchemaChangedError } from "../fetch/errors.ts";
 import type { FetchTransport, PageRequest } from "../fetch/transport.ts";
 import { loadHtmlDocument } from "../html/parse.ts";
-import { THEME_KEYWORDS } from "../../data/dictionaries.ts";
+import { detectPolicyThemes } from "../../data/policy-themes.ts";
 import { policyItemIdFromUrl } from "./policy-id.ts";
 import type { PolicySourceAdapter } from "./policy-sources.ts";
 
@@ -204,15 +204,7 @@ export function parseMohrssPolicyDetail(
 }
 
 function resolveThemeIds(detail: MohrssPolicyDetail): string[] {
-  const haystack = `${detail.title}\n${detail.bodyRaw}`.toLowerCase();
-  const themes: string[] = [];
-  for (const [themeId, keywords] of Object.entries(THEME_KEYWORDS)) {
-    if (themes.length >= MAX_THEMES) break;
-    if (keywords.some((keyword) => haystack.includes(keyword.toLowerCase()))) {
-      themes.push(themeId);
-    }
-  }
-  return themes;
+  return detectPolicyThemes(detail.title, detail.bodyRaw, MAX_THEMES);
 }
 
 export function toMohrssPolicyRef(detail: MohrssPolicyDetail): PolicyEvidenceRefV1 {

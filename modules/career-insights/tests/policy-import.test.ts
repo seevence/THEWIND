@@ -62,7 +62,7 @@ function draft(overrides: Partial<PolicyDetailDraft> = {}): PolicyDetailDraft {
     url: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202611/t20261101_1.html",
     issuingAuthority: null,
     documentNumber: "发改就业〔2026〕123号",
-    bodyRaw: "大力推动人工智能人才培养和就业促进。",
+    bodyRaw: "大力推动人工智能人才培养、职业技能培训和就业促进。",
     publishedAt: "2026-11-01T00:00:00.000Z",
     ...overrides,
   };

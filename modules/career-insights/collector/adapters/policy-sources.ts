@@ -14,7 +14,7 @@ import {
 } from "./policy-parse.ts";
 import type { PolicyDetailDraft } from "./policy-parse.ts";
 import { policyItemIdFromUrl } from "./policy-id.ts";
-import { THEME_KEYWORDS } from "../../data/dictionaries.ts";
+import { detectPolicyThemes } from "../../data/policy-themes.ts";
 
 const GOV_SOURCE_KEY = "state-council-policy";
 const NDRC_SOURCE_KEY = "ndrc-policy";
@@ -69,15 +69,7 @@ function throwIfSkipped(sourceKey: string, total: number, skipped: readonly stri
 }
 
 function resolveThemes(draft: PolicyDetailDraft): string[] {
-  const haystack = `${draft.title}\n${draft.bodyRaw}`.toLowerCase();
-  const themes: string[] = [];
-  for (const [themeId, keywords] of Object.entries(THEME_KEYWORDS)) {
-    if (themes.length >= MAX_THEMES) break;
-    if (keywords.some((keyword) => haystack.includes(keyword.toLowerCase()))) {
-      themes.push(themeId);
-    }
-  }
-  return themes;
+  return detectPolicyThemes(draft.title, draft.bodyRaw, MAX_THEMES);
 }
 
 function resolveGovIssuer(draft: PolicyDetailDraft): string | null {

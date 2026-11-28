@@ -5,7 +5,7 @@ import { EmptyResultError, ParseFailedError, SchemaChangedError } from "../fetch
 import type { FetchTransport, PageRequest } from "../fetch/transport.ts";
 import { loadHtmlDocument } from "../html/parse.ts";
 import type { HtmlDocument } from "../html/parse.ts";
-import { THEME_KEYWORDS } from "../../data/dictionaries.ts";
+import { detectPolicyThemes } from "../../data/policy-themes.ts";
 import { policyItemIdFromUrl } from "./policy-id.ts";
 import type { PolicySourceAdapter } from "./policy-sources.ts";
 
@@ -207,15 +207,7 @@ export function parseChangshaRsjPolicyDetail(
 }
 
 function resolveThemeIds(detail: ChangshaRsjPolicyDetail): string[] {
-  const haystack = `${detail.title}\n${detail.bodyRaw}`.toLowerCase();
-  const themes: string[] = [];
-  for (const [themeId, keywords] of Object.entries(THEME_KEYWORDS)) {
-    if (themes.length >= MAX_THEMES) break;
-    if (keywords.some((keyword) => haystack.includes(keyword.toLowerCase()))) {
-      themes.push(themeId);
-    }
-  }
-  return themes;
+  return detectPolicyThemes(detail.title, detail.bodyRaw, MAX_THEMES);
 }
 
 /**

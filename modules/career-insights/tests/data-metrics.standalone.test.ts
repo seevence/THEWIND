@@ -49,7 +49,7 @@ function job(overrides: Partial<MetricJobInputV1> = {}): MetricJobInputV1 {
 function policy(themeIds: string[]): PolicyEvidenceRefV1 {
   return {
     policy_item_id: `policy-${themeIds.join("-")}`,
-    title: "人工智能相关政策",
+    title: "人工智能与数据基础设施相关政策",
     issuer: "国务院",
     published_at: "2026-08-26",
     official_url: "https://www.gov.cn/zhengce/example",
@@ -214,6 +214,29 @@ test("共享主题指标承载列表状态且不编码数值", () => {
   assert.equal(themeMetric?.unit, "theme_list");
   assert.equal(themeMetric?.numerator_count, shared.length);
   assert.ok((themeMetric?.evidence.length ?? 0) >= 2);
+});
+
+test("政策联动以入库主题为准：没有主题的政策不参与配对", () => {
+  const noTheme = {
+    ...policy([]),
+    title: "关于促进人工智能就业的通知",
+    theme_ids: [],
+  };
+  assert.deepEqual(computeSharedThemes([noTheme], [job()]), []);
+});
+
+test("职族不是主题证据：硬件/制造岗位不因职族自动对上产业数字化", () => {
+  const mechanical = job({
+    role_family: "hardware_engineering",
+    title: "机械结构工程师",
+    skills: [],
+  });
+  assert.deepEqual(themesForJob(mechanical), []);
+  const digitalPolicy = {
+    ...policy(["industrial_digitalization"]),
+    title: "制造业数字化转型行动方案",
+  };
+  assert.deepEqual(computeSharedThemes([digitalPolicy], [mechanical]), []);
 });
 
 test("computeCareerMetrics 返回五项指标且顺序固定", () => {
@@ -624,11 +647,11 @@ test("A1：标题含培训/教研的岗位得到 talent_development", () => {
 
 test("A1：政策 content_7085591 与培训教研岗位产出至少一条共享主题", () => {
   const trainingPolicy: PolicyEvidenceRefV1 = {
-    policy_item_id: "content_7085591",
-    title: "中医药传统知识保护条例",
+    policy_item_id: "policy-tcm-talent",
+    title: "中医药人才培养规划",
     issuer: "国务院",
     published_at: "2026-11-09",
-    official_url: "https://www.gov.cn/zhengce/content/202611/content_7085591.htm",
+    official_url: "https://www.gov.cn/zhengce/example",
     source_tier: "national",
     theme_ids: ["talent_development"],
     evidence_excerpt: "加强中医药人才队伍建设。",
@@ -640,7 +663,7 @@ test("A1：政策 content_7085591 与培训教研岗位产出至少一条共享�
   const theme = shared.find((item) => item.theme_id === "talent_development");
   assert.ok(theme !== undefined);
   assert.equal(theme?.job_count, 1);
-  assert.equal(theme?.policies[0]?.policy_item_id, "content_7085591");
+  assert.equal(theme?.policies[0]?.policy_item_id, "policy-tcm-talent");
   assert.equal(theme?.jobs[0]?.id, "7dec1e39");
 });
 
