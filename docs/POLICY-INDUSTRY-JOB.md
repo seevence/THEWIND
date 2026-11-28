@@ -83,10 +83,10 @@
 
 - `career_policy_industry_links`：政策 → 行业/链节点，含证据句与置信度（可由 extraction 展开，便于索引）；
 - `career_company_industry`：企业 → 行业/链节点；
-- `career_occupation_dictionary`：职业编码、名称、别名、对应岗位方向；
-- `career_policy_job_links`：政策-岗位候选链接、匹配分、证据路径、时间窗、状态（待复核/已确认/已排除）。
+- `career_occupation_dictionary`：职业编码、名称、别名、对应岗位方向（当前先由 `data/occupation-vocabulary.ts` 承担）；
+- `career_policy_job_links`：**已落地**（迁移 `0168_career_policy_job_links.sql`，`backend/policy-job-links.ts` 负责重算与读写，`scripts/build-policy-job-links.ts` 可按批次重建）。
 
-> 当前 P2–P4 先以纯函数落地（见 4.1），尚未建上述表；页面接入时再把匹配结果写入 `career_policy_job_links`，避免规则迭代期间频繁迁移。
+> 链接表只落 `confirmed_candidate` / `review` 且有政策原文证据的链接；每次按政策整体替换，避免阈值调整后残留旧分数。`career_policy_industry_links` 与企业行业标签仍未建表。
 
 ## 4. 分阶段路线图
 
@@ -118,6 +118,7 @@
 - [x] 职业编码与职族映射（`data/occupation-vocabulary.ts`，《职业分类大典（2022 年版）》数字职业/工程职业编码；电力电子/储能使用 2-02-11 小类，未核对到编码的职业返回 null）；
 - [ ] 企业行业标签；
 - [x] 政策-岗位候选链接打分与阈值（`data/policy-job-match.ts`，行业链 0.45/链级 0.25 + 职族 0.25 + 技能 ≤0.15 + 时间窗 0.10 + 人才政策 0.05，确认 0.60、复核 0.25）；
+- [x] 候选链接落库（`career_policy_job_links` + `backend/policy-job-links.ts`，按政策整体替换，只落可复核链接）；
 - [x] 没有行业/职业证据、没有原文证据句的链接不展示（`selectDisplayableMatches`）；
 - [ ] 页面展示“政策证据句 → 产业链节点 → 岗位证据”，并标注置信度（规则已就绪，待接入页面）。
 
@@ -152,6 +153,7 @@
 | 行业受控词表 | `modules/career-insights/data/industry-vocabulary.ts` | `tests/industry-vocabulary.standalone.test.ts` | 规范行业名/别名 → 稳定行业代码；抽取时归一名称、回填代码 |
 | 职业受控词表 | `modules/career-insights/data/occupation-vocabulary.ts` | `tests/occupation-vocabulary.standalone.test.ts` | 职业名 → 大典 2022 职业编码 → 默认职族；未核对不编码 |
 | 政策-岗位匹配 | `modules/career-insights/data/policy-job-match.ts` | `tests/policy-job-match.standalone.test.ts` | 加权打分、阈值、证据路径、时间窗；无证据不建链 |
+| 链接落库 | `modules/career-insights/backend/policy-job-links.ts` | `tests/policy-job-links.standalone.test.ts` | 只落可复核链接；按政策整体替换；读写证据路径 |
 | 事件研究 | `modules/career-insights/data/policy-event-study.ts` | `tests/policy-event-study.standalone.test.ts` | 周度聚合、前后均值、双重差分、安慰剂、证据不足 |
 | 评估指标 | `modules/career-insights/data/policy-eval.ts` | `tests/policy-eval.standalone.test.ts` | 抽取 precision/recall/F1、链接 precision@k、证据覆盖率 |
 
