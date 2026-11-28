@@ -1,0 +1,14 @@
+{
+  "sample_id": "f71d373e2aeb3c62",
+  "request_key": "POST https://utopilot.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=5&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#9c3ecb59e095d52e",
+  "request_url": "https://utopilot.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=5&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://utopilot.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=5&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f71d373e2aeb3c621433a9a913fba08f19a58127ebc8bc4766334e6d1c419179",
+  "captured_at": "2026-11-28T12:10:58.718Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "utopilot-feishu-careers/samples/list-4.json"
+}

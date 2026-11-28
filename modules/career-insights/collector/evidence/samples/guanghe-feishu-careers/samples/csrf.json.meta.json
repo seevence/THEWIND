@@ -1,0 +1,14 @@
+{
+  "sample_id": "267a489e2ec640ef",
+  "request_key": "POST https://guanghe.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://guanghe.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://guanghe.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "267a489e2ec640ef0157335583b3ba55ff503439104e3815ff2ccb3dbe686aaf",
+  "captured_at": "2026-11-28T12:13:33.777Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "guanghe-feishu-careers/samples/csrf.json"
+}

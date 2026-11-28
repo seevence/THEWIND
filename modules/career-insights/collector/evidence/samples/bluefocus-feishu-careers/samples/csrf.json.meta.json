@@ -1,0 +1,14 @@
+{
+  "sample_id": "895f60e5342eb373",
+  "request_key": "POST https://bluefocus.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://bluefocus.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://bluefocus.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "895f60e5342eb37329a4a5e1b87b2c3b1864d344d9cb32d7b3a9f117f0be6697",
+  "captured_at": "2026-11-28T12:14:35.504Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "bluefocus-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "3b5af7a612e0d9c3",
+  "request_key": "POST https://liangdao-intelligence.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://liangdao-intelligence.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://liangdao-intelligence.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3b5af7a612e0d9c3431a03b62a42af78446cb7a14fe94868587f6c33eb7bd866",
+  "captured_at": "2026-11-28T12:10:42.398Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "liangdao-intelligence-feishu-careers/samples/csrf.json"
+}

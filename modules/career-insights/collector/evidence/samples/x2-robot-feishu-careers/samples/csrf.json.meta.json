@@ -1,0 +1,14 @@
+{
+  "sample_id": "280b6db3d5edf459",
+  "request_key": "POST https://x2-robot.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://x2-robot.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://x2-robot.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "280b6db3d5edf459553cdc12d08772c24525ad8cab387e1874cbbc192bb0ba1c",
+  "captured_at": "2026-11-28T12:14:56.560Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "x2-robot-feishu-careers/samples/csrf.json"
+}

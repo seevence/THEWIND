@@ -1,0 +1,14 @@
+{
+  "sample_id": "35b417382ae0eec0",
+  "request_key": "POST https://merach.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=16&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#60f63d7da1b58a13",
+  "request_url": "https://merach.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=16&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://merach.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=16&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "35b417382ae0eec03122c58867c6bb40768ddaae54acf8a686fe3b2ece4e5394",
+  "captured_at": "2026-11-28T12:13:27.523Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "merach-feishu-careers/samples/list-2.json"
+}

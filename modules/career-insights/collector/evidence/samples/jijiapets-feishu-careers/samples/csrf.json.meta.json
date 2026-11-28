@@ -1,0 +1,14 @@
+{
+  "sample_id": "dd9a6339fba254f3",
+  "request_key": "POST https://jijiapets.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://jijiapets.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://jijiapets.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "dd9a6339fba254f3de5d2154432b9c9b96af0a46d8ec8bc488190d07658d2eed",
+  "captured_at": "2026-11-28T12:13:02.060Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "jijiapets-feishu-careers/samples/csrf.json"
+}

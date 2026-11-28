@@ -1,0 +1,14 @@
+{
+  "sample_id": "c75617b891ca2406",
+  "request_key": "POST https://syounggroup.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://syounggroup.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://syounggroup.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c75617b891ca24068b2a3e298e1b7e824519ca03cd9bba98583148e2768befc3",
+  "captured_at": "2026-11-28T12:12:32.374Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "syounggroup-feishu-careers/samples/csrf.json"
+}

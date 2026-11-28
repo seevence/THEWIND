@@ -1,0 +1,14 @@
+{
+  "sample_id": "b65541d71730dee9",
+  "request_key": "POST https://aunteajenny.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e3f28a4a37a3b337",
+  "request_url": "https://aunteajenny.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://aunteajenny.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b65541d71730dee9d3c080b3cd63ce09a7b9d039d0465d550f06ccc5836072f2",
+  "captured_at": "2026-11-28T12:12:24.877Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "aunteajenny-feishu-careers/samples/list-1.json"
+}

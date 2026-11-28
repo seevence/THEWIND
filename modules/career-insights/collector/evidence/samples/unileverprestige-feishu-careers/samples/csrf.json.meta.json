@@ -1,0 +1,14 @@
+{
+  "sample_id": "37cbaadb4fe83f96",
+  "request_key": "POST https://unileverprestige.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://unileverprestige.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://unileverprestige.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "37cbaadb4fe83f966f0eb5e2dd28c281554ded322424da92e1f3a686cafc35ee",
+  "captured_at": "2026-11-28T12:12:42.580Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "unileverprestige-feishu-careers/samples/csrf.json"
+}

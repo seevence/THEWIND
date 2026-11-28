@@ -81,7 +81,7 @@ test("注册表只构造已启用来源，job 与 policy 分离且不发起网�
       ...ZHIYE_SOURCE_SPECS.map((spec) => spec.sourceKey),
     ],
   );
-  assert.equal(set.jobs.length, 561);
+  assert.equal(set.jobs.length, 593);
   assert.deepEqual(
     set.policies.map((adapter) => adapter.definition.source_key),
     ["state-council-policy", "ndrc-policy", "moe-policy", "mohrss-policy", "changsha-rsj-policy", "hunan-jyt-policy", "hunan-rsj-policy"],

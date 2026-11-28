@@ -1,0 +1,14 @@
+{
+  "sample_id": "920fe0a08a423b1c",
+  "request_key": "POST https://liangdao-intelligence.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#5362da9397ef80db",
+  "request_url": "https://liangdao-intelligence.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://liangdao-intelligence.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "920fe0a08a423b1c4860f9fb0bbcb2996de5cdc7ae0f841e00606d611d500cca",
+  "captured_at": "2026-11-28T12:10:50.738Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "liangdao-intelligence-feishu-careers/samples/list-5.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "363fb77627e8f1d9",
+  "request_key": "POST https://leiniao-ibg.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://leiniao-ibg.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://leiniao-ibg.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "363fb77627e8f1d9b0f9096b9b3886630ef68b754bf37de224192f70120803e8",
+  "captured_at": "2026-11-28T12:10:32.784Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "leiniao-ibg-feishu-careers/samples/csrf.json"
+}

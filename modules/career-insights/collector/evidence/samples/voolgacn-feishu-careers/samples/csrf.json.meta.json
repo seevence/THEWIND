@@ -1,0 +1,14 @@
+{
+  "sample_id": "b13fa6e6d9d087ed",
+  "request_key": "POST https://voolgacn.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://voolgacn.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://voolgacn.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b13fa6e6d9d087edc7fb249fa0ce2667c3bb03224aad45698ad1f168df20873b",
+  "captured_at": "2026-11-28T12:11:11.075Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "voolgacn-feishu-careers/samples/csrf.json"
+}

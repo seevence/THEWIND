@@ -1,0 +1,14 @@
+{
+  "sample_id": "e592be74680eb7b1",
+  "request_key": "POST https://yeepay.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://yeepay.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://yeepay.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e592be74680eb7b183727a0e2adab36185af6969e9de989460798c72fa7d0693",
+  "captured_at": "2026-11-28T12:13:43.787Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "yeepay-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "e4331ec01cc312c6",
+  "request_key": "POST https://duodian.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://duodian.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://duodian.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e4331ec01cc312c64f2f7662f85b7559cdb8d83508bbc179a55a7e1b73d8e4d8",
+  "captured_at": "2026-11-28T12:15:06.852Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "duodian-feishu-careers/samples/csrf.json"
+}

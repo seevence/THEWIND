@@ -1,0 +1,14 @@
+{
+  "sample_id": "ae9e0e921c640707",
+  "request_key": "POST https://leoao-inc.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://leoao-inc.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://leoao-inc.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ae9e0e921c640707e03bf805c50d5a3c9116f7772a1a91c889e0f8222cad40ff",
+  "captured_at": "2026-11-28T12:13:13.138Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "leoao-inc-feishu-careers/samples/csrf.json"
+}

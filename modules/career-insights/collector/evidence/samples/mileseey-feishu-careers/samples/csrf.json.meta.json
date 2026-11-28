@@ -1,0 +1,14 @@
+{
+  "sample_id": "3c26f678acad9973",
+  "request_key": "POST https://mileseey.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://mileseey.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://mileseey.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3c26f678acad99738b977ab84e74c0dd5350e218b3fc6817b18c34abab2c9ec7",
+  "captured_at": "2026-11-28T12:15:16.665Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "mileseey-feishu-careers/samples/csrf.json"
+}

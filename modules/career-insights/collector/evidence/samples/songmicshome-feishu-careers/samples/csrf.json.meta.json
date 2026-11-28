@@ -1,0 +1,14 @@
+{
+  "sample_id": "6ade89eedbee631b",
+  "request_key": "POST https://songmicshome.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://songmicshome.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://songmicshome.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6ade89eedbee631bc6a54a5ffcae327940b08603e220bc8483d9b51cbb82e779",
+  "captured_at": "2026-11-28T12:15:36.109Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "songmicshome-feishu-careers/samples/csrf.json"
+}

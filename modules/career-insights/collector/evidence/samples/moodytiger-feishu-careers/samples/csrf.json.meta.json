@@ -1,0 +1,14 @@
+{
+  "sample_id": "8ce5cb03b9884e92",
+  "request_key": "POST https://moodytiger.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://moodytiger.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://moodytiger.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8ce5cb03b9884e924ce205e597301f963945b335fafd54e10df4f804b21bcaa5",
+  "captured_at": "2026-11-28T12:12:52.308Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "moodytiger-feishu-careers/samples/csrf.json"
+}
