@@ -1,0 +1,15 @@
+{
+  "sample_id": "14da537c3f0b8cf8",
+  "request_key": "POST https://chemsemi.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://chemsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chemsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "14da537c3f0b8cf8c77185434867e06e9e3c8da19b016230bc0e6ac17708a41a",
+  "captured_at": "2026-11-28T12:07:08.292Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chemsemi-official-careers/samples/list-3.json"
+}

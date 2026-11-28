@@ -1,0 +1,14 @@
+{
+  "sample_id": "93d95d3bd0478030",
+  "request_key": "POST https://xyzrobotics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#7a7a36b08d907e90",
+  "request_url": "https://xyzrobotics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://xyzrobotics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "93d95d3bd04780302b4d9b153a012048e7143fd5390b3634c1a9c1d688d816be",
+  "captured_at": "2026-11-28T12:03:02.320Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "xyzrobotics-feishu-careers/samples/list-5.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "dac80270747c32a6",
+  "request_key": "POST https://sinder-tech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=7&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#7d67e3d5010cccc3",
+  "request_url": "https://sinder-tech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=7&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://sinder-tech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=7&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "dac80270747c32a625603a13fbd165bea3f940f81d9276b3b7c000fb535137bd",
+  "captured_at": "2026-11-28T12:03:15.679Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "sinder-tech-feishu-careers/samples/list-1.json"
+}

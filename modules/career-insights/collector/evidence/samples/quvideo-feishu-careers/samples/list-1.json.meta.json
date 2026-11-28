@@ -1,0 +1,14 @@
+{
+  "sample_id": "965c7a4996709938",
+  "request_key": "POST https://quvideo.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e8157a931dcad345",
+  "request_url": "https://quvideo.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://quvideo.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "965c7a4996709938cfb265114a7c612901f01b4175ce3a18109a05b53bd63cb1",
+  "captured_at": "2026-11-28T12:04:56.142Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "quvideo-feishu-careers/samples/list-1.json"
+}

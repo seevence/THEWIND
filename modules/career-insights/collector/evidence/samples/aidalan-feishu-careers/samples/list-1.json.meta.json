@@ -1,0 +1,14 @@
+{
+  "sample_id": "afaa0594d9315718",
+  "request_key": "POST https://aidalan.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e8157a931dcad345",
+  "request_url": "https://aidalan.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://aidalan.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "afaa0594d93157189272891e1a51ed69080cc4dfddd3dc2e3f398274033459d5",
+  "captured_at": "2026-11-28T12:06:15.347Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "aidalan-feishu-careers/samples/list-1.json"
+}

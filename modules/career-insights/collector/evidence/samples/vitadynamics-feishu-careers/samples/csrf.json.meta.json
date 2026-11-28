@@ -1,0 +1,14 @@
+{
+  "sample_id": "42fe4e5bc4bb58d4",
+  "request_key": "POST https://vitadynamics.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://vitadynamics.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://vitadynamics.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "42fe4e5bc4bb58d4236b32413f589172d4108d52ae13d05099069ddb9f79bb55",
+  "captured_at": "2026-11-28T12:03:23.734Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "vitadynamics-feishu-careers/samples/csrf.json"
+}

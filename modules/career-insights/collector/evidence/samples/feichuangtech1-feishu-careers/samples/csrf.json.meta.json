@@ -1,0 +1,14 @@
+{
+  "sample_id": "0088d311382726a3",
+  "request_key": "POST https://feichuangtech1.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://feichuangtech1.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://feichuangtech1.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0088d311382726a37fbf682ea45b9a5da7249f2dddc0e58cd108584efc8a000a",
+  "captured_at": "2026-11-28T12:03:03.965Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "feichuangtech1-feishu-careers/samples/csrf.json"
+}

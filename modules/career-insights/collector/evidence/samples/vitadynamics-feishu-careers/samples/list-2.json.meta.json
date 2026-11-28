@@ -1,0 +1,14 @@
+{
+  "sample_id": "0b69c65a1727c581",
+  "request_key": "POST https://vitadynamics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#74182cc2bc93b994",
+  "request_url": "https://vitadynamics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://vitadynamics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0b69c65a1727c5811d7de990b6fc3377d356568795f675706d4c3cae3b483b0c",
+  "captured_at": "2026-11-28T12:03:27.357Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "vitadynamics-feishu-careers/samples/list-2.json"
+}

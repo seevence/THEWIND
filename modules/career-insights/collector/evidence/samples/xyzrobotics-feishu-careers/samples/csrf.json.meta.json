@@ -1,0 +1,14 @@
+{
+  "sample_id": "ed6892002e9a60ce",
+  "request_key": "POST https://xyzrobotics.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://xyzrobotics.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://xyzrobotics.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ed6892002e9a60ce7547b7a3f13c2ec47783f1f62deb223bd6bf71e65f9831d3",
+  "captured_at": "2026-11-28T12:02:53.151Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "xyzrobotics-feishu-careers/samples/csrf.json"
+}

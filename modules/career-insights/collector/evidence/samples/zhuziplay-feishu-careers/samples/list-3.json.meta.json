@@ -1,0 +1,14 @@
+{
+  "sample_id": "1ca557a5715b2bab",
+  "request_key": "POST https://zhuziplay.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#0b007db878526cd3",
+  "request_url": "https://zhuziplay.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://zhuziplay.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1ca557a5715b2babb28572f6b9ae393edac2d744a5e0c2beecf322f0dc7985ae",
+  "captured_at": "2026-11-28T12:05:38.991Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "zhuziplay-feishu-careers/samples/list-3.json"
+}

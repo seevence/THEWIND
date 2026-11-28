@@ -1,0 +1,14 @@
+{
+  "sample_id": "3c45af631960d191",
+  "request_key": "POST https://arashivision.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://arashivision.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://arashivision.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3c45af631960d191805aab53bea3abc453bc133eb11e5ef46424c73c43a0625a",
+  "captured_at": "2026-11-28T12:03:53.900Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "arashivision-feishu-careers/samples/csrf.json"
+}

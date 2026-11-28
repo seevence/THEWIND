@@ -1,0 +1,14 @@
+{
+  "sample_id": "702a1feb3363ed6a",
+  "request_key": "POST https://sensetime.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://sensetime.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://sensetime.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "702a1feb3363ed6a37d439159a2c21d9fda9536052a63a0156bd8b7e367ad80f",
+  "captured_at": "2026-11-28T12:02:32.291Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "sensetime-feishu-careers/samples/csrf.json"
+}

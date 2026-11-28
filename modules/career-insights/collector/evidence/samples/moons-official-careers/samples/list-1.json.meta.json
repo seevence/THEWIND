@@ -1,0 +1,15 @@
+{
+  "sample_id": "fddf478c453f5345",
+  "request_key": "POST https://moons.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://moons.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://moons.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fddf478c453f53457f496bc7840b844c9b50e22ffd1e28b0e20cf34ea74b66f5",
+  "captured_at": "2026-11-28T12:07:18.983Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "moons-official-careers/samples/list-1.json"
+}

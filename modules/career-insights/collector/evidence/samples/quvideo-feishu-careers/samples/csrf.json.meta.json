@@ -1,0 +1,14 @@
+{
+  "sample_id": "20cc4d0ad82ccb45",
+  "request_key": "POST https://quvideo.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://quvideo.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://quvideo.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "20cc4d0ad82ccb4592184452544ae14e99b13dcfd64ec77df0922ad56ee6894e",
+  "captured_at": "2026-11-28T12:04:54.026Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "quvideo-feishu-careers/samples/csrf.json"
+}

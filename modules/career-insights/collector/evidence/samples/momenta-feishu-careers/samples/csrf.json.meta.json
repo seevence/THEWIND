@@ -1,0 +1,14 @@
+{
+  "sample_id": "93221b5e8082dca3",
+  "request_key": "POST https://momenta.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://momenta.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://momenta.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "93221b5e8082dca312378fb7a58ae60c9fee08fdb1b3a30859c4036a9b1cb519",
+  "captured_at": "2026-11-28T12:02:42.525Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "momenta-feishu-careers/samples/csrf.json"
+}

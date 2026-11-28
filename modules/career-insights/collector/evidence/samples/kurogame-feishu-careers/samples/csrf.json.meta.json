@@ -1,0 +1,14 @@
+{
+  "sample_id": "13ccb7a1f335cece",
+  "request_key": "POST https://kurogame.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://kurogame.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://kurogame.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "13ccb7a1f335ceceb552a894468bce39315cf84a06adc9c22c7c725bac128367",
+  "captured_at": "2026-11-28T12:05:03.681Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "kurogame-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "bff74b875a29ea60",
+  "request_key": "POST https://xskydata.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://xskydata.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://xskydata.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bff74b875a29ea60c5d59915dec9bdbc3e59e274e226bf27aaacc02eab15556c",
+  "captured_at": "2026-11-28T12:02:12.004Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "xskydata-feishu-careers/samples/csrf.json"
+}

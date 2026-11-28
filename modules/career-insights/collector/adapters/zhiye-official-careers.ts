@@ -2770,6 +2770,30 @@ export const ZHIYE_SOURCE_SPECS: readonly ZhiyeSourceSpec[] = [
     sourceKey: "luxshare-tech-official-careers",
     label: "立讯技术官方招聘",
     companyName: "立讯技术",
+  },  {
+    tenant: "moons",
+    sourceKey: "moons-official-careers",
+    label: "上海鸣志电器股份有限公司官方招聘",
+    companyName: "上海鸣志电器股份有限公司",
+  },
+  {
+    tenant: "bomc",
+    sourceKey: "bomc-official-careers",
+    label: "中山大洋电机股份有限公司官方招聘",
+    companyName: "中山大洋电机股份有限公司",
+  },
+  {
+    tenant: "lango-tech",
+    sourceKey: "lango-tech-official-careers",
+    label: "朗国科技官方招聘",
+    companyName: "朗国科技",
+  },
+  {
+    tenant: "chemsemi",
+    sourceKey: "chemsemi-official-careers",
+    label: "常州承芯半导体有限公司官方招聘",
+    companyName: "常州承芯半导体有限公司",
+    sparseJobCount: 4,
   },
 ];
 

@@ -1,0 +1,14 @@
+{
+  "sample_id": "4877720202629444",
+  "request_key": "POST https://zhuziplay.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://zhuziplay.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://zhuziplay.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4877720202629444e48b4b979c8139a572ec5471c7d8e83f83f5db8fd22c1b5e",
+  "captured_at": "2026-11-28T12:05:33.690Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "zhuziplay-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "73a6c00965f96895",
+  "request_key": "POST https://lizhi2021.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://lizhi2021.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://lizhi2021.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "73a6c00965f96895e3ca178896647f73972d059fb98ebe1ac5e8915565e1b591",
+  "captured_at": "2026-11-28T12:05:13.642Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "lizhi2021-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "6bae4119b75d0d5e",
+  "request_key": "POST https://lango-tech.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://lango-tech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lango-tech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6bae4119b75d0d5ef290cfeb790c4fbd7e8e8d269fded9486423369c009224f4",
+  "captured_at": "2026-11-28T12:06:58.945Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lango-tech-official-careers/samples/list-1.json"
+}

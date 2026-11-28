@@ -1,0 +1,14 @@
+{
+  "sample_id": "a530e9f6151b12d3",
+  "request_key": "POST https://sinder-tech.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://sinder-tech.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://sinder-tech.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a530e9f6151b12d331aa132cd23550288def35b2ce310157af6cb4dc1693d4a7",
+  "captured_at": "2026-11-28T12:03:13.531Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "sinder-tech-feishu-careers/samples/csrf.json"
+}

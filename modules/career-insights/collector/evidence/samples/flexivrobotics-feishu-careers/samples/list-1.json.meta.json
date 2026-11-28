@@ -1,0 +1,14 @@
+{
+  "sample_id": "b0757ce429244f8c",
+  "request_key": "POST https://flexivrobotics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=12&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#38734a2bdd687771",
+  "request_url": "https://flexivrobotics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=12&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://flexivrobotics.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=12&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b0757ce429244f8c296c6a4a1bd4a8e087156bfa56a8586bf8aaf8ac7b620b63",
+  "captured_at": "2026-11-28T12:04:36.372Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "flexivrobotics-feishu-careers/samples/list-1.json"
+}

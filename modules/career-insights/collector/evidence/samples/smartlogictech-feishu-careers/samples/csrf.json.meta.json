@@ -1,0 +1,14 @@
+{
+  "sample_id": "34704854317c3666",
+  "request_key": "POST https://smartlogictech.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://smartlogictech.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://smartlogictech.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "34704854317c3666dfaba385958168f7f7e5f41eaf52fcb3b0748309cb455ff1",
+  "captured_at": "2026-11-28T12:04:43.951Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "smartlogictech-feishu-careers/samples/csrf.json"
+}

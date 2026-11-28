@@ -1,0 +1,14 @@
+{
+  "sample_id": "44f6d5150ce5350c",
+  "request_key": "POST https://flexivrobotics.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://flexivrobotics.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://flexivrobotics.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "44f6d5150ce5350c0d7fb3dece1bd80c0618000ba1838855b8999e360083042f",
+  "captured_at": "2026-11-28T12:04:34.220Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "flexivrobotics-feishu-careers/samples/csrf.json"
+}

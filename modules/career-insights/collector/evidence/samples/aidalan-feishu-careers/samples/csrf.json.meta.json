@@ -1,0 +1,14 @@
+{
+  "sample_id": "f4a48a513ce77c3d",
+  "request_key": "POST https://aidalan.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://aidalan.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://aidalan.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f4a48a513ce77c3da60f38c38a1637958a3d95378ec30ee6395812615a385f73",
+  "captured_at": "2026-11-28T12:06:12.981Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "aidalan-feishu-careers/samples/csrf.json"
+}

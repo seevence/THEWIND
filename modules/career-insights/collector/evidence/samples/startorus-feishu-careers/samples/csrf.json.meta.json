@@ -1,0 +1,14 @@
+{
+  "sample_id": "2f6ab44d2c819677",
+  "request_key": "POST https://startorus.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://startorus.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://startorus.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2f6ab44d2c8196774afa1898b225a571eeb3b79d3d78a5c5be99c26aefa1534f",
+  "captured_at": "2026-11-28T12:02:22.697Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "startorus-feishu-careers/samples/csrf.json"
+}
