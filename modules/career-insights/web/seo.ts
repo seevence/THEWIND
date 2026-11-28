@@ -24,6 +24,9 @@ export const DASHBOARD_PATH = "/career-insights";
 export const JOBS_PATH = "/career-insights/jobs";
 /** 政策文件页在搜索结果里的地址；来源/主题筛选是浏览视图，canonical 始终回到这一页。 */
 export const POLICIES_PATH = "/career-insights/policies";
+/** 政策—岗位证据链页在搜索结果里的地址；状态筛选是浏览视图，canonical 始终回到这一页。 */
+export const POLICY_JOB_LINKS_PATH = "/career-insights/policy-job-links";
+
 /** 就业日报页在搜索结果里的地址（站内唯一的日报页，按天更新）。 */
 export const DAILY_PATH = "/daily";
 
@@ -303,6 +306,21 @@ export function careerPoliciesMeta(policies?: CareerPoliciesMetaInput): MetaDesc
     }),
     careerFeedLink("policies"),
   ];
+}
+
+/**
+ * 政策—岗位证据链页的 meta：描述明确分数是文本匹配度、不是概率也不是因果；联调样例不索引。
+ * 链接由政策原文与官方岗位组成，页面只加面包屑，不把逐条候选链接写进结构化数据。
+ */
+export function careerPolicyJobLinksMeta(dataOrigin?: DataOrigin): MetaDescriptor[] {
+  return pageMeta({
+    title: "政策—岗位证据链：政策原文与在招岗位的文本匹配",
+    description:
+      "把政策原文中的行业与职业判断，与官方招聘的在招岗位按产业链节点逐条对齐，展示证据句、匹配分与时间窗；分数是可解释的文本匹配度，不代表因果或真实招聘需求变化。",
+    path: POLICY_JOB_LINKS_PATH,
+    noindex: dataOrigin === "synthetic_fixture",
+    jsonLd: careerBreadcrumbLd({ name: "政策—岗位证据链", path: POLICY_JOB_LINKS_PATH }),
+  });
 }
 
 /** 就业日报页的 meta：标题带日报日期（有数据时），head 里带就业日报 RSS 发现链接。 */

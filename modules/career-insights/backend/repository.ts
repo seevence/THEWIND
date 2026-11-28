@@ -15,6 +15,7 @@ import type {
   CareerSignalsResponseV1,
   JobAvailabilityResponseV1,
 } from "../contracts/insights.ts";
+import type { PolicyJobLinkFiltersV1, PolicyJobLinkListResponseV1 } from "../contracts/index.ts";
 import type { HotCompanyOptions } from "./career-analytics.ts";
 import type { CareerCatalogOptions } from "./career-catalog.ts";
 import type { CareerSignalsOptions } from "./career-signals.ts";
@@ -27,6 +28,8 @@ export interface CareerRepository {
   /** 收藏页批量探测：每个 id 返回 visible/missing，未知 id 记 missing。 */
   jobAvailability(ids: string[]): Promise<JobAvailabilityResponseV1>;
   listPolicies(filters: PolicyFiltersV1): Promise<PolicyListResponseV1>;
+  /** 政策—岗位证据链：分页读取已落库的可复核链接，status 可筛 confirmed_candidate / review。 */
+  listPolicyJobLinks(filters: PolicyJobLinkFiltersV1): Promise<PolicyJobLinkListResponseV1>;
   hotCompanies(options: HotCompanyOptions): Promise<CareerHotResponseV1>;
   dailySummary(): Promise<CareerDailyResponseV1>;
   careerSignals(options: CareerSignalsOptions): Promise<CareerSignalsResponseV1>;

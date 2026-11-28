@@ -168,6 +168,16 @@ export function readOnlyRepository(overrides: Partial<CareerRepository> = {}): C
     jobDetail: async () => jobDetail(),
     jobAvailability: async (ids) => ({ contract_version: "0.1", ids: Object.fromEntries(ids.map((id) => [id, "missing"])) }),
     listPolicies: async (filters) => policyList({ filters }),
+    listPolicyJobLinks: async (filters) => ({
+      contract_version: "0.1",
+      data_origin: "live",
+      as_of: AS_OF,
+      items: [],
+      page: filters.page,
+      page_size: filters.page_size,
+      total: 0,
+      filters,
+    }),
     hotCompanies: async (): Promise<CareerHotResponseV1> => ({
       contract_version: "0.1",
       data_origin: "live",

@@ -8,6 +8,7 @@ import {
   type PolicyListResponse,
   type PolicyPageFilters,
 } from "../policy";
+import { POLICY_JOB_LINKS_PATH } from "../policy-job-links";
 import { Pagination } from "../components/Pagination";
 import { PolicyList } from "../components/PolicyList";
 import { CareerError, CareerLoading, CareerPending, FixtureNotice } from "../components/CareerStates";
@@ -15,13 +16,16 @@ import { careerPoliciesMeta } from "../seo";
 
 const POLICY_PAGE_SIZE_OPTIONS = [20, 50, 100] as const;
 
-
 export function PoliciesView({ policies, filters }: { policies: PolicyListResponse; filters: PolicyPageFilters }) {
   return (
     <div className="space-y-6 pb-10 pt-3">
       <header>
         <h1 data-page-title="" className="text-[24px] font-semibold text-ink">政策文件</h1>
         <p className="mt-1 text-[13px] leading-relaxed text-ink-3">政策数据来自政府公开来源，共 {policies.total} 条。</p>
+        <p className="mt-2 text-[13px] leading-relaxed text-ink-3">
+          想看政策原文与在招岗位之间的证据链接？
+          <Link to={POLICY_JOB_LINKS_PATH} className="ml-1 text-accent hover:underline">查看政策—岗位证据链</Link>
+        </p>
       </header>
 
       {policies.data_origin === "synthetic_fixture" && <FixtureNotice />}

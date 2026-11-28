@@ -5,6 +5,7 @@ import {
   FIXTURE_HOT_V1,
   FIXTURE_JOB_DETAIL_V1,
   FIXTURE_JOB_LIST_V1,
+  FIXTURE_POLICY_JOB_LINKS_V1,
   FIXTURE_POLICY_LIST_V1,
   FIXTURE_SIGNALS_V1,
   FIXTURE_SUMMARY_V1,
@@ -50,6 +51,9 @@ function unsupportedQuery(params: URLSearchParams, allowed: readonly string[]): 
 
 /** 测试读取最近一次政策请求的参数，断言 loader 与分页把查询原样传给 API。 */
 export const policyRequests: URLSearchParams[] = [];
+
+/** 测试读取最近一次政策—岗位证据链请求的参数（loader 的地址与筛选）。 */
+export const policyJobLinkRequests: URLSearchParams[] = [];
 
 /** 测试读取最近一次 hot / daily / signals 请求，断言 loader 的地址与参数。 */
 export const feedRequests: Array<{ pathname: string; params: URLSearchParams }> = [];
@@ -135,6 +139,35 @@ export const fixtureServer = createServer((req, res) => {
           ...(sourceKey === null ? {} : { source_key: sourceKey }),
           ...(theme === null ? {} : { theme }),
         },
+      });
+      return;
+    }
+
+    if (pathname === "/api/site/career-insights/policy-job-links") {
+      policyJobLinkRequests.push(new URLSearchParams(searchParams));
+      const unsupported = unsupportedQuery(searchParams, ["status", "page", "page_size"]);
+      const page = positiveInteger(searchParams.get("page"), 1, MAX_PAGE);
+      const pageSize = positiveInteger(searchParams.get("page_size"), 20, MAX_PAGE_SIZE);
+      const status = searchParams.get("status");
+      if (
+        unsupported !== undefined ||
+        page === null ||
+        pageSize === null ||
+        (status !== null && status !== "confirmed_candidate" && status !== "review")
+      ) {
+        sendError(res, 400, "invalid_parameter", "invalid_policy_job_link_query");
+        return;
+      }
+      const items = status === null
+        ? FIXTURE_POLICY_JOB_LINKS_V1.items
+        : FIXTURE_POLICY_JOB_LINKS_V1.items.filter((item) => item.status === status);
+      send(res, 200, {
+        ...FIXTURE_POLICY_JOB_LINKS_V1,
+        items,
+        total: items.length,
+        page,
+        page_size: pageSize,
+        filters: { page, page_size: pageSize, ...(status === null ? {} : { status }) },
       });
       return;
     }

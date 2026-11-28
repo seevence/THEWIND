@@ -1,4 +1,4 @@
-import type { DegreeLevel, EmploymentType, RoleFamily, StudentFriendly } from "@aihot/career-insights/contracts";
+import type { DegreeLevel, EmploymentType, PolicyJobLinkStatusV1, RoleFamily, StudentFriendly } from "@aihot/career-insights/contracts";
 
 const SAFE_EXTERNAL_URL = /^https?:\/\//i;
 
@@ -692,6 +692,12 @@ export const STUDENT_FRIENDLY_LABELS: Record<StudentFriendly, string> = {
   yes: "是",
   no: "否",
   unknown: "未知",
+};
+
+/** 政策—岗位证据链只展示已落库的两种可复核状态；excluded 不落库也不展示。 */
+export const POLICY_JOB_LINK_STATUS_LABELS: Record<PolicyJobLinkStatusV1, string> = {
+  confirmed_candidate: "已确认候选",
+  review: "待复核",
 };
 
 /** 后端研判（CareerBriefV1）与信号（CareerSignalV1）共用的置信度等级。 */

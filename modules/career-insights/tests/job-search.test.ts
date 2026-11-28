@@ -74,7 +74,7 @@ async function build() {
 const jobsUrl = (query: string) => `/api/site/career-insights/jobs${query}`;
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
 });
 
 after(async () => {

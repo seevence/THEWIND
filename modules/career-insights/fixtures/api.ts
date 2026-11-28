@@ -4,7 +4,7 @@ import type {
   JobListResponseV1,
   SummaryResponseV1,
 } from "../contracts/api.ts";
-import type { PolicyEvidenceRefV1 } from "../contracts/index.ts";
+import type { PolicyEvidenceRefV1, PolicyJobLinkListResponseV1 } from "../contracts/index.ts";
 import type {
   CareerDailyResponseV1,
   CareerHotResponseV1,
@@ -274,6 +274,92 @@ export const FIXTURE_POLICY_LIST_V1 = {
   total: 6,
   filters: { page: 1, page_size: 20 },
 };
+/** 联调样例：政策—岗位证据链（一条已确认候选、一条待复核；均为虚构数据）。 */
+export const FIXTURE_POLICY_JOB_LINKS_V1: PolicyJobLinkListResponseV1 = {
+  contract_version: "0.1",
+  data_origin: "synthetic_fixture",
+  as_of: FIXTURE_AS_OF,
+  items: [
+    {
+      policy_item_id: "synthetic-policy-001",
+      policy: {
+        title: "示例政策：推动人工智能人才培养（虚构）",
+        issuer: "示例国家部门",
+        published_at: "2026-11-18",
+        official_url: "https://example.com/policies/sample-001",
+      },
+      job: {
+        id: FIXTURE_JOB_ID,
+        title: FIXTURE_JOB_LIST_ITEM.title,
+        company_name: FIXTURE_JOB_LIST_ITEM.company_name,
+        published_at: null,
+        official_url: FIXTURE_JOB_URL,
+      },
+      score: 0.7,
+      status: "confirmed_candidate",
+      reasons: ["职业方向一致：软件 / AI 应用开发", "共同技能：Python、大语言模型"],
+      policy_quotes: ["支持高校与企业联合培养人工智能人才。"],
+      industry_chain: [],
+      job_chain_nodes: [],
+      occupation_role_families: ["ai_application_development"],
+      shared_skills: ["python", "large_language_models"],
+      time_window: { policy_date: "2026-11-18", job_date: null, days: null, in_window: false },
+      limitations: ["岗位没有发布日期，未计入时间窗加分。"],
+      computed_at: FIXTURE_AS_OF,
+    },
+    {
+      policy_item_id: "synthetic-policy-002",
+      policy: {
+        title: "示例政策：数据基础设施建设（虚构）",
+        issuer: "示例发展部门",
+        published_at: "2026-11-16",
+        official_url: "https://example.com/policies/sample-002",
+      },
+      job: {
+        id: "00000000-0000-4000-8000-000000000003",
+        title: "联调样例：储能电池工艺工程师（非真实职位）",
+        company_name: "虚构智能制造有限公司",
+        published_at: "2026-09-30T16:00:00.000Z",
+        official_url: "https://careers.example/jobs/synthetic-ai-003",
+      },
+      score: 0.55,
+      status: "review",
+      reasons: ["行业链节点一致：电力电子/新型储能 / 电芯/电池", "职业方向一致：制造 / 工艺 / 质量"],
+      policy_quotes: ["推进算力与数据要素流通。", "支持新型储能产业规模化发展。"],
+      industry_chain: [
+        {
+          chain_id: "power_electronics_storage",
+          chain_name: "电力电子/新型储能",
+          node_id: "cell",
+          node_name: "电芯/电池",
+          matched_alias: "新型储能",
+          scope: "node",
+        },
+      ],
+      job_chain_nodes: [
+        {
+          chain_id: "power_electronics_storage",
+          chain_name: "电力电子/新型储能",
+          node_id: "cell",
+          node_name: "电芯/电池",
+          title_matches: ["储能", "电池"],
+          skill_matches: [],
+          score: 4,
+        },
+      ],
+      occupation_role_families: ["manufacturing_quality"],
+      shared_skills: [],
+      time_window: { policy_date: "2026-11-16", job_date: "2026-10-01", days: 46, in_window: true },
+      limitations: [],
+      computed_at: FIXTURE_AS_OF,
+    },
+  ],
+  page: 1,
+  page_size: 20,
+  total: 2,
+  filters: { page: 1, page_size: 20 },
+};
+
 /** 联调样例：企业招聘热度榜（两个虚构企业，其中一个没有发布日期）。 */
 export const FIXTURE_HOT_V1: CareerHotResponseV1 = {
   contract_version: "0.1",

@@ -88,7 +88,7 @@ async function storedJob(jobKey = "job-1") {
 }
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_job_observations, career_jobs, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_ingest_runs RESTART IDENTITY`;
 });
 
 after(async () => {
@@ -465,6 +465,10 @@ test("rule normalizer does not downgrade an existing LLM-classified row", async 
         role_family: "ai_algorithm",
         student_friendly: "yes",
         skills: ["python", "sql"],
+        skill_evidence: [
+          { skill_id: "python", evidence_text: "熟悉 Python" },
+          { skill_id: "sql", evidence_text: "熟悉 SQL" },
+        ],
       }),
     ]),
   );

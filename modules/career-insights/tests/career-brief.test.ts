@@ -105,6 +105,7 @@ function fakeRepository(read: () => Promise<CareerBriefV1 | null>): CareerReposi
     jobDetail: notUsed,
     jobAvailability: notUsed,
     listPolicies: notUsed,
+    listPolicyJobLinks: notUsed,
     hotCompanies: notUsed,
     dailySummary: notUsed,
     careerSignals: notUsed,
@@ -123,7 +124,7 @@ async function build(repository: CareerRepository) {
 }
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_briefs, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_briefs, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
 });
 
 after(async () => {

@@ -99,7 +99,7 @@ after(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
 });
 
 test("a policy batch stores theme ids as a jsonb array and repeats count as duplicates", async () => {

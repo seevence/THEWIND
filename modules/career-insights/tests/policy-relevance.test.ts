@@ -134,7 +134,7 @@ after(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_daily_comments, career_briefs, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_daily_comments, career_briefs, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
 });
 
 test("就业相关政策判为相关", () => {

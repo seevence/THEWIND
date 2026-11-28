@@ -60,7 +60,7 @@ after(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
 });
 
 test("a live-only table reports live from summary, list and detail", async () => {

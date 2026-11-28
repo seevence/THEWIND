@@ -75,7 +75,7 @@ after(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
 });
 
 test("the collector path and the draft import path produce the same content hash", () => {
