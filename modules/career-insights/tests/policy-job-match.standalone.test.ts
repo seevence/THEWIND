@@ -80,6 +80,8 @@ test("职业文本映射职族：优先复用标题词典，再补职业写法",
   assert.equal(resolveRoleFamilyFromText("嵌入式软件工程师"), "ai_application_development");
   assert.equal(resolveRoleFamilyFromText("电力电子工程师"), "hardware_engineering");
   assert.equal(resolveRoleFamilyFromText("设备工程师"), "manufacturing_quality");
+  // 模型直接输出枚举值时也要能识别。
+  assert.equal(resolveRoleFamilyFromText("hardware_engineering"), "hardware_engineering");
   assert.equal(resolveRoleFamilyFromText("量子占星师"), null);
 });
 

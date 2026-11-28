@@ -82,6 +82,29 @@ export type {
 } from "./industry-chains.ts";
 
 export {
+  INDUSTRY_VOCABULARY,
+  INDUSTRY_VOCABULARY_VERSION,
+  formatIndustryVocabularyForPrompt,
+  normalizeIndustryTerm,
+  resolveIndustryVocabulary,
+} from "./industry-vocabulary.ts";
+export type {
+  IndustryVocabularyEntryV1,
+  IndustryVocabularyMatchV1,
+} from "./industry-vocabulary.ts";
+
+export {
+  OCCUPATION_VOCABULARY,
+  OCCUPATION_VOCABULARY_VERSION,
+  formatOccupationVocabularyForPrompt,
+  resolveOccupationVocabulary,
+} from "./occupation-vocabulary.ts";
+export type {
+  OccupationVocabularyEntryV1,
+  OccupationVocabularyMatchV1,
+} from "./occupation-vocabulary.ts";
+
+export {
   POLICY_JOB_MATCH_CONFIRM_THRESHOLD,
   POLICY_JOB_MATCH_REVIEW_THRESHOLD,
   POLICY_JOB_MATCH_TIME_WINDOW_DAYS,

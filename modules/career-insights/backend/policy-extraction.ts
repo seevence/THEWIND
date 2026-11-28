@@ -7,9 +7,17 @@ import {
   type PolicyInstrumentV1,
   type PolicyOccupationLinkV1,
 } from "../contracts/policy-extraction.ts";
+import {
+  formatIndustryVocabularyForPrompt,
+  resolveIndustryVocabulary,
+} from "../data/industry-vocabulary.ts";
+import {
+  formatOccupationVocabularyForPrompt,
+  resolveOccupationVocabulary,
+} from "../data/occupation-vocabulary.ts";
 import type { PolicySourceTier } from "./policy-repository.ts";
 
-export const POLICY_EXTRACTION_PROMPT_VERSION = "policy-extraction/1";
+export const POLICY_EXTRACTION_PROMPT_VERSION = "policy-extraction/2";
 export const POLICY_EXTRACTION_PURPOSE = "policy-extract";
 
 const MAX_PROMPT_BODY_CHARS = 20_000;
@@ -96,9 +104,13 @@ function evidenceQuote(value: unknown, field: string, bodyText: string): string 
 
 function parseIndustry(value: unknown, index: number, bodyText: string): PolicyIndustryLinkV1 {
   if (!isRecord(value)) throw new PolicyExtractionValidationError(`industries[${index}] must be an object`);
+  const rawName = text(value["industry_name"], `industries[${index}].industry_name`);
+  const modelCode = optionalText(value["industry_code"], `industries[${index}].industry_code`);
+  const resolved = resolveIndustryVocabulary(rawName);
   return {
-    industry_code: optionalText(value["industry_code"], `industries[${index}].industry_code`),
-    industry_name: text(value["industry_name"], `industries[${index}].industry_name`),
+    // 命中受控词表时以词表代码为准，避免模型自带代码与名称不一致。
+    industry_code: resolved?.industry_code ?? modelCode,
+    industry_name: resolved?.industry_name ?? rawName,
     chain_node: optionalText(value["chain_node"], `industries[${index}].chain_node`),
     confidence: confidence(value["confidence"], `industries[${index}].confidence`),
     evidence_quote: evidenceQuote(value["evidence_quote"], `industries[${index}]`, bodyText),
@@ -107,10 +119,15 @@ function parseIndustry(value: unknown, index: number, bodyText: string): PolicyI
 
 function parseOccupation(value: unknown, index: number, bodyText: string): PolicyOccupationLinkV1 {
   if (!isRecord(value)) throw new PolicyExtractionValidationError(`occupations[${index}] must be an object`);
+  const rawName = text(value["occupation_name"], `occupations[${index}].occupation_name`);
+  const modelCode = optionalText(value["occupation_code"], `occupations[${index}].occupation_code`);
+  const modelRoleFamily = optionalText(value["role_family"], `occupations[${index}].role_family`);
+  const resolved = resolveOccupationVocabulary(rawName);
   return {
-    occupation_code: optionalText(value["occupation_code"], `occupations[${index}].occupation_code`),
-    occupation_name: text(value["occupation_name"], `occupations[${index}].occupation_name`),
-    role_family: optionalText(value["role_family"], `occupations[${index}].role_family`),
+    occupation_code: resolved?.occupation_code ?? modelCode,
+    // 保留模型给出的具体岗位名称（如“储能系统工程师”），编码负责归一。
+    occupation_name: rawName,
+    role_family: modelRoleFamily ?? resolved?.occupation_name ?? null,
     confidence: confidence(value["confidence"], `occupations[${index}].confidence`),
     evidence_quote: evidenceQuote(value["evidence_quote"], `occupations[${index}]`, bodyText),
   };
@@ -230,6 +247,12 @@ export function buildPolicyExtractionPrompt(input: PolicyExtractionInputV1): {
     "只依据给定原文，不补充外部知识，不猜测，不评价政策好坏。",
     "每条判断必须附 evidence_quote，且必须是原文中逐字出现的一句话或短语；找不到原文依据就不要输出该条。",
     "industries 表示政策直接支持/规范的行业及其产业链环节；occupations 表示政策直接提及或明确指向的职业/岗位方向。",
+    "industry_name 必须优先使用下方受控行业词表的规范名，并填对应 industry_code；不在词表内时保留原文行业名、industry_code 填 null，禁止编造代码。",
+    "occupation_name 必须优先使用下方受控职业词表；能匹配时填对应 occupation_code，不能匹配时 occupation_code 填 null。",
+    "受控行业词表（industry_code  规范名）：",
+    formatIndustryVocabularyForPrompt(),
+    "受控职业词表（occupation_code  规范名）：",
+    formatOccupationVocabularyForPrompt(),
     "instrument.type 只能取 subsidy、tax、planning、standard、talent、procurement、finance、other。",
     "confidence 是 0 到 1 的自评，仅表示文本证据强度，不代表因果或统计显著性。",
     "只输出一个 JSON 对象，不要输出 Markdown、解释或多余文字。",

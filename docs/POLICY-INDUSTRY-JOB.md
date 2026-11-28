@@ -114,6 +114,8 @@
 ### P2 行业/职业词典与匹配
 
 - [x] 8 条重点产业链与职业映射（`data/industry-chains.ts`，链 → 节点 → 职族/技能/标题词）；
+- [x] 行业输出受控词表（`data/industry-vocabulary.ts`，GB/T 4754 门类/大类 + 8 链别名；命中时回填 `industry_code` 并归一行业名，词表外保留原文、不编造代码）；
+- [x] 职业编码与职族映射（`data/occupation-vocabulary.ts`，《职业分类大典（2022 年版）》数字职业/工程职业编码；电力电子/储能使用 2-02-11 小类，未核对到编码的职业返回 null）；
 - [ ] 企业行业标签；
 - [x] 政策-岗位候选链接打分与阈值（`data/policy-job-match.ts`，行业链 0.45/链级 0.25 + 职族 0.25 + 技能 ≤0.15 + 时间窗 0.10 + 人才政策 0.05，确认 0.60、复核 0.25）；
 - [x] 没有行业/职业证据、没有原文证据句的链接不展示（`selectDisplayableMatches`）；
@@ -147,6 +149,8 @@
 | 模块 | 文件 | 测试 | 作用 |
 |---|---|---|---|
 | 产业链词典 | `modules/career-insights/data/industry-chains.ts` | `tests/industry-chains.standalone.test.ts` | 8 条链、节点、职族/技能/标题词；政策文本→链节点，岗位→链节点 |
+| 行业受控词表 | `modules/career-insights/data/industry-vocabulary.ts` | `tests/industry-vocabulary.standalone.test.ts` | 规范行业名/别名 → 稳定行业代码；抽取时归一名称、回填代码 |
+| 职业受控词表 | `modules/career-insights/data/occupation-vocabulary.ts` | `tests/occupation-vocabulary.standalone.test.ts` | 职业名 → 大典 2022 职业编码 → 默认职族；未核对不编码 |
 | 政策-岗位匹配 | `modules/career-insights/data/policy-job-match.ts` | `tests/policy-job-match.standalone.test.ts` | 加权打分、阈值、证据路径、时间窗；无证据不建链 |
 | 事件研究 | `modules/career-insights/data/policy-event-study.ts` | `tests/policy-event-study.standalone.test.ts` | 周度聚合、前后均值、双重差分、安慰剂、证据不足 |
 | 评估指标 | `modules/career-insights/data/policy-eval.ts` | `tests/policy-eval.standalone.test.ts` | 抽取 precision/recall/F1、链接 precision@k、证据覆盖率 |

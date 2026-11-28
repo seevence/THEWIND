@@ -117,9 +117,24 @@ const OCCUPATION_ROLE_FAMILY_EXTRAS: ReadonlyArray<{
   { role_family: "corporate_functions", keywords: ["财务", "人力", "行政", "采购", "法务", "供应链"] },
 ];
 
+const ROLE_FAMILY_IDS: readonly RoleFamily[] = [
+  "ai_algorithm",
+  "ai_application_development",
+  "data",
+  "ai_product_operations",
+  "hardware_engineering",
+  "manufacturing_quality",
+  "sales_business",
+  "corporate_functions",
+  "unknown",
+];
+
 export function resolveRoleFamilyFromText(text: string): RoleFamily | null {
-  const haystack = text.toLowerCase();
-  if (haystack.trim().length === 0) return null;
+  const haystack = text.trim().toLowerCase();
+  if (haystack.length === 0) return null;
+  // 模型可能直接输出枚举值（hardware_engineering），先按枚举识别。
+  const direct = ROLE_FAMILY_IDS.find((roleFamily) => roleFamily === haystack);
+  if (direct !== undefined) return direct;
   for (const [roleFamily, keywords] of Object.entries(ROLE_FAMILY_KEYWORDS)) {
     if (keywords.some((keyword) => haystack.includes(keyword.toLowerCase()))) {
       return roleFamily as RoleFamily;

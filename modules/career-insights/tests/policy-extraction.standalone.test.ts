@@ -54,15 +54,80 @@ function validDraft(overrides: Record<string, unknown> = {}): Record<string, unk
   };
 }
 
-test("prompt 要求逐字证据句、固定 schema 与不猜测", () => {
+test("prompt 要求逐字证据句、固定 schema、受控词表与不猜测", () => {
   const prompt = buildPolicyExtractionPrompt(INPUT);
+  assert.equal(POLICY_EXTRACTION_PROMPT_VERSION, "policy-extraction/2");
   assert.match(prompt.system, /evidence_quote/);
   assert.match(prompt.system, /逐字/);
   assert.match(prompt.system, /不猜测/);
+  assert.match(prompt.system, /受控行业词表/);
+  assert.match(prompt.system, /IND_AI/);
+  assert.match(prompt.system, /受控职业词表/);
+  assert.match(prompt.system, /2-02-38-01/);
   assert.match(prompt.user, /"industries"/);
   assert.match(prompt.user, /"occupations"/);
   assert.match(prompt.user, /"instruments"/);
   assert.match(prompt.user, /支持新型储能产业发展/);
+});
+
+test("命中行业/职业受控词表时以词表代码为准", () => {
+  const draft = validDraft({
+    industries: [
+      {
+        industry_code: "MODEL_WRONG_CODE",
+        industry_name: "储能",
+        chain_node: null,
+        confidence: 0.9,
+        evidence_quote: "支持新型储能产业发展",
+      },
+    ],
+    occupations: [
+      {
+        occupation_code: "MODEL_WRONG_CODE",
+        occupation_name: "电力电子工程师",
+        role_family: null,
+        confidence: 0.8,
+        evidence_quote: "电力电子工程师",
+      },
+    ],
+  });
+  const result = parsePolicyExtraction(JSON.stringify(draft), INPUT);
+
+  assert.equal(result.industries[0]?.industry_code, "IND_POWER_STORAGE");
+  assert.equal(result.industries[0]?.industry_name, "新型储能");
+  assert.equal(result.occupations[0]?.occupation_code, "2-02-11");
+  assert.equal(result.occupations[0]?.occupation_name, "电力电子工程师");
+  assert.equal(result.occupations[0]?.role_family, "电气工程技术人员");
+});
+
+test("词表外行业/职业保留原文，不编造代码", () => {
+  const draft = validDraft({
+    industries: [
+      {
+        industry_code: null,
+        industry_name: "量子计算",
+        chain_node: null,
+        confidence: 0.6,
+        evidence_quote: "支持新型储能产业发展",
+      },
+    ],
+    occupations: [
+      {
+        occupation_code: null,
+        occupation_name: "医疗器械工程师",
+        role_family: null,
+        confidence: 0.6,
+        evidence_quote: "电力电子工程师",
+      },
+    ],
+  });
+  const result = parsePolicyExtraction(JSON.stringify(draft), INPUT);
+
+  assert.equal(result.industries[0]?.industry_code, null);
+  assert.equal(result.industries[0]?.industry_name, "量子计算");
+  assert.equal(result.occupations[0]?.occupation_code, null);
+  assert.equal(result.occupations[0]?.occupation_name, "医疗器械工程师");
+  assert.equal(result.occupations[0]?.role_family, null);
 });
 
 test("合法抽取结果被接受并写入契约版本与模型版本", () => {
