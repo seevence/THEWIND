@@ -86,9 +86,11 @@
 - `career_occupation_dictionary`：职业编码、名称、别名、对应岗位方向；
 - `career_policy_job_links`：政策-岗位候选链接、匹配分、证据路径、时间窗、状态（待复核/已确认/已排除）。
 
+> 当前 P2–P4 先以纯函数落地（见 4.1），尚未建上述表；页面接入时再把匹配结果写入 `career_policy_job_links`，避免规则迭代期间频繁迁移。
+
 ## 4. 分阶段路线图
 
-### P0 基础口径与存储（本次）
+### P0 基础口径与存储
 
 - [x] 政策主题识别：标题强证据 + 正文阈值（≥2 个不同关键词或同一词 ≥3 次）；
 - [x] 联动与政策页筛选共用入库 `theme_ids`；
@@ -100,42 +102,56 @@
 
 ### P1 结构化抽取流水线
 
-- [ ] 注册 `career.policy-extract` 模型步骤；
-- [ ] 批量回填脚本：读取 `body_text` → 调模型 → 校验证据句 → 写 `career_policy_extractions`；
-- [ ] 证据句逐字校验（支持标点/空白归一化）；
-- [ ] 失败重试、幂等、模型版本升级重跑；
+- [x] 注册 `career.policy-extract` 模型步骤；
+- [x] 批量回填脚本：读取 `body_text` → 调模型 → 校验证据句 → 写 `career_policy_extractions`；
+- [x] 证据句逐字校验（支持标点/空白归一化）；
+- [x] 幂等写入（`ON CONFLICT DO UPDATE`），模型/prompt 版本随行存储，可重跑覆盖；
+- [ ] 自动失败重试（当前逐条报错、退出码 1，靠重新执行）；
 - [ ] 后台展示抽取状态与失败原因。
 
 验收：抽样政策 100% 有证据句；无法找到证据句的判断被拒绝；同一输入重跑结果幂等。
 
 ### P2 行业/职业词典与匹配
 
-- [ ] 8 条重点产业链与职业映射；
+- [x] 8 条重点产业链与职业映射（`data/industry-chains.ts`，链 → 节点 → 职族/技能/标题词）；
 - [ ] 企业行业标签；
-- [ ] 政策-岗位候选链接打分与阈值；
-- [ ] 页面展示“政策证据句 → 产业链节点 → 岗位证据”，并标注置信度；
-- [ ] 没有证据路径的链接不展示。
+- [x] 政策-岗位候选链接打分与阈值（`data/policy-job-match.ts`，行业链 0.45/链级 0.25 + 职族 0.25 + 技能 ≤0.15 + 时间窗 0.10 + 人才政策 0.05，确认 0.60、复核 0.25）；
+- [x] 没有行业/职业证据、没有原文证据句的链接不展示（`selectDisplayableMatches`）；
+- [ ] 页面展示“政策证据句 → 产业链节点 → 岗位证据”，并标注置信度（规则已就绪，待接入页面）。
 
 验收：人工抽查 100 条链接，误报率可量化；每条链接都能点回原文。
 
 ### P3 时间序列与因果验证
 
-- [ ] 按周聚合岗位数/技能需求；
-- [ ] 事件研究与对照组；
-- [ ] 安慰剂检验；
-- [ ] 只在样本充足时展示“变化”，否则展示“证据不足”；
-- [ ] 报告口径固定：关联、幅度、样本量、时间窗、局限。
+- [x] 按周聚合岗位数/技能需求（`aggregateWeeklyJobCounts` / `aggregateWeeklySkillCounts`，UTC 周一起算、技能按岗位去重）；
+- [x] 事件研究与对照组（`runPolicyEventStudy`：前 8 周/后 12 周可配，政策当周不计入，双重差分）；
+- [x] 安慰剂检验（`runPlaceboTest`：政策日前移 8 周重算）；
+- [x] 只在样本充足时展示“变化”，否则展示“证据不足”（前/后窗各 ≥4 周、目标组事件窗 ≥10 个岗位）；
+- [x] 报告口径固定：关联、幅度、样本量、时间窗、局限（结果对象固定返回这些字段，页面接入时不得删减）。
 
 验收：至少 3 条产业链完成事件研究；结论可复现；不出现“政策导致岗位增加”的无限定表述。
 
 ### P4 评估与运营
 
 - [ ] 标注集：200 条政策 + 500 个岗位，覆盖“顺带提及”“法规名标题”“多行业政策”等难例；
-- [ ] 指标：行业/职业抽取 precision/recall、链接 precision@k、证据句覆盖率；
+- [x] 指标：行业/职业抽取 precision/recall、链接 precision@k、证据句覆盖率（`data/policy-eval.ts`，无金标时返回 `insufficient_data`）；
 - [ ] 人工复核队列与误报回流；
 - [ ] 模型/prompt 版本变更必须跑回归评估。
 
 验收：每次规则或模型升级都有评估报告；指标不下降才允许上线。
+
+### P2–P4 已落地纯模块
+
+以下模块不依赖数据库与页面，可先单测、再接仓储层；所有阈值都是导出常量，改口径必须同时改测试。
+
+| 模块 | 文件 | 测试 | 作用 |
+|---|---|---|---|
+| 产业链词典 | `modules/career-insights/data/industry-chains.ts` | `tests/industry-chains.standalone.test.ts` | 8 条链、节点、职族/技能/标题词；政策文本→链节点，岗位→链节点 |
+| 政策-岗位匹配 | `modules/career-insights/data/policy-job-match.ts` | `tests/policy-job-match.standalone.test.ts` | 加权打分、阈值、证据路径、时间窗；无证据不建链 |
+| 事件研究 | `modules/career-insights/data/policy-event-study.ts` | `tests/policy-event-study.standalone.test.ts` | 周度聚合、前后均值、双重差分、安慰剂、证据不足 |
+| 评估指标 | `modules/career-insights/data/policy-eval.ts` | `tests/policy-eval.standalone.test.ts` | 抽取 precision/recall/F1、链接 precision@k、证据覆盖率 |
+
+接入顺序建议：先建 `career_policy_industry_links` / `career_policy_job_links` 落库，再把 `selectDisplayableMatches` 接到政策页与岗位页；页面展示必须带政策证据句与链节点，不展示 `excluded` 链接。
 
 ## 5. 准确率口径
 
