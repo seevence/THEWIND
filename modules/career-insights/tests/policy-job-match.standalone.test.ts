@@ -82,6 +82,9 @@ test("职业文本映射职族：优先复用标题词典，再补职业写法",
   assert.equal(resolveRoleFamilyFromText("设备工程师"), "manufacturing_quality");
   // 模型直接输出枚举值时也要能识别。
   assert.equal(resolveRoleFamilyFromText("hardware_engineering"), "hardware_engineering");
+  // 职业受控词表兜底：官方职业名能映射到职族。
+  assert.equal(resolveRoleFamilyFromText("人工智能工程技术人员"), "ai_algorithm");
+  assert.equal(resolveRoleFamilyFromText("储能电站智能运维人员"), "hardware_engineering");
   assert.equal(resolveRoleFamilyFromText("量子占星师"), null);
 });
 
@@ -125,6 +128,44 @@ test("职族一致但岗位标题没有职业词时，不构成职业证据", ()
   assert.deepEqual(match.evidence.occupation_role_families, []);
 });
 
+test("只链接政策的主行业，顺带提及的行业不建链", () => {
+  const policyWithPrimary = policy({
+    industries: [
+      { ...industry("新型储能", "储能电池及关键材料制造"), is_primary: true },
+      { ...industry("人工智能"), is_primary: false },
+    ],
+  });
+
+  const aiJob = matchPolicyToJob(
+    policyWithPrimary,
+    job({ title: "AI Agent工程师", role_family: "ai_application_development" }),
+  );
+  assert.equal(aiJob.status, "excluded");
+
+  const storageJob = matchPolicyToJob(
+    policyWithPrimary,
+    job({ title: "电芯研发工程师", role_family: "hardware_engineering" }),
+  );
+  assert.notEqual(storageJob.status, "excluded");
+  assert.ok(storageJob.evidence.industry_chain.every((item) => item.chain_id !== "ai"));
+});
+
+test("只使用政策的主职业，顺带提及的职业不建立证据", () => {
+  const policyWithPrimary = policy({
+    occupations: [
+      { ...occupation("储能工程师"), is_primary: true },
+      { ...occupation("人工智能工程技术人员"), is_primary: false },
+    ],
+  });
+  const match = matchPolicyToJob(
+    policyWithPrimary,
+    job({ title: "人工智能算法工程师", role_family: "ai_algorithm" }),
+  );
+
+  assert.equal(match.status, "excluded");
+  assert.deepEqual(match.evidence.occupation_role_families, []);
+});
+
 test("行业链节点 + 职业职族 + 时间窗 = 确认候选，证据路径完整", () => {
   const match = matchPolicyToJob(
     policy({
@@ -135,7 +176,7 @@ test("行业链节点 + 职业职族 + 时间窗 = 确认候选，证据路径�
   );
 
   assert.equal(match.status, "confirmed_candidate");
-  assert.equal(match.score, 0.8);
+  assert.equal(match.score, 0.95);
   assert.equal(match.time_window.days, 59);
   assert.equal(match.time_window.in_window, true);
   assert.deepEqual(
@@ -164,7 +205,7 @@ test("只有职业证据也能进入复核队列，但不到确认阈值", () =>
   );
 
   assert.equal(match.status, "review");
-  assert.equal(match.score, 0.35);
+  assert.equal(match.score, 0.5);
   assert.equal(match.evidence.industry_chain.length, 0);
   assert.deepEqual(match.evidence.occupation_role_families, ["ai_algorithm"]);
 });
@@ -186,7 +227,7 @@ test("人才政策 × 校招岗位加分，链节点 + 职族 + 技能 + 时间�
   );
 
   assert.equal(match.status, "confirmed_candidate");
-  assert.equal(match.score, 0.9);
+  assert.equal(match.score, 1);
   assert.deepEqual(match.evidence.shared_skills, ["pytorch"]);
   assert.ok(match.reasons.some((reason) => reason.includes("人才政策 × 校招/实习岗位")));
 });
@@ -216,7 +257,7 @@ test("岗位早于政策发布时不计时间窗，但仍保留行业/职业证�
   assert.ok(match.time_window.days !== null && match.time_window.days < 0);
   assert.ok(match.reasons.some((reason) => reason.includes("岗位早于政策发布")));
   assert.equal(match.status, "confirmed_candidate");
-  assert.equal(match.score, 0.7);
+  assert.equal(match.score, 0.85);
 });
 
 test("批量打分按分数排序，展示层过滤无证据链接", () => {

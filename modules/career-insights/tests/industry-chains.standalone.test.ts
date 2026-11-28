@@ -55,6 +55,13 @@ test("只命中链名时返回 chain 级匹配，不硬凑节点", () => {
   );
 });
 
+test("储能电池/材料链节点可被政策链节点文本命中", () => {
+  assert.deepEqual(
+    matchIndustryChain("储能电池及关键材料制造").map((match) => [match.chain_id, match.node_id]),
+    [["power_electronics_storage", "cell"]],
+  );
+});
+
 test("空文本与裸词不产生匹配", () => {
   assert.deepEqual(matchIndustryChain(""), []);
   assert.deepEqual(matchIndustryChain("   "), []);

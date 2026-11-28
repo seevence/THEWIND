@@ -206,7 +206,7 @@ export const INDUSTRY_CHAINS: readonly IndustryChainV1[] = [
       {
         node_id: "cell",
         name: "电芯/电池",
-        aliases: ["电芯", "锂离子电池", "动力电池", "正极材料", "负极材料", "电解液", "隔膜"],
+        aliases: ["电芯", "储能电池", "锂离子电池", "动力电池", "正极材料", "负极材料", "电解液", "隔膜", "电池材料"],
         role_families: ["hardware_engineering", "manufacturing_quality"],
         skills: [],
         title_keywords: ["电芯", "电池", "正极", "负极", "电解液", "隔膜"],

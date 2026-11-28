@@ -56,7 +56,7 @@ function validDraft(overrides: Record<string, unknown> = {}): Record<string, unk
 
 test("prompt 要求逐字证据句、固定 schema、受控词表与不猜测", () => {
   const prompt = buildPolicyExtractionPrompt(INPUT);
-  assert.equal(POLICY_EXTRACTION_PROMPT_VERSION, "policy-extraction/2");
+  assert.equal(POLICY_EXTRACTION_PROMPT_VERSION, "policy-extraction/3");
   assert.match(prompt.system, /evidence_quote/);
   assert.match(prompt.system, /逐字/);
   assert.match(prompt.system, /不猜测/);
@@ -64,6 +64,7 @@ test("prompt 要求逐字证据句、固定 schema、受控词表与不猜测", 
   assert.match(prompt.system, /IND_AI/);
   assert.match(prompt.system, /受控职业词表/);
   assert.match(prompt.system, /2-02-38-01/);
+  assert.match(prompt.system, /is_primary/);
   assert.match(prompt.user, /"industries"/);
   assert.match(prompt.user, /"occupations"/);
   assert.match(prompt.user, /"instruments"/);

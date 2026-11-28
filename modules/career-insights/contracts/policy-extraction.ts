@@ -19,6 +19,11 @@ export interface PolicyIndustryLinkV1 extends PolicyEvidenceQuoteV1 {
   /** 产业链环节，例如“储能变流器/PCS”“半导体设备”。 */
   chain_node: string | null;
   confidence: number;
+  /**
+   * 是否为政策直接支持/规范的目标行业。
+   * 因技术融合、应用场景、金融支持等顺带提及的行业应为 false；缺省按旧数据兼容处理。
+   */
+  is_primary?: boolean;
 }
 
 export interface PolicyOccupationLinkV1 extends PolicyEvidenceQuoteV1 {
@@ -27,6 +32,8 @@ export interface PolicyOccupationLinkV1 extends PolicyEvidenceQuoteV1 {
   /** 对应岗位方向，例如“电力电子工程师”“嵌入式软件工程师”。 */
   role_family: string | null;
   confidence: number;
+  /** 是否为政策直接指向的职业/岗位方向；顺带提及为 false。 */
+  is_primary?: boolean;
 }
 
 export type PolicyInstrumentType =

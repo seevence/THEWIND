@@ -13,6 +13,7 @@ import {
   type IndustryChainMatchV1,
   type JobChainNodeMatchV1,
 } from "./industry-chains.ts";
+import { resolveOccupationVocabulary } from "./occupation-vocabulary.ts";
 
 /**
  * 政策—岗位候选链接打分（0.1）。
@@ -30,6 +31,7 @@ export const POLICY_JOB_MATCH_WEIGHTS = {
   industry_node: 0.45,
   industry_chain: 0.25,
   occupation_role_family: 0.25,
+  occupation_title: 0.15,
   shared_skill: 0.05,
   shared_skill_max: 0.15,
   time_window: 0.1,
@@ -37,8 +39,8 @@ export const POLICY_JOB_MATCH_WEIGHTS = {
 } as const;
 
 export const POLICY_JOB_MATCH_CONFIRM_THRESHOLD = 0.6;
-/** 单一字段证据（链级 0.25 或职族 0.25）即可进入人工复核队列。 */
-export const POLICY_JOB_MATCH_REVIEW_THRESHOLD = 0.25;
+/** 链级 0.25 + 时间窗 0.10 太弱，不再进入复核；职业标题命中 0.50 起。 */
+export const POLICY_JOB_MATCH_REVIEW_THRESHOLD = 0.5;
 export const POLICY_JOB_MATCH_TIME_WINDOW_DAYS = 365;
 export const POLICY_MATCH_MIN_FIELD_CONFIDENCE = 0.5;
 
@@ -97,21 +99,40 @@ const OCCUPATION_ROLE_FAMILY_EXTRAS: ReadonlyArray<{
 }> = [
   {
     role_family: "ai_algorithm",
-    keywords: ["算法", "机器学习", "深度学习", "计算机视觉", "自然语言", "大模型", "llm"],
+    keywords: ["算法", "机器学习", "深度学习", "计算机视觉", "自然语言", "大模型", "llm", "人工智能"],
   },
   {
     role_family: "ai_application_development",
-    keywords: ["嵌入式软件", "软件开发", "开发工程师", "后端", "前端", "全栈", "测试开发"],
+    keywords: ["嵌入式软件", "软件开发", "开发工程师", "后端", "前端", "全栈", "测试开发", "数字孪生", "人工智能应用"],
   },
   { role_family: "data", keywords: ["数据分析", "数据开发", "数据工程", "数据科学"] },
   { role_family: "ai_product_operations", keywords: ["产品经理", "产品运营"] },
   {
     role_family: "hardware_engineering",
-    keywords: ["嵌入式", "电力电子", "电气", "电子", "硬件", "电路", "机械", "结构", "射频", "fpga", "芯片", "光学"],
+    keywords: [
+      "嵌入式",
+      "电力电子",
+      "电气",
+      "电子",
+      "硬件",
+      "电路",
+      "机械",
+      "结构",
+      "射频",
+      "fpga",
+      "芯片",
+      "光学",
+      "储能",
+      "电池",
+      "电芯",
+      "光伏",
+      "逆变器",
+      "电源",
+    ],
   },
   {
     role_family: "manufacturing_quality",
-    keywords: ["工艺", "制造", "质量", "设备", "生产", "装配", "技师", "技工"],
+    keywords: ["工艺", "制造", "质量", "设备", "生产", "装配", "技师", "技工", "电站运维", "设备运维"],
   },
   { role_family: "sales_business", keywords: ["销售", "商务", "市场", "客户"] },
   { role_family: "corporate_functions", keywords: ["财务", "人力", "行政", "采购", "法务", "供应链"] },
@@ -145,7 +166,9 @@ export function resolveRoleFamilyFromText(text: string): RoleFamily | null {
       return entry.role_family;
     }
   }
-  return null;
+  // 最后用职业受控词表兜底：官方职业名（如“人工智能工程技术人员”）能稳定映射到职族。
+  const vocabulary = resolveOccupationVocabulary(text);
+  return vocabulary?.role_family ?? null;
 }
 
 function parseTime(value: string | null): number | null {
@@ -159,12 +182,20 @@ function dedupe(values: readonly string[]): string[] {
 }
 
 function policyChainMatches(policy: PolicyMatchInputV1, limitations: string[]): IndustryChainMatchV1[] {
-  const matches: IndustryChainMatchV1[] = [];
+  const usable: PolicyIndustryLinkV1[] = [];
   for (const industry of policy.industries) {
     if (industry.confidence < POLICY_MATCH_MIN_FIELD_CONFIDENCE) {
       limitations.push(`已忽略低置信度行业「${industry.industry_name}」(${industry.confidence})`);
       continue;
     }
+    usable.push(industry);
+  }
+  const primary = usable.filter((industry) => industry.is_primary === true);
+  // 有明确主行业时只链接主行业；旧数据没有标记才退回全部行业。
+  const source = primary.length > 0 ? primary : usable;
+
+  const matches: IndustryChainMatchV1[] = [];
+  for (const industry of source) {
     const texts = [industry.industry_name, industry.chain_node ?? ""];
     for (const text of texts) {
       for (const match of matchIndustryChain(text)) {
@@ -181,12 +212,19 @@ function occupationRoleFamilies(
   policy: PolicyMatchInputV1,
   limitations: string[],
 ): RoleFamily[] {
-  const roleFamilies: RoleFamily[] = [];
+  const usable: PolicyOccupationLinkV1[] = [];
   for (const occupation of policy.occupations) {
     if (occupation.confidence < POLICY_MATCH_MIN_FIELD_CONFIDENCE) {
       limitations.push(`已忽略低置信度职业「${occupation.occupation_name}」(${occupation.confidence})`);
       continue;
     }
+    usable.push(occupation);
+  }
+  const primary = usable.filter((occupation) => occupation.is_primary === true);
+  const source = primary.length > 0 ? primary : usable;
+
+  const roleFamilies: RoleFamily[] = [];
+  for (const occupation of source) {
     const roleFamily =
       resolveRoleFamilyFromText(occupation.role_family ?? "") ??
       resolveRoleFamilyFromText(occupation.occupation_name);
@@ -243,8 +281,12 @@ export function occupationMatchesJobTitle(
   jobTitle: string,
 ): boolean {
   const title = jobTitle.toLowerCase();
-  for (const occupation of occupations) {
-    if (occupation.confidence < POLICY_MATCH_MIN_FIELD_CONFIDENCE) continue;
+  const usable = occupations.filter(
+    (occupation) => occupation.confidence >= POLICY_MATCH_MIN_FIELD_CONFIDENCE,
+  );
+  const primary = usable.filter((occupation) => occupation.is_primary === true);
+  const source = primary.length > 0 ? primary : usable;
+  for (const occupation of source) {
     const name = occupation.occupation_name.trim().toLowerCase();
     if (name.length >= 2 && title.includes(name)) return true;
     for (const token of name.split(/[\s、，,；;：:（）()《》\/\\\-—·]+/)) {
@@ -325,6 +367,10 @@ export function matchPolicyToJob(
   if (hasOccupationEvidence) {
     score += POLICY_JOB_MATCH_WEIGHTS.occupation_role_family;
     reasons.push(`职业职族一致：${job.role_family}`);
+    if (occupationTitleHit) {
+      score += POLICY_JOB_MATCH_WEIGHTS.occupation_title;
+      reasons.push("岗位标题含政策职业词");
+    }
   }
 
   const jobSkills = new Set(job.skills);

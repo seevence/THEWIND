@@ -18,7 +18,7 @@ import {
 } from "../data/occupation-vocabulary.ts";
 import type { PolicySourceTier } from "./policy-repository.ts";
 
-export const POLICY_EXTRACTION_PROMPT_VERSION = "policy-extraction/2";
+export const POLICY_EXTRACTION_PROMPT_VERSION = "policy-extraction/3";
 export const POLICY_EXTRACTION_PURPOSE = "policy-extract";
 
 const MAX_PROMPT_BODY_CHARS = 20_000;
@@ -88,6 +88,14 @@ function optionalText(value: unknown, field: string): string | null {
   return trimmed === "" ? null : trimmed.slice(0, MAX_TEXT_CHARS);
 }
 
+function optionalBoolean(value: unknown, field: string): boolean | undefined {
+  if (value === null || value === undefined) return undefined;
+  if (typeof value !== "boolean") {
+    throw new PolicyExtractionValidationError(`${field} must be a boolean or null`);
+  }
+  return value;
+}
+
 function confidence(value: unknown, field: string): number {
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || value > 1) {
     throw new PolicyExtractionValidationError(`${field} must be a number between 0 and 1`);
@@ -108,6 +116,7 @@ function parseIndustry(value: unknown, index: number, bodyText: string): PolicyI
   const rawName = text(value["industry_name"], `industries[${index}].industry_name`);
   const modelCode = optionalText(value["industry_code"], `industries[${index}].industry_code`);
   const resolved = resolveIndustryVocabulary(rawName);
+  const isPrimary = optionalBoolean(value["is_primary"], `industries[${index}].is_primary`);
   return {
     // 命中受控词表时以词表代码为准，避免模型自带代码与名称不一致。
     industry_code: resolved?.industry_code ?? modelCode,
@@ -115,6 +124,7 @@ function parseIndustry(value: unknown, index: number, bodyText: string): PolicyI
     chain_node: optionalText(value["chain_node"], `industries[${index}].chain_node`),
     confidence: confidence(value["confidence"], `industries[${index}].confidence`),
     evidence_quote: evidenceQuote(value["evidence_quote"], `industries[${index}]`, bodyText),
+    ...(isPrimary === undefined ? {} : { is_primary: isPrimary }),
   };
 }
 
@@ -124,6 +134,7 @@ function parseOccupation(value: unknown, index: number, bodyText: string): Polic
   const modelCode = optionalText(value["occupation_code"], `occupations[${index}].occupation_code`);
   const modelRoleFamily = optionalText(value["role_family"], `occupations[${index}].role_family`);
   const resolved = resolveOccupationVocabulary(rawName);
+  const isPrimary = optionalBoolean(value["is_primary"], `occupations[${index}].is_primary`);
   return {
     occupation_code: resolved?.occupation_code ?? modelCode,
     // 保留模型给出的具体岗位名称（如“储能系统工程师”），编码负责归一。
@@ -131,6 +142,7 @@ function parseOccupation(value: unknown, index: number, bodyText: string): Polic
     role_family: modelRoleFamily ?? resolved?.occupation_name ?? null,
     confidence: confidence(value["confidence"], `occupations[${index}].confidence`),
     evidence_quote: evidenceQuote(value["evidence_quote"], `occupations[${index}]`, bodyText),
+    ...(isPrimary === undefined ? {} : { is_primary: isPrimary }),
   };
 }
 
@@ -250,6 +262,7 @@ export function buildPolicyExtractionPrompt(input: PolicyExtractionInputV1): {
     "industries 表示政策直接支持/规范的行业及其产业链环节；occupations 表示政策直接提及或明确指向的职业/岗位方向。",
     "industry_name 必须优先使用下方受控行业词表的规范名，并填对应 industry_code；不在词表内时保留原文行业名、industry_code 填 null，禁止编造代码。",
     "occupation_name 必须优先使用下方受控职业词表；能匹配时填对应 occupation_code，不能匹配时 occupation_code 填 null。",
+    "is_primary 表示该行业/职业是否为政策直接支持、规范或发展的对象；因技术融合、应用场景、金融支持、监管对象等顺带提及的填 false。",
     "受控行业词表（industry_code  规范名）：",
     formatIndustryVocabularyForPrompt(),
     "受控职业词表（occupation_code  规范名）：",
@@ -272,6 +285,7 @@ export function buildPolicyExtractionPrompt(input: PolicyExtractionInputV1): {
             industry_code: null,
             industry_name: "行业名称",
             chain_node: "产业链环节或 null",
+            is_primary: true,
             confidence: 0.8,
             evidence_quote: "原文证据句",
           },
@@ -281,6 +295,7 @@ export function buildPolicyExtractionPrompt(input: PolicyExtractionInputV1): {
             occupation_code: null,
             occupation_name: "职业/岗位方向",
             role_family: "岗位方向或 null",
+            is_primary: true,
             confidence: 0.8,
             evidence_quote: "原文证据句",
           },
