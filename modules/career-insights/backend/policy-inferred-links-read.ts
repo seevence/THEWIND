@@ -16,6 +16,7 @@ import {
   type PolicyInferredMatchV1,
 } from "../data/adjacent-job-match.ts";
 import { INDUSTRY_CHAINS, matchIndustryChain, type IndustryChainId } from "../data/industry-chains.ts";
+import { loadCompanyIndustryOverrides } from "./company-industries.ts";
 import { InvalidParameterError } from "./errors.ts";
 import { MAX_PAGE, MAX_PAGE_SIZE } from "./limits.ts";
 import { resolveDataOrigin, type OriginCounts } from "./provenance.ts";
@@ -164,7 +165,7 @@ export async function listPolicyInferredLinks(
 ): Promise<PolicyInferredLinkListResponseV1> {
   assertPaging(filters);
 
-  const [policyRows, jobRows, directRows] = await Promise.all([
+  const [policyRows, jobRows, directRows, companyTags] = await Promise.all([
     db<PolicyInferredPolicyRow[]>`
       SELECT p.policy_item_id, p.title, p.published_at, p.official_url,
              p.fetched_at, p.data_origin, e.extraction
@@ -182,6 +183,9 @@ export async function listPolicyInferredLinks(
     db<{ policy_item_id: string; job_id: string }[]>`
       SELECT policy_item_id, job_id::text AS job_id
       FROM career_policy_job_links`,
+    // 后台标签只是推断层的增强项：读取失败（例如迁移尚未执行）时降级为内置规则，
+    // 不能让整页推断关联失败。
+    loadCompanyIndustryOverrides(db).catch(() => null),
   ]);
 
   const jobs = jobRows.map(toJobInput);
@@ -218,6 +222,7 @@ export async function listPolicyInferredLinks(
       policy,
       jobs,
       new Set(directByPolicy.get(row.policy_item_id) ?? []),
+      { companyTags: companyTags ?? undefined },
     );
 
     const policyDate = toDateOnly(row.published_at);
@@ -300,6 +305,8 @@ export async function listPolicyInferredLinks(
     total: all.length,
     filters: { ...filters, page: filters.page, page_size: filters.page_size },
     facets: { policies, bases: basisCounts },
-    limitations: [...LIMITATIONS],
+    limitations: companyTags === null
+      ? [...LIMITATIONS, "后台标签读取失败，使用内置规则。"]
+      : [...LIMITATIONS],
   };
 }

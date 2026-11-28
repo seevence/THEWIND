@@ -110,6 +110,11 @@ function findAdjacency(
   return byJob ?? null;
 }
 
+export interface InferredLinkMatchOptions {
+  /** 后台维护的公司行业覆盖；键为 trim 后的公司名。命中时不再使用内置规则。 */
+  companyTags?: ReadonlyMap<string, readonly IndustryChainId[]>;
+}
+
 /**
  * 单条政策 × 岗位列表，返回推断层候选。规则按优先级执行：
  * a) 跳过已进入证据链的岗位；
@@ -118,6 +123,8 @@ function findAdjacency(
  * d) 公司链 ∩ 政策目标链非空 → basis=company_industry（adjacency 为 null）；
  * e) 否则公司链或岗位链命中目标链的相邻链 → basis=chain_adjacency；
  * f) 其余不返回。同一岗位只返回一条，company_industry 优先。
+ *
+ * 公司链优先取 options.companyTags（后台标签），没有才回落到 inferCompanyChains。
  */
 export function matchInferredJobs(
   policy: {
@@ -127,6 +134,7 @@ export function matchInferredJobs(
   },
   jobs: readonly InferredLinkJobInputV1[],
   directJobIds: ReadonlySet<string>,
+  options: InferredLinkMatchOptions = {},
 ): PolicyInferredMatchV1[] {
   const targets = [...new Set(policy.target_chains)];
   if (targets.length === 0) return [];
@@ -146,7 +154,8 @@ export function matchInferredJobs(
         }).map((match) => match.chain_id),
       ),
     ];
-    const companyChains = inferCompanyChains(job.company_name);
+    const override = options.companyTags?.get(job.company_name.trim());
+    const companyChains = override === undefined ? inferCompanyChains(job.company_name) : [...override];
 
     const companyTarget = targets.find((chainId) => companyChains.includes(chainId));
     if (companyTarget !== undefined) {

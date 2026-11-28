@@ -156,3 +156,31 @@ export interface CareerAdminOverview {
   comments: CareerAdminSection<CareerAdminComment[]>;
   scale: CareerAdminSection<CareerAdminScale>;
 }
+
+/** 公司行业标签生效来源：后台覆盖 / 内置规则 / 两者都没有。 */
+export type CareerAdminCompanyIndustrySource = "admin" | "builtin" | "none";
+
+/** 一条生效的行业链（chain_name 是中文展示名）。 */
+export interface CareerAdminCompanyIndustryChain {
+  chain_id: string;
+  chain_name: string;
+}
+
+/** GET /api/admin/career/company-industries 的一行：公司 + 岗位数 + 生效链与来源。 */
+export interface CareerAdminCompanyIndustryRow {
+  company_name: string;
+  job_count: number;
+  chains: CareerAdminCompanyIndustryChain[];
+  source: CareerAdminCompanyIndustrySource;
+  /** 后台标签的备注；内置/未标注时为 null。 */
+  note: string | null;
+  /** 后台标签的最后更新时间；内置/未标注时为 null。 */
+  updated_at: string | null;
+}
+
+/** GET /api/admin/career/company-industries 的返回体。 */
+export interface CareerAdminCompanyIndustryListV1 {
+  rows: CareerAdminCompanyIndustryRow[];
+  /** 可选的行业链（词典全量），供后台编辑表单使用，避免网页端直接依赖 data 包。 */
+  options: CareerAdminCompanyIndustryChain[];
+}
