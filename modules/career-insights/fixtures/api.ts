@@ -7,6 +7,7 @@ import type {
 import type {
   PolicyEventStudyResponseV1,
   PolicyEvidenceRefV1,
+  PolicyInferredLinkListResponseV1,
   PolicyJobLinkListResponseV1,
 } from "../contracts/index.ts";
 import type {
@@ -364,8 +365,72 @@ export const FIXTURE_POLICY_JOB_LINKS_V1: PolicyJobLinkListResponseV1 = {
   filters: { page: 1, page_size: 20 },
 };
 
-/** 联调样例：政策事件研究（一条可比较、一条样本不足；数值与政策均为虚构）。 */
-export const FIXTURE_POLICY_EVENT_STUDY_V1: PolicyEventStudyResponseV1 = {
+/** 联调样例：政策—岗位推断关联（公司行业命中、产业链相邻各一条；政策、公司、岗位与理由均为虚构）。 */
+export const FIXTURE_POLICY_INFERRED_LINKS_V1: PolicyInferredLinkListResponseV1 = {
+  contract_version: "0.1",
+  data_origin: "synthetic_fixture",
+  as_of: FIXTURE_AS_OF,
+  items: [
+    {
+      policy_item_id: "synthetic-policy-007",
+      policy: {
+        title: "示例政策：新型储能规模化发展（虚构）",
+        published_at: "2026-11-20",
+        official_url: "https://example.com/policies/sample-007",
+      },
+      job: {
+        id: "00000000-0000-4000-8000-000000000021",
+        title: "联调样例：热安全工程师（非真实职位）",
+        company_name: "虚构珠海储能科技有限公司",
+        published_at: "2026-11-10T00:00:00.000Z",
+        official_url: "https://careers.example/jobs/synthetic-storage-021",
+      },
+      basis: "company_industry",
+      target_chains: [{ chain_id: "power_electronics_storage", chain_name: "电力电子/新型储能" }],
+      company_chains: ["power_electronics_storage"],
+      job_chains: [],
+      adjacency: null,
+      reason: "公司行业规则命中：虚构公司名称含“储能”，属于政策目标行业；岗位标题未命中链节点（虚构样例）。",
+    },
+    {
+      policy_item_id: "synthetic-policy-008",
+      policy: {
+        title: "示例政策：先进制造业集群建设（虚构）",
+        published_at: "2026-11-18",
+        official_url: "https://example.com/policies/sample-008",
+      },
+      job: {
+        id: "00000000-0000-4000-8000-000000000022",
+        title: "联调样例：模拟芯片设计工程师（非真实职位）",
+        company_name: "虚构南芯半导体有限公司",
+        published_at: "2026-11-12T00:00:00.000Z",
+        official_url: "https://careers.example/jobs/synthetic-chip-022",
+      },
+      basis: "chain_adjacency",
+      target_chains: [{ chain_id: "power_electronics_storage", chain_name: "电力电子/新型储能" }],
+      company_chains: ["semiconductor"],
+      job_chains: ["semiconductor"],
+      adjacency: {
+        policy_chain: "电力电子/新型储能",
+        neighbor_chain: "半导体",
+        direction: "upstream",
+        relation: "储能变流器依赖功率半导体，属于上游相邻行业（虚构样例）。",
+      },
+      reason: "产业链相邻规则命中：公司与岗位属于半导体链，与政策目标链（电力电子/新型储能）相邻（虚构样例）。",
+    },
+  ],
+  page: 1,
+  page_size: 20,
+  total: 2,
+  filters: { page: 1, page_size: 20 },
+  limitations: [
+    "推断层：公司行业来自名称规则/白名单，产业链相邻来自维护的邻接表；政策原文未逐条支持该岗位。",
+    "不作为政策原文证据或因果结论。",
+    "只覆盖已接入信源的岗位。",
+  ],
+};
+
+/** 联调样例：政策事件研究（一条可比较、一条样本不足；数值与政策均为虚构）。 */export const FIXTURE_POLICY_EVENT_STUDY_V1: PolicyEventStudyResponseV1 = {
   contract_version: "0.1",
   data_origin: "synthetic_fixture",
   as_of: FIXTURE_AS_OF,

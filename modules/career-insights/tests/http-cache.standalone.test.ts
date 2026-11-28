@@ -23,6 +23,8 @@ const READ_URLS = [
   `/api/site/career-insights/jobs/${JOB_ID}`,
   "/api/site/career-insights/policies",
   "/api/site/career-insights/policy-job-links",
+  "/api/site/career-insights/policy-inferred-links",
+  "/api/site/career-insights/policy-event-study",
   "/api/site/career-insights/hot",
   "/api/site/career-insights/daily",
   "/api/site/career-insights/daily-comment",

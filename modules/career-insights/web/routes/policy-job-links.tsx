@@ -11,7 +11,7 @@ import {
 import { Pagination } from "../components/Pagination";
 import { PolicyJobLinkList } from "../components/PolicyJobLinkList";
 import { CareerError, CareerLoading, CareerPending, FixtureNotice } from "../components/CareerStates";
-import { POLICIES_PATH, POLICY_EVENT_STUDY_PATH, careerPolicyJobLinksMeta } from "../seo";
+import { POLICIES_PATH, POLICY_EVENT_STUDY_PATH, POLICY_INFERRED_LINKS_PATH, careerPolicyJobLinksMeta } from "../seo";
 
 export function PolicyJobLinksView({ links, filters }: {
   links: PolicyJobLinkListResponseV1;
@@ -36,6 +36,10 @@ export function PolicyJobLinksView({ links, filters }: {
         <p className="text-[12px] leading-relaxed text-ink-4">
           想看政策发布前后目标行业岗位的周度变化？
           <Link to={POLICY_EVENT_STUDY_PATH} className="ml-1 text-accent hover:underline">查看政策事件研究</Link>
+        </p>
+        <p className="text-[12px] leading-relaxed text-ink-4">
+          想看政策原文未逐条支持、但由公司行业或产业链邻接推断出的岗位？
+          <Link to={POLICY_INFERRED_LINKS_PATH} className="ml-1 text-accent hover:underline">查看推断关联（公司行业 / 产业链相邻）</Link>
         </p>
       </header>
 

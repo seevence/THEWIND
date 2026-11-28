@@ -12,6 +12,10 @@ import type {
 } from "../contracts/api.ts";
 import type { DataOrigin, DegreeLevel, EmploymentType, RoleFamily, StudentFriendly } from "../contracts/index.ts";
 import type { PolicyJobLinkFiltersV1, PolicyJobLinkListResponseV1 } from "../contracts/policy-job-links.ts";
+import type {
+  PolicyInferredLinkFiltersV1,
+  PolicyInferredLinkListResponseV1,
+} from "../contracts/policy-inferred-links.ts";
 import type { PolicyEventStudyResponseV1 } from "../contracts/policy-event-study.ts";
 import { SKILL_LABELS } from "../data/dictionaries.ts";
 import type {
@@ -33,6 +37,7 @@ import { DataUnavailableError } from "./errors.ts";
 import { ingestBatch } from "./ingest.ts";
 import { listPolicies, type PolicyFiltersV1, type PolicyListResponseV1 } from "./policy-read.ts";
 import { listPolicyJobLinks } from "./policy-job-link-read.ts";
+import { listPolicyInferredLinks } from "./policy-inferred-links-read.ts";
 import { listPolicyEventStudies } from "./policy-event-study-read.ts";
 import { resolveDataOrigin } from "./provenance.ts";
 import type { CareerRepository } from "./repository.ts";
@@ -306,6 +311,10 @@ export class SqlCareerRepository implements CareerRepository {
 
   async listPolicyJobLinks(filters: PolicyJobLinkFiltersV1): Promise<PolicyJobLinkListResponseV1> {
     return this.run(() => listPolicyJobLinks(this.db, filters));
+  }
+
+  async listPolicyInferredLinks(filters: PolicyInferredLinkFiltersV1): Promise<PolicyInferredLinkListResponseV1> {
+    return this.run(() => listPolicyInferredLinks(this.db, filters));
   }
 
   async listPolicyEventStudies(): Promise<PolicyEventStudyResponseV1> {

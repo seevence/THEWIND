@@ -6,6 +6,7 @@ import {
   FIXTURE_JOB_DETAIL_V1,
   FIXTURE_JOB_LIST_V1,
   FIXTURE_POLICY_EVENT_STUDY_V1,
+  FIXTURE_POLICY_INFERRED_LINKS_V1,
   FIXTURE_POLICY_JOB_LINKS_V1,
   FIXTURE_POLICY_LIST_V1,
   FIXTURE_SIGNALS_V1,
@@ -55,6 +56,9 @@ export const policyRequests: URLSearchParams[] = [];
 
 /** 测试读取最近一次政策—岗位证据链请求的参数（loader 的地址与筛选）。 */
 export const policyJobLinkRequests: URLSearchParams[] = [];
+
+/** 测试读取最近一次政策—岗位推断关联请求的参数（只允许 page / page_size）。 */
+export const policyInferredLinkRequests: URLSearchParams[] = [];
 
 /** 测试读取最近一次政策事件研究请求的参数（该端点不接受任何查询参数）。 */
 export const policyEventStudyRequests: URLSearchParams[] = [];
@@ -179,6 +183,25 @@ export const fixtureServer = createServer((req, res) => {
           ...(policyId === null ? {} : { policy_id: policyId }),
           ...(status === null ? {} : { status }),
         },
+      });
+      return;
+    }
+
+    if (pathname === "/api/site/career-insights/policy-inferred-links") {
+      policyInferredLinkRequests.push(new URLSearchParams(searchParams));
+      const unsupported = unsupportedQuery(searchParams, ["page", "page_size"]);
+      const page = positiveInteger(searchParams.get("page"), 1, MAX_PAGE);
+      const pageSize = positiveInteger(searchParams.get("page_size"), 20, MAX_PAGE_SIZE);
+      if (unsupported !== undefined || page === null || pageSize === null) {
+        sendError(res, 400, "invalid_parameter", "invalid_policy_inferred_link_query");
+        return;
+      }
+      send(res, 200, {
+        ...FIXTURE_POLICY_INFERRED_LINKS_V1,
+        items: FIXTURE_POLICY_INFERRED_LINKS_V1.items.slice((page - 1) * pageSize, page * pageSize),
+        page,
+        page_size: pageSize,
+        filters: { page, page_size: pageSize },
       });
       return;
     }

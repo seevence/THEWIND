@@ -179,6 +179,17 @@ export function readOnlyRepository(overrides: Partial<CareerRepository> = {}): C
       total: 0,
       filters,
     }),
+    listPolicyInferredLinks: async (filters) => ({
+      contract_version: "0.1",
+      data_origin: "live",
+      as_of: AS_OF,
+      items: [],
+      page: filters.page,
+      page_size: filters.page_size,
+      total: 0,
+      filters,
+      limitations: [],
+    }),
     listPolicyEventStudies: async (): Promise<PolicyEventStudyResponseV1> => ({
       contract_version: "0.1",
       data_origin: "live",

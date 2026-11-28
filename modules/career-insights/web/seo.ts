@@ -26,6 +26,8 @@ export const JOBS_PATH = "/career-insights/jobs";
 export const POLICIES_PATH = "/career-insights/policies";
 /** 政策—岗位证据链页在搜索结果里的地址；状态筛选是浏览视图，canonical 始终回到这一页。 */
 export const POLICY_JOB_LINKS_PATH = "/career-insights/policy-job-links";
+/** 政策—岗位推断关联页在搜索结果里的地址；分页只改视图，canonical 始终回到这一页。 */
+export const POLICY_INFERRED_LINKS_PATH = "/career-insights/policy-inferred-links";
 /** 政策事件研究页在搜索结果里的地址；页面没有筛选参数。 */
 export const POLICY_EVENT_STUDY_PATH = "/career-insights/policy-event-study";
 
@@ -322,6 +324,21 @@ export function careerPolicyJobLinksMeta(dataOrigin?: DataOrigin): MetaDescripto
     path: POLICY_JOB_LINKS_PATH,
     noindex: dataOrigin === "synthetic_fixture",
     jsonLd: careerBreadcrumbLd({ name: "政策—岗位证据链", path: POLICY_JOB_LINKS_PATH }),
+  });
+}
+
+/**
+ * 政策—岗位推断关联页的 meta：明确这是推断图层、非政策原文证据、不表示因果；联调样例不索引。
+ * 推断条目不进结构化数据，页面只加面包屑。
+ */
+export function careerPolicyInferredLinksMeta(dataOrigin?: DataOrigin): MetaDescriptor[] {
+  return pageMeta({
+    title: "政策—岗位推断关联：公司行业命中与产业链相邻",
+    description:
+      "把政策目标行业与公司行业、相邻产业链岗位按推断规则对齐，作为浏览线索；公司行业来自名称规则/白名单，产业链相邻来自维护的邻接表，政策原文未逐条支持，不作为原文证据或因果结论。",
+    path: POLICY_INFERRED_LINKS_PATH,
+    noindex: dataOrigin === "synthetic_fixture",
+    jsonLd: careerBreadcrumbLd({ name: "政策—岗位推断关联", path: POLICY_INFERRED_LINKS_PATH }),
   });
 }
 

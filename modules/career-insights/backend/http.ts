@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { beijingDate, isValidDate } from "@aihot/contracts/time";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { ApiErrorResponseV1, JobFiltersV1 } from "../contracts/api.ts";
-import type { EmploymentType, PolicyJobLinkFiltersV1, PolicyJobLinkStatusV1, RoleFamily, StudentFriendly } from "../contracts/index.ts";
+import type { EmploymentType, PolicyInferredLinkFiltersV1, PolicyJobLinkFiltersV1, PolicyJobLinkStatusV1, RoleFamily, StudentFriendly } from "../contracts/index.ts";
 import { CAREER_SOURCE_DEFINITIONS } from "../collector/sources.ts";
 import { THEME_KEYWORDS } from "../data/dictionaries.ts";
 import { CareerApiError, InvalidParameterError, NotFoundError } from "./errors.ts";
@@ -39,6 +39,7 @@ const FILTER_KEYS = new Set(["role_family", "company", "city", "employment_type"
 const MAX_JOB_QUERY_LENGTH = 100;
 const POLICY_FILTER_KEYS = new Set(["source_key", "theme", "page", "page_size"]);
 const POLICY_JOB_LINK_FILTER_KEYS = new Set(["policy_id", "status", "page", "page_size"]);
+const POLICY_INFERRED_LINK_FILTER_KEYS = new Set(["page", "page_size"]);
 /** policy_item_id 是政府 URL 的最后一段，正常远小于 200；超过按参数错误拒绝，不静默截断。 */
 const MAX_POLICY_ID_LENGTH = 200;
 const POLICY_JOB_LINK_STATUSES: readonly PolicyJobLinkStatusV1[] = ["confirmed_candidate", "review"];
@@ -192,6 +193,20 @@ function parsePolicyJobLinkFilters(query: unknown): PolicyJobLinkFiltersV1 {
   return {
     ...(policyId === undefined ? {} : { policy_id: policyId }),
     ...(status === undefined ? {} : { status }),
+    page: pageNumber(input, "page", 1, MAX_PAGE),
+    page_size: pageNumber(input, "page_size", DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE),
+  };
+}
+
+/**
+ * 政策—岗位推断关联只接受分页参数：推断层没有状态/政策筛选，未知参数一律 400。
+ */
+function parsePolicyInferredLinkFilters(query: unknown): PolicyInferredLinkFiltersV1 {
+  const input = queryRecord(query);
+  const unsupported = Object.keys(input).find((key) => !POLICY_INFERRED_LINK_FILTER_KEYS.has(key));
+  if (unsupported !== undefined) throw invalidParameter(unsupported, `Unsupported query parameter: ${unsupported}.`);
+
+  return {
     page: pageNumber(input, "page", 1, MAX_PAGE),
     page_size: pageNumber(input, "page_size", DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE),
   };
@@ -378,6 +393,10 @@ export function registerCareerHttp(app: FastifyInstance, repository: CareerRepos
 
   app.get("/api/site/career-insights/policy-job-links", async (request, reply) => respondPublic(request, reply, "career-policy-job-links", async () => {
     return repository.listPolicyJobLinks(parsePolicyJobLinkFilters(request.query));
+  }));
+
+  app.get("/api/site/career-insights/policy-inferred-links", async (request, reply) => respondPublic(request, reply, "career-policy-inferred-links", async () => {
+    return repository.listPolicyInferredLinks(parsePolicyInferredLinkFilters(request.query));
   }));
 
   app.get("/api/site/career-insights/policy-event-study", async (request, reply) => respondPublic(request, reply, "career-policy-event-study", async () => {

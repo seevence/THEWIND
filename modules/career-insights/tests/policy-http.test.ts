@@ -9,6 +9,8 @@ import type { CareerRepository } from "../backend/repository.ts";
 import type { PolicyFiltersV1, PolicyListResponseV1 } from "../backend/policy-read.ts";
 import type {
   PolicyEventStudyResponseV1,
+  PolicyInferredLinkFiltersV1,
+  PolicyInferredLinkListResponseV1,
   PolicyJobLinkFiltersV1,
   PolicyJobLinkListResponseV1,
 } from "../contracts/index.ts";
@@ -50,6 +52,20 @@ function policyEventStudyResponse(): PolicyEventStudyResponseV1 {
   };
 }
 
+function policyInferredLinkResponse(filters: PolicyInferredLinkFiltersV1): PolicyInferredLinkListResponseV1 {
+  return {
+    contract_version: "0.1",
+    data_origin: "live",
+    as_of: "2026-11-18T00:00:00.000Z",
+    items: [],
+    page: filters.page,
+    page_size: filters.page_size,
+    total: 0,
+    filters,
+    limitations: [],
+  };
+}
+
 function fakeRepository(overrides: Partial<CareerRepository> = {}): CareerRepository {
   return {
     summary: async () => {
@@ -62,6 +78,7 @@ function fakeRepository(overrides: Partial<CareerRepository> = {}): CareerReposi
     jobAvailability: async () => ({ contract_version: "0.1", ids: {} }),
     listPolicies: async (filters) => policyResponse(filters),
     listPolicyJobLinks: async (filters) => policyJobLinkResponse(filters),
+    listPolicyInferredLinks: async (filters) => policyInferredLinkResponse(filters),
     listPolicyEventStudies: async () => policyEventStudyResponse(),
     hotCompanies: async () => {
       throw new Error("not used");
@@ -175,6 +192,30 @@ test("the policy-job-links route rejects excluded, unknown and malformed paramet
     "page_size=101",
   ]) {
     const response = await app.inject({ url: `/api/site/career-insights/policy-job-links?${query}` });
+    assert.equal(response.statusCode, 400, query);
+    assert.equal(response.json().error.code, "invalid_parameter", query);
+  }
+  await app.close();
+});
+
+test("the policy-inferred-links route passes paging to the repository", async () => {
+  let seen: PolicyInferredLinkFiltersV1 | undefined;
+  const app = await build(
+    fakeRepository({ listPolicyInferredLinks: async (filters) => ((seen = filters), policyInferredLinkResponse(filters)) }),
+  );
+  const response = await app.inject({ url: "/api/site/career-insights/policy-inferred-links?page=3&page_size=50" });
+  await app.close();
+
+  assert.equal(response.statusCode, 200);
+  assert.deepEqual(seen, { page: 3, page_size: 50 });
+  assert.equal(response.headers["cache-control"], "public, max-age=60, stale-while-revalidate=300");
+  assert.match(String(response.headers.etag), /^W\/"career-policy-inferred-links-/);
+});
+
+test("the policy-inferred-links route rejects unknown and malformed parameters", async () => {
+  const app = await build(fakeRepository());
+  for (const query of ["policy_id=policy-1", "status=review", "basis=company_industry", "page=0", "page=10001", "page_size=0", "page_size=101"]) {
+    const response = await app.inject({ url: `/api/site/career-insights/policy-inferred-links?${query}` });
     assert.equal(response.statusCode, 400, query);
     assert.equal(response.json().error.code, "invalid_parameter", query);
   }
