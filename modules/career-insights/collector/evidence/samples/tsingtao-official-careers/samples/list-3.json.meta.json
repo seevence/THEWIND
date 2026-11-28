@@ -1,0 +1,15 @@
+{
+  "sample_id": "462a5dad211635e7",
+  "request_key": "POST https://tsingtao.zhiye.com/api/Jobad/GetJobAdPageList#6f45bd533c3501ec",
+  "request_url": "https://tsingtao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tsingtao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "462a5dad211635e7cba4c2e152293bc2c8d97e9203fbf459129258a5a4636fd2",
+  "captured_at": "2026-11-27T15:06:42.813Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp,org_phone",
+  "body_file": "tsingtao-official-careers/samples/list-3.json"
+}

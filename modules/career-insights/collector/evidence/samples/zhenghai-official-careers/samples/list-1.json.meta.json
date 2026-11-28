@@ -1,0 +1,15 @@
+{
+  "sample_id": "18a1e010d0602233",
+  "request_key": "POST https://zhenghai.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://zhenghai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhenghai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "18a1e010d06022338865d70b8f2b0f5e57bfb05767ad1753cab24c3290530873",
+  "captured_at": "2026-11-27T15:19:36.581Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhenghai-official-careers/samples/list-1.json"
+}

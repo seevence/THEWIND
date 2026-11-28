@@ -1,0 +1,15 @@
+{
+  "sample_id": "6c96ecd168b49071",
+  "request_key": "POST https://bpsemi.zhiye.com/api/Jobad/GetJobAdPageList#a71d91b7237d48c6",
+  "request_url": "https://bpsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bpsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6c96ecd168b490718929f036e02218f4bcdf8d759efe09dca42070ed8006c9bc",
+  "captured_at": "2026-11-28T11:23:08.111Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bpsemi-official-careers/samples/list-3.json"
+}

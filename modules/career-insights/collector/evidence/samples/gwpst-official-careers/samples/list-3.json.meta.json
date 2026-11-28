@@ -1,0 +1,15 @@
+{
+  "sample_id": "fefc041f3e0de457",
+  "request_key": "POST https://gwpst.zhiye.com/api/Jobad/GetJobAdPageList#80c4bdd9608d4575",
+  "request_url": "https://gwpst.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gwpst.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fefc041f3e0de457642f65c900c818ff5fca176883ea4bc0cb71a94e0073584a",
+  "captured_at": "2026-11-28T11:22:17.940Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gwpst-official-careers/samples/list-3.json"
+}

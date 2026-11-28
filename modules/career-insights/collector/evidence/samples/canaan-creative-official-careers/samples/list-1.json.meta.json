@@ -1,0 +1,15 @@
+{
+  "sample_id": "80ec0d82230fd7a2",
+  "request_key": "POST https://canaan-creative.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://canaan-creative.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://canaan-creative.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "80ec0d82230fd7a216c62df8887ccb440cd338c6d7abd0e70bc5f2fb119f122d",
+  "captured_at": "2026-11-27T15:20:37.599Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "canaan-creative-official-careers/samples/list-1.json"
+}

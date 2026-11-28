@@ -1,0 +1,15 @@
+{
+  "sample_id": "15075a627aab37f3",
+  "request_key": "POST https://kanghong.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://kanghong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kanghong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "15075a627aab37f39f62f9b61a90b944ad3997c6a94b5c7ca2cba5346f3cf8cb",
+  "captured_at": "2026-11-27T14:58:39.047Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kanghong-official-careers/samples/list-4.json"
+}

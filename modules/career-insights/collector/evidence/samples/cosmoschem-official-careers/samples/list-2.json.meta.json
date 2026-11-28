@@ -1,0 +1,15 @@
+{
+  "sample_id": "bfc7f5bc729bc3dd",
+  "request_key": "POST https://cosmoschem.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://cosmoschem.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cosmoschem.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bfc7f5bc729bc3ddf0d0c480cfc54a9e69ba25219b51a5cf5280e98d3f6d7023",
+  "captured_at": "2026-11-27T15:13:35.039Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cosmoschem-official-careers/samples/list-2.json"
+}

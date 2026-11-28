@@ -1,0 +1,15 @@
+{
+  "sample_id": "106aa111cb1d05f2",
+  "request_key": "POST https://moonbio.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://moonbio.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://moonbio.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "106aa111cb1d05f2cc3e279d08789f13444788462c9052304e63392557d3c3f9",
+  "captured_at": "2026-11-27T15:09:17.972Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "moonbio-official-careers/samples/list-1.json"
+}

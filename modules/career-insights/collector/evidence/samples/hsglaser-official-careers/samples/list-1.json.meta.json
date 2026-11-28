@@ -1,0 +1,15 @@
+{
+  "sample_id": "136f341ef24e1e14",
+  "request_key": "POST https://hsglaser.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://hsglaser.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hsglaser.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "136f341ef24e1e14f2e40b13dd4e3d635a093a9463995ac8914657126360a66b",
+  "captured_at": "2026-11-27T13:37:10.780Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hsglaser-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "64e8c63588760582",
+  "request_key": "POST https://kaizhong.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://kaizhong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kaizhong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "64e8c6358876058225a430b3403144bc28497801667591f30beb40337d9c0d53",
+  "captured_at": "2026-11-27T15:11:51.460Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kaizhong-official-careers/samples/list-5.json"
+}

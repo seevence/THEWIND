@@ -1,0 +1,15 @@
+{
+  "sample_id": "58ed1ec80acf51f5",
+  "request_key": "POST https://huashi.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://huashi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://huashi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "58ed1ec80acf51f582a6b4b8c672f39899a8c94760dfd4ffce54a9d65f24b25d",
+  "captured_at": "2026-11-27T15:20:22.247Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "huashi-official-careers/samples/list-1.json"
+}

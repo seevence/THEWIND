@@ -1,0 +1,15 @@
+{
+  "sample_id": "ca2e30cd131faccb",
+  "request_key": "POST https://dongpeng.zhiye.com/api/Jobad/GetJobAdPageList#8d26adfeefef8ee5",
+  "request_url": "https://dongpeng.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dongpeng.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ca2e30cd131faccbfa950608e740fd05c622e0d3adb5c8c901991fe334254c80",
+  "captured_at": "2026-11-27T15:01:36.769Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dongpeng-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "8190c87746493071",
+  "request_key": "POST https://chengtou.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://chengtou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chengtou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8190c877464930714f03420978514d1a64281de7ff61d13223f4a7c72de87917",
+  "captured_at": "2026-11-27T14:58:29.546Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chengtou-official-careers/samples/list-2.json"
+}

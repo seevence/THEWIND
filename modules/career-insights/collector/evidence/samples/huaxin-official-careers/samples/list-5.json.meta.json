@@ -1,0 +1,15 @@
+{
+  "sample_id": "0b211f10494ae32e",
+  "request_key": "POST https://huaxin.zhiye.com/api/Jobad/GetJobAdPageList#d08c1089bfe061ff",
+  "request_url": "https://huaxin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://huaxin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0b211f10494ae32e1d4ab2c8f5ead51037d332e9ff8a11734516344613c44807",
+  "captured_at": "2026-11-27T15:03:50.734Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "huaxin-official-careers/samples/list-5.json"
+}

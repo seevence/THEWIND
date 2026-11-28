@@ -1,0 +1,15 @@
+{
+  "sample_id": "d5fbc0fcb51e119c",
+  "request_key": "POST https://cets.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://cets.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cets.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d5fbc0fcb51e119c54ccade39d0000a1a312bf596576aca16eafc6b1d6b92b8e",
+  "captured_at": "2026-11-27T15:21:23.273Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cets-official-careers/samples/list-1.json"
+}

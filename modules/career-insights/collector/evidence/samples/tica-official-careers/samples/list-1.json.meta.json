@@ -1,0 +1,15 @@
+{
+  "sample_id": "c3b4531c3530e0f0",
+  "request_key": "POST https://tica.zhiye.com/api/Jobad/GetJobAdPageList#6a312334c4af3ba0",
+  "request_url": "https://tica.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tica.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c3b4531c3530e0f01bda999fa0a414675a9578e8807b02ac71b3c7df477d5ce1",
+  "captured_at": "2026-11-27T13:28:46.855Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tica-official-careers/samples/list-1.json"
+}

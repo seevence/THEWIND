@@ -1,0 +1,15 @@
+{
+  "sample_id": "852e4fd09cd09e9a",
+  "request_key": "POST https://guoyao.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://guoyao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://guoyao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "852e4fd09cd09e9a56023d6fd6b19c7c24c8e5ee93122fcb5d96773b5a91d79d",
+  "captured_at": "2026-11-27T15:19:54.096Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "guoyao-official-careers/samples/list-3.json"
+}

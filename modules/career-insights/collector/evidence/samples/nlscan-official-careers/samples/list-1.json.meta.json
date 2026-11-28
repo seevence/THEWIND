@@ -1,0 +1,15 @@
+{
+  "sample_id": "1b277385221b6984",
+  "request_key": "POST https://nlscan.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://nlscan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://nlscan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1b277385221b6984a589e6fb3548fb547ba3f3fd01fbbdcc48bdfbd1e99aac7c",
+  "captured_at": "2026-11-27T13:32:45.507Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "nlscan-official-careers/samples/list-1.json"
+}

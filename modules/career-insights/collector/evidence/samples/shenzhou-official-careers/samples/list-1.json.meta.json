@@ -1,0 +1,15 @@
+{
+  "sample_id": "23f475cace4d60d6",
+  "request_key": "POST https://shenzhou.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://shenzhou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shenzhou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "23f475cace4d60d6757447a121aafed77f0d93f35783400f611dbd15b3406afe",
+  "captured_at": "2026-11-27T15:11:31.947Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shenzhou-official-careers/samples/list-1.json"
+}

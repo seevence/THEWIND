@@ -1,0 +1,14 @@
+{
+  "sample_id": "47f1599c4f5ea943",
+  "request_key": "POST https://bestlink.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://bestlink.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bestlink.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "47f1599c4f5ea943583057b1e2aaff5bd77c8e23604d9b199e142c9c04e77387",
+  "captured_at": "2026-11-27T13:31:40.544Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "bestlink-official-careers/samples/list-3.json"
+}

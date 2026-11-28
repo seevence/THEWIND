@@ -1,0 +1,15 @@
+{
+  "sample_id": "7309f412215807e6",
+  "request_key": "POST https://hm.zhiye.com/api/Jobad/GetJobAdPageList#3f005769534d5e1d",
+  "request_url": "https://hm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7309f412215807e633f27cd027beea092be39bf5bbfd4f2496a4adeadf4f2bf0",
+  "captured_at": "2026-11-27T15:05:25.628Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hm-official-careers/samples/list-5.json"
+}

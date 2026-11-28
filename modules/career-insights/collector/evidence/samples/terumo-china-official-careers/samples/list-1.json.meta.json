@@ -1,0 +1,15 @@
+{
+  "sample_id": "43e29cf5092bd0f6",
+  "request_key": "POST https://terumo-china.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://terumo-china.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://terumo-china.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "43e29cf5092bd0f6598bb0e6f076c06054cb616ff6daac6f274924bd8f881326",
+  "captured_at": "2026-11-27T15:10:17.626Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "terumo-china-official-careers/samples/list-1.json"
+}

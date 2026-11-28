@@ -1,0 +1,15 @@
+{
+  "sample_id": "b3fc9d8fab3c3960",
+  "request_key": "POST https://jintai.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://jintai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jintai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b3fc9d8fab3c39605e195ccb806ac0fa5b6a65434cdad70c5d90a41c816cd531",
+  "captured_at": "2026-11-27T15:16:48.546Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jintai-official-careers/samples/list-1.json"
+}

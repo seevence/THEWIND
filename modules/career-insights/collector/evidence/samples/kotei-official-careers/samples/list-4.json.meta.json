@@ -1,0 +1,15 @@
+{
+  "sample_id": "afcf1719894a4efd",
+  "request_key": "POST https://kotei.zhiye.com/api/Jobad/GetJobAdPageList#566c1dce4c929faa",
+  "request_url": "https://kotei.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kotei.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "afcf1719894a4efde99879a8593274c87d7467294e98d72ee070b6a26eff3f31",
+  "captured_at": "2026-11-27T13:29:49.610Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kotei-official-careers/samples/list-4.json"
+}

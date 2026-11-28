@@ -1,0 +1,15 @@
+{
+  "sample_id": "aa14cbee69aa8c4f",
+  "request_key": "POST https://baiya.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://baiya.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://baiya.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "aa14cbee69aa8c4fde2d65865e088b43ba07aca62765ac0b0ecb66049564e7ae",
+  "captured_at": "2026-11-27T15:10:33.266Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "baiya-official-careers/samples/list-2.json"
+}

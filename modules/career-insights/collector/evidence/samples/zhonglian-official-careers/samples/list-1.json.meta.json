@@ -1,0 +1,15 @@
+{
+  "sample_id": "93295a432b0166ca",
+  "request_key": "POST https://zhonglian.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://zhonglian.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhonglian.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "93295a432b0166ca4a1035727ec42bc58573dfab71b949673383eaa43e50d7d1",
+  "captured_at": "2026-11-27T15:06:26.330Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhonglian-official-careers/samples/list-1.json"
+}

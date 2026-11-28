@@ -1,0 +1,15 @@
+{
+  "sample_id": "e36d0491f3fd343e",
+  "request_key": "POST https://h618.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://h618.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://h618.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e36d0491f3fd343e8e90118fd6b3bdd8d02a572d4dd447188deadfac82fa9532",
+  "captured_at": "2026-11-27T13:36:19.744Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "h618-official-careers/samples/list-1.json"
+}

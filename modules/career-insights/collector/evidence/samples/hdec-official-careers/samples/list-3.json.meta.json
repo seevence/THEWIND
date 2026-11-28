@@ -1,0 +1,15 @@
+{
+  "sample_id": "c3ea83666acbbe3c",
+  "request_key": "POST https://hdec.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+  "request_url": "https://hdec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hdec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c3ea83666acbbe3c3f516a336ad5ae5ff0ff501a700c1476f88e7c37af6afe32",
+  "captured_at": "2026-11-27T13:36:14.843Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hdec-official-careers/samples/list-3.json"
+}

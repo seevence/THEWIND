@@ -1,0 +1,15 @@
+{
+  "sample_id": "103b149452b8da73",
+  "request_key": "POST https://zinwi.zhiye.com/api/Jobad/GetJobAdPageList#80ae64aa32e77605",
+  "request_url": "https://zinwi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zinwi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "103b149452b8da7335d010411be07626e665881bfb875779d8e2496883592f2f",
+  "captured_at": "2026-11-27T15:02:11.525Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zinwi-official-careers/samples/list-2.json"
+}

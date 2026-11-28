@@ -1,0 +1,15 @@
+{
+  "sample_id": "0b6fdebfe472e39e",
+  "request_key": "POST https://daoming.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://daoming.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://daoming.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0b6fdebfe472e39e417715d3838ecfef90f858d93467e2642138e0397e7f9c80",
+  "captured_at": "2026-11-27T15:10:40.396Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "daoming-official-careers/samples/list-2.json"
+}

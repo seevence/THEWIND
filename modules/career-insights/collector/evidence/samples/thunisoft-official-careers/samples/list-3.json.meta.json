@@ -1,0 +1,15 @@
+{
+  "sample_id": "695ab1e6a3d2f873",
+  "request_key": "POST https://thunisoft.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://thunisoft.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://thunisoft.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "695ab1e6a3d2f8739b2e0d96a7159d7f670b071894a6731e0e29b25dd668f767",
+  "captured_at": "2026-11-27T13:05:03.585Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "thunisoft-official-careers/samples/list-3.json"
+}

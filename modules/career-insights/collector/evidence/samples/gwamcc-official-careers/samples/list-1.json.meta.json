@@ -1,0 +1,15 @@
+{
+  "sample_id": "c40c529d4aeefd1d",
+  "request_key": "POST https://gwamcc.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://gwamcc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gwamcc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c40c529d4aeefd1d8c8eb5dd2bb3b7a89702942fba18101ead7a5ff978aca7db",
+  "captured_at": "2026-11-27T15:14:06.551Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gwamcc-official-careers/samples/list-1.json"
+}

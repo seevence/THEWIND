@@ -1,0 +1,15 @@
+{
+  "sample_id": "d5e4d6a714e0c53f",
+  "request_key": "POST https://envicool.zhiye.com/api/Jobad/GetJobAdPageList#746a3df2ed790c18",
+  "request_url": "https://envicool.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://envicool.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d5e4d6a714e0c53f840f10756c2562c207150a02304fa9e97c37ad67a9fd3b07",
+  "captured_at": "2026-11-27T13:28:39.346Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "envicool-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "e25f63ddd197566f",
+  "request_key": "POST https://sailner.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://sailner.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sailner.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e25f63ddd197566f7127e0eb08fb12deff696b79ed86aece80ae8c36cd736a84",
+  "captured_at": "2026-11-27T13:37:18.050Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sailner-official-careers/samples/list-1.json"
+}

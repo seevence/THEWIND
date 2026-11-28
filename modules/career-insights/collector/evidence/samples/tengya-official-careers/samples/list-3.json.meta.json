@@ -1,0 +1,15 @@
+{
+  "sample_id": "07455ed1ecf7e9ca",
+  "request_key": "POST https://tengya.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://tengya.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tengya.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "07455ed1ecf7e9ca8ee7c311f7ba5820dcd09346ad3927bc6862b968da27ee4a",
+  "captured_at": "2026-11-27T15:17:14.443Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tengya-official-careers/samples/list-3.json"
+}

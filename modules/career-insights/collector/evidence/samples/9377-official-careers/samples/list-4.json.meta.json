@@ -1,0 +1,15 @@
+{
+  "sample_id": "6bba219bd849e018",
+  "request_key": "POST https://9377.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://9377.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://9377.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6bba219bd849e0185607426568fd40bd5f5b7767645cfbbff8defb38427903a3",
+  "captured_at": "2026-11-27T15:03:27.870Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "9377-official-careers/samples/list-4.json"
+}

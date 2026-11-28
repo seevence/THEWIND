@@ -1,0 +1,15 @@
+{
+  "sample_id": "aa10f3c3ae32e955",
+  "request_key": "POST https://richen.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://richen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://richen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "aa10f3c3ae32e9556d8269a2531790332920fab56d738b783cdb2944d0cb684b",
+  "captured_at": "2026-11-27T15:19:45.390Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "richen-official-careers/samples/list-2.json"
+}

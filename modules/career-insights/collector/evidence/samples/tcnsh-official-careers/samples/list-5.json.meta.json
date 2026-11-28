@@ -1,0 +1,15 @@
+{
+  "sample_id": "3b37e895bdda18e8",
+  "request_key": "POST https://tcnsh.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://tcnsh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tcnsh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3b37e895bdda18e856b352ab6458d7d664d45177c2fc73efc9633139b5c3f98c",
+  "captured_at": "2026-11-27T15:13:47.481Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tcnsh-official-careers/samples/list-5.json"
+}

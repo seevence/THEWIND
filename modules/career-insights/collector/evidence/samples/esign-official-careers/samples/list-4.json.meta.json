@@ -1,0 +1,15 @@
+{
+  "sample_id": "3de3357d346a2922",
+  "request_key": "POST https://esign.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://esign.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://esign.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3de3357d346a29222fc7efa8dc2a4acdb22924d6ae7529c52e2845e3bc9f7b0a",
+  "captured_at": "2026-11-27T13:30:04.479Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "esign-official-careers/samples/list-4.json"
+}

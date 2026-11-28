@@ -1,0 +1,15 @@
+{
+  "sample_id": "b5a0c830c3b49405",
+  "request_key": "POST https://zhcpa.zhiye.com/api/Jobad/GetJobAdPageList#5851a60b66f7ea4f",
+  "request_url": "https://zhcpa.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhcpa.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b5a0c830c3b49405c5b6a09e799d80fb752aff2f7514cc49f8bb3c7580cbf1df",
+  "captured_at": "2026-11-27T14:59:46.877Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhcpa-official-careers/samples/list-5.json"
+}

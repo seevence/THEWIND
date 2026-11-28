@@ -1,0 +1,15 @@
+{
+  "sample_id": "c458ade7e9218db3",
+  "request_key": "POST https://junlebaoruye.zhiye.com/api/Jobad/GetJobAdPageList#515d7fff82ef2278",
+  "request_url": "https://junlebaoruye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://junlebaoruye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c458ade7e9218db3a16f7c7f35f7f444caf3a038c7054c08e0945969a6525829",
+  "captured_at": "2026-11-27T14:59:05.443Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp,org_phone",
+  "body_file": "junlebaoruye-official-careers/samples/list-1.json"
+}

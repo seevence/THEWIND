@@ -1,0 +1,15 @@
+{
+  "sample_id": "290a8372d44269b8",
+  "request_key": "POST https://himile1.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://himile1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://himile1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "290a8372d44269b8fd7261c3ad4608340dd78566fd8bf87b3d38994084b154a2",
+  "captured_at": "2026-11-27T13:33:53.676Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "himile1-official-careers/samples/list-2.json"
+}

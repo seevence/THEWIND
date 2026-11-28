@@ -1,0 +1,15 @@
+{
+  "sample_id": "5f95d0307725b587",
+  "request_key": "POST https://genomics.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://genomics.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://genomics.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5f95d0307725b587bd7625890f9856648b361734260be4516bac8f71e5dec954",
+  "captured_at": "2026-11-27T13:38:27.550Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "genomics-official-careers/samples/list-4.json"
+}

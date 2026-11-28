@@ -1,0 +1,15 @@
+{
+  "sample_id": "3f6cba6c8737edfe",
+  "request_key": "POST https://sigmastar.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://sigmastar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sigmastar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3f6cba6c8737edfe5c101ce01d99b5f5722979b4b1532bb6e4f3306da0bb41ec",
+  "captured_at": "2026-11-27T13:04:20.892Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sigmastar-official-careers/samples/list-4.json"
+}

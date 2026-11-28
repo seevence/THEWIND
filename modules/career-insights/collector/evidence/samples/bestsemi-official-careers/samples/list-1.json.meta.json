@@ -1,0 +1,15 @@
+{
+  "sample_id": "84979b7d1dd7b7f8",
+  "request_key": "POST https://bestsemi.zhiye.com/api/Jobad/GetJobAdPageList#687f60b645617a4a",
+  "request_url": "https://bestsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bestsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "84979b7d1dd7b7f870a31de8039a5589cbe306efaa05e45d511c4ff9bd2a01a9",
+  "captured_at": "2026-11-28T11:22:58.623Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bestsemi-official-careers/samples/list-1.json"
+}

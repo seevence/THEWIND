@@ -1,0 +1,15 @@
+{
+  "sample_id": "a8c99daada995fc6",
+  "request_key": "POST https://hcyy.zhiye.com/api/Jobad/GetJobAdPageList#6abe912da4c56564",
+  "request_url": "https://hcyy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hcyy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a8c99daada995fc60188163457f662112abb5e0917059ccb2271201ca733b190",
+  "captured_at": "2026-11-27T15:02:29.690Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hcyy-official-careers/samples/list-5.json"
+}

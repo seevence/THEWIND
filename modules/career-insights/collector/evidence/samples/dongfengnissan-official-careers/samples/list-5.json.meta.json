@@ -1,0 +1,15 @@
+{
+  "sample_id": "5dfcef8930e3d8f7",
+  "request_key": "POST https://dongfengnissan.zhiye.com/api/Jobad/GetJobAdPageList#29ecc37376898db7",
+  "request_url": "https://dongfengnissan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dongfengnissan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5dfcef8930e3d8f789afdeb8c6e6aaf150048cbb17b3d7b9b531c98026ff9150",
+  "captured_at": "2026-11-28T11:24:43.629Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dongfengnissan-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "9a88db959fa08f7a",
+  "request_key": "POST https://nstc.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://nstc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://nstc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9a88db959fa08f7a0ff4a47476f3aaa2ca2291060362feeb274ad82e8dd75eba",
+  "captured_at": "2026-11-27T13:31:32.432Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "nstc-official-careers/samples/list-2.json"
+}

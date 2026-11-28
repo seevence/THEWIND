@@ -1,0 +1,15 @@
+{
+  "sample_id": "2c4978ba48353a57",
+  "request_key": "POST https://bomc8.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://bomc8.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bomc8.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2c4978ba48353a57150bc22dc16ea216d32e8d41cf4434014914109aa23f7588",
+  "captured_at": "2026-11-27T13:36:38.623Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bomc8-official-careers/samples/list-5.json"
+}

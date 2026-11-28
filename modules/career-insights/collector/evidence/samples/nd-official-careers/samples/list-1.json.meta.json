@@ -1,0 +1,15 @@
+{
+  "sample_id": "3796d3bf3b207857",
+  "request_key": "POST https://nd.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://nd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://nd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3796d3bf3b2078573710e3434c0c2ac04fbd312f8cfdd2c8f933fc2116efedcc",
+  "captured_at": "2026-11-27T15:09:55.436Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "nd-official-careers/samples/list-1.json"
+}

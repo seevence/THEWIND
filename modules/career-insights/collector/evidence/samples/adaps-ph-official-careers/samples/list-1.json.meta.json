@@ -1,0 +1,15 @@
+{
+  "sample_id": "6f7556f70ce5cc72",
+  "request_key": "POST https://adaps-ph.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://adaps-ph.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://adaps-ph.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6f7556f70ce5cc729085edd72d2f0f277179959879bd25ca2b4d2f72e4d42c94",
+  "captured_at": "2026-11-27T13:36:41.282Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "adaps-ph-official-careers/samples/list-1.json"
+}

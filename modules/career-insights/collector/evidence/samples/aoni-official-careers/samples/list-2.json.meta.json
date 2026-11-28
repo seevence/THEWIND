@@ -1,0 +1,15 @@
+{
+  "sample_id": "fe2d0e26235f4838",
+  "request_key": "POST https://aoni.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://aoni.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aoni.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fe2d0e26235f4838780f2d2483b1ce84890a92c68fff53b37d9d57fe7af21756",
+  "captured_at": "2026-11-27T15:10:04.384Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aoni-official-careers/samples/list-2.json"
+}

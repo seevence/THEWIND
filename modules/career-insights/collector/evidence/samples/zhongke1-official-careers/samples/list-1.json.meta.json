@@ -1,0 +1,15 @@
+{
+  "sample_id": "e2d4d6edad79a164",
+  "request_key": "POST https://zhongke1.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://zhongke1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhongke1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e2d4d6edad79a164904470f90516d4b73b016d44946234c25206a1b8d1ac2a47",
+  "captured_at": "2026-11-27T15:13:50.141Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhongke1-official-careers/samples/list-1.json"
+}

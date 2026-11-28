@@ -1,0 +1,15 @@
+{
+  "sample_id": "c4cc7d0c7fd1ed2a",
+  "request_key": "POST https://changqing.zhiye.com/api/Jobad/GetJobAdPageList#aaf053d59ca7f1bc",
+  "request_url": "https://changqing.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://changqing.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c4cc7d0c7fd1ed2aeaf3f5482623a552cf56c371224483c72293a8e83e7b61b6",
+  "captured_at": "2026-11-27T15:00:05.184Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "changqing-official-careers/samples/list-1.json"
+}

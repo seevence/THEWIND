@@ -1,0 +1,15 @@
+{
+  "sample_id": "3d79c1c4c24ed7e4",
+  "request_key": "POST https://vmax.zhiye.com/api/Jobad/GetJobAdPageList#08c2cdbab617235f",
+  "request_url": "https://vmax.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://vmax.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3d79c1c4c24ed7e460098be507036ed94dbb96ff8cfdb812164bbec912498aa2",
+  "captured_at": "2026-11-27T13:27:41.320Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "vmax-official-careers/samples/list-1.json"
+}

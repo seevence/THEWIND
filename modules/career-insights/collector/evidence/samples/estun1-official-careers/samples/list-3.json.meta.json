@@ -1,0 +1,15 @@
+{
+  "sample_id": "59a1c7df164bdc95",
+  "request_key": "POST https://estun1.zhiye.com/api/Jobad/GetJobAdPageList#14051421d212947d",
+  "request_url": "https://estun1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://estun1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "59a1c7df164bdc954b7e5cfa40b5d7eb2760c0dcf308bcc795b0cc4a0f07e390",
+  "captured_at": "2026-11-27T13:03:57.960Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "estun1-official-careers/samples/list-3.json"
+}

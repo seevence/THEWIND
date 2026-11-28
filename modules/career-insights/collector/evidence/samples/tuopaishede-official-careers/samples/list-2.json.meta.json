@@ -1,0 +1,15 @@
+{
+  "sample_id": "ca7d218629ef10a9",
+  "request_key": "POST https://tuopaishede.zhiye.com/api/Jobad/GetJobAdPageList#a5bc8696d69287f7",
+  "request_url": "https://tuopaishede.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tuopaishede.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ca7d218629ef10a99e98d82ae08555419aa3cb29f1278100eb49df1a21e1f105",
+  "captured_at": "2026-11-27T15:00:21.094Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tuopaishede-official-careers/samples/list-2.json"
+}

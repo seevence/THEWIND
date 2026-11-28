@@ -1,0 +1,15 @@
+{
+  "sample_id": "d16bc9fb16c90e51",
+  "request_key": "POST https://kangni.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://kangni.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kangni.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d16bc9fb16c90e5177b9f5ef775daa4e17f8d9f52732810c4a9eaf252e3aab75",
+  "captured_at": "2026-11-27T15:07:52.765Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kangni-official-careers/samples/list-1.json"
+}

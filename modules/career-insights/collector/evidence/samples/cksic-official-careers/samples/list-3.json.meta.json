@@ -1,0 +1,15 @@
+{
+  "sample_id": "16b9b0870b776f81",
+  "request_key": "POST https://cksic.zhiye.com/api/Jobad/GetJobAdPageList#d3aafa167dd43e8f",
+  "request_url": "https://cksic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cksic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "16b9b0870b776f81eb0ca59af5b6a5a02fe393d6da552e610f3780993465ca9f",
+  "captured_at": "2026-11-28T11:22:39.242Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cksic-official-careers/samples/list-3.json"
+}

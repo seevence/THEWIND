@@ -1,0 +1,15 @@
+{
+  "sample_id": "0ca7fc1ac3f6c43b",
+  "request_key": "POST https://shsus.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://shsus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shsus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0ca7fc1ac3f6c43bd1eef36be948d34eac4633f1146112a9579db04cf70e09c6",
+  "captured_at": "2026-11-27T13:35:17.894Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shsus-official-careers/samples/list-3.json"
+}

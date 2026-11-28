@@ -1,0 +1,15 @@
+{
+  "sample_id": "443a2b539d5ba222",
+  "request_key": "POST https://pudutech.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://pudutech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://pudutech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "443a2b539d5ba2226d9d58c6ad3e49bd20d7dde3acf3ab98d2f23afed0e6dc5d",
+  "captured_at": "2026-11-28T11:23:50.686Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "pudutech-official-careers/samples/list-3.json"
+}

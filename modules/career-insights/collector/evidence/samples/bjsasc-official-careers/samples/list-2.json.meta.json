@@ -1,0 +1,15 @@
+{
+  "sample_id": "a66929939747414c",
+  "request_key": "POST https://bjsasc.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+  "request_url": "https://bjsasc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bjsasc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a66929939747414c3d10754a0cf7b61cf0d4ddc0d10a470dc318c67be0fb2672",
+  "captured_at": "2026-11-28T11:24:47.480Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bjsasc-official-careers/samples/list-2.json"
+}

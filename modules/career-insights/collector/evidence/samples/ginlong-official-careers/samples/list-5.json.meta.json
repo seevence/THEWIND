@@ -1,0 +1,15 @@
+{
+  "sample_id": "06d51f4843b522aa",
+  "request_key": "POST https://ginlong.zhiye.com/api/Jobad/GetJobAdPageList#aa4a0f06fe2fe97f",
+  "request_url": "https://ginlong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ginlong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "06d51f4843b522aa5aea0d2b215e9dc5aa6323a7e3e066a6e5d775a86a4f75c8",
+  "captured_at": "2026-11-27T13:03:38.761Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ginlong-official-careers/samples/list-5.json"
+}

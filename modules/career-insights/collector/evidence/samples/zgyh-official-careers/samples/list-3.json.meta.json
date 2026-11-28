@@ -1,0 +1,15 @@
+{
+  "sample_id": "dd37f979f01556fd",
+  "request_key": "POST https://zgyh.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://zgyh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zgyh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "dd37f979f01556fd17b23c639712c9ddc11b185dc85f74974a429ded760c556e",
+  "captured_at": "2026-11-27T14:55:53.471Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zgyh-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "4f2d54fd2ed74ec1",
+  "request_key": "POST https://weidian.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://weidian.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://weidian.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4f2d54fd2ed74ec1d6cf0d6e0388aa8dccab9b2751677cdc2ac7e6ee4065b818",
+  "captured_at": "2026-11-27T15:08:58.073Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "weidian-official-careers/samples/list-3.json"
+}

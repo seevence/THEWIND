@@ -1,0 +1,15 @@
+{
+  "sample_id": "e6021719d0441e61",
+  "request_key": "POST https://fangyuan.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://fangyuan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://fangyuan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e6021719d0441e61c8133213a8fdf3548dc11165589c45edabb01e739b29d873",
+  "captured_at": "2026-11-27T15:03:17.275Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "fangyuan-official-careers/samples/list-1.json"
+}

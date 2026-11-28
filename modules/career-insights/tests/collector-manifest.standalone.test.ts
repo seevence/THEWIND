@@ -18,7 +18,7 @@ import { redactPersonalData } from "../collector/evidence/sanitizer.ts";
 import { ZHIYE_SOURCES, ZHIYE_SOURCE_SPECS } from "../collector/adapters/zhiye-official-careers.ts";
 
 const SAMPLES = join(dirname(fileURLToPath(import.meta.url)), "../collector/evidence/samples");
-/** 86 个 zhiye 源：只用它们验收个人数据打码，不把既有 8 个岗位源算进来。 */
+/** 439 个 zhiye 源：只用它们验收个人数据打码，不把既有 8 个岗位源算进来。 */
 const ZHIYE_SOURCE_KEYS = new Set(ZHIYE_SOURCES.map((source) => source.source_key));
 /** 实测在招条数 < 5 的稀疏源；配额按 min(5, max(1, Count)) 收缩。 */
 const SPARSE_JOB_COUNTS: Readonly<Record<string, number>> = Object.fromEntries(
@@ -42,155 +42,64 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
   const denseQuota = evaluateManifestQuota(manifest);
   assert.equal(denseQuota.status, "insufficient");
   assert.deepEqual(
-    denseQuota.gaps.map((gap) => `${gap.source_key}:${gap.actual}/${gap.required}`),
-    [
-      "apsystems-official-careers:2/5",
-      "benq-official-careers:4/5",
-      "hwatsing-official-careers:1/5",
-      "amphenol-official-careers:1/5",
-      "sosen-official-careers:1/5",
-    ],
+    denseQuota.gaps.map((gap) => gap.source_key).sort(),
+    Object.keys(SPARSE_JOB_COUNTS)
+      .filter((sourceKey) => {
+        const source = manifest.sources.find((item) => item.source_key === sourceKey);
+        return (source?.sample_count ?? 0) < 5;
+      })
+      .sort(),
   );
 
-  // 稀疏源按 min(5, Count) 收缩为「最低可接受数据页数」：
-  // risen(4)、apsystems(1)、benq(3)、hwatsing(1)、amphenol(1)、sosen(1) 均无缺口。
-  // 空页正文跨源字节相同且 sample_id 必须全局唯一，稀疏源物理上只落 1 份数据页，不再视为缺份。
+  // 稀疏源按 min(5, Count) 收缩为「最低可接受数据页数」，收缩后无缺口。
   const quota = evaluateManifestQuota(manifest, SPARSE_JOB_COUNTS);
   assert.equal(quota.status, "ok");
   assert.deepEqual(quota.gaps, []);
-  assert.deepEqual(Object.keys(SPARSE_JOB_COUNTS).sort(), [
-    "amphenol-official-careers",
+  assert.equal(Object.keys(SPARSE_JOB_COUNTS).length, 59);
+  for (const sourceKey of [
+    "risen-official-careers",
     "apsystems-official-careers",
     "benq-official-careers",
     "hwatsing-official-careers",
-    "risen-official-careers",
+    "amphenol-official-careers",
     "sosen-official-careers",
-  ]);
+  ]) {
+    assert.ok(SPARSE_JOB_COUNTS[sourceKey] !== undefined, sourceKey);
+  }
   const sparseItems = quotaItemsFromManifest(manifest, SPARSE_JOB_COUNTS).filter(
     (item) => item.sparse_job_count !== undefined,
   );
-  assert.equal(sparseItems.length, 6);
+  assert.equal(sparseItems.length, 59);
   for (const item of sparseItems) {
     const count = SPARSE_JOB_COUNTS[item.source_key];
     assert.equal(item.sparse_job_count, count);
     assert.ok(item.sample_count >= Math.min(5, Math.max(1, count)));
   }
 
-  assert.equal(manifest.sources.length, 101);
+  assert.equal(manifest.sources.length, 454);
   assert.equal(
     manifest.sources.reduce((sum, source) => sum + source.sample_count, 0),
-    486,
+    2106,
   );
 
+  const jobSources = manifest.sources.filter((source) => source.kind === "job");
+  assert.equal(jobSources.length, 447);
   assert.deepEqual(
-    manifest.sources.map((source) => `${source.source_key}:${source.kind}:${source.sample_count}`),
-    [
-      "moe-policy:policy:4",
-      "ndrc-policy:policy:4",
-      "tencent-official-careers:job:6",
-      "meituan-official-careers:job:5",
-      "baidu-official-careers:job:5",
-      "state-council-policy:policy:4",
-      "huawei-official-careers:job:5",
-      "mohrss-policy:policy:5",
-      "netease-official-careers:job:5",
-      "didi-official-careers:job:5",
-      "honor-official-careers:job:5",
-      "changsha-rsj-policy:policy:5",
-      "hunan-jyt-policy:policy:5",
-      "cscec-official-careers:job:6",
-      "iflytek-official-careers:job:5",
-      "dahua-official-careers:job:5",
-      "inovance-official-careers:job:5",
-      "sunwoda-official-careers:job:5",
-      "boe-official-careers:job:5",
-      "sugon-official-careers:job:5",
-      "h3c-official-careers:job:5",
-      "mindray-official-careers:job:5",
-      "united-imaging-official-careers:job:5",
-      "invt-official-careers:job:5",
-      "sany-official-careers:job:5",
-      "hunan-rsj-policy:policy:3",
-      "venustech-official-careers:job:5",
-      "xinje-official-careers:job:5",
-      "roborock-official-careers:job:5",
-      "dreame-official-careers:job:5",
-      "aac-official-careers:job:5",
-      "piotech-official-careers:job:5",
-      "siasun-official-careers:job:5",
-      "efort-official-careers:job:5",
-
-      "hopewind-official-careers:job:5",
-      "sofarsolar-official-careers:job:5",
-      "deye-official-careers:job:5",
-      "chipone-official-careers:job:5",
-      "mornsun-official-careers:job:5",
-      "unitree-official-careers:job:5",
-
-      "maxscend-official-careers:job:5",
-      "chipsea-official-careers:job:5",
-      "delixi-official-careers:job:5",
-      "tengen-official-careers:job:5",
-      "goldwind-official-careers:job:5",
-      "wetown-official-careers:job:5",
-      "cicc-official-careers:job:5",
-      "guosen-official-careers:job:5",
-      "iqiyi-official-careers:job:5",
-      "dptech-official-careers:job:5",
-      "topsec-official-careers:job:5",
-      "zhonghuan-official-careers:job:5",
-      "edan-official-careers:job:5",
-      "jaka-official-careers:job:5",
-      "eoptolink-official-careers:job:5",
-      "medcaptain-official-careers:job:5",
-      "siglent-official-careers:job:5",
-      "mininglamp-official-careers:job:5",
-      "rokid-official-careers:job:5",
-      "unisound-official-careers:job:5",
-      "hellobike-official-careers:job:5",
-      "nexchip-official-careers:job:5",
-      "pylontech-official-careers:job:5",
-      "dobot-official-careers:job:5",
-      "infypower-official-careers:job:5",
-      "joulwatt-official-careers:job:5",
-      "ucloud-official-careers:job:5",
-
-      "beisen-official-careers:job:5",
-      "fxiaoke-official-careers:job:5",
-      "autochips-official-careers:job:5",
-      "bestechnic-official-careers:job:5",
-      "biwin-official-careers:job:5",
-      "cxmt-official-careers:job:5",
-      "longsys-official-careers:job:5",
-      "nanxin-official-careers:job:5",
-      "risen-official-careers:job:5",
-      "tongwei-official-careers:job:5",
-      "ymtc-official-careers:job:5",
-      "aqara-official-careers:job:5",
-      "awinic-official-careers:job:5",
-      "digitalchina-official-careers:job:5",
-      "snibe-official-careers:job:5",
-      "yusys-official-careers:job:5",
-      "leapmotor-official-careers:job:5",
-      "sunlord-official-careers:job:5",
-      "winline-official-careers:job:5",
-      "changan-official-careers:job:5",
-      "chery-official-careers:job:5",
-      "wondershare-official-careers:job:5",
-      "jmc-official-careers:job:5",
-      "fibocom-official-careers:job:5",
-      "neoway-official-careers:job:5",
-      "zhihuiya-official-careers:job:5",
-      "advantech-official-careers:job:5",
-      "liteon2-official-careers:job:5",
-      "cosmx-official-careers:job:5",
-      "apsystems-official-careers:job:2",
-      "benq-official-careers:job:4",
-      "hwatsing-official-careers:job:1",
-      "amphenol-official-careers:job:1",
-      "sosen-official-careers:job:1",
-    ],
+    new Set(jobSources.map((source) => source.source_key)),
+    new Set([
+      "tencent-official-careers",
+      "meituan-official-careers",
+      "baidu-official-careers",
+      "huawei-official-careers",
+      "netease-official-careers",
+      "didi-official-careers",
+      "honor-official-careers",
+      "cscec-official-careers",
+      ...ZHIYE_SOURCE_SPECS.map((spec) => spec.sourceKey),
+    ]),
   );
+  const policySources = manifest.sources.filter((source) => source.kind === "policy");
+  assert.equal(policySources.length, 7);
 });
 
 test("manifest 中每份样本的正文存在且 sha256 一致", async () => {
@@ -226,7 +135,7 @@ test("manifest 内 sample_id 全局唯一，新增源样本正文不含真实个
   const zhiyeSources = manifest.sources.filter(
     (source) => source.kind === "job" && ZHIYE_SOURCE_KEYS.has(source.source_key),
   );
-  assert.equal(zhiyeSources.length, 86);
+  assert.equal(zhiyeSources.length, 439);
   for (const source of zhiyeSources) {
     for (const sample of source.samples) {
       const text = await readFile(join(SAMPLES, sample.body_file), "utf8");

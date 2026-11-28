@@ -1,0 +1,15 @@
+{
+  "sample_id": "acb5c70abf68b24c",
+  "request_key": "POST https://zpec.zhiye.com/api/Jobad/GetJobAdPageList#566c1dce4c929faa",
+  "request_url": "https://zpec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zpec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "acb5c70abf68b24c36fd1e6dbb7c376d295402cf15a0c00a49507a4157d75adf",
+  "captured_at": "2026-11-27T14:58:54.176Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zpec-official-careers/samples/list-4.json"
+}

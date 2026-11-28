@@ -1,0 +1,15 @@
+{
+  "sample_id": "8947f763756e0eac",
+  "request_key": "POST https://blueswords.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://blueswords.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://blueswords.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8947f763756e0eacc890173f0defcffd24f9def6f024fd833f2d732d6a88e502",
+  "captured_at": "2026-11-28T11:22:11.933Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "blueswords-official-careers/samples/list-4.json"
+}

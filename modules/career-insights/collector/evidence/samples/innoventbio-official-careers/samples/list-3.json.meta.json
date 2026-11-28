@@ -1,0 +1,15 @@
+{
+  "sample_id": "f63f313b2b54e76c",
+  "request_key": "POST https://innoventbio.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://innoventbio.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://innoventbio.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f63f313b2b54e76ce222d1809d379f689df88a5950c5d3dc49cef169029412ec",
+  "captured_at": "2026-11-27T14:55:08.457Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "innoventbio-official-careers/samples/list-3.json"
+}

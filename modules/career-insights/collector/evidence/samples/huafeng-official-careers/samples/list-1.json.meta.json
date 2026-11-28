@@ -1,0 +1,15 @@
+{
+  "sample_id": "c7874cd83409f94c",
+  "request_key": "POST https://huafeng.zhiye.com/api/Jobad/GetJobAdPageList#0bdf817751575fdc",
+  "request_url": "https://huafeng.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://huafeng.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c7874cd83409f94ce1cbff3cdce6ddee0e19ab81be67d01c2fdd8fa0428cd55a",
+  "captured_at": "2026-11-27T15:05:13.898Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "huafeng-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "64b5ad8db6dd863b",
+  "request_key": "POST https://huatai-elec.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+  "request_url": "https://huatai-elec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://huatai-elec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "64b5ad8db6dd863b281768ab69bf3b37e6d93bb95de3d74a8aea8be47a147c9f",
+  "captured_at": "2026-11-28T11:22:26.186Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "huatai-elec-official-careers/samples/list-4.json"
+}

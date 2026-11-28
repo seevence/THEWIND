@@ -1,0 +1,15 @@
+{
+  "sample_id": "bff8ad8253707870",
+  "request_key": "POST https://riyue.zhiye.com/api/Jobad/GetJobAdPageList#14051421d212947d",
+  "request_url": "https://riyue.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://riyue.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bff8ad82537078700ee502313b84f8280d28880ad429c511eecfa95b5722f92a",
+  "captured_at": "2026-11-27T15:02:42.623Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "riyue-official-careers/samples/list-3.json"
+}

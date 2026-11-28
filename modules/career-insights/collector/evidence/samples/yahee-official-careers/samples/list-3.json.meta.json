@@ -1,0 +1,15 @@
+{
+  "sample_id": "6607ff9b934a0913",
+  "request_key": "POST https://yahee.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://yahee.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yahee.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6607ff9b934a0913d8369a37a6080e4f745445f950adb412bd38b7d217f119aa",
+  "captured_at": "2026-11-27T15:19:15.823Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yahee-official-careers/samples/list-3.json"
+}

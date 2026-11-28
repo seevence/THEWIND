@@ -1,0 +1,15 @@
+{
+  "sample_id": "2453151fe28122ad",
+  "request_key": "POST https://haitian.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://haitian.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://haitian.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2453151fe28122add209b5e0757651bd091f469fa5fdcb3df803b26bb2c97228",
+  "captured_at": "2026-11-27T14:55:46.390Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "haitian-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "e5b7d96f1ba27cfe",
+  "request_key": "POST https://istarshine.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://istarshine.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://istarshine.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e5b7d96f1ba27cfe456d24c105ba6b4a1053e59d6b982cf4841b9800bc2fa1d3",
+  "captured_at": "2026-11-27T13:30:08.370Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "istarshine-official-careers/samples/list-1.json"
+}

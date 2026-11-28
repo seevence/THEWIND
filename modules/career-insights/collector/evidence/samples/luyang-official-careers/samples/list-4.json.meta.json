@@ -1,0 +1,15 @@
+{
+  "sample_id": "5456b92a79624c56",
+  "request_key": "POST https://luyang.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://luyang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://luyang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5456b92a79624c561777a1915fcb1a4efa97d1ba105d97d680601fff7cbdc437",
+  "captured_at": "2026-11-27T15:14:33.711Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "luyang-official-careers/samples/list-4.json"
+}

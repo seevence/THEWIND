@@ -1,0 +1,15 @@
+{
+  "sample_id": "45f9290add9a6a32",
+  "request_key": "POST https://weigao.zhiye.com/api/Jobad/GetJobAdPageList#08c2cdbab617235f",
+  "request_url": "https://weigao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://weigao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "45f9290add9a6a32e87b2a91faeefcdd46fd808f38b4ba739b14035f7703b5d5",
+  "captured_at": "2026-11-27T14:59:27.429Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp,org_phone",
+  "body_file": "weigao-official-careers/samples/list-1.json"
+}

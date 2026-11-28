@@ -1,0 +1,15 @@
+{
+  "sample_id": "ed6e04e3c559c895",
+  "request_key": "POST https://enpower.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://enpower.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://enpower.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ed6e04e3c559c8956b39581e3ad408a64d6378d58cba9eba1750b98bdccf328b",
+  "captured_at": "2026-11-27T13:03:42.437Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "enpower-official-careers/samples/list-2.json"
+}

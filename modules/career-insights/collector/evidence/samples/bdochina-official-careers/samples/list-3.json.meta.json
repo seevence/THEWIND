@@ -1,0 +1,15 @@
+{
+  "sample_id": "3e5eb0626960be02",
+  "request_key": "POST https://bdochina.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://bdochina.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bdochina.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3e5eb0626960be0246c6a99272671d022666594ad7461887eb977d651bdaccef",
+  "captured_at": "2026-11-27T14:57:16.001Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bdochina-official-careers/samples/list-3.json"
+}

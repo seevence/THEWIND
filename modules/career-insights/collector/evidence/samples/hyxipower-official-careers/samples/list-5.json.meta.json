@@ -1,0 +1,15 @@
+{
+  "sample_id": "f11c86b3ddbe3053",
+  "request_key": "POST https://hyxipower.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://hyxipower.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hyxipower.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f11c86b3ddbe30534aa0606dd24f18c1d6ad5244197dc2a19d2289005dec0b82",
+  "captured_at": "2026-11-27T13:04:14.885Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hyxipower-official-careers/samples/list-5.json"
+}

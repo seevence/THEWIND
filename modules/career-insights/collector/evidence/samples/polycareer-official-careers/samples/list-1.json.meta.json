@@ -1,0 +1,15 @@
+{
+  "sample_id": "1e1637869ad08ca9",
+  "request_key": "POST https://polycareer.zhiye.com/api/Jobad/GetJobAdPageList#4d51bc56e71a03a6",
+  "request_url": "https://polycareer.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://polycareer.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1e1637869ad08ca988bd4349d11e1902609eca6b065de2a1758be863a567585d",
+  "captured_at": "2026-11-27T14:55:20.946Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "polycareer-official-careers/samples/list-1.json"
+}

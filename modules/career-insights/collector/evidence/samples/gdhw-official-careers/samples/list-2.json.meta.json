@@ -1,0 +1,15 @@
+{
+  "sample_id": "d68f0c25a433bb79",
+  "request_key": "POST https://gdhw.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://gdhw.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gdhw.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d68f0c25a433bb7909b08a4e71cab387b8f4bf265a6c0cc39d14cbad7ee062c5",
+  "captured_at": "2026-11-27T14:56:59.745Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gdhw-official-careers/samples/list-2.json"
+}

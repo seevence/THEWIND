@@ -1,0 +1,15 @@
+{
+  "sample_id": "b2d58cd91fb48d51",
+  "request_key": "POST https://xinyuan.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://xinyuan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xinyuan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b2d58cd91fb48d51b0b6ea1413e33e623df58d49569071a459bdef8dbedb4288",
+  "captured_at": "2026-11-27T15:16:35.243Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xinyuan-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "341c561c171b97e9",
+  "request_key": "POST https://bankofbeijing.zhiye.com/api/Jobad/GetJobAdPageList#0f69e2876942c749",
+  "request_url": "https://bankofbeijing.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bankofbeijing.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "341c561c171b97e98e1e36a268cd5f254b479731142621e845bd58e0ff979014",
+  "captured_at": "2026-11-27T14:59:37.243Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bankofbeijing-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "b15bef1487796da2",
+  "request_key": "POST https://weili.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://weili.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://weili.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b15bef1487796da262caa6ba9039f3f9cb34f25f3549669f8e122b83d4846eab",
+  "captured_at": "2026-11-27T15:06:04.422Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "weili-official-careers/samples/list-1.json"
+}

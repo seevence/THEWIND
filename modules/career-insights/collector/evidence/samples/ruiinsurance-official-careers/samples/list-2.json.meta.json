@@ -1,0 +1,15 @@
+{
+  "sample_id": "aaa6c6692fc721dc",
+  "request_key": "POST https://ruiinsurance.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://ruiinsurance.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ruiinsurance.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "aaa6c6692fc721dc1c10f9955a55b28dc2391b1288f14ac317f8bb0cd23b97a4",
+  "captured_at": "2026-11-27T14:56:44.913Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ruiinsurance-official-careers/samples/list-2.json"
+}

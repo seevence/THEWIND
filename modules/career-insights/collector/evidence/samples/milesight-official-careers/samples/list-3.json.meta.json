@@ -1,0 +1,15 @@
+{
+  "sample_id": "a0a37baed62651f2",
+  "request_key": "POST https://milesight.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://milesight.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://milesight.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a0a37baed62651f231f05b4b0ee629230a31d9292c5475bed47d36cc7353f8a2",
+  "captured_at": "2026-11-27T13:32:54.808Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "milesight-official-careers/samples/list-3.json"
+}

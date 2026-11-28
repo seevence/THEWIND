@@ -1,0 +1,15 @@
+{
+  "sample_id": "73b0f6212cff7d09",
+  "request_key": "POST https://peninsulalaser.zhiye.com/api/Jobad/GetJobAdPageList#f73eded52f92b0ae",
+  "request_url": "https://peninsulalaser.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://peninsulalaser.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "73b0f6212cff7d092a0174765f25154e45b651d279692bec937fcc74bb8eaa62",
+  "captured_at": "2026-11-27T13:33:33.946Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "peninsulalaser-official-careers/samples/list-4.json"
+}

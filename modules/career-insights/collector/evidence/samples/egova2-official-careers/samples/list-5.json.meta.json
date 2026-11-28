@@ -1,0 +1,15 @@
+{
+  "sample_id": "b59b7c3d2b8998e6",
+  "request_key": "POST https://egova2.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://egova2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://egova2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b59b7c3d2b8998e6ebc4bacc766c8becc390f54ed80a356f2de3df59b263530e",
+  "captured_at": "2026-11-27T15:09:15.284Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "egova2-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "39286842960266fa",
+  "request_key": "POST https://hantele.zhiye.com/api/Jobad/GetJobAdPageList#4d51bc56e71a03a6",
+  "request_url": "https://hantele.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hantele.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "39286842960266fa6941db30e8fe433612b9525408d0793b507ab89b8965e691",
+  "captured_at": "2026-11-27T14:57:43.941Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hantele-official-careers/samples/list-1.json"
+}

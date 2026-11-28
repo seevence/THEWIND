@@ -1,0 +1,15 @@
+{
+  "sample_id": "9767e788cf5177a0",
+  "request_key": "POST https://jianzhijia.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://jianzhijia.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jianzhijia.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9767e788cf5177a02ba20b80ba07e4d98b5aaf002b49904b06754428e014fb0c",
+  "captured_at": "2026-11-27T15:15:58.548Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jianzhijia-official-careers/samples/list-2.json"
+}

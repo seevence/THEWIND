@@ -1,0 +1,15 @@
+{
+  "sample_id": "7737599285715c71",
+  "request_key": "POST https://huifu.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+  "request_url": "https://huifu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://huifu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7737599285715c71a6354cc3347f80375cdb7102f6f69c6259510c4adaf9ffae",
+  "captured_at": "2026-11-27T13:30:44.397Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "huifu-official-careers/samples/list-4.json"
+}

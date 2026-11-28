@@ -1,0 +1,15 @@
+{
+  "sample_id": "2ccf89ba869d2d29",
+  "request_key": "POST https://sunruifd.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://sunruifd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sunruifd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2ccf89ba869d2d2913cb16e584bb9e498af2c6961a483fd91d7342eb53a00903",
+  "captured_at": "2026-11-27T15:17:27.500Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sunruifd-official-careers/samples/list-1.json"
+}

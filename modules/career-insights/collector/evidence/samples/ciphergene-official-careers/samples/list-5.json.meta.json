@@ -1,0 +1,15 @@
+{
+  "sample_id": "4486e6c084252b29",
+  "request_key": "POST https://ciphergene.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://ciphergene.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ciphergene.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4486e6c084252b29c05b7ff562c4df9bfd9da1511f70f02cc75167daa01dbb89",
+  "captured_at": "2026-11-27T15:12:14.771Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ciphergene-official-careers/samples/list-5.json"
+}

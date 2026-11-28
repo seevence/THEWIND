@@ -1,0 +1,15 @@
+{
+  "sample_id": "c49fcc20180ab0d1",
+  "request_key": "POST https://swaysure.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://swaysure.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://swaysure.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c49fcc20180ab0d1d26fd974a3249c59f7064d12c34bbc38f77c85ac8d64747a",
+  "captured_at": "2026-11-27T13:35:02.763Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "swaysure-official-careers/samples/list-3.json"
+}

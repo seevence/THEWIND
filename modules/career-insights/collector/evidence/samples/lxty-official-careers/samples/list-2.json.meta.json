@@ -1,0 +1,15 @@
+{
+  "sample_id": "2aaee13ad9a656a4",
+  "request_key": "POST https://lxty.zhiye.com/api/Jobad/GetJobAdPageList#83b5c79698ed7f09",
+  "request_url": "https://lxty.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lxty.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2aaee13ad9a656a460b9e0b7819ea86f421000c77ab3102736d6798915e8b830",
+  "captured_at": "2026-11-27T15:01:04.852Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lxty-official-careers/samples/list-2.json"
+}

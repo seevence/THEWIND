@@ -51,7 +51,7 @@ export const CAREER_SOURCE_DEFINITIONS: readonly CareerSourceDefinition[] = [
     access: "playwright",
     enabled: false,
     notes:
-      "2026-11-18 试抓：首页为 SPA 且未暴露 /api 数据；候选端点 /api/v1/search/job/posts GET 返回 HTML、POST 返回 405。按纪律记 schema_changed，待换源或渲染审批。",
+      "2026-11-27 复验：职位列表由前端以 POST /api/v1/search/job/posts 获取，响应含 title/description/requirement/city_list/publish_time；直接请求带 _signature 与 x-csrf-token 仍返回 405，只有浏览器内由前端签名后才 200。按“不逆向签名、不绕过反爬”的纪律维持 disabled，待 Playwright 渲染方案接入（需部署环境带 Chromium）。",
   },
   {
     source_key: "state-council-policy",

@@ -1,0 +1,15 @@
+{
+  "sample_id": "a3f59c6a3d96b858",
+  "request_key": "POST https://hosecloud.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://hosecloud.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hosecloud.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a3f59c6a3d96b8584859f1aadfbff2fec16e458c33b0e10a9b86216b30feba7f",
+  "captured_at": "2026-11-27T15:16:28.943Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hosecloud-official-careers/samples/list-3.json"
+}

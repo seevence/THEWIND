@@ -1,0 +1,15 @@
+{
+  "sample_id": "44ad10519c86d908",
+  "request_key": "POST https://daaigroup.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://daaigroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://daaigroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "44ad10519c86d9086d6a59e0062279bc235eeeeb6d2186a69e2bab0ea9fe0c6a",
+  "captured_at": "2026-11-27T15:11:17.709Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "daaigroup-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "787374aec36271c2",
+  "request_key": "POST https://bingchuan1.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://bingchuan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bingchuan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "787374aec36271c293ec1f1c85baa1fb8774742bb8f0e0a58e4f2f8516328630",
+  "captured_at": "2026-11-27T15:04:55.430Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bingchuan1-official-careers/samples/list-4.json"
+}

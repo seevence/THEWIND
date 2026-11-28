@@ -1,0 +1,15 @@
+{
+  "sample_id": "0d086e4869ff758e",
+  "request_key": "POST https://ciqtek.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://ciqtek.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ciqtek.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0d086e4869ff758edc7cf6e4f2ca4b19e123044c6c84d4f130b1df4c1d21943c",
+  "captured_at": "2026-11-28T11:24:19.101Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ciqtek-official-careers/samples/list-3.json"
+}

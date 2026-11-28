@@ -1,0 +1,15 @@
+{
+  "sample_id": "f9d9526c2aef2645",
+  "request_key": "POST https://2345.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://2345.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://2345.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f9d9526c2aef2645c58c2c97b5d945f591ebbf14b7144340ab520d754acc370f",
+  "captured_at": "2026-11-27T13:30:52.535Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "2345-official-careers/samples/list-5.json"
+}

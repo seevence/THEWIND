@@ -1,0 +1,15 @@
+{
+  "sample_id": "49887c84e5819b7b",
+  "request_key": "POST https://baicgroup.zhiye.com/api/Jobad/GetJobAdPageList#6a312334c4af3ba0",
+  "request_url": "https://baicgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://baicgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "49887c84e5819b7bb92475cf86132b5c464d89aaa5b542dfd5422645a67e155a",
+  "captured_at": "2026-11-27T13:31:53.152Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "baicgroup-official-careers/samples/list-1.json"
+}

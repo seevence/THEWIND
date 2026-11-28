@@ -1,0 +1,15 @@
+{
+  "sample_id": "86cdc91135ecb128",
+  "request_key": "POST https://rongtai.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://rongtai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://rongtai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "86cdc91135ecb12821f2029910fb3c7657b55b038611159449d2070f734dedc4",
+  "captured_at": "2026-11-27T15:10:11.654Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "rongtai-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "2722ff3c35d45cfb",
+  "request_key": "POST https://yanjinpuzi.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+  "request_url": "https://yanjinpuzi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yanjinpuzi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2722ff3c35d45cfbe42918b0bcdb059fbf37db383cfce5f142f19edbb3283f60",
+  "captured_at": "2026-11-27T15:04:02.844Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yanjinpuzi-official-careers/samples/list-3.json"
+}

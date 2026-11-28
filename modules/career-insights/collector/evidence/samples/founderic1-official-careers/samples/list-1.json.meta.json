@@ -1,0 +1,15 @@
+{
+  "sample_id": "5f2687dbf3abfb93",
+  "request_key": "POST https://founderic1.zhiye.com/api/Jobad/GetJobAdPageList#746a3df2ed790c18",
+  "request_url": "https://founderic1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://founderic1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5f2687dbf3abfb93d2696a8c5c47441ca82db9480067d5bb8a1a638e022eace0",
+  "captured_at": "2026-11-28T11:22:44.271Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "founderic1-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "8f8319dbf8b52337",
+  "request_key": "POST https://minotech.zhiye.com/api/Jobad/GetJobAdPageList#687f60b645617a4a",
+  "request_url": "https://minotech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://minotech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8f8319dbf8b52337e5156d3f9d96417c25ba2f4345aa81479dfd65fe3928ab2f",
+  "captured_at": "2026-11-27T13:33:15.098Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=2",
+  "body_file": "minotech-official-careers/samples/list-1.json"
+}

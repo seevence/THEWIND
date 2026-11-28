@@ -1,0 +1,15 @@
+{
+  "sample_id": "247a3cb159bf29dd",
+  "request_key": "POST https://centec.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://centec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://centec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "247a3cb159bf29dd27a7c79bd4ad8fe0aa68989c821a536ee77a3cd86a7c234b",
+  "captured_at": "2026-11-28T11:23:16.211Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "centec-official-careers/samples/list-4.json"
+}

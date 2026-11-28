@@ -1,0 +1,15 @@
+{
+  "sample_id": "f49d30ea1251ceb0",
+  "request_key": "POST https://amoytop.zhiye.com/api/Jobad/GetJobAdPageList#9c0244c5b0bd11e5",
+  "request_url": "https://amoytop.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://amoytop.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f49d30ea1251ceb0b1ea2cf2606c818a6bb90a294612194f2e71df61e565b22c",
+  "captured_at": "2026-11-27T15:00:30.916Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "amoytop-official-careers/samples/list-4.json"
+}

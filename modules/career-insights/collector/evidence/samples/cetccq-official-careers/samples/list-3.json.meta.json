@@ -1,0 +1,15 @@
+{
+  "sample_id": "a750a13d3b25ec99",
+  "request_key": "POST https://cetccq.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+  "request_url": "https://cetccq.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cetccq.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a750a13d3b25ec99a7f94ef05ec197e8c8fc2d5a2f44ef7adb193dabfe0791ef",
+  "captured_at": "2026-11-28T11:22:32.205Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cetccq-official-careers/samples/list-3.json"
+}

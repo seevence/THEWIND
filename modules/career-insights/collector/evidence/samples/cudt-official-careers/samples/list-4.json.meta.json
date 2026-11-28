@@ -1,0 +1,15 @@
+{
+  "sample_id": "4a6830f610555350",
+  "request_key": "POST https://cudt.zhiye.com/api/Jobad/GetJobAdPageList#2043bb78a6ab0af2",
+  "request_url": "https://cudt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cudt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4a6830f610555350f9cbb3b6261e44d625bee0972008c654c1a203970a053953",
+  "captured_at": "2026-11-27T13:31:49.147Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cudt-official-careers/samples/list-4.json"
+}

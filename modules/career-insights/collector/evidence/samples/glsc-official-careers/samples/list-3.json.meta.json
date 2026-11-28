@@ -1,0 +1,15 @@
+{
+  "sample_id": "22da709d00ad4373",
+  "request_key": "POST https://glsc.zhiye.com/api/Jobad/GetJobAdPageList#6f45bd533c3501ec",
+  "request_url": "https://glsc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://glsc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "22da709d00ad43731c171fc6d121314e18885cdf6355af800b4c86fd0467768d",
+  "captured_at": "2026-11-27T15:06:21.231Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "glsc-official-careers/samples/list-3.json"
+}

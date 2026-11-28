@@ -1,0 +1,15 @@
+{
+  "sample_id": "0d0a3730ca7e4499",
+  "request_key": "POST https://cntp.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://cntp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cntp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0d0a3730ca7e4499ef20e045b9b7b3f2a4433090c6e071e1444631ab6d16dc93",
+  "captured_at": "2026-11-27T14:55:02.229Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cntp-official-careers/samples/list-4.json"
+}

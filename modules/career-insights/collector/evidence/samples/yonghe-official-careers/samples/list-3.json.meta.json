@@ -1,0 +1,15 @@
+{
+  "sample_id": "e318fc2a2e89119a",
+  "request_key": "POST https://yonghe.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://yonghe.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yonghe.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e318fc2a2e89119a570600d0a040284d4aca2d3a852c1b9fdf6aa79edbfdbc8c",
+  "captured_at": "2026-11-27T14:58:08.394Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yonghe-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "01794e39a65691d0",
+  "request_key": "POST https://rwdls.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://rwdls.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://rwdls.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "01794e39a65691d0b17859bfd453f2a1aded0553d35249395205b5b86e97e8b4",
+  "captured_at": "2026-11-27T15:12:26.084Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "rwdls-official-careers/samples/list-2.json"
+}

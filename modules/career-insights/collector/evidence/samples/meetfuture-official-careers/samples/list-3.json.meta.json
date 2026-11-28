@@ -1,0 +1,15 @@
+{
+  "sample_id": "a28e70a199961076",
+  "request_key": "POST https://meetfuture.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://meetfuture.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://meetfuture.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a28e70a199961076d14c1ab8e0f79da73154cbd0f31f069ef465fd453d1f19d0",
+  "captured_at": "2026-11-27T13:37:42.042Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "meetfuture-official-careers/samples/list-3.json"
+}

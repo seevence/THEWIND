@@ -1,0 +1,15 @@
+{
+  "sample_id": "90deacd51d0170b4",
+  "request_key": "POST https://avicsz.zhiye.com/api/Jobad/GetJobAdPageList#83b5c79698ed7f09",
+  "request_url": "https://avicsz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://avicsz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "90deacd51d0170b4bfd202b3bc5b7c3391ba04e8a0b0fd99b6aec5b1488c09e4",
+  "captured_at": "2026-11-27T15:00:50.444Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "avicsz-official-careers/samples/list-2.json"
+}

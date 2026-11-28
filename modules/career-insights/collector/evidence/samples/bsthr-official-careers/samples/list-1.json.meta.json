@@ -1,0 +1,15 @@
+{
+  "sample_id": "8bb9081bcf19eedd",
+  "request_key": "POST https://bsthr.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://bsthr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bsthr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8bb9081bcf19eedd8ec4c05c735c32c9e3361be79dd87a452c4069eecbf9d856",
+  "captured_at": "2026-11-27T13:36:48.453Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bsthr-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "1fafa9d4a8fdb8bc",
+  "request_key": "POST https://upr.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://upr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://upr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1fafa9d4a8fdb8bc9a9b18e1056242ab29b776f39c13181fde5749ede27f9b6f",
+  "captured_at": "2026-11-27T15:10:53.597Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "upr-official-careers/samples/list-1.json"
+}

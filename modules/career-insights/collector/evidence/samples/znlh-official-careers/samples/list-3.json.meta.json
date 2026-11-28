@@ -1,0 +1,15 @@
+{
+  "sample_id": "fdfe874d4643c77e",
+  "request_key": "POST https://znlh.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://znlh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://znlh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fdfe874d4643c77e14f0bb9c613f8634fc26e35b76e42e4d05d0097b0888088b",
+  "captured_at": "2026-11-27T14:55:39.157Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "znlh-official-careers/samples/list-3.json"
+}

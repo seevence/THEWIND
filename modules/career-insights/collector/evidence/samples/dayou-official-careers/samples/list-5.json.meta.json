@@ -1,0 +1,15 @@
+{
+  "sample_id": "1c8548803966e455",
+  "request_key": "POST https://dayou.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://dayou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dayou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1c8548803966e45510638cf2c46a68133852d510c7926f698a469671b1ec01c7",
+  "captured_at": "2026-11-27T15:08:26.932Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dayou-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "c445cda986af3c6e",
+  "request_key": "POST https://xablt.zhiye.com/api/Jobad/GetJobAdPageList#8d26adfeefef8ee5",
+  "request_url": "https://xablt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xablt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c445cda986af3c6e8359ec8eebb2daef3b76d3f3f56fff36ddc0f5d4e64823ca",
+  "captured_at": "2026-11-27T13:33:10.480Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xablt-official-careers/samples/list-4.json"
+}

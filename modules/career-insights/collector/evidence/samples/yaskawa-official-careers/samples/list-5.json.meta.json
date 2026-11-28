@@ -1,0 +1,15 @@
+{
+  "sample_id": "302d4e3b9a222c81",
+  "request_key": "POST https://yaskawa.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://yaskawa.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yaskawa.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "302d4e3b9a222c81a766bd10eb3707129275c2cd0ebf8dbf28e02f513bdbb3a0",
+  "captured_at": "2026-11-28T11:25:05.178Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yaskawa-official-careers/samples/list-5.json"
+}

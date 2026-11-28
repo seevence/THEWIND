@@ -1,0 +1,15 @@
+{
+  "sample_id": "d09129160edf6c9c",
+  "request_key": "POST https://grainrain.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://grainrain.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://grainrain.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d09129160edf6c9c523fdd25fac8e7b343af3199be56a82c793a63bc64124ab0",
+  "captured_at": "2026-11-27T15:05:01.538Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "grainrain-official-careers/samples/list-3.json"
+}

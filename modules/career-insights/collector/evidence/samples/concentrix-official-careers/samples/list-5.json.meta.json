@@ -1,0 +1,15 @@
+{
+  "sample_id": "e7661f42775855a5",
+  "request_key": "POST https://concentrix.zhiye.com/api/Jobad/GetJobAdPageList#d08c1089bfe061ff",
+  "request_url": "https://concentrix.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://concentrix.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e7661f42775855a58fd47aed002bc64baa86a3e9bd8e5a7d94c17ad12341be5e",
+  "captured_at": "2026-11-27T15:03:14.682Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "concentrix-official-careers/samples/list-5.json"
+}

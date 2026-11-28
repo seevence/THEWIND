@@ -1,0 +1,15 @@
+{
+  "sample_id": "c9fc8d0a10084a32",
+  "request_key": "POST https://aimer.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://aimer.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aimer.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c9fc8d0a10084a328c8cdf9350f7c7a3d5593a15a8dd733c55c9e0b427461cb4",
+  "captured_at": "2026-11-27T15:18:58.079Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aimer-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "ca64a1a31581031c",
+  "request_key": "POST https://crystal-optech1.zhiye.com/api/Jobad/GetJobAdPageList#f35c656394940c82",
+  "request_url": "https://crystal-optech1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://crystal-optech1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ca64a1a31581031ceb20e5108aba1ba5e828e7a2615d6ea0f5f2aa574f759e2d",
+  "captured_at": "2026-11-27T13:29:05.100Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "crystal-optech1-official-careers/samples/list-4.json"
+}

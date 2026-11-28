@@ -1,0 +1,15 @@
+{
+  "sample_id": "023aea3ba61329c1",
+  "request_key": "POST https://tongji-ec.zhiye.com/api/Jobad/GetJobAdPageList#f54cd903b827c92b",
+  "request_url": "https://tongji-ec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tongji-ec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "023aea3ba61329c192d3b064f21aa71e23764d34607cac38ca10acc12724de91",
+  "captured_at": "2026-11-27T14:59:53.164Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tongji-ec-official-careers/samples/list-4.json"
+}

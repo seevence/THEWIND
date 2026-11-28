@@ -1,0 +1,15 @@
+{
+  "sample_id": "bea0c7cbe459b693",
+  "request_key": "POST https://shengquan.zhiye.com/api/Jobad/GetJobAdPageList#687f60b645617a4a",
+  "request_url": "https://shengquan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shengquan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bea0c7cbe459b693f2cd5d75a7ec31cc0da7317f447ccabeb9dabbe6df616217",
+  "captured_at": "2026-11-27T15:03:02.664Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shengquan-official-careers/samples/list-1.json"
+}

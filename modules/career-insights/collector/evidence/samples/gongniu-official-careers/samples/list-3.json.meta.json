@@ -1,0 +1,15 @@
+{
+  "sample_id": "da575633e67e3e0c",
+  "request_key": "POST https://gongniu.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+  "request_url": "https://gongniu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gongniu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "da575633e67e3e0c2a2c071819cd57a097c42dd7f0120dba84a9b3fd98c307e5",
+  "captured_at": "2026-11-27T15:07:40.358Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gongniu-official-careers/samples/list-3.json"
+}

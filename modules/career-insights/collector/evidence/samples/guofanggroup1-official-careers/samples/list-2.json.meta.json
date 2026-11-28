@@ -1,0 +1,15 @@
+{
+  "sample_id": "3814632bbdb62d9e",
+  "request_key": "POST https://guofanggroup1.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://guofanggroup1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://guofanggroup1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3814632bbdb62d9e58f7d52af6673fbe024d870d98f48b5dcdaf2cab9169f220",
+  "captured_at": "2026-11-27T14:57:37.730Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "guofanggroup1-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "112ec0417443432e",
+  "request_key": "POST https://linglong.zhiye.com/api/Jobad/GetJobAdPageList#7f25ff3c4b555e2d",
+  "request_url": "https://linglong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://linglong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "112ec0417443432e014fc7ec3265de112c410b0b0ecb7912233a52b4996241e9",
+  "captured_at": "2026-11-27T15:00:44.301Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "linglong-official-careers/samples/list-3.json"
+}

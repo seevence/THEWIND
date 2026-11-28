@@ -1,0 +1,15 @@
+{
+  "sample_id": "93c8e3e20a24af0c",
+  "request_key": "POST https://cnsszn.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://cnsszn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cnsszn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "93c8e3e20a24af0cd65d005c1a7663b5fd3331fb71cbf8a248fe4ce02d41a3dd",
+  "captured_at": "2026-11-28T11:25:19.535Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cnsszn-official-careers/samples/list-5.json"
+}

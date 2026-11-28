@@ -1,0 +1,15 @@
+{
+  "sample_id": "5388fb9cbd8d4866",
+  "request_key": "POST https://chinahaoyuan1.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://chinahaoyuan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chinahaoyuan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5388fb9cbd8d48665e05a979c19b7b94bf71bc0d7c66bec97bc8d551e7374195",
+  "captured_at": "2026-11-27T15:18:15.381Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chinahaoyuan1-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "931adabd1c8583a5",
+  "request_key": "POST https://wjasset.zhiye.com/api/Jobad/GetJobAdPageList#29ecc37376898db7",
+  "request_url": "https://wjasset.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://wjasset.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "931adabd1c8583a50a436a41d4a90b44bb9dc9fe4fa5b1284ae87a33b7e580ce",
+  "captured_at": "2026-11-27T15:07:49.925Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "wjasset-official-careers/samples/list-5.json"
+}

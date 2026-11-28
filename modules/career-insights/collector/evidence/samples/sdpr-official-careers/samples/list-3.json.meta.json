@@ -1,0 +1,15 @@
+{
+  "sample_id": "2671d29633f91e61",
+  "request_key": "POST https://sdpr.zhiye.com/api/Jobad/GetJobAdPageList#80c4bdd9608d4575",
+  "request_url": "https://sdpr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sdpr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2671d29633f91e615219e05c57742fac914b954b65165f734960ed7f5c2ed697",
+  "captured_at": "2026-11-27T15:01:57.950Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sdpr-official-careers/samples/list-3.json"
+}

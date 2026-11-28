@@ -1,0 +1,15 @@
+{
+  "sample_id": "61c5b09be7a4e6a1",
+  "request_key": "POST https://dingchenglife.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+  "request_url": "https://dingchenglife.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dingchenglife.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "61c5b09be7a4e6a174261b130b318d6cfe73c8369fb37177a4e49dfa114abac9",
+  "captured_at": "2026-11-27T15:07:24.851Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dingchenglife-official-careers/samples/list-2.json"
+}

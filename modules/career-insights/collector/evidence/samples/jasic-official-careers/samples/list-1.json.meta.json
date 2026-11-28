@@ -1,0 +1,15 @@
+{
+  "sample_id": "3b7ae22c0c8b5dcf",
+  "request_key": "POST https://jasic.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://jasic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jasic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3b7ae22c0c8b5dcf6b0c80f1402620bdf236891b97c005492f75f10827b02bf7",
+  "captured_at": "2026-11-27T13:35:30.109Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jasic-official-careers/samples/list-1.json"
+}

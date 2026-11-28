@@ -1,0 +1,15 @@
+{
+  "sample_id": "15ca23478ecf6ab4",
+  "request_key": "POST https://ankai.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+  "request_url": "https://ankai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ankai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "15ca23478ecf6ab4029053c1aa26a2c632c44409d31f9ffb0364aad4e5aaa568",
+  "captured_at": "2026-11-27T15:11:41.941Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ankai-official-careers/samples/list-3.json"
+}

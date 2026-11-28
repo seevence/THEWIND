@@ -1,0 +1,15 @@
+{
+  "sample_id": "42eb8460c76e5f0b",
+  "request_key": "POST https://jsxiechang.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://jsxiechang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jsxiechang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "42eb8460c76e5f0b08aef938de684dc4b556c129122f5c6345cbcd0ae98c6a97",
+  "captured_at": "2026-11-27T13:29:41.698Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jsxiechang-official-careers/samples/list-4.json"
+}

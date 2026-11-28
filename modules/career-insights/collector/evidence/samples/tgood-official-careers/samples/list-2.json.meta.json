@@ -1,0 +1,15 @@
+{
+  "sample_id": "c93407756657cf9c",
+  "request_key": "POST https://tgood.zhiye.com/api/Jobad/GetJobAdPageList#bdc91bf7686a3a13",
+  "request_url": "https://tgood.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tgood.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c93407756657cf9c687b37664ef456213d3a7fa8fa0ccc4d8fe9b0de9b30966d",
+  "captured_at": "2026-11-27T13:27:49.921Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tgood-official-careers/samples/list-2.json"
+}

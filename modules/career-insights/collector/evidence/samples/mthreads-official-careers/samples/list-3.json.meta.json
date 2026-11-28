@@ -1,0 +1,15 @@
+{
+  "sample_id": "36682054a0a1cf30",
+  "request_key": "POST https://mthreads.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://mthreads.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mthreads.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "36682054a0a1cf30398e60a66091dfc28c9fd0fc82fcf7dc0909cef7b489c445",
+  "captured_at": "2026-11-27T13:26:49.697Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mthreads-official-careers/samples/list-3.json"
+}

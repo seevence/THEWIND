@@ -1,0 +1,15 @@
+{
+  "sample_id": "cc5d53ded8a1c888",
+  "request_key": "POST https://yuhongzp.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://yuhongzp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yuhongzp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cc5d53ded8a1c88836b1e88ff5b684b352c05ee2875a9f32657d412888b11e45",
+  "captured_at": "2026-11-27T14:54:55.078Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yuhongzp-official-careers/samples/list-4.json"
+}

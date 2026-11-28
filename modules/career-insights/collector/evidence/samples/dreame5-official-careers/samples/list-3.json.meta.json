@@ -1,0 +1,15 @@
+{
+  "sample_id": "9d045dce27ce6b95",
+  "request_key": "POST https://dreame5.zhiye.com/api/Jobad/GetJobAdPageList#80c4bdd9608d4575",
+  "request_url": "https://dreame5.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dreame5.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9d045dce27ce6b95159f71ff6d204c561a6af8d1c7ef4116705d71352b73351b",
+  "captured_at": "2026-11-27T15:02:05.403Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dreame5-official-careers/samples/list-3.json"
+}

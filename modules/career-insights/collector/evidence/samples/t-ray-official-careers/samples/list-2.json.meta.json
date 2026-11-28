@@ -1,0 +1,15 @@
+{
+  "sample_id": "2bbbf958ae91569e",
+  "request_key": "POST https://t-ray.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+  "request_url": "https://t-ray.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://t-ray.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2bbbf958ae91569e0abbec963d9acb262917f1b4694f103283b018d98c1a079f",
+  "captured_at": "2026-11-28T11:24:10.880Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "t-ray-official-careers/samples/list-2.json"
+}

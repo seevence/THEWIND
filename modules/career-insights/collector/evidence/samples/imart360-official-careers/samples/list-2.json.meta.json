@@ -1,0 +1,15 @@
+{
+  "sample_id": "ded199462aa9b3e4",
+  "request_key": "POST https://imart360.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://imart360.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://imart360.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ded199462aa9b3e47a9dacc8f9ece0215bb9d3cc717d947999ff403ca3f21e6e",
+  "captured_at": "2026-11-27T13:34:54.193Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "imart360-official-careers/samples/list-2.json"
+}

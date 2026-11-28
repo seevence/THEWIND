@@ -29,7 +29,7 @@ background and cached, so pages never call a model.
 
 ## Data sources & license
 
-- Jobs (94 sources): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
+- Jobs (447 sources): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
   Construction, plus iFLYTEK, Dahua, Inovance, Sunwoda, BOE, Sugon, H3C, Mindray, United Imaging, INVT, SANY,
   Venustech, Xinje, Roborock, Dreame, AAC Technologies, Piotech, SIASUN, EFORT, Hopewind, SofarSolar, Deye,
   Chipone, Mornsun and Unitree, and 27 new companies (public pages, linked back):
@@ -51,10 +51,23 @@ background and cached, so pages never call a model.
     - 5 more: Apsystems (领储宇能, site title "领储宇能科技有限公司", not 昱能科技), BenQ, Hwatsing, Amphenol Fiber,
       Sosen Electronics. These five and Risen Energy have very few open roles (1–3 each; Risen Energy 4), kept as
       sources and flagged on job pages, with genuine empty-page samples preserved;
+  - plus 14 more (AI/IT, power electronics and embedded, incl. electrical / PLC engineer roles):
+    - power electronics & electrical: Ginlong (Solis), Enpower, Sciyon, Estun, Zhongda Leader, Huayuxin;
+    - embedded & industrial software: SigmaStar, NovaStar, FSCUT;
+    - AI & IT: IKINGTEC, Neusoft Cloud, Goke Micro, Thunisoft, ArcVideo;
+  - 306 more companies in total this round (including the 14 above), across AI/IT, semiconductors/embedded,
+    power electronics, automotive electronics, robotics, manufacturing, healthcare and consumer sectors
+    (full list in `ZHIYE_SOURCE_SPECS` and [`docs/DATA-SOURCES.md`](docs/DATA-SOURCES.md));
+  - plus 33 more (AI/IT, semiconductors/embedded, power electronics, robotics, UAV, instrumentation and automotive
+    electronics, incl. electrical / PLC engineer roles): Lead Intelligent (先导智能), Maxwell (迈为科技), Bodor Laser,
+    Blueswords, Great Wall Power (长城电源), Huatai Group (射频电源), CETC Chip Technology, CKSIC, Founder Microelectronics,
+    Innosilicon, BESI Semiconductor (屹唐半导体), BPSemi, Centec, SMEE, CFMEE, Fullsemi, CALB, Kaijin, Pudu Robotics,
+    Jouav, Lyncon, Kingsoft Cloud, BJSASC, Samsung China, Cnsszn, T-Ray, CIQTEK, Shanghai Sansi, Yaskawa China,
+    Dongfeng Nissan, Raytrontek and Luxshare Tech;
 - Policies (7 sources): public documents from the Chinese government portal, NDRC, Ministry of Education, the MOHRSS
   "China Employment Network", Changsha Human Resources and Social Security Bureau, Hunan Provincial Department of
   Education, and the Hunan Provincial Human Resources and Social Security Department notices;
-- The 86 zhiye-hosted sources (iFLYTEK, Dahua, Inovance, Sunwoda, BOE, Sugon, H3C, Mindray, United Imaging, INVT,
+- The 439 zhiye-hosted sources (iFLYTEK, Dahua, Inovance, Sunwoda, BOE, Sugon, H3C, Mindray, United Imaging, INVT,
   SANY, Venustech, Xinje, Roborock, Dreame, AAC Technologies, Piotech, SIASUN, EFORT, Hopewind, SofarSolar, Deye,
   Chipone, Mornsun, Unitree, Maxscend, Chipsea, Delixi, Tengen, Goldwind, Wetown, CICC, Guosen Securities,
   iQIYI offline business, DPtech, Topsec, TCL Zhonghuan, Edan, JAKA, Eoptolink, Medcaptain, Siglent, MiningLamp,
@@ -62,7 +75,9 @@ background and cached, so pages never call a model.
   Bestechnic, Biwin Storage, CXMT, Longsys, Southchip (Nanxin), Risen Energy, Tongwei, YMTC, Aqara, Awinic,
   Digital China, Snibe, Yusys, Leapmotor, Nanjing Sunlord Electronics, Winline, Changan Automobile, Chery,
   Wondershare, JMC, Fibocom, Neoway, Zhihuiya, Advantech, Lite-On, CosMX, Apsystems (领储宇能), BenQ, Hwatsing,
-  Amphenol Fiber and Sosen Electronics) come from
+  Amphenol Fiber, Sosen Electronics, Ginlong (Solis), Enpower, Sciyon, Estun, Zhongda Leader, Huayuxin,
+  SigmaStar, NovaStar, FSCUT, IKINGTEC, Neusoft Cloud, Goke Micro, Thunisoft, ArcVideo and 85 more
+  companies listed in `docs/DATA-SOURCES.md`) come from
   their public zhiye job-list endpoints, each linked back to the official job list page
   (`https://<tenant>.zhiye.com/social/jobs`, e.g. <https://iflytek.zhiye.com/social/jobs>) as the original entry.
   All zhiye sources paginate normally, so the full job list can be browsed page by page on the

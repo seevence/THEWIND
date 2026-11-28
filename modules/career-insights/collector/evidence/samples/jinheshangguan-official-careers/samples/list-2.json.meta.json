@@ -1,0 +1,15 @@
+{
+  "sample_id": "0f08071989362199",
+  "request_key": "POST https://jinheshangguan.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://jinheshangguan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jinheshangguan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0f08071989362199fac2c8c3b133beef0718484bf58b66651d2c4d91be830228",
+  "captured_at": "2026-11-27T15:17:20.791Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jinheshangguan-official-careers/samples/list-2.json"
+}

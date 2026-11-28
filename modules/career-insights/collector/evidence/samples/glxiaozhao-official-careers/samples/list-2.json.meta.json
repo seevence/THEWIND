@@ -1,0 +1,15 @@
+{
+  "sample_id": "05109b8b0253a68f",
+  "request_key": "POST https://glxiaozhao.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://glxiaozhao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://glxiaozhao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "05109b8b0253a68fb1063c207493730ee319303d1cc62db33f41114a98084ecf",
+  "captured_at": "2026-11-27T15:16:05.943Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "glxiaozhao-official-careers/samples/list-2.json"
+}

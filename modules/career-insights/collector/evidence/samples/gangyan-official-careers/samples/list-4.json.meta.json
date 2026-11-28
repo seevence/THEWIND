@@ -1,0 +1,15 @@
+{
+  "sample_id": "56a11855f5d3d634",
+  "request_key": "POST https://gangyan.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://gangyan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gangyan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "56a11855f5d3d634c1bd47c584a378da71d4fcf4cc0043956ab3e5b4b1b1c5d7",
+  "captured_at": "2026-11-27T13:34:19.411Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gangyan-official-careers/samples/list-4.json"
+}

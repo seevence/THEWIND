@@ -1,0 +1,15 @@
+{
+  "sample_id": "689c461177f9a521",
+  "request_key": "POST https://quickqt.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://quickqt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://quickqt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "689c461177f9a521909365eb02be613919e41c346ba2358394cf0dd934dd978c",
+  "captured_at": "2026-11-27T15:10:29.288Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "quickqt-official-careers/samples/list-5.json"
+}

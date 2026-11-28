@@ -1,0 +1,15 @@
+{
+  "sample_id": "32f5c267149f19d7",
+  "request_key": "POST https://xmzoda.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://xmzoda.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xmzoda.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "32f5c267149f19d70fcffff0596e659d2c4210baac8b68376d9fa517e76e8760",
+  "captured_at": "2026-11-27T15:11:02.416Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xmzoda-official-careers/samples/list-2.json"
+}

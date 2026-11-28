@@ -1,0 +1,15 @@
+{
+  "sample_id": "31eeffd26b4b2edd",
+  "request_key": "POST https://gdzryy.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://gdzryy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gdzryy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "31eeffd26b4b2eddf956c12a1087c36739a0c71eb7b457d4c48b3b055c5a71a7",
+  "captured_at": "2026-11-27T15:16:20.366Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gdzryy-official-careers/samples/list-2.json"
+}

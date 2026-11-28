@@ -1,0 +1,15 @@
+{
+  "sample_id": "9d864d58a20164c6",
+  "request_key": "POST https://lcfc.zhiye.com/api/Jobad/GetJobAdPageList#47a399bd14ee7c43",
+  "request_url": "https://lcfc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lcfc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9d864d58a20164c65d7c98ca6befff67182ac6c2888ac04e8d86149078c1e1ba",
+  "captured_at": "2026-11-27T13:27:34.230Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lcfc-official-careers/samples/list-2.json"
+}

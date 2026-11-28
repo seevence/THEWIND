@@ -1,0 +1,15 @@
+{
+  "sample_id": "743319674d7f13b6",
+  "request_key": "POST https://vastaitech.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://vastaitech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://vastaitech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "743319674d7f13b6af53219aa6435ea40b825c27c23cd97bd8334f10ea5d7353",
+  "captured_at": "2026-11-27T13:26:57.098Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "vastaitech-official-careers/samples/list-3.json"
+}

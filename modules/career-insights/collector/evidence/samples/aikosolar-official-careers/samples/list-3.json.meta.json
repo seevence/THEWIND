@@ -1,0 +1,15 @@
+{
+  "sample_id": "c04ee63a8e052b77",
+  "request_key": "POST https://aikosolar.zhiye.com/api/Jobad/GetJobAdPageList#0722c642a91614a5",
+  "request_url": "https://aikosolar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aikosolar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c04ee63a8e052b77439c292cec085372563f858438feccdd13f13c023195b3fe",
+  "captured_at": "2026-11-27T13:33:47.523Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aikosolar-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "737497e150566427",
+  "request_key": "POST https://changhongit.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://changhongit.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://changhongit.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "737497e1505664277ece6ded3a2ce1df96c11ea3621de4b249f42996f69d89bb",
+  "captured_at": "2026-11-27T13:32:11.029Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "changhongit-official-careers/samples/list-3.json"
+}

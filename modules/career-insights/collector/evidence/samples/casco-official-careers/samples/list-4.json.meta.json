@@ -1,0 +1,15 @@
+{
+  "sample_id": "61724138cc5a049f",
+  "request_key": "POST https://casco.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+  "request_url": "https://casco.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://casco.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "61724138cc5a049f245cf4c3acd3fa1b417d3efeec0fadb8c0e62454cd7d59cb",
+  "captured_at": "2026-11-27T13:28:28.254Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "casco-official-careers/samples/list-4.json"
+}

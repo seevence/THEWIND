@@ -1,0 +1,15 @@
+{
+  "sample_id": "e9556d949f64ee50",
+  "request_key": "POST https://foryouge.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://foryouge.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://foryouge.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e9556d949f64ee5006591198ef2fab0fa92f38d2d85055af1de98235e7878ee9",
+  "captured_at": "2026-11-27T15:03:38.903Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "foryouge-official-careers/samples/list-1.json"
+}

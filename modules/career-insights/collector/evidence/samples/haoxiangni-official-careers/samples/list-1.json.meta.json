@@ -1,0 +1,15 @@
+{
+  "sample_id": "ffe9378939aa409f",
+  "request_key": "POST https://haoxiangni.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://haoxiangni.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://haoxiangni.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ffe9378939aa409ffa776db4b182af504d7c812bba93d0e0fa9222be707ee0cf",
+  "captured_at": "2026-11-27T15:12:02.521Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "haoxiangni-official-careers/samples/list-1.json"
+}

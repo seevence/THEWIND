@@ -1,0 +1,15 @@
+{
+  "sample_id": "f00d98067c66e2b6",
+  "request_key": "POST https://laiyifen.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://laiyifen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://laiyifen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f00d98067c66e2b603df6d0cb849b5c67799d17a881fb5f52db67fb0d9d64df0",
+  "captured_at": "2026-11-27T14:58:23.595Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "laiyifen-official-careers/samples/list-3.json"
+}

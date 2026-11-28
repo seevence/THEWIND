@@ -1,0 +1,15 @@
+{
+  "sample_id": "0a9cc11cb99b079f",
+  "request_key": "POST https://fullsemi.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://fullsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://fullsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0a9cc11cb99b079fa5817baa8bd8ab948c45ff1e32936b84bbe2070cf9139973",
+  "captured_at": "2026-11-28T11:21:35.437Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "fullsemi-official-careers/samples/list-1.json"
+}

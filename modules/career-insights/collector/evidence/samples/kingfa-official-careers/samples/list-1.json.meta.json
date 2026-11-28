@@ -1,0 +1,15 @@
+{
+  "sample_id": "5aace404f2892a35",
+  "request_key": "POST https://kingfa.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://kingfa.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kingfa.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5aace404f2892a359c768e0278c0bdc0f9b9fccde370fd69d308bd5e23a92a79",
+  "captured_at": "2026-11-27T13:37:32.738Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kingfa-official-careers/samples/list-1.json"
+}

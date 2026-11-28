@@ -1,0 +1,15 @@
+{
+  "sample_id": "ac0ddfc9322c4930",
+  "request_key": "POST https://joeone.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://joeone.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://joeone.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ac0ddfc9322c49304c68bb04d5452632f0c24dbebaf6039c763c96bb93796c1e",
+  "captured_at": "2026-11-27T15:08:36.233Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "joeone-official-careers/samples/list-3.json"
+}

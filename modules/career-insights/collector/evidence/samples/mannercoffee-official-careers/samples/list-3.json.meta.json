@@ -1,0 +1,15 @@
+{
+  "sample_id": "f80b2e1412b40447",
+  "request_key": "POST https://mannercoffee.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://mannercoffee.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mannercoffee.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f80b2e1412b40447eb062fa2be89c77a445d7e9a003f7c1ff331dd3e89b284d1",
+  "captured_at": "2026-11-27T15:17:52.343Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mannercoffee-official-careers/samples/list-3.json"
+}

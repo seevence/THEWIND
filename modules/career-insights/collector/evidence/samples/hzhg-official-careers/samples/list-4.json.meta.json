@@ -1,0 +1,15 @@
+{
+  "sample_id": "a151376f4bfe510f",
+  "request_key": "POST https://hzhg.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://hzhg.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hzhg.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a151376f4bfe510fb000019d225d155e9ffa5b0cab159d0b25961e0cf3201889",
+  "captured_at": "2026-11-27T13:36:08.928Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hzhg-official-careers/samples/list-4.json"
+}

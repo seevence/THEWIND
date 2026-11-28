@@ -1,0 +1,15 @@
+{
+  "sample_id": "cb066a8b4e833f24",
+  "request_key": "POST https://ikingtec.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://ikingtec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ikingtec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cb066a8b4e833f244bf9ebd49e356af637cf09008e3d25999c06578754241dcc",
+  "captured_at": "2026-11-27T13:04:32.190Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ikingtec-official-careers/samples/list-1.json"
+}

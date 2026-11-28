@@ -1,0 +1,15 @@
+{
+  "sample_id": "cd8be16d5f8f27b0",
+  "request_key": "POST https://neusoft1.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+  "request_url": "https://neusoft1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://neusoft1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cd8be16d5f8f27b0b8b04d79e167a758ca3b09fdc4b9eedca55df7668d37add5",
+  "captured_at": "2026-11-27T13:04:51.004Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "neusoft1-official-careers/samples/list-5.json"
+}

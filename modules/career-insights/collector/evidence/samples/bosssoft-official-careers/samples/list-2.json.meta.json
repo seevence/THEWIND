@@ -1,0 +1,15 @@
+{
+  "sample_id": "231e4b9411cacd1f",
+  "request_key": "POST https://bosssoft.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://bosssoft.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bosssoft.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "231e4b9411cacd1f63933c9f6ceac4603c9752b6ab84781b0b2f7cb89e0b632b",
+  "captured_at": "2026-11-27T13:30:56.276Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bosssoft-official-careers/samples/list-2.json"
+}

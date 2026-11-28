@@ -1,0 +1,15 @@
+{
+  "sample_id": "c28304c568a3c7d0",
+  "request_key": "POST https://zhaopinhep.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+  "request_url": "https://zhaopinhep.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhaopinhep.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c28304c568a3c7d0547651a22a5ea0c1c288ce3e81643dc43e224d98b1cdf3dc",
+  "captured_at": "2026-11-27T15:08:02.415Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=3",
+  "body_file": "zhaopinhep-official-careers/samples/list-3.json"
+}

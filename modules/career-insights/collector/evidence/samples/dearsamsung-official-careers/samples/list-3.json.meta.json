@@ -1,0 +1,15 @@
+{
+  "sample_id": "4857867734040328",
+  "request_key": "POST https://dearsamsung.zhiye.com/api/Jobad/GetJobAdPageList#6f45bd533c3501ec",
+  "request_url": "https://dearsamsung.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dearsamsung.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4857867734040328ab38e2472f87f5c6707e7a4c41903282421aaa29a1c33ca2",
+  "captured_at": "2026-11-28T11:24:55.699Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=3",
+  "body_file": "dearsamsung-official-careers/samples/list-3.json"
+}

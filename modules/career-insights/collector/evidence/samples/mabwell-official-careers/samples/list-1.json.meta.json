@@ -1,0 +1,15 @@
+{
+  "sample_id": "4eb691571b10fcf8",
+  "request_key": "POST https://mabwell.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://mabwell.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mabwell.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4eb691571b10fcf8fdf494b6985d7d7f19a0de0515c1327a2ee7358add6fbd9a",
+  "captured_at": "2026-11-27T15:12:17.657Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mabwell-official-careers/samples/list-1.json"
+}

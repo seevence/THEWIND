@@ -1,0 +1,15 @@
+{
+  "sample_id": "eb1458708bc33235",
+  "request_key": "POST https://meishuo.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://meishuo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://meishuo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "eb1458708bc33235415bad7236e56b86d009139a022ec496d977526fc94f5d30",
+  "captured_at": "2026-11-27T15:15:35.424Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "meishuo-official-careers/samples/list-1.json"
+}

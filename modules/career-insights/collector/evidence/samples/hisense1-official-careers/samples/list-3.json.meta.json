@@ -1,0 +1,15 @@
+{
+  "sample_id": "31cf88db319215c9",
+  "request_key": "POST https://hisense1.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://hisense1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hisense1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "31cf88db319215c9c14314abbdc334602477c707f73936dd12caaffe06756457",
+  "captured_at": "2026-11-27T13:27:11.940Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hisense1-official-careers/samples/list-3.json"
+}

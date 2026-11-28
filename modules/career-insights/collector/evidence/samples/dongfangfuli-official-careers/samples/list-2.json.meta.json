@@ -1,0 +1,15 @@
+{
+  "sample_id": "6d244c05018594a1",
+  "request_key": "POST https://dongfangfuli.zhiye.com/api/Jobad/GetJobAdPageList#983ae4c5b8919786",
+  "request_url": "https://dongfangfuli.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dongfangfuli.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6d244c05018594a18265afd6d68b924275792fc165c5f71f680292b365bd8a5a",
+  "captured_at": "2026-11-27T14:58:59.256Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dongfangfuli-official-careers/samples/list-2.json"
+}

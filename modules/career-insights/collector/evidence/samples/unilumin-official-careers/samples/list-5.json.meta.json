@@ -1,0 +1,15 @@
+{
+  "sample_id": "2bb64d3508fda959",
+  "request_key": "POST https://unilumin.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://unilumin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://unilumin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2bb64d3508fda95941620b9f37cbd3aa3a5bbfe49c078320e90e5c6c696088e5",
+  "captured_at": "2026-11-27T13:29:13.307Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "unilumin-official-careers/samples/list-5.json"
+}

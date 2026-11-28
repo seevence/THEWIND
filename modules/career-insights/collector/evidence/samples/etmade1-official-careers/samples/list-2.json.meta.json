@@ -1,0 +1,15 @@
+{
+  "sample_id": "822d82d11dee02bb",
+  "request_key": "POST https://etmade1.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://etmade1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://etmade1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "822d82d11dee02bb2258c1c9dc49e0a3b67e99d148f63e293c641e63555208bb",
+  "captured_at": "2026-11-27T13:33:24.356Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "etmade1-official-careers/samples/list-2.json"
+}

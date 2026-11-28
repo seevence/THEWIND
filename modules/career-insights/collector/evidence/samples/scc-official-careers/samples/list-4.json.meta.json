@@ -1,0 +1,15 @@
+{
+  "sample_id": "8b3a85362f33c7c3",
+  "request_key": "POST https://scc.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://scc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://scc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8b3a85362f33c7c3cd7f797ed72d26222db44a410058687b2524c7a0fe7a2fe2",
+  "captured_at": "2026-11-27T15:05:31.626Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "scc-official-careers/samples/list-4.json"
+}

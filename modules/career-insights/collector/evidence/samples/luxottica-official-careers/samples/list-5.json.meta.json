@@ -1,0 +1,15 @@
+{
+  "sample_id": "82d73457b6b4be80",
+  "request_key": "POST https://luxottica.zhiye.com/api/Jobad/GetJobAdPageList#aa4a0f06fe2fe97f",
+  "request_url": "https://luxottica.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://luxottica.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "82d73457b6b4be80feb6decf1eeccda680bfd18df670d8a61020fe59a8c81a20",
+  "captured_at": "2026-11-27T15:01:52.122Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "luxottica-official-careers/samples/list-5.json"
+}

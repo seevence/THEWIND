@@ -1,0 +1,15 @@
+{
+  "sample_id": "de7f20ab3872dcd8",
+  "request_key": "POST https://btyy.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://btyy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://btyy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "de7f20ab3872dcd8cd9d913cd27a952f469b311ee994be2f58e9a110cb306d8d",
+  "captured_at": "2026-11-27T15:13:22.704Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "btyy-official-careers/samples/list-5.json"
+}

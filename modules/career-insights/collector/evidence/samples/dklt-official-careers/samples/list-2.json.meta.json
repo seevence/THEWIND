@@ -1,0 +1,15 @@
+{
+  "sample_id": "4c9afb84954d639d",
+  "request_key": "POST https://dklt.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://dklt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dklt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4c9afb84954d639d20119e0dfb3cd0e740ab5637f70c8c706856c5dbb02b6105",
+  "captured_at": "2026-11-27T15:08:49.728Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dklt-official-careers/samples/list-2.json"
+}

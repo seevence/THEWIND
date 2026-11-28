@@ -1,0 +1,15 @@
+{
+  "sample_id": "c2f6e5ee4cb36a87",
+  "request_key": "POST https://hairobotics.zhiye.com/api/Jobad/GetJobAdPageList#83b5c79698ed7f09",
+  "request_url": "https://hairobotics.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hairobotics.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c2f6e5ee4cb36a87fa4bb349c2f3e78d50fcc7d8ece9cd809c33ecc2d2c9b4be",
+  "captured_at": "2026-11-27T13:28:18.856Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hairobotics-official-careers/samples/list-2.json"
+}

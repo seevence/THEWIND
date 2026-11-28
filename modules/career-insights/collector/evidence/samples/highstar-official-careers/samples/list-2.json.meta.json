@@ -1,0 +1,15 @@
+{
+  "sample_id": "7549d9bf4a2614bb",
+  "request_key": "POST https://highstar.zhiye.com/api/Jobad/GetJobAdPageList#80ae64aa32e77605",
+  "request_url": "https://highstar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://highstar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7549d9bf4a2614bb12829b2e51f893f6fe5dc7a5eb09bbf5abe30a70e124c1bb",
+  "captured_at": "2026-11-27T13:33:38.821Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "highstar-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "b776278cef6751b8",
+  "request_key": "POST https://xinhecheng1.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+  "request_url": "https://xinhecheng1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xinhecheng1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b776278cef6751b866635a8b9f2071d21dc7cda8c4b8f4076bda994a012df4c2",
+  "captured_at": "2026-11-27T15:04:10.123Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xinhecheng1-official-careers/samples/list-3.json"
+}

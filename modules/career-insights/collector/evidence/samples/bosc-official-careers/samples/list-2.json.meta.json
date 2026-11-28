@@ -1,0 +1,15 @@
+{
+  "sample_id": "33c6ab9aa3fda12f",
+  "request_key": "POST https://bosc.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://bosc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bosc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "33c6ab9aa3fda12f7c764e3a6e80704a341c85330bd73837713e23fa707929c8",
+  "captured_at": "2026-11-27T14:56:52.219Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bosc-official-careers/samples/list-2.json"
+}

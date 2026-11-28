@@ -1,0 +1,15 @@
+{
+  "sample_id": "1e24d247b5ab2507",
+  "request_key": "POST https://yiling.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://yiling.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yiling.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1e24d247b5ab2507fe583fd7a3e121d4b270f6a24fde725cffa0d7c5d2af3232",
+  "captured_at": "2026-11-27T14:56:08.237Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yiling-official-careers/samples/list-3.json"
+}

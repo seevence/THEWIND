@@ -1,0 +1,15 @@
+{
+  "sample_id": "b9086fbe60b11b8a",
+  "request_key": "POST https://womcompany.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://womcompany.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://womcompany.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b9086fbe60b11b8ab4c797be50159354ff95364081c9df1e1a56ed4058dd7432",
+  "captured_at": "2026-11-27T13:35:51.225Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "womcompany-official-careers/samples/list-1.json"
+}

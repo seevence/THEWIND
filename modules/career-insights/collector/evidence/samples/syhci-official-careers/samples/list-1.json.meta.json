@@ -1,0 +1,15 @@
+{
+  "sample_id": "50679982385ee879",
+  "request_key": "POST https://syhci.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://syhci.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://syhci.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "50679982385ee8797b0f13514ecbc928d415e79d61afaf103be1fa95b7e37432",
+  "captured_at": "2026-11-27T15:05:57.151Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "syhci-official-careers/samples/list-1.json"
+}

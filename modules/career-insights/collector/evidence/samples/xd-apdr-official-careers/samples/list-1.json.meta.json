@@ -1,0 +1,15 @@
+{
+  "sample_id": "108ecbf9e0cef6dc",
+  "request_key": "POST https://xd-apdr.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://xd-apdr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xd-apdr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "108ecbf9e0cef6dca2d2a41cce36ed49ef39879d982843d499b39d4205da47da",
+  "captured_at": "2026-11-27T15:20:52.754Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xd-apdr-official-careers/samples/list-1.json"
+}

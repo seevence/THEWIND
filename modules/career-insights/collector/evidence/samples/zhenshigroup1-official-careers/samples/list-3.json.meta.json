@@ -1,0 +1,15 @@
+{
+  "sample_id": "591d128afc98e6db",
+  "request_key": "POST https://zhenshigroup1.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://zhenshigroup1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhenshigroup1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "591d128afc98e6db39623608e1cfa70f29d466c94bf7e458c0292f0e187da178",
+  "captured_at": "2026-11-27T15:14:47.774Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhenshigroup1-official-careers/samples/list-3.json"
+}

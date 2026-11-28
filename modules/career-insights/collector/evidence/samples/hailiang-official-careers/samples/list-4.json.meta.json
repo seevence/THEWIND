@@ -1,0 +1,15 @@
+{
+  "sample_id": "8538c8e6afb0904a",
+  "request_key": "POST https://hailiang.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+  "request_url": "https://hailiang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hailiang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8538c8e6afb0904a6af43d94573c4ec48f9852629a0e093c29aa4736bc5d01b3",
+  "captured_at": "2026-11-27T15:05:53.362Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hailiang-official-careers/samples/list-4.json"
+}

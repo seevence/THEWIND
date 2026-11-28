@@ -1,0 +1,15 @@
+{
+  "sample_id": "47fc3349e65ee41f",
+  "request_key": "POST https://jht.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+  "request_url": "https://jht.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jht.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "47fc3349e65ee41f28c96ee8bca6d7dd3ec487b84454bcb77e2d7f7f46ef4db3",
+  "captured_at": "2026-11-27T15:09:36.471Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jht-official-careers/samples/list-4.json"
+}

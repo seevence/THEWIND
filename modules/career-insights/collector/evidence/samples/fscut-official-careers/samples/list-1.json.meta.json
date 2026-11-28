@@ -1,0 +1,15 @@
+{
+  "sample_id": "ecfbb8c0c40e8538",
+  "request_key": "POST https://fscut.zhiye.com/api/Jobad/GetJobAdPageList#08c2cdbab617235f",
+  "request_url": "https://fscut.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://fscut.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ecfbb8c0c40e853897fb437a54de6e9f1bd9db3107daf120ea11ad67d9c2b424",
+  "captured_at": "2026-11-27T13:04:39.445Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "fscut-official-careers/samples/list-1.json"
+}

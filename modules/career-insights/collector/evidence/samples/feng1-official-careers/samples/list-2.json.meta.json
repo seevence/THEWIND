@@ -1,0 +1,15 @@
+{
+  "sample_id": "b35b246d9c63c52a",
+  "request_key": "POST https://feng1.zhiye.com/api/Jobad/GetJobAdPageList#742117cf0ded6dd4",
+  "request_url": "https://feng1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://feng1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b35b246d9c63c52adb43b1d330d7dae7f6afdb2bc81cd79b89cce010841d7a0c",
+  "captured_at": "2026-11-27T15:05:07.866Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "feng1-official-careers/samples/list-2.json"
+}

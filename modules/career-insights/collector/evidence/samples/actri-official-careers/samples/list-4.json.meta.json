@@ -1,0 +1,15 @@
+{
+  "sample_id": "f2b4d9a6037e5473",
+  "request_key": "POST https://actri.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://actri.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://actri.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f2b4d9a6037e54730104008dbd3ca11ad063344df626b3e5a5bc9652b94580ff",
+  "captured_at": "2026-11-28T11:24:35.236Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "actri-official-careers/samples/list-4.json"
+}

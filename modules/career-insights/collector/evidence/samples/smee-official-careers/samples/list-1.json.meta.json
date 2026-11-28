@@ -1,0 +1,15 @@
+{
+  "sample_id": "84d3c7ac1a5072ac",
+  "request_key": "POST https://smee.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://smee.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://smee.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "84d3c7ac1a5072ac17d1bf7b09d1bfa7232bec83b6dd8df328377dd7278cd816",
+  "captured_at": "2026-11-28T11:23:19.865Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "smee-official-careers/samples/list-1.json"
+}

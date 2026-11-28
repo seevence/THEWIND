@@ -1,0 +1,15 @@
+{
+  "sample_id": "d1786b3c9fd9f80e",
+  "request_key": "POST https://cowealth.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://cowealth.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cowealth.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d1786b3c9fd9f80e230868789c713f376523c91ea40927a854d5f407a2111294",
+  "captured_at": "2026-11-27T15:08:41.317Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cowealth-official-careers/samples/list-1.json"
+}

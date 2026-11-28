@@ -1,0 +1,15 @@
+{
+  "sample_id": "b47df5184ebe15ab",
+  "request_key": "POST https://maxwell-gp.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://maxwell-gp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://maxwell-gp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b47df5184ebe15ab9a01b9f62b4b0b69369c95e6d61a978b385eb397073887fc",
+  "captured_at": "2026-11-28T11:21:53.958Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "maxwell-gp-official-careers/samples/list-1.json"
+}

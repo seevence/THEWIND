@@ -1,0 +1,15 @@
+{
+  "sample_id": "fdcf59705236f1e3",
+  "request_key": "POST https://huizhong.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://huizhong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://huizhong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fdcf59705236f1e3a820629c6053c97e9ab6d2e0a180d37ac7ecb4ee97c8fb2a",
+  "captured_at": "2026-11-27T13:35:22.978Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "huizhong-official-careers/samples/list-1.json"
+}

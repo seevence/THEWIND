@@ -1,0 +1,15 @@
+{
+  "sample_id": "7b6f8cfd9cb3ae1b",
+  "request_key": "POST https://huaru.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://huaru.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://huaru.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7b6f8cfd9cb3ae1b299edfc6071c8e903e88a145647a98d142d5c153c2fb9576",
+  "captured_at": "2026-11-27T15:16:44.930Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "huaru-official-careers/samples/list-4.json"
+}

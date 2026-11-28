@@ -1,0 +1,15 @@
+{
+  "sample_id": "53f3835b1883f7fc",
+  "request_key": "POST https://yeestor.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://yeestor.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yeestor.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "53f3835b1883f7fca7059e0a2468fe3017e6bc2ed1bd2d441823ab279f91d827",
+  "captured_at": "2026-11-27T13:29:20.935Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yeestor-official-careers/samples/list-5.json"
+}

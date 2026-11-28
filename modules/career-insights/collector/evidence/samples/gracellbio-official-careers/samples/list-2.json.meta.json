@@ -1,0 +1,15 @@
+{
+  "sample_id": "2f7fd2b350a18f4d",
+  "request_key": "POST https://gracellbio.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://gracellbio.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gracellbio.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2f7fd2b350a18f4dc47b42393e099b8dfa66cff38898e02b16255236e500b13b",
+  "captured_at": "2026-11-27T15:14:39.190Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gracellbio-official-careers/samples/list-2.json"
+}

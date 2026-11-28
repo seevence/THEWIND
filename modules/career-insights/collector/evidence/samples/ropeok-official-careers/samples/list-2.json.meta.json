@@ -1,0 +1,15 @@
+{
+  "sample_id": "5173841e08b0446f",
+  "request_key": "POST https://ropeok.zhiye.com/api/Jobad/GetJobAdPageList#e5c81b01bfdd4f20",
+  "request_url": "https://ropeok.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ropeok.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5173841e08b0446f8d2f28ae5a2e1b79d53fe303f005d08bd707249f5f6ebcda",
+  "captured_at": "2026-11-27T15:02:56.534Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ropeok-official-careers/samples/list-2.json"
+}

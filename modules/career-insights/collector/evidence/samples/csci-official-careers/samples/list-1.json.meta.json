@@ -1,0 +1,15 @@
+{
+  "sample_id": "febd7786200606e8",
+  "request_key": "POST https://csci.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://csci.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://csci.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "febd7786200606e885f9fdaabba81932095b509bcfa1ee3ea28cec752263b113",
+  "captured_at": "2026-11-27T15:17:35.339Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "csci-official-careers/samples/list-1.json"
+}

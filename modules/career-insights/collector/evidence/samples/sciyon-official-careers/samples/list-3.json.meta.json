@@ -1,0 +1,15 @@
+{
+  "sample_id": "1c27a0d481d3984f",
+  "request_key": "POST https://sciyon.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://sciyon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sciyon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1c27a0d481d3984f43ad468a8b2ac07630302f2cf7caad45e3df16372b21abab",
+  "captured_at": "2026-11-27T13:03:50.812Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sciyon-official-careers/samples/list-3.json"
+}

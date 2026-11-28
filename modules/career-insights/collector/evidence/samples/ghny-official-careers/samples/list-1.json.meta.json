@@ -1,0 +1,15 @@
+{
+  "sample_id": "d70d17600e93e680",
+  "request_key": "POST https://ghny.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://ghny.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ghny.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d70d17600e93e6807abcb0474ef7f7401bce0a477497ac1d1b580bf551680fbb",
+  "captured_at": "2026-11-27T15:22:33.418Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ghny-official-careers/samples/list-1.json"
+}

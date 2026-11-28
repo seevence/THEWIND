@@ -1,0 +1,15 @@
+{
+  "sample_id": "3e49dc2ca13d4684",
+  "request_key": "POST https://hzymes.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://hzymes.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hzymes.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3e49dc2ca13d4684d406118bdd9bd1f0602443652c3653d20be8aa4ed01924ba",
+  "captured_at": "2026-11-27T15:14:03.353Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hzymes-official-careers/samples/list-5.json"
+}

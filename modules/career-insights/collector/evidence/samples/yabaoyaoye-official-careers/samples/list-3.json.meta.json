@@ -1,0 +1,15 @@
+{
+  "sample_id": "8c99fcb0e7bc1f18",
+  "request_key": "POST https://yabaoyaoye.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://yabaoyaoye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yabaoyaoye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8c99fcb0e7bc1f18041e2878157e945e3bb1412c4632fb5ca61d8c20da27d2c4",
+  "captured_at": "2026-11-27T15:04:39.497Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yabaoyaoye-official-careers/samples/list-3.json"
+}

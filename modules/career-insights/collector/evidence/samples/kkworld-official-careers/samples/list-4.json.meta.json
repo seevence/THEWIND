@@ -1,0 +1,15 @@
+{
+  "sample_id": "d6c63cbe028b9df9",
+  "request_key": "POST https://kkworld.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+  "request_url": "https://kkworld.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kkworld.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d6c63cbe028b9df97b2acb1a57ff57cb8e2bb131a485586455042db3ac1baf1e",
+  "captured_at": "2026-11-27T15:06:58.306Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kkworld-official-careers/samples/list-4.json"
+}

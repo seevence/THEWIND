@@ -1,0 +1,15 @@
+{
+  "sample_id": "229789c89b6199ed",
+  "request_key": "POST https://picc.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://picc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://picc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "229789c89b6199ed2d65ffe9ed180221e8dd1ab91135257ae34ed7b906040ffc",
+  "captured_at": "2026-11-27T14:56:02.051Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "picc-official-careers/samples/list-4.json"
+}

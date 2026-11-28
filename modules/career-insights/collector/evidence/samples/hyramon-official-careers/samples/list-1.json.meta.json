@@ -1,0 +1,15 @@
+{
+  "sample_id": "349a355b14b10c2f",
+  "request_key": "POST https://hyramon.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://hyramon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hyramon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "349a355b14b10c2f7c83a1f757009fbfc2e6272abe1aea9b7e5a99af9e07ed11",
+  "captured_at": "2026-11-27T13:32:23.929Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hyramon-official-careers/samples/list-1.json"
+}

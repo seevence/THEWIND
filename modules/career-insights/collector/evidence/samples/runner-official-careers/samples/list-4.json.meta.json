@@ -1,0 +1,15 @@
+{
+  "sample_id": "490c97023f53a1c5",
+  "request_key": "POST https://runner.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://runner.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://runner.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "490c97023f53a1c56bdb5b928bf98a3375c5e01bb065949203e9e6201e8aa441",
+  "captured_at": "2026-11-27T15:12:43.567Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "runner-official-careers/samples/list-4.json"
+}

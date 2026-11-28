@@ -1,0 +1,15 @@
+{
+  "sample_id": "312ded835b87c402",
+  "request_key": "POST https://sypm.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://sypm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sypm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "312ded835b87c40252680c963c51d2bbc17f285ac310b3f91b79b9f29010a822",
+  "captured_at": "2026-11-27T14:57:52.484Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sypm-official-careers/samples/list-2.json"
+}

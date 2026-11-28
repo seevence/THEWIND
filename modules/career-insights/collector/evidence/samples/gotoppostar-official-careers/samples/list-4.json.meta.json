@@ -1,0 +1,15 @@
+{
+  "sample_id": "283e9e58d8718e7e",
+  "request_key": "POST https://gotoppostar.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://gotoppostar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gotoppostar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "283e9e58d8718e7edaa4924bbd37b75c06a0e0ec24cdc815d862a2f4b6a41b23",
+  "captured_at": "2026-11-27T15:15:12.285Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gotoppostar-official-careers/samples/list-4.json"
+}

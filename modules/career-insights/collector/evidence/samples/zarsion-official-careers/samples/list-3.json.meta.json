@@ -1,0 +1,15 @@
+{
+  "sample_id": "1e9fcd4e39239675",
+  "request_key": "POST https://zarsion.zhiye.com/api/Jobad/GetJobAdPageList#d3aafa167dd43e8f",
+  "request_url": "https://zarsion.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zarsion.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1e9fcd4e39239675af7712a312e6c9ce95a8ddcec02b596bebeb982606123fb1",
+  "captured_at": "2026-11-27T15:02:35.178Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zarsion-official-careers/samples/list-3.json"
+}

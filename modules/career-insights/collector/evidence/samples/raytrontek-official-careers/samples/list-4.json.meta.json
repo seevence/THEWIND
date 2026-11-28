@@ -1,0 +1,15 @@
+{
+  "sample_id": "2ece70993663d2c4",
+  "request_key": "POST https://raytrontek.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://raytrontek.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://raytrontek.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2ece70993663d2c4d54389c0fa472faaba8f5cb31df34f2158793674f81b54d4",
+  "captured_at": "2026-11-28T11:27:45.110Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "raytrontek-official-careers/samples/list-4.json"
+}

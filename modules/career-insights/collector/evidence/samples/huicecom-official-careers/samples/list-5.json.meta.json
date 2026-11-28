@@ -1,0 +1,15 @@
+{
+  "sample_id": "63313b1ed96568da",
+  "request_key": "POST https://huicecom.zhiye.com/api/Jobad/GetJobAdPageList#aa4a0f06fe2fe97f",
+  "request_url": "https://huicecom.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://huicecom.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "63313b1ed96568daf36141ef3aec5927140ec0ca48f4c8afae5052f2e63d6afe",
+  "captured_at": "2026-11-27T13:31:28.737Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "huicecom-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "659b903417930d8c",
+  "request_key": "POST https://sf-auto1.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://sf-auto1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sf-auto1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "659b903417930d8c9610ba5ff84083b51035bb7240d3a6df399a53533ac638a6",
+  "captured_at": "2026-11-27T13:27:59.469Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sf-auto1-official-careers/samples/list-4.json"
+}

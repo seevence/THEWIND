@@ -1,0 +1,15 @@
+{
+  "sample_id": "f2e3d3e2974654a5",
+  "request_key": "POST https://yiming.zhiye.com/api/Jobad/GetJobAdPageList#83b5c79698ed7f09",
+  "request_url": "https://yiming.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yiming.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f2e3d3e2974654a57f8aab674440e06be66ad283cc0bacc11d2c0221b8600dba",
+  "captured_at": "2026-11-27T15:00:57.678Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yiming-official-careers/samples/list-2.json"
+}

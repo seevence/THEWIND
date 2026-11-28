@@ -1,0 +1,15 @@
+{
+  "sample_id": "d357bab3c6759928",
+  "request_key": "POST https://kaijin2.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://kaijin2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kaijin2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d357bab3c6759928ffb8aef641c48d9ce3c52bca3394a9986e44d38e1751f5a4",
+  "captured_at": "2026-11-28T11:23:41.380Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kaijin2-official-careers/samples/list-1.json"
+}

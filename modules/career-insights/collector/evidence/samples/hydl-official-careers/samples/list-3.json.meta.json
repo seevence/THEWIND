@@ -1,0 +1,15 @@
+{
+  "sample_id": "3793003442916ba8",
+  "request_key": "POST https://hydl.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://hydl.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hydl.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3793003442916ba838f09a511af1fb687cfb5a0a92608ecdd00e407d26728740",
+  "captured_at": "2026-11-27T15:09:42.994Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hydl-official-careers/samples/list-3.json"
+}

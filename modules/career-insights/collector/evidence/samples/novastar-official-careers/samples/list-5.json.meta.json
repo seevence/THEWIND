@@ -1,0 +1,15 @@
+{
+  "sample_id": "ee8e500e2015e7ce",
+  "request_key": "POST https://novastar.zhiye.com/api/Jobad/GetJobAdPageList#1be41a077c557269",
+  "request_url": "https://novastar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://novastar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ee8e500e2015e7ce5e2cbd864a503d70f9d56fc95b541cfcbeff6fc183b8615b",
+  "captured_at": "2026-11-27T13:04:29.502Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "novastar-official-careers/samples/list-5.json"
+}

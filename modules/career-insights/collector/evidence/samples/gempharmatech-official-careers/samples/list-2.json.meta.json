@@ -1,0 +1,15 @@
+{
+  "sample_id": "b158eb9e776647a7",
+  "request_key": "POST https://gempharmatech.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+  "request_url": "https://gempharmatech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gempharmatech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b158eb9e776647a7b14379283c6f8012614f947adb63904b37e80140557aee22",
+  "captured_at": "2026-11-27T15:07:03.272Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gempharmatech-official-careers/samples/list-2.json"
+}

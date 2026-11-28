@@ -1,0 +1,15 @@
+{
+  "sample_id": "0d0ac656f03fbaae",
+  "request_key": "POST https://szyhlo.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://szyhlo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://szyhlo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0d0ac656f03fbaae590f967993092497dfc5fdfaf45a7f281f7694c8625755dc",
+  "captured_at": "2026-11-27T15:13:29.458Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "szyhlo-official-careers/samples/list-4.json"
+}

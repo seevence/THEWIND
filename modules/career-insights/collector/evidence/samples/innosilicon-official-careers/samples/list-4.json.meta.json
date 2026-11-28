@@ -1,0 +1,15 @@
+{
+  "sample_id": "b1e1a73a550ad773",
+  "request_key": "POST https://innosilicon.zhiye.com/api/Jobad/GetJobAdPageList#0b22790946ef01f5",
+  "request_url": "https://innosilicon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://innosilicon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b1e1a73a550ad773f300eaf5b0f667d2477d39bab2c5e18f0625fad306913041",
+  "captured_at": "2026-11-28T11:22:54.901Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "innosilicon-official-careers/samples/list-4.json"
+}

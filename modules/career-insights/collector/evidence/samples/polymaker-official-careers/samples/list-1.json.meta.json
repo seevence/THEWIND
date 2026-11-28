@@ -1,0 +1,15 @@
+{
+  "sample_id": "0b8c7a220a8d778d",
+  "request_key": "POST https://polymaker.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://polymaker.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://polymaker.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0b8c7a220a8d778dc572eaa7444821ee079036bdfe00d1264871ebea2e7a375d",
+  "captured_at": "2026-11-27T13:37:25.503Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "polymaker-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "013d63b8a229a3f3",
+  "request_key": "POST https://calbjs.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://calbjs.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://calbjs.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "013d63b8a229a3f3f86f575eb3a416906adc1aa58fbb59699942ad6566e95e68",
+  "captured_at": "2026-11-28T11:23:36.378Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "calbjs-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "ef64fb243b9405a7",
+  "request_key": "POST https://arcvideo.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://arcvideo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://arcvideo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ef64fb243b9405a7e7d6e8bd89b230772944de2e463d563a8188409c1feef640",
+  "captured_at": "2026-11-27T13:05:10.766Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "arcvideo-official-careers/samples/list-3.json"
+}

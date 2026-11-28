@@ -1,0 +1,15 @@
+{
+  "sample_id": "a452ae1af4bf120d",
+  "request_key": "POST https://mingyue.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://mingyue.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mingyue.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a452ae1af4bf120dfdbb0370e589f09abd5cdead7a0dc70c755eaf30a484f6c9",
+  "captured_at": "2026-11-27T15:22:02.388Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mingyue-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "a27a4b4735cfa6f7",
+  "request_key": "POST https://xiamen-honglu.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://xiamen-honglu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xiamen-honglu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a27a4b4735cfa6f743d42c12811135fa9cd3eebaec7f04cd018bb329b860ba54",
+  "captured_at": "2026-11-27T15:21:54.502Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xiamen-honglu-official-careers/samples/list-1.json"
+}

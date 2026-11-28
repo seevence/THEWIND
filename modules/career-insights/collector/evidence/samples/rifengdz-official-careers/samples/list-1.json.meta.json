@@ -1,0 +1,15 @@
+{
+  "sample_id": "fbacc0c4d70b19b7",
+  "request_key": "POST https://rifengdz.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://rifengdz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://rifengdz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fbacc0c4d70b19b73ef985ebe5fabd8a3b57ea8f9bcbdafbd86b139d049a0237",
+  "captured_at": "2026-11-27T15:18:05.425Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "rifengdz-official-careers/samples/list-1.json"
+}

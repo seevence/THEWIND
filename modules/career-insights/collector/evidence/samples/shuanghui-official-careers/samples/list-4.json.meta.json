@@ -1,0 +1,15 @@
+{
+  "sample_id": "9017137e6ec0452e",
+  "request_key": "POST https://shuanghui.zhiye.com/api/Jobad/GetJobAdPageList#8d26adfeefef8ee5",
+  "request_url": "https://shuanghui.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shuanghui.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9017137e6ec0452e24a0988672df3ede5bb44e6bc0fb1ec15ac490790a62d676",
+  "captured_at": "2026-11-27T15:01:29.477Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shuanghui-official-careers/samples/list-4.json"
+}

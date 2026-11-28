@@ -1,0 +1,15 @@
+{
+  "sample_id": "d460ba62467fcc26",
+  "request_key": "POST https://yingde.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://yingde.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yingde.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d460ba62467fcc268ef3368a2cbe015d811ec45a09ed32abcf820d569f4ad6c9",
+  "captured_at": "2026-11-27T15:15:27.116Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yingde-official-careers/samples/list-4.json"
+}

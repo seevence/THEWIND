@@ -1,0 +1,15 @@
+{
+  "sample_id": "5d7c608b321c77ef",
+  "request_key": "POST https://laiye.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://laiye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://laiye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5d7c608b321c77ef28c5a10a68ed58bf30f32e454f943b8e0164736532ac71e9",
+  "captured_at": "2026-11-27T13:36:56.914Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "laiye-official-careers/samples/list-2.json"
+}

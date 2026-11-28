@@ -1,0 +1,15 @@
+{
+  "sample_id": "2cf5e25c13d1dede",
+  "request_key": "POST https://shukun.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://shukun.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shukun.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2cf5e25c13d1dede5eb9b4afc71be0dc67bde439dec93003a8816807b335f10c",
+  "captured_at": "2026-11-27T13:29:54.724Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shukun-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "7d29f9a0979f8f9c",
+  "request_key": "POST https://qiaodantiyu.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://qiaodantiyu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://qiaodantiyu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7d29f9a0979f8f9c7f6b0961e89463b313962d2e9745e3806070ca6a9a82c419",
+  "captured_at": "2026-11-27T15:03:31.759Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "qiaodantiyu-official-careers/samples/list-1.json"
+}

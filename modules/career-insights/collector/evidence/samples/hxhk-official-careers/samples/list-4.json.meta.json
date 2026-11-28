@@ -1,0 +1,15 @@
+{
+  "sample_id": "1d724ac70e3ae977",
+  "request_key": "POST https://hxhk.zhiye.com/api/Jobad/GetJobAdPageList#9c0244c5b0bd11e5",
+  "request_url": "https://hxhk.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hxhk.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1d724ac70e3ae9774cb75efa626ba09d6bc7d49bea5369dcfc699a1b2df13352",
+  "captured_at": "2026-11-27T15:00:38.203Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hxhk-official-careers/samples/list-4.json"
+}

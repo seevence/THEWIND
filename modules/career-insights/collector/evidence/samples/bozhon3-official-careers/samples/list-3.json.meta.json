@@ -1,0 +1,15 @@
+{
+  "sample_id": "6d8d1441e5a56b3c",
+  "request_key": "POST https://bozhon3.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+  "request_url": "https://bozhon3.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bozhon3.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6d8d1441e5a56b3cf3d9b016a9c81541010799c91a9af1c16364c0c8c69d390a",
+  "captured_at": "2026-11-27T13:28:12.764Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bozhon3-official-careers/samples/list-3.json"
+}

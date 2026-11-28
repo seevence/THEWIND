@@ -1,0 +1,15 @@
+{
+  "sample_id": "816dff76f6e846d6",
+  "request_key": "POST https://ubtrobot.zhiye.com/api/Jobad/GetJobAdPageList#742117cf0ded6dd4",
+  "request_url": "https://ubtrobot.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ubtrobot.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "816dff76f6e846d6ff260ffc3533c03b230dc7decfb0cfa196d689f589b74d4e",
+  "captured_at": "2026-11-27T13:28:04.321Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ubtrobot-official-careers/samples/list-2.json"
+}

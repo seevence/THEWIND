@@ -1,0 +1,15 @@
+{
+  "sample_id": "3b3e1b7a2be56177",
+  "request_key": "POST https://bydq.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://bydq.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bydq.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3b3e1b7a2be561770d14e7efb0005c562e7c6b297b9a887b1279b045a853fbf7",
+  "captured_at": "2026-11-27T15:11:54.546Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "sanitize_note": "redacted:phone=1,contact=1",
+  "body_file": "bydq-official-careers/samples/list-1.json"
+}

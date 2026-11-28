@@ -1,0 +1,15 @@
+{
+  "sample_id": "5ad58a64d7570e20",
+  "request_key": "POST https://chinare.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://chinare.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chinare.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5ad58a64d7570e20a5e358ed1ddc2a88c2f848b9d6c8637d0c7d3897920436ee",
+  "captured_at": "2026-11-27T15:16:12.010Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chinare-official-careers/samples/list-1.json"
+}

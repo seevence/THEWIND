@@ -1,0 +1,15 @@
+{
+  "sample_id": "1cc6bf4bc59a4c44",
+  "request_key": "POST https://jouav.zhiye.com/api/Jobad/GetJobAdPageList#0bdf817751575fdc",
+  "request_url": "https://jouav.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jouav.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1cc6bf4bc59a4c448a3ca188d44076f385146ba431940a029e7b0c7e56fe3a8d",
+  "captured_at": "2026-11-28T11:23:55.652Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jouav-official-careers/samples/list-1.json"
+}

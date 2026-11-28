@@ -1,0 +1,15 @@
+{
+  "sample_id": "3ebdd7dd6054115a",
+  "request_key": "POST https://cnnc.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://cnnc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cnnc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3ebdd7dd6054115a1abbe0a8cc431fe16948d169069d488de63e8c07fd79e54f",
+  "captured_at": "2026-11-27T13:34:25.466Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cnnc-official-careers/samples/list-3.json"
+}

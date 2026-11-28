@@ -1,0 +1,15 @@
+{
+  "sample_id": "85ffad01e04cdd1f",
+  "request_key": "POST https://gacrnd.zhiye.com/api/Jobad/GetJobAdPageList#bdc91bf7686a3a13",
+  "request_url": "https://gacrnd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gacrnd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "85ffad01e04cdd1ff53aa67e17a6e8f23b3d0788757fd6717d2bf8d267f0d9fd",
+  "captured_at": "2026-11-27T13:32:02.314Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gacrnd-official-careers/samples/list-2.json"
+}

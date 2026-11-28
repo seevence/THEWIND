@@ -1,0 +1,15 @@
+{
+  "sample_id": "7467530c2f9a5085",
+  "request_key": "POST https://nyocor.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+  "request_url": "https://nyocor.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://nyocor.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7467530c2f9a50855bf3c68e079bb30563696159e6cce8e4fdbef6c94de4b69b",
+  "captured_at": "2026-11-27T15:07:18.825Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "nyocor-official-careers/samples/list-3.json"
+}

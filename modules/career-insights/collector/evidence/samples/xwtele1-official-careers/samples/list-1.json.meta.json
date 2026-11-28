@@ -1,0 +1,15 @@
+{
+  "sample_id": "79d133238c2c5b9b",
+  "request_key": "POST https://xwtele1.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://xwtele1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xwtele1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "79d133238c2c5b9b7f51750085e86bef3b1bc2ea987a4248eb8cd692582d7cb1",
+  "captured_at": "2026-11-27T15:15:16.402Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xwtele1-official-careers/samples/list-1.json"
+}

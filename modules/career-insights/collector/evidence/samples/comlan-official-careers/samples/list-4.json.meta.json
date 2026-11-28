@@ -1,0 +1,15 @@
+{
+  "sample_id": "7097ba1eb1dba923",
+  "request_key": "POST https://comlan.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+  "request_url": "https://comlan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://comlan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7097ba1eb1dba923fbb7036bf4a0087abc9de2bd2de74c98d58151338ff75ce9",
+  "captured_at": "2026-11-27T13:31:20.367Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "comlan-official-careers/samples/list-4.json"
+}

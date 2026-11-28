@@ -1,0 +1,15 @@
+{
+  "sample_id": "9ba6b04a50eb3d5f",
+  "request_key": "POST https://zp.zhiye.com/api/Jobad/GetJobAdPageList#d7a7dc836b4dd3fe",
+  "request_url": "https://zp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9ba6b04a50eb3d5fce4579104367cf82e1ad8a5f9e1a33b817170df388e33232",
+  "captured_at": "2026-11-27T14:59:58.092Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=1",
+  "body_file": "zp-official-careers/samples/list-2.json"
+}

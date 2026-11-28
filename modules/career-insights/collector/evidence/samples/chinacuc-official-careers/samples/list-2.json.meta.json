@@ -1,0 +1,15 @@
+{
+  "sample_id": "d5d59ce62a0c381b",
+  "request_key": "POST https://chinacuc.zhiye.com/api/Jobad/GetJobAdPageList#b6142765c6bbfd2c",
+  "request_url": "https://chinacuc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chinacuc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d5d59ce62a0c381b67787f50ecf192d3b4503d81975da572fdbba58480e3b671",
+  "captured_at": "2026-11-27T13:34:01.409Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chinacuc-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "0570387768b33984",
+  "request_key": "POST https://tycoon.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://tycoon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tycoon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0570387768b3398492b5278e884d2e1d71b4a0c4556894a50b5d6db7c2bab803",
+  "captured_at": "2026-11-27T15:12:49.226Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tycoon-official-careers/samples/list-2.json"
+}

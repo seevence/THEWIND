@@ -1,0 +1,15 @@
+{
+  "sample_id": "3c264b5da0ff0676",
+  "request_key": "POST https://infore.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://infore.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://infore.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3c264b5da0ff0676d87f202627578f7e9e977b1c8ab95f4b52a75b4d49df0dc8",
+  "captured_at": "2026-11-27T13:34:39.164Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "infore-official-careers/samples/list-2.json"
+}

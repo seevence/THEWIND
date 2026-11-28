@@ -1,0 +1,15 @@
+{
+  "sample_id": "9bf3e48dd58d2589",
+  "request_key": "POST https://lyncon.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+  "request_url": "https://lyncon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lyncon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9bf3e48dd58d2589746fb3ef6ca02b8db664f4bded659069cada51f16449ee36",
+  "captured_at": "2026-11-28T11:24:04.907Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lyncon-official-careers/samples/list-3.json"
+}

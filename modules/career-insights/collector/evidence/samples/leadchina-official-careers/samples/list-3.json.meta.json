@@ -1,0 +1,15 @@
+{
+  "sample_id": "1f394e9fc945187f",
+  "request_key": "POST https://leadchina.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://leadchina.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://leadchina.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1f394e9fc945187fb7a6f7d0d0a0ec4f80bdb41624e42284d054c5fd2e2f8ac3",
+  "captured_at": "2026-11-28T11:21:48.845Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "leadchina-official-careers/samples/list-3.json"
+}

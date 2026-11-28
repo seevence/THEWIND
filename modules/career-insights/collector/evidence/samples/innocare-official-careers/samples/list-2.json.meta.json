@@ -1,0 +1,15 @@
+{
+  "sample_id": "d12452dbc406e529",
+  "request_key": "POST https://innocare.zhiye.com/api/Jobad/GetJobAdPageList#47a399bd14ee7c43",
+  "request_url": "https://innocare.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://innocare.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d12452dbc406e529ba87e5fc035bc4705b52b0f449f2c4b605164c9d79533e63",
+  "captured_at": "2026-11-27T14:59:13.798Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "innocare-official-careers/samples/list-2.json"
+}

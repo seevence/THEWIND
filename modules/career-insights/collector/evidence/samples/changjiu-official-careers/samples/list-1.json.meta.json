@@ -1,0 +1,15 @@
+{
+  "sample_id": "89f7baa660e2d1ff",
+  "request_key": "POST https://changjiu.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://changjiu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://changjiu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "89f7baa660e2d1ff401e72e4209d5a08b9db13d99ac72dcd9909573d8a38a5d3",
+  "captured_at": "2026-11-27T15:08:14.974Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "changjiu-official-careers/samples/list-1.json"
+}

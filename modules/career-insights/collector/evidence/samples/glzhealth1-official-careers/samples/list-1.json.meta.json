@@ -1,0 +1,15 @@
+{
+  "sample_id": "226e66e8997d848b",
+  "request_key": "POST https://glzhealth1.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://glzhealth1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://glzhealth1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "226e66e8997d848b10159d7b59396d580a70cb7c2e55fc333e8365014a653112",
+  "captured_at": "2026-11-27T15:21:08.452Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "glzhealth1-official-careers/samples/list-1.json"
+}

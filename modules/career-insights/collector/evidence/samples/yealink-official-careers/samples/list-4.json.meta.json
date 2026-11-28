@@ -1,0 +1,15 @@
+{
+  "sample_id": "af1de26446abfad6",
+  "request_key": "POST https://yealink.zhiye.com/api/Jobad/GetJobAdPageList#8d26adfeefef8ee5",
+  "request_url": "https://yealink.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yealink.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "af1de26446abfad65312b32e6b30117b7fae6af8a2e20efad1ab0545031ae8a2",
+  "captured_at": "2026-11-27T13:28:35.512Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yealink-official-careers/samples/list-4.json"
+}

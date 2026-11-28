@@ -1,0 +1,15 @@
+{
+  "sample_id": "db5bdf98156e7670",
+  "request_key": "POST https://haige.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://haige.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://haige.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "db5bdf98156e76706d4ed2fa40a8cadede414d123b197c8259fc10189a764bb0",
+  "captured_at": "2026-11-27T15:15:49.844Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "haige-official-careers/samples/list-1.json"
+}

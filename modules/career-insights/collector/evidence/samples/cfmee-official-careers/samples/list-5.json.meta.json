@@ -1,0 +1,15 @@
+{
+  "sample_id": "f42973d03d247d7c",
+  "request_key": "POST https://cfmee.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://cfmee.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cfmee.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f42973d03d247d7c343d362d39754c871b3228de1447989491ed855fab555b22",
+  "captured_at": "2026-11-28T11:23:31.465Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cfmee-official-careers/samples/list-5.json"
+}

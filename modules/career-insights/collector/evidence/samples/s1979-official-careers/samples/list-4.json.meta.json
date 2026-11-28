@@ -1,0 +1,15 @@
+{
+  "sample_id": "2eaaac66f6664aea",
+  "request_key": "POST https://s1979.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://s1979.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://s1979.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2eaaac66f6664aeac8836adf518079388d2a95f82f5fc8a97c14f3c1b238d557",
+  "captured_at": "2026-11-27T15:17:46.279Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "s1979-official-careers/samples/list-4.json"
+}

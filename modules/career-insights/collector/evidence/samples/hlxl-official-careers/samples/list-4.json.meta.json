@@ -1,0 +1,15 @@
+{
+  "sample_id": "08aa5475bf5d18be",
+  "request_key": "POST https://hlxl.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://hlxl.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hlxl.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "08aa5475bf5d18bea3467584a3f5bf2bf570f8907ec8c0ee61698c969bfebdfb",
+  "captured_at": "2026-11-27T15:14:25.883Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hlxl-official-careers/samples/list-4.json"
+}

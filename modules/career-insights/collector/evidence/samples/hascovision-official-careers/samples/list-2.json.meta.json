@@ -1,0 +1,15 @@
+{
+  "sample_id": "32fd4bc18de309f0",
+  "request_key": "POST https://hascovision.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://hascovision.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hascovision.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "32fd4bc18de309f0992bbbdfe526b7e0ee1de9e451257f0a4620926efedd46c9",
+  "captured_at": "2026-11-27T15:19:06.870Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hascovision-official-careers/samples/list-2.json"
+}

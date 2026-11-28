@@ -1,0 +1,15 @@
+{
+  "sample_id": "a2f0f176a5eeb5e2",
+  "request_key": "POST https://yunquna.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://yunquna.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yunquna.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a2f0f176a5eeb5e26d1435691ce0d23c73cba89b731eda59aed03dc922c64e30",
+  "captured_at": "2026-11-27T15:04:18.670Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yunquna-official-careers/samples/list-4.json"
+}

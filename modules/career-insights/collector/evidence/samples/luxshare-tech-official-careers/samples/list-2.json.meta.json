@@ -1,0 +1,15 @@
+{
+  "sample_id": "617d897bff77efb7",
+  "request_key": "POST https://luxshare-tech.zhiye.com/api/Jobad/GetJobAdPageList#e5c81b01bfdd4f20",
+  "request_url": "https://luxshare-tech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://luxshare-tech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "617d897bff77efb7cbdad5fc415caa64b7d89be65a324adddbf6c4f873d82116",
+  "captured_at": "2026-11-28T11:27:49.942Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "luxshare-tech-official-careers/samples/list-2.json"
+}

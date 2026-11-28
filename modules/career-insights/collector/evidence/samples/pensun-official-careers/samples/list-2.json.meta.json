@@ -1,0 +1,15 @@
+{
+  "sample_id": "d8096d576e6cfae2",
+  "request_key": "POST https://pensun.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://pensun.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://pensun.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d8096d576e6cfae2b1e05d1f664f98b56bebc8a7604dde3e5c347af29c3634f9",
+  "captured_at": "2026-11-27T13:34:31.696Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "pensun-official-careers/samples/list-2.json"
+}

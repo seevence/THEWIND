@@ -1,0 +1,15 @@
+{
+  "sample_id": "f9f0d52c192f32f9",
+  "request_key": "POST https://distinctclinic.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://distinctclinic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://distinctclinic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f9f0d52c192f32f9c418c7e5a8011645b787c3484802435f53042c5f3b6baefe",
+  "captured_at": "2026-11-27T14:57:08.577Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "distinctclinic-official-careers/samples/list-3.json"
+}

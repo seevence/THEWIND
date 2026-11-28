@@ -1,0 +1,15 @@
+{
+  "sample_id": "698a740a3650ba9a",
+  "request_key": "POST https://yeastar.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://yeastar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yeastar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "698a740a3650ba9a4e7a35d7a3aa9b033fe87f50092709fd1270ab366b8c7a7b",
+  "captured_at": "2026-11-27T13:33:03.122Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yeastar-official-careers/samples/list-4.json"
+}

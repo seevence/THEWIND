@@ -1,0 +1,15 @@
+{
+  "sample_id": "c3ce197924746d8a",
+  "request_key": "POST https://juhua.zhiye.com/api/Jobad/GetJobAdPageList#0bdf817751575fdc",
+  "request_url": "https://juhua.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://juhua.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c3ce197924746d8a14ca008b4d99ab11c2913d54e0f93c0c06ae2e8f8749ef27",
+  "captured_at": "2026-11-27T15:05:35.333Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "juhua-official-careers/samples/list-1.json"
+}

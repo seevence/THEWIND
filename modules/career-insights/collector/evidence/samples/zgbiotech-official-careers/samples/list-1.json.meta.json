@@ -1,0 +1,15 @@
+{
+  "sample_id": "af0e86a98045cfa1",
+  "request_key": "POST https://zgbiotech.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://zgbiotech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zgbiotech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "af0e86a98045cfa131426c4623b519037a541cbf100cd7d0bc852770615d2b7a",
+  "captured_at": "2026-11-27T15:09:03.406Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zgbiotech-official-careers/samples/list-1.json"
+}

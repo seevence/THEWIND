@@ -1,0 +1,15 @@
+{
+  "sample_id": "95077a6debdb6c78",
+  "request_key": "POST https://yaopharma.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://yaopharma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yaopharma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "95077a6debdb6c78849e011581bde5588c6ffa4a27064468154a3ee02ed00fd5",
+  "captured_at": "2026-11-27T15:04:48.166Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yaopharma-official-careers/samples/list-4.json"
+}

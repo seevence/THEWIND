@@ -1,0 +1,15 @@
+{
+  "sample_id": "0b4afd1523d73857",
+  "request_key": "POST https://jingyuan.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://jingyuan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jingyuan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0b4afd1523d738578a4b7b27b69acc1154abfee0a65df8e4e39870ee360aea8d",
+  "captured_at": "2026-11-27T15:09:27.784Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jingyuan-official-careers/samples/list-3.json"
+}

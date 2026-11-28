@@ -1,0 +1,15 @@
+{
+  "sample_id": "b06b6b9de19a6596",
+  "request_key": "POST https://sunwayworld.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+  "request_url": "https://sunwayworld.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sunwayworld.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b06b6b9de19a65967c615d431adee1f290894c1f12b33d6000996b02e7002485",
+  "captured_at": "2026-11-27T13:31:03.617Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sunwayworld-official-careers/samples/list-2.json"
+}

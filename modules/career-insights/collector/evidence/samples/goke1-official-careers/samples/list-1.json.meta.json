@@ -1,0 +1,15 @@
+{
+  "sample_id": "2280a02ba0b16cb8",
+  "request_key": "POST https://goke1.zhiye.com/api/Jobad/GetJobAdPageList#08c2cdbab617235f",
+  "request_url": "https://goke1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://goke1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2280a02ba0b16cb8836ee8af3b8e06962c8f733ae615942fce1433fb466752a2",
+  "captured_at": "2026-11-27T13:04:53.594Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "goke1-official-careers/samples/list-1.json"
+}
