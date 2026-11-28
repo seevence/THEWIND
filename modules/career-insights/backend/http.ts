@@ -380,6 +380,11 @@ export function registerCareerHttp(app: FastifyInstance, repository: CareerRepos
     return repository.listPolicyJobLinks(parsePolicyJobLinkFilters(request.query));
   }));
 
+  app.get("/api/site/career-insights/policy-event-study", async (request, reply) => respondPublic(request, reply, "career-policy-event-study", async () => {
+    assertNoQuery(request.query);
+    return repository.listPolicyEventStudies();
+  }));
+
   app.get("/api/site/career-insights/hot", async (request, reply) => respondPublic(request, reply, "career-hot", async () => {
     return repository.hotCompanies(parseHotOptions(request.query));
   }));

@@ -4,7 +4,11 @@ import type {
   JobListResponseV1,
   SummaryResponseV1,
 } from "../contracts/api.ts";
-import type { PolicyEvidenceRefV1, PolicyJobLinkListResponseV1 } from "../contracts/index.ts";
+import type {
+  PolicyEventStudyResponseV1,
+  PolicyEvidenceRefV1,
+  PolicyJobLinkListResponseV1,
+} from "../contracts/index.ts";
 import type {
   CareerDailyResponseV1,
   CareerHotResponseV1,
@@ -358,6 +362,104 @@ export const FIXTURE_POLICY_JOB_LINKS_V1: PolicyJobLinkListResponseV1 = {
   page_size: 20,
   total: 2,
   filters: { page: 1, page_size: 20 },
+};
+
+/** 联调样例：政策事件研究（一条可比较、一条样本不足；数值与政策均为虚构）。 */
+export const FIXTURE_POLICY_EVENT_STUDY_V1: PolicyEventStudyResponseV1 = {
+  contract_version: "0.1",
+  data_origin: "synthetic_fixture",
+  as_of: FIXTURE_AS_OF,
+  items: [
+    {
+      policy_item_id: "synthetic-policy-001",
+      title: "示例政策：推动人工智能人才培养（虚构）",
+      published_at: "2026-03-02",
+      official_url: "https://example.com/policies/sample-001",
+      target_chains: [{ chain_id: "ai", chain_name: "人工智能", node: "模型/算法" }],
+      event: {
+        status: "ok",
+        policy_week: "2026-03-02",
+        pre_weeks: 8,
+        post_weeks: 12,
+        treatment_mean_pre: 3.5,
+        treatment_mean_post: 6.25,
+        control_mean_pre: 4,
+        control_mean_post: 4.5,
+        treatment_delta: 2.75,
+        control_delta: 0.5,
+        difference_in_differences: 2.25,
+        treatment_jobs_in_window: 60,
+        series: [],
+        limitations: ["周度计数仅覆盖已接入信源，不代表全市场招聘需求"],
+      },
+      placebo: {
+        shift_weeks: 8,
+        placebo_policy_week: "2026-01-05",
+        result: {
+          status: "insufficient_data",
+          policy_week: "2026-01-05",
+          pre_weeks: 8,
+          post_weeks: 12,
+          treatment_mean_pre: null,
+          treatment_mean_post: null,
+          control_mean_pre: null,
+          control_mean_post: null,
+          treatment_delta: null,
+          control_delta: null,
+          difference_in_differences: null,
+          treatment_jobs_in_window: 0,
+          series: [],
+          limitations: ["目标组前窗只有 2 周，少于 4 周"],
+        },
+      },
+      target_job_count: 42,
+    },
+    {
+      policy_item_id: "synthetic-policy-002",
+      title: "示例政策：新型储能规模化（虚构）",
+      published_at: "2026-04-06",
+      official_url: "https://example.com/policies/sample-002",
+      target_chains: [{ chain_id: "power_electronics_storage", chain_name: "电力电子/新型储能", node: null }],
+      event: {
+        status: "insufficient_data",
+        policy_week: "2026-04-06",
+        pre_weeks: 8,
+        post_weeks: 12,
+        treatment_mean_pre: null,
+        treatment_mean_post: null,
+        control_mean_pre: null,
+        control_mean_post: null,
+        treatment_delta: null,
+        control_delta: null,
+        difference_in_differences: null,
+        treatment_jobs_in_window: 4,
+        series: [],
+        limitations: ["目标组事件窗内岗位数 4，少于 10"],
+      },
+      placebo: {
+        shift_weeks: 8,
+        placebo_policy_week: "2026-02-09",
+        result: {
+          status: "insufficient_data",
+          policy_week: "2026-02-09",
+          pre_weeks: 8,
+          post_weeks: 12,
+          treatment_mean_pre: null,
+          treatment_mean_post: null,
+          control_mean_pre: null,
+          control_mean_post: null,
+          treatment_delta: null,
+          control_delta: null,
+          difference_in_differences: null,
+          treatment_jobs_in_window: 0,
+          series: [],
+          limitations: ["目标组前窗只有 1 周，少于 4 周"],
+        },
+      },
+      target_job_count: 4,
+    },
+  ],
+  limitations: ["仅为描述性关联，不代表政策导致岗位变化", "对照组只包含命中其他产业链节点的岗位"],
 };
 
 /** 联调样例：企业招聘热度榜（两个虚构企业，其中一个没有发布日期）。 */

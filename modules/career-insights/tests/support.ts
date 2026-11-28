@@ -13,6 +13,7 @@ import type {
   CareerHotResponseV1,
   CareerSignalsResponseV1,
 } from "../contracts/insights.ts";
+import type { PolicyEventStudyResponseV1 } from "../contracts/policy-event-study.ts";
 import type { PolicyFiltersV1, PolicyListResponseV1 } from "../backend/policy-read.ts";
 import type { CareerRepository } from "../backend/repository.ts";
 
@@ -177,6 +178,13 @@ export function readOnlyRepository(overrides: Partial<CareerRepository> = {}): C
       page_size: filters.page_size,
       total: 0,
       filters,
+    }),
+    listPolicyEventStudies: async (): Promise<PolicyEventStudyResponseV1> => ({
+      contract_version: "0.1",
+      data_origin: "live",
+      as_of: AS_OF,
+      items: [],
+      limitations: [],
     }),
     hotCompanies: async (): Promise<CareerHotResponseV1> => ({
       contract_version: "0.1",

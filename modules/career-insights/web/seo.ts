@@ -26,6 +26,8 @@ export const JOBS_PATH = "/career-insights/jobs";
 export const POLICIES_PATH = "/career-insights/policies";
 /** 政策—岗位证据链页在搜索结果里的地址；状态筛选是浏览视图，canonical 始终回到这一页。 */
 export const POLICY_JOB_LINKS_PATH = "/career-insights/policy-job-links";
+/** 政策事件研究页在搜索结果里的地址；页面没有筛选参数。 */
+export const POLICY_EVENT_STUDY_PATH = "/career-insights/policy-event-study";
 
 /** 就业日报页在搜索结果里的地址（站内唯一的日报页，按天更新）。 */
 export const DAILY_PATH = "/daily";
@@ -320,6 +322,21 @@ export function careerPolicyJobLinksMeta(dataOrigin?: DataOrigin): MetaDescripto
     path: POLICY_JOB_LINKS_PATH,
     noindex: dataOrigin === "synthetic_fixture",
     jsonLd: careerBreadcrumbLd({ name: "政策—岗位证据链", path: POLICY_JOB_LINKS_PATH }),
+  });
+}
+
+/**
+ * 政策事件研究页的 meta：描述强调只做描述性关联、样本不足显示证据不足；联调样例不索引。
+ * 不把逐条政策的事件窗写进结构化数据，页面只加面包屑。
+ */
+export function careerPolicyEventStudyMeta(dataOrigin?: DataOrigin): MetaDescriptor[] {
+  return pageMeta({
+    title: "政策事件研究：政策发布前后目标行业岗位的周度变化",
+    description:
+      "按政策发布日期比较目标行业产业链岗位与对照组岗位的周度岗位数变化，展示前后周均、双重差分与安慰剂检验；仅为描述性关联，不代表政策导致岗位变化。",
+    path: POLICY_EVENT_STUDY_PATH,
+    noindex: dataOrigin === "synthetic_fixture",
+    jsonLd: careerBreadcrumbLd({ name: "政策事件研究", path: POLICY_EVENT_STUDY_PATH }),
   });
 }
 

@@ -5,6 +5,7 @@ import {
   FIXTURE_HOT_V1,
   FIXTURE_JOB_DETAIL_V1,
   FIXTURE_JOB_LIST_V1,
+  FIXTURE_POLICY_EVENT_STUDY_V1,
   FIXTURE_POLICY_JOB_LINKS_V1,
   FIXTURE_POLICY_LIST_V1,
   FIXTURE_SIGNALS_V1,
@@ -54,6 +55,9 @@ export const policyRequests: URLSearchParams[] = [];
 
 /** 测试读取最近一次政策—岗位证据链请求的参数（loader 的地址与筛选）。 */
 export const policyJobLinkRequests: URLSearchParams[] = [];
+
+/** 测试读取最近一次政策事件研究请求的参数（该端点不接受任何查询参数）。 */
+export const policyEventStudyRequests: URLSearchParams[] = [];
 
 /** 测试读取最近一次 hot / daily / signals 请求，断言 loader 的地址与参数。 */
 export const feedRequests: Array<{ pathname: string; params: URLSearchParams }> = [];
@@ -176,6 +180,17 @@ export const fixtureServer = createServer((req, res) => {
           ...(status === null ? {} : { status }),
         },
       });
+      return;
+    }
+
+    if (pathname === "/api/site/career-insights/policy-event-study") {
+      policyEventStudyRequests.push(new URLSearchParams(searchParams));
+      const unsupported = unsupportedQuery(searchParams, []);
+      if (unsupported !== undefined) {
+        sendError(res, 400, "invalid_parameter", "invalid_policy_event_study_query");
+        return;
+      }
+      send(res, 200, FIXTURE_POLICY_EVENT_STUDY_V1);
       return;
     }
 

@@ -7,7 +7,11 @@ import { registerCareerHttp } from "../backend/http.ts";
 import { DataUnavailableError } from "../backend/errors.ts";
 import type { CareerRepository } from "../backend/repository.ts";
 import type { PolicyFiltersV1, PolicyListResponseV1 } from "../backend/policy-read.ts";
-import type { PolicyJobLinkFiltersV1, PolicyJobLinkListResponseV1 } from "../contracts/index.ts";
+import type {
+  PolicyEventStudyResponseV1,
+  PolicyJobLinkFiltersV1,
+  PolicyJobLinkListResponseV1,
+} from "../contracts/index.ts";
 
 function policyResponse(filters: PolicyFiltersV1): PolicyListResponseV1 {
   return {
@@ -36,6 +40,16 @@ function policyJobLinkResponse(filters: PolicyJobLinkFiltersV1): PolicyJobLinkLi
   };
 }
 
+function policyEventStudyResponse(): PolicyEventStudyResponseV1 {
+  return {
+    contract_version: "0.1",
+    data_origin: "live",
+    as_of: "2026-11-18T00:00:00.000Z",
+    items: [],
+    limitations: [],
+  };
+}
+
 function fakeRepository(overrides: Partial<CareerRepository> = {}): CareerRepository {
   return {
     summary: async () => {
@@ -48,6 +62,7 @@ function fakeRepository(overrides: Partial<CareerRepository> = {}): CareerReposi
     jobAvailability: async () => ({ contract_version: "0.1", ids: {} }),
     listPolicies: async (filters) => policyResponse(filters),
     listPolicyJobLinks: async (filters) => policyJobLinkResponse(filters),
+    listPolicyEventStudies: async () => policyEventStudyResponse(),
     hotCompanies: async () => {
       throw new Error("not used");
     },
@@ -160,6 +175,31 @@ test("the policy-job-links route rejects excluded, unknown and malformed paramet
     "page_size=101",
   ]) {
     const response = await app.inject({ url: `/api/site/career-insights/policy-job-links?${query}` });
+    assert.equal(response.statusCode, 400, query);
+    assert.equal(response.json().error.code, "invalid_parameter", query);
+  }
+  await app.close();
+});
+
+test("the policy-event-study route answers 200 without parameters and passes no filters", async () => {
+  let calls = 0;
+  const app = await build(
+    fakeRepository({ listPolicyEventStudies: async () => (calls += 1, policyEventStudyResponse()) }),
+  );
+  const response = await app.inject({ url: "/api/site/career-insights/policy-event-study" });
+  await app.close();
+
+  assert.equal(response.statusCode, 200);
+  assert.equal(calls, 1);
+  assert.deepEqual(response.json(), policyEventStudyResponse());
+  assert.equal(response.headers["cache-control"], "public, max-age=60, stale-while-revalidate=300");
+  assert.match(String(response.headers.etag), /^W\/"career-policy-event-study-/);
+});
+
+test("the policy-event-study route rejects any query parameter", async () => {
+  const app = await build(fakeRepository());
+  for (const query of ["limit=5", "window_days=30", "policy_id=policy-1", "page=2"]) {
+    const response = await app.inject({ url: `/api/site/career-insights/policy-event-study?${query}` });
     assert.equal(response.statusCode, 400, query);
     assert.equal(response.json().error.code, "invalid_parameter", query);
   }

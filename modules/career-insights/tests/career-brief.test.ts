@@ -106,6 +106,7 @@ function fakeRepository(read: () => Promise<CareerBriefV1 | null>): CareerReposi
     jobAvailability: notUsed,
     listPolicies: notUsed,
     listPolicyJobLinks: notUsed,
+    listPolicyEventStudies: notUsed,
     hotCompanies: notUsed,
     dailySummary: notUsed,
     careerSignals: notUsed,

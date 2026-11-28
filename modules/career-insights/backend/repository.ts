@@ -16,6 +16,7 @@ import type {
   JobAvailabilityResponseV1,
 } from "../contracts/insights.ts";
 import type { PolicyJobLinkFiltersV1, PolicyJobLinkListResponseV1 } from "../contracts/index.ts";
+import type { PolicyEventStudyResponseV1 } from "../contracts/policy-event-study.ts";
 import type { HotCompanyOptions } from "./career-analytics.ts";
 import type { CareerCatalogOptions } from "./career-catalog.ts";
 import type { CareerSignalsOptions } from "./career-signals.ts";
@@ -30,6 +31,8 @@ export interface CareerRepository {
   listPolicies(filters: PolicyFiltersV1): Promise<PolicyListResponseV1>;
   /** 政策—岗位证据链：分页读取已落库的可复核链接，status 可筛 confirmed_candidate / review。 */
   listPolicyJobLinks(filters: PolicyJobLinkFiltersV1): Promise<PolicyJobLinkListResponseV1>;
+  /** 政策事件研究：政策发布前后目标行业岗位与对照组的周度描述性比较，无分页/无参数。 */
+  listPolicyEventStudies(): Promise<PolicyEventStudyResponseV1>;
   hotCompanies(options: HotCompanyOptions): Promise<CareerHotResponseV1>;
   dailySummary(): Promise<CareerDailyResponseV1>;
   careerSignals(options: CareerSignalsOptions): Promise<CareerSignalsResponseV1>;

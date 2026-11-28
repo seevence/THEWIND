@@ -11,7 +11,7 @@ import {
 import { Pagination } from "../components/Pagination";
 import { PolicyJobLinkList } from "../components/PolicyJobLinkList";
 import { CareerError, CareerLoading, CareerPending, FixtureNotice } from "../components/CareerStates";
-import { POLICIES_PATH, careerPolicyJobLinksMeta } from "../seo";
+import { POLICIES_PATH, POLICY_EVENT_STUDY_PATH, careerPolicyJobLinksMeta } from "../seo";
 
 export function PolicyJobLinksView({ links, filters }: {
   links: PolicyJobLinkListResponseV1;
@@ -32,6 +32,10 @@ export function PolicyJobLinksView({ links, filters }: {
         <p className="text-[12px] leading-relaxed text-ink-4">
           匹配分是可解释的文本证据加权得分，用于排序与人工复核；它不是概率，也不代表政策与招聘之间存在因果。
           每条记录都附政策原文证据句、产业链节点与岗位原文地址，请以原文为准。
+        </p>
+        <p className="text-[12px] leading-relaxed text-ink-4">
+          想看政策发布前后目标行业岗位的周度变化？
+          <Link to={POLICY_EVENT_STUDY_PATH} className="ml-1 text-accent hover:underline">查看政策事件研究</Link>
         </p>
       </header>
 
