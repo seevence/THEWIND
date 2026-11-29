@@ -15,7 +15,14 @@
 - 召回候选池：`backend/job-semantic-recall.ts` + `scripts/recall-policy-jobs-semantic.ts`，只写 `.data/policy-semantic-recall.*`，不进入任何线上分数。
 - 词典数据化：迁移 `0176_career_industry_chains.sql`、`industry-chains-store.ts`、`industry-chains-http.ts`、后台页 `/admin/career/industry-chains`、重建脚本 `--with-overrides`。
 
-尚未执行（环境阻塞，非代码问题）：本地 Docker 数据库未运行，迁移 0175/0176 未应用，画像真实回填与链接重算未跑。数据库启动后按本文 P0 顺序执行即可；embedding 无 key 时召回脚本以词法模式降级并在输出顶部披露。
+真实数据验证（2026-11-29，本地库，DeepSeek `deepseek-flash`，key 仅经命令环境变量使用）：
+
+- 迁移 0175/0176 已应用；小批回填 **37 个岗位画像**（30 个按发布时间 + 1 个 EMS 算法岗 + 6 个储能相关硬件/工艺岗），抽取 37/37 成功、0 失败。
+- 画像抽查合理：模组工艺工程师 → 制造链工艺/质量节点；英飞源 EMS 算法工程师 → `ems` 节点 0.95 + `station_operation` 0.6，证据句均取自 JD 原文；医师/行政岗为 0 节点。
+- 重算链接：**26 → 29 条**（confirmed 9 不变、review 17 → 20）。新增 3 条全部带 `evidence.job_profile_quotes`：汇川电源硬件高级工程师、英飞源电源开发工程师、英飞源高级电源硬件工程师（0.50，进入复核队列）。其余无画像岗位结果与升级前逐条一致。
+- 召回候选池收敛：未加约束时 270 条几乎全是噪声（公示类政策 + 跨产业）；加“跳过公示/名单类政策 + 政策目标链及相邻链范围 + 关键短语命中（阈值 0.1）”后为 **1 条**——储能政策 × 英飞源 EMS 高级算法工程师（0.25，已在推断层）。这条候选同时暴露一个真实盲区：该岗位职族为 `ai_algorithm`，而 `ems` 节点的 `role_families` 只含 `ai_application_development`/`hardware_engineering`，因此即使画像给出 0.95 的 EMS 节点证据，节点 0.45 分仍低于 0.50 复核阈值，无法进证据链。这属于**词典职族口径**问题（`ems` 是否应包含算法职族），不是分数问题；按“单条样本不改权重”的原则，本轮只记录、不改口径。
+
+尚未执行：把这 37 个画像之外的全量岗位回填（约 3300 个岗位的模型调用，需你确认成本），以及 180 条分层负样本的人工标注；embedding 无 key 时召回以关键词短语模式运行并在输出顶部披露。
 
 **两条红线：**
 
