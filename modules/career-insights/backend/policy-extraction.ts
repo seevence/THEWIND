@@ -12,6 +12,7 @@ import {
   formatIndustryVocabularyForPrompt,
   resolveIndustryVocabulary,
 } from "../data/industry-vocabulary.ts";
+import { INDUSTRY_CHAINS, matchIndustryChain } from "../data/industry-chains.ts";
 import {
   formatOccupationVocabularyForPrompt,
   resolveOccupationVocabulary,
@@ -117,11 +118,17 @@ function parseIndustry(value: unknown, index: number, bodyText: string): PolicyI
   const modelCode = optionalText(value["industry_code"], `industries[${index}].industry_code`);
   const resolved = resolveIndustryVocabulary(rawName);
   const isPrimary = optionalBoolean(value["is_primary"], `industries[${index}].is_primary`);
+  const rawChainNode = optionalText(value["chain_node"], `industries[${index}].chain_node`);
+  // 模型常把 chain_node 写成自由描述（“电源侧、电网侧应用及装备制造”）。能归一到词典节点时
+  // 统一写成标准节点名，否则保留原文；不归一化的话政策永远停在链级，拿不到节点证据分。
+  const chainNodeMatch = rawChainNode === null
+    ? undefined
+    : matchIndustryChain(rawChainNode).find((match) => match.node_id !== null);
   return {
     // 命中受控词表时以词表代码为准，避免模型自带代码与名称不一致。
     industry_code: resolved?.industry_code ?? modelCode,
     industry_name: resolved?.industry_name ?? rawName,
-    chain_node: optionalText(value["chain_node"], `industries[${index}].chain_node`),
+    chain_node: chainNodeMatch?.node_name ?? rawChainNode,
     confidence: confidence(value["confidence"], `industries[${index}].confidence`),
     evidence_quote: evidenceQuote(value["evidence_quote"], `industries[${index}]`, bodyText),
     ...(isPrimary === undefined ? {} : { is_primary: isPrimary }),
@@ -246,6 +253,13 @@ export function parsePolicyExtraction(
   };
 }
 
+/** 拼给模型的节点清单：链名 + 该链下可用的标准节点名。 */
+function formatIndustryChainNodesForPrompt(): string {
+  return INDUSTRY_CHAINS
+    .map((chain) => `${chain.name}：${chain.nodes.map((node) => node.name).join("、")}`)
+    .join("\n");
+}
+
 export function buildPolicyExtractionPrompt(input: PolicyExtractionInputV1): {
   system: string;
   user: string;
@@ -265,6 +279,8 @@ export function buildPolicyExtractionPrompt(input: PolicyExtractionInputV1): {
     "is_primary 表示该行业/职业是否为政策直接支持、规范或发展的对象；因技术融合、应用场景、金融支持、监管对象等顺带提及的填 false。",
     "受控行业词表（industry_code  规范名）：",
     formatIndustryVocabularyForPrompt(),
+    "受控产业链节点清单（必须优先使用清单中的 node_name 填写 chain_node；对不上就填 null，不要自造环节名）：",
+    formatIndustryChainNodesForPrompt(),
     "受控职业词表（occupation_code  规范名）：",
     formatOccupationVocabularyForPrompt(),
     "instrument.type 只能取 subsidy、tax、planning、standard、talent、procurement、finance、other。",

@@ -223,7 +223,7 @@ export const INDUSTRY_CHAINS: readonly IndustryChainV1[] = [
         node_id: "ems",
         name: "能量管理/EMS",
         aliases: ["ems", "能量管理系统", "能量管理"],
-        role_families: ["ai_application_development", "hardware_engineering"],
+        role_families: ["ai_algorithm", "ai_application_development", "hardware_engineering"],
         skills: ["cpp", "python", "data_analysis"],
         title_keywords: ["ems", "能量管理系统", "储能能量管理"],
       },
