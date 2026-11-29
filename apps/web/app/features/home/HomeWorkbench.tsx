@@ -78,7 +78,7 @@ function Overview({ summary, catalog }: { summary: SummaryResponseV1 | null; cat
           </dl>
           {!summary.has_multiple_snapshots && (
             <p className="mt-3 text-[12px] leading-relaxed text-ink-4 break-words">
-              当前只有一次观测，观察窗口不足 30 天；仅展示批次变动事实，暂不给出短期趋势。
+              当前只有一次观测，观察窗口不足 30 天；仅展示当前观测事实，暂不给出短期趋势。
             </p>
           )}
         </>

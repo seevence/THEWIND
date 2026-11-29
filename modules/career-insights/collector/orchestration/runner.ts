@@ -130,14 +130,24 @@ export async function runSource(
       context.pageLimit === undefined ? undefined : { pageLimit: context.pageLimit },
     );
     const checked = validateCollectedJobs(collected.jobs);
-    const failure = checked.valid.length === 0 && checked.invalid.length === 0 ? "empty_result" : null;
-    const decision = decideSourceStatus({
-      enabled: adapter.definition.enabled,
-      safetyValveClosed: false,
-      collected: checked.valid.length,
-      invalid: checked.invalid.length,
-      failure,
-    });
+    const completeEmpty =
+      checked.valid.length === 0 && checked.invalid.length === 0 && collected.coverage.complete === true;
+    const failure = checked.valid.length === 0 && checked.invalid.length === 0 && !completeEmpty ? "empty_result" : null;
+    const decision = completeEmpty
+      ? { status: "success" as const, failure_type: null }
+      : decideSourceStatus({
+          enabled: adapter.definition.enabled,
+          safetyValveClosed: false,
+          collected: checked.valid.length,
+          invalid: checked.invalid.length,
+          failure,
+        });
+    const coverageMismatch =
+      collected.coverage.complete === true &&
+      ((collected.coverage.total_jobs !== null && collected.coverage.covered_jobs !== collected.coverage.total_jobs) ||
+        (collected.coverage.total_pages !== null && collected.coverage.covered_pages < collected.coverage.total_pages));
+    const coverage =
+      checked.invalid.length > 0 || coverageMismatch ? { ...collected.coverage, complete: false } : collected.coverage;
     return {
       source_key: sourceKey,
       entry_url: entryUrl,
@@ -149,7 +159,7 @@ export async function runSource(
       original_error_name: null,
       original_error_message: null,
       jobs: checked.valid,
-      coverage: collected.coverage,
+      coverage,
       invalid: checked.invalid,
       counts: { collected: checked.valid.length, invalid: checked.invalid.length },
       error: null,

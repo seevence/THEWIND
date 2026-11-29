@@ -102,6 +102,7 @@ function directions(jobs: readonly CatalogJobRow[], windowStart: number, limit: 
       role_family,
       job_count: familyJobs.length,
       company_count: companyCount(familyJobs),
+      // 窗口内首次观测且近 7 日发布；不是批次 diff，也不是窗口内全部新发布。
       new_in_window: familyJobs.filter((job) =>
         new Date(job.first_seen_at).getTime() >= windowStart
         && classifyPublicationBucket(job.published_at, now) === "real_new"

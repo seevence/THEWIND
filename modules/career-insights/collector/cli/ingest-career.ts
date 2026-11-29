@@ -62,7 +62,8 @@ export async function ingestJobSources(pageLimit: number): Promise<JobRoundRecor
       continue;
     }
     const normalized = normalizeRawJobs(result.jobs);
-    if (normalized.normalized.length === 0) {
+    const coverage = normalized.rejected.length > 0 ? { ...result.coverage, complete: false } : result.coverage;
+    if (normalized.normalized.length === 0 && coverage.complete !== true) {
       records.push({
         source: result.source_key,
         phase: "jobs",
@@ -87,7 +88,7 @@ export async function ingestJobSources(pageLimit: number): Promise<JobRoundRecor
         fetched_at: first?.fetched_at ?? result.attempted_at,
         collector_version: first?.collector_version ?? "collector/0.1.0",
         jobs: normalized.normalized,
-        coverage: result.coverage,
+        coverage,
       },
       "live",
     );

@@ -260,8 +260,8 @@ function newFamilies(
 }
 
 /**
- * 最近 24h 真实新发布岗位数是否 ≥5 且 ≥历史日均 3 倍。
- * 覆盖变化超阈值时不输出突增结论；历史不足 2 天时记为 insufficient_history。
+ * 最近 24h 首次观测且近 7 日发布岗位数是否 ≥5 且 ≥历史同口径日均 3 倍。
+ * 分子与历史基线都只计 real_new；覆盖变化超阈值时不输出突增结论，历史不足 2 天记 insufficient_history。
  */
 function surges(
   company: string,
@@ -275,7 +275,10 @@ function surges(
     new Date(job.first_seen_at).getTime() >= recentStart
     && classifyPublicationBucket(job.published_at, currentTime) === "real_new"
   );
-  const history = jobs.filter((job) => new Date(job.first_seen_at).getTime() < recentStart);
+  const history = jobs.filter((job) =>
+    new Date(job.first_seen_at).getTime() < recentStart
+    && classifyPublicationBucket(job.published_at, currentTime) === "real_new"
+  );
   const historyStart = Math.min(...jobs.map((job) => new Date(job.first_seen_at).getTime()));
   const historyDays = (recentStart - historyStart) / DAY_MS;
 
@@ -320,8 +323,8 @@ function surges(
         surge_ratio: ratio === null ? null : round2(ratio),
       },
       ratio === null
-        ? `该公司最近 24 小时真实新发布 ${recent.length} 个岗位，历史 ${round2(historyDays)} 天内没有新增记录。`
-        : `该公司最近 24 小时真实新发布 ${recent.length} 个岗位，为历史日均（${round2(dailyAverage)} 个/天，${round2(historyDays)} 天）的 ${round2(ratio)} 倍。`,
+        ? `该公司最近 24 小时首次观测且近 7 日发布 ${recent.length} 个岗位，历史 ${round2(historyDays)} 天内没有同口径新增记录。`
+        : `该公司最近 24 小时首次观测且近 7 日发布 ${recent.length} 个岗位，为历史同口径日均（${round2(dailyAverage)} 个/天，${round2(historyDays)} 天）的 ${round2(ratio)} 倍。`,
       "high",
       "surge",
     )],
@@ -408,7 +411,9 @@ export async function loadCareerSignals(db: Db, options: CareerSignalsOptions): 
     : shortTerm.weeks.length > 0 && shortTerm.weeks.every((week) => week.coverage_complete === true)
       ? true
       : null;
-  const coverageChanged = shortTerm.state === "insufficient" || coverageComplete === false;
+  // 只消费显式覆盖状态：样本不足导致的 insufficient 不等于覆盖变化。
+  const coverageChanged = coverageComplete === false
+    || shortTerm.reasons.some((reason) => reason.includes("相邻批次岗位集合变化超过 20%"));
 
   // 数据覆盖天数与采集完整性决定 new_family 能否断言「近 N 天首次」；generated_at 取最新一次观测，
   // 同一份数据下保持稳定，公开缓存 / ETag 才能命中 304。

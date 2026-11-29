@@ -51,8 +51,8 @@ test("百度工作地点按中英文逗号切分并去重", () => {
   assert.deepEqual(normalizeBaiduWorkPlace("  "), []);
 });
 
-test("百度发布日期解析为 UTC 日期，非法格式返回 null", () => {
-  assert.equal(parseBaiduPublishedAt("2026-11-17"), "2026-11-17T00:00:00.000Z");
+test("百度发布日期按北京时区归一，非法格式返回 null", () => {
+  assert.equal(parseBaiduPublishedAt("2026-11-17"), "2026-11-16T16:00:00.000Z");
   assert.equal(parseBaiduPublishedAt(""), null);
   assert.equal(parseBaiduPublishedAt(null), null);
 });

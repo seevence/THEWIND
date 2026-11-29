@@ -15,7 +15,7 @@ import {
 import { matchInferredJobs, type InferredLinkJobInputV1 } from "../modules/career-insights/data/adjacent-job-match.ts";
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_company_industries RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_company_industries RESTART IDENTITY CASCADE`;
 });
 
 after(async () => {

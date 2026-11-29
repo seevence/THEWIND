@@ -104,6 +104,27 @@ test("非法记录被隔离为 invalid，不影响同批合法记录", async () 
   assert.equal(result.counts.invalid, 1);
   assert.equal(result.status, "partial");
   assert.equal(result.invalid[0]?.index, 1);
+  assert.equal(result.coverage.complete, false);
+});
+
+test("覆盖完整的空结果是成功快照，覆盖未知的空结果仍然失败", async () => {
+  const complete = await runSource(
+    {
+      definition: definition("tencent-official-careers"),
+      collect: async () => ({
+        jobs: [],
+        coverage: { covered_pages: 1, total_pages: 0, covered_jobs: 0, total_jobs: 0, complete: true },
+      }),
+    },
+    { collectEnabled: true },
+  );
+  assert.equal(complete.status, "success");
+  assert.equal(complete.failure_type, null);
+  assert.equal(complete.coverage.complete, true);
+
+  const unknown = await runSource(adapter("tencent-official-careers", async () => []), { collectEnabled: true });
+  assert.equal(unknown.status, "failed");
+  assert.equal(unknown.failure_type, "empty_result");
 });
 
 test("来源状态与批次状态及退出码保持一致", () => {

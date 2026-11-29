@@ -384,7 +384,10 @@ export function createHonorOfficialCareersAdapter(
           total_pages: expectedPages,
           covered_jobs: jobs.length,
           total_jobs: totalJobs,
-          complete: expectedPages === null ? null : coveredPages >= expectedPages,
+          complete:
+            expectedPages === null
+              ? null
+              : coveredPages >= expectedPages && (totalJobs === null || jobs.length === totalJobs),
         },
       };
     },

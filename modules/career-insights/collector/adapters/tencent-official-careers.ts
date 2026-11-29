@@ -59,9 +59,9 @@ function buildUtcDate(year: string | undefined, month: string | undefined, day: 
   if (year === undefined || month === undefined || day === undefined) {
     return null;
   }
-  const iso = `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}T00:00:00.000Z`;
-  const parsed = new Date(iso);
-  return Number.isNaN(parsed.getTime()) ? null : iso;
+  const local = `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}T00:00:00.000+08:00`;
+  const parsed = new Date(local);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
 interface TencentListPage {
@@ -143,7 +143,7 @@ export function toTencentRawJob(detail: TencentPostDetail, fetchedAt: string): R
     official_url: detail.postUrl,
     raw_text: sections.join("\n\n"),
     raw_payload: detail.raw,
-    published_at: parseTencentPublishedAt(detail.lastUpdateTime),
+    published_at: null,
     fetched_at: fetchedAt,
     collector_version: TENCENT_COLLECTOR_VERSION,
     hints: {
@@ -218,7 +218,8 @@ export function createTencentOfficialCareersAdapter(
           total_pages: totalPages,
           covered_jobs: jobs.length,
           total_jobs: totalJobs,
-          complete: totalPages === null ? null : coveredPages >= totalPages,
+          complete:
+            totalPages === null ? null : coveredPages >= totalPages && jobs.length === totalJobs,
         },
       };
     },

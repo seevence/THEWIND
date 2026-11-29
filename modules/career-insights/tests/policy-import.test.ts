@@ -108,7 +108,7 @@ after(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY CASCADE`;
 });
 
 test("a draft maps to a policy item with a stable id, calendar date, themes and hash", () => {

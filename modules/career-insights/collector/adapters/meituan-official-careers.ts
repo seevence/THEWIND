@@ -55,9 +55,9 @@ export function parseMeituanPublishedAt(raw: string | null): string | null {
   if (match === null) {
     return null;
   }
-  const iso = `${match[1]}-${(match[2] ?? "").padStart(2, "0")}-${(match[3] ?? "").padStart(2, "0")}T00:00:00.000Z`;
-  const parsed = new Date(iso);
-  return Number.isNaN(parsed.getTime()) ? null : iso;
+  const local = `${match[1]}-${(match[2] ?? "").padStart(2, "0")}-${(match[3] ?? "").padStart(2, "0")}T00:00:00.000+08:00`;
+  const parsed = new Date(local);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
 interface MeituanListPage {
@@ -123,7 +123,7 @@ export function toMeituanRawJob(item: MeituanPostSummary, fetchedAt: string): Ra
     official_url: `${DETAIL_URL_PREFIX}${encodeURIComponent(item.jobUnionId)}`,
     raw_text: sections.join("\n\n"),
     raw_payload: item.raw,
-    published_at: parseMeituanPublishedAt(item.firstPostTime ?? item.refreshTime),
+    published_at: parseMeituanPublishedAt(item.firstPostTime),
     fetched_at: fetchedAt,
     collector_version: MEITUAN_COLLECTOR_VERSION,
     hints: {
@@ -214,7 +214,8 @@ export function createMeituanOfficialCareersAdapter(
           total_pages: totalPages,
           covered_jobs: jobs.length,
           total_jobs: totalJobs,
-          complete: totalPages === null ? null : coveredPages >= totalPages,
+          complete:
+            totalPages === null ? null : coveredPages >= totalPages && jobs.length === totalJobs,
         },
       };
     },

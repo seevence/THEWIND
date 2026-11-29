@@ -56,9 +56,9 @@ export function parseBaiduPublishedAt(raw: string | null): string | null {
   if (match === null) {
     return null;
   }
-  const iso = `${match[1]}-${(match[2] ?? "").padStart(2, "0")}-${(match[3] ?? "").padStart(2, "0")}T00:00:00.000Z`;
-  const parsed = new Date(iso);
-  return Number.isNaN(parsed.getTime()) ? null : iso;
+  const local = `${match[1]}-${(match[2] ?? "").padStart(2, "0")}-${(match[3] ?? "").padStart(2, "0")}T00:00:00.000+08:00`;
+  const parsed = new Date(local);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
 interface BaiduListPage {
@@ -132,7 +132,7 @@ export function toBaiduRawJob(item: BaiduPostSummary, fetchedAt: string): RawCol
     official_url: `${DETAIL_URL_PREFIX}${encodeURIComponent(item.postId)}`,
     raw_text: sections.join("\n\n"),
     raw_payload: item.raw,
-    published_at: parseBaiduPublishedAt(item.publishDate ?? item.updateDate),
+    published_at: parseBaiduPublishedAt(item.publishDate),
     fetched_at: fetchedAt,
     collector_version: BAIDU_COLLECTOR_VERSION,
     hints: {
@@ -226,7 +226,8 @@ export function createBaiduOfficialCareersAdapter(
           total_pages: totalPages,
           covered_jobs: jobs.length,
           total_jobs: totalJobs,
-          complete: totalPages === null ? null : coveredPages >= totalPages,
+          complete:
+            totalPages === null ? null : coveredPages >= totalPages && jobs.length === totalJobs,
         },
       };
     },

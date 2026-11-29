@@ -87,9 +87,9 @@ export function parseHuaweiPublishedAt(raw: string | null): string | null {
   if (match === null) {
     return null;
   }
-  const iso = `${match[1]}-${(match[2] ?? "").padStart(2, "0")}-${(match[3] ?? "").padStart(2, "0")}T00:00:00.000Z`;
-  const parsed = new Date(iso);
-  return Number.isNaN(parsed.getTime()) ? null : iso;
+  const local = `${match[1]}-${(match[2] ?? "").padStart(2, "0")}-${(match[3] ?? "").padStart(2, "0")}T00:00:00.000+08:00`;
+  const parsed = new Date(local);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
 interface HuaweiListPage {
@@ -171,7 +171,7 @@ export function toHuaweiRawJob(item: HuaweiJobSummary, fetchedAt: string): RawCo
     official_url: `${HUAWEI_DETAIL_URL_PREFIX}${encodeURIComponent(item.advertisementId)}`,
     raw_text: sections.join("\n\n"),
     raw_payload: item.raw,
-    published_at: parseHuaweiPublishedAt(item.lastUpdateDate),
+    published_at: null,
     fetched_at: fetchedAt,
     collector_version: HUAWEI_COLLECTOR_VERSION,
     hints: {
@@ -264,7 +264,10 @@ export function createHuaweiOfficialCareersAdapter(
           total_pages: expectedPages,
           covered_jobs: jobs.length,
           total_jobs: totalJobs,
-          complete: expectedPages === null ? null : coveredPages >= expectedPages,
+          complete:
+            expectedPages === null
+              ? null
+              : coveredPages >= expectedPages && (totalJobs === null || jobs.length === totalJobs),
         },
       };
     },

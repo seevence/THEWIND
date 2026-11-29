@@ -53,7 +53,7 @@ export interface DidiJobSummary {
 }
 
 const CN_DATE_TIME_PATTERN = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T](\d{1,2}):(\d{1,2}):(\d{1,2})$/;
-const CN_DATE_PATTERN = /^(\d{4})-(\d{1,2})-(\d{1,2})$/;
+
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -68,12 +68,11 @@ function integer(value: unknown): number | null {
 }
 
 /**
- * 滴滴列表的 createTime 不带时区（北京时间）；详情接口的 publishTime/refreshTime 是毫秒时间戳。
- * 两者都按 +08:00 读成 UTC ISO，无法解析保持 null。
+ * createTime 是不带时区的北京时间，publishTime 是毫秒时间戳；refreshTime 仅表示刷新，不能作为首次发布时间。
  */
 export function parseDidiPublishedAt(
   createTime: string | null,
-  refreshTime: string | null,
+  _refreshTime: string | null,
   publishTimeMs: number | null = null,
 ): string | null {
   if (publishTimeMs !== null) {
@@ -86,12 +85,7 @@ export function parseDidiPublishedAt(
       return buildIso(match[1], match[2], match[3], match[4], match[5], match[6]);
     }
   }
-  if (refreshTime !== null) {
-    const match = CN_DATE_PATTERN.exec(refreshTime.trim());
-    if (match !== null) {
-      return buildIso(match[1], match[2], match[3], "0", "0", "0");
-    }
-  }
+
   return null;
 }
 
@@ -327,7 +321,8 @@ export function createDidiOfficialCareersAdapter(
           total_pages: totalPages,
           covered_jobs: jobs.length,
           total_jobs: totalJobs,
-          complete: totalPages === null ? null : coveredPages >= totalPages,
+          complete:
+            totalPages === null ? null : coveredPages >= totalPages && jobs.length === totalJobs,
         },
       };
     },

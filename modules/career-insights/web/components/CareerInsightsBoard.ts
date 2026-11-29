@@ -222,7 +222,7 @@ function StudentAdviceBlock({ catalog }: { catalog: CareerCatalogResponseV1 | nu
             h("span", { className: "text-[13px] font-medium text-ink break-words" }, ROLE_FAMILY_LABELS[direction.role_family]),
             h("span", { "data-advice-direction-friendly": String(direction.student_friendly_count), className: "num text-[12px] text-ink-3 whitespace-nowrap" }, `学生友好 ${direction.student_friendly_count} 个岗位`),
           ),
-          h("p", { className: `mt-1 ${MUTED_CLASS}` }, `当前 ${direction.job_count} 个岗位 · 公司 ${direction.company_count} 家 · 近 ${catalog.window_days} 天新增 ${direction.new_in_window}`),
+          h("p", { className: `mt-1 ${MUTED_CLASS}` }, `当前 ${direction.job_count} 个岗位 · 公司 ${direction.company_count} 家 · 近 ${catalog.window_days} 天首次观测且近 7 日发布 ${direction.new_in_window}`),
           h(Link, { to: jobsHref({ role_family: direction.role_family, page: 1 }), className: `mt-1 inline-flex py-2 -my-2 text-[12.5px] ${LINK_CLASS}` }, "看该方向岗位"),
         ),
       ),
@@ -313,7 +313,7 @@ function jobTrendRows(catalog: CareerCatalogResponseV1): ReactElement {
         h(
           "p",
           { className: `mt-1 ${MUTED_CLASS}` },
-          `公司 ${direction.company_count} 家 · 近 ${catalog.window_days} 天新增 ${direction.new_in_window} · 学生友好 ${direction.student_friendly_count}`,
+          `公司 ${direction.company_count} 家 · 近 ${catalog.window_days} 天首次观测且近 7 日发布 ${direction.new_in_window} · 学生友好 ${direction.student_friendly_count}`,
         ),
         skillChips(direction.top_skills),
       ),
@@ -333,7 +333,7 @@ function JobTrendSection({ summary, catalog }: { summary: SummaryResponseV1 | nu
     h(
       "p",
       { className: BODY_CLASS },
-      `短期趋势（岗位需求波动）只依据真实新发布岗位；观察窗口不足 30 天时，仅展示批次变动，暂不给出短期趋势。当前按职族聚合有效岗位，观察窗 ${catalog.window_days} 天，样本 ${catalog.sample_size} 个岗位。`,
+      `短期趋势（岗位需求波动）只依据真实新发布岗位；观察窗口不足 30 天时，暂不给出短期趋势。当前按职族聚合有效岗位，观察窗 ${catalog.window_days} 天，样本 ${catalog.sample_size} 个岗位；新增数表示窗口内首次观测且近 7 日发布的岗位，不是批次 diff。`,
     ),
     mutedLine(`${unknownMetricText(unknownFamily, "未分类职位")}；未分类单列，不进入方向结构，也不并入已分类职族的分母。`, "data-job-trend-unknown"),
     jobTrendRows(catalog),
@@ -507,7 +507,7 @@ export function CareerInsightsBoard({ summary, catalog, signals, brief }: {
       ? h("div", { role: "note", className: "rounded-card border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] font-medium text-amber-900 break-words" }, "联调样例（非真实数据）")
       : null,
     singleSnapshot
-      ? h("div", { role: "note", className: "rounded-card border border-line bg-bg-sunk px-4 py-3 text-[13px] leading-relaxed text-ink-3 break-words" }, "当前仅有单快照，观察窗口不足 30 天；仅展示批次变动事实，暂不给出短期趋势。")
+      ? h("div", { role: "note", className: "rounded-card border border-line bg-bg-sunk px-4 py-3 text-[13px] leading-relaxed text-ink-3 break-words" }, "当前仅有单快照，观察窗口不足 30 天；仅展示当前观测事实，暂不给出短期趋势。")
       : null,
     h(BriefSection, { brief, catalog }),
     h(SignalsSection, { signals }),

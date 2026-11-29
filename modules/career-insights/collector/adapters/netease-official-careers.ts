@@ -171,7 +171,7 @@ export function toNetEaseRawJob(item: NetEasePostDetail, fetchedAt: string): Raw
     official_url: neteaseDetailPageUrl(item.id),
     raw_text: sections.join("\n\n"),
     raw_payload: item.raw,
-    published_at: parseNetEasePublishedAt(item.updateTime),
+    published_at: null,
     fetched_at: fetchedAt,
     collector_version: NETEASE_COLLECTOR_VERSION,
     hints: {
@@ -286,7 +286,10 @@ export function createNetEaseOfficialCareersAdapter(
           total_pages: expectedPages,
           covered_jobs: jobs.length,
           total_jobs: totalJobs,
-          complete: expectedPages === null ? null : coveredPages >= expectedPages,
+          complete:
+            expectedPages === null
+              ? null
+              : coveredPages >= expectedPages && (totalJobs === null || jobs.length === totalJobs),
         },
       };
     },

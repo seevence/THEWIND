@@ -95,10 +95,10 @@ function normalizeParagraph(value: string): string {
 }
 
 function toUtcDate(year: string, month: string, day: string): string | null {
-  const iso =
-    year + "-" + month.padStart(2, "0") + "-" + day.padStart(2, "0") + "T00:00:00.000Z";
-  const parsed = new Date(iso);
-  return Number.isNaN(parsed.getTime()) ? null : iso;
+  const local =
+    year + "-" + month.padStart(2, "0") + "-" + day.padStart(2, "0") + "T00:00:00.000+08:00";
+  const parsed = new Date(local);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
 /** 列表条目与详情页「发布日期：YYYY-MM-DD」共用解析规则；也接受「YYYY年M月D日」，无法解析返回 null。 */
@@ -578,7 +578,7 @@ export function createCscecOfficialCareersAdapter(
           total_pages: null,
           covered_jobs: jobs.length,
           total_jobs: null,
-          complete: null,
+          complete: skippedPersonalData > 0 ? false : null,
         },
       };
     },

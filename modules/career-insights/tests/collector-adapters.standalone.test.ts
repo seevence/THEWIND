@@ -148,7 +148,7 @@ test("腾讯 5 条详情真实样本全部映射为合法 RawCollectedJobV1", as
     const detail = parseTencentDetail(await readFile(join(SAMPLES_DIR, file)), summary);
     const job = toTencentRawJob(detail, "2026-11-18T08:00:00.000Z");
     assert.equal(validateRawCollectedJob(job).ok, true, `${postId} 应通过校验`);
-    assert.equal(job.published_at, "2026-11-18T00:00:00.000Z");
+    assert.equal(job.published_at, null, "详情样本只有更新时间，不作为发布时间");
     assert.ok(job.raw_text.length > 0);
     assert.equal(job.hints?.locations?.length, 1);
     checked += 1;
@@ -157,8 +157,8 @@ test("腾讯 5 条详情真实样本全部映射为合法 RawCollectedJobV1", as
 });
 
 test("腾讯发布时间只接受显式中文/ISO 日期，相对时间保持 null", () => {
-  assert.equal(parseTencentPublishedAt("2026年11月18日"), "2026-11-18T00:00:00.000Z");
-  assert.equal(parseTencentPublishedAt("2026-11-18"), "2026-11-18T00:00:00.000Z");
+  assert.equal(parseTencentPublishedAt("2026年11月18日"), "2026-11-17T16:00:00.000Z");
+  assert.equal(parseTencentPublishedAt("2026-11-18"), "2026-11-17T16:00:00.000Z");
   assert.equal(parseTencentPublishedAt("刚刚"), null);
   assert.equal(parseTencentPublishedAt(null), null);
 });

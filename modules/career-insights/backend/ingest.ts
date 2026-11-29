@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { sql as postgresSql, type Db } from "@aihot/backend/db";
 import { BEIJING_TIMEZONE } from "@aihot/contracts/time";
 import type { JSONValue, Parameter } from "postgres";
@@ -31,11 +32,10 @@ export interface IngestContext {
 const DEFAULT_ORIGIN: DataOrigin = "live";
 
 /**
- * 批次形状守卫：空批次与超限都是确定性参数错误，必须在建 run 行与任何写入之前拒绝，
- * 否则会写空源或留下 status=failed 的 ghost run 行。
+ * 仅覆盖明确的完整空批次可入库，用于表达来源已从非空变为空集合；其他空批次仍在建 run 前拒绝。
  */
 export function assertIngestBatch(batch: CareerObservationBatchV1): void {
-  if (batch.jobs.length === 0) {
+  if (batch.jobs.length === 0 && batch.coverage?.complete !== true) {
     throw new InvalidParameterError("A batch must contain at least one job.", { parameter: "jobs" });
   }
   if (batch.jobs.length > MAX_BATCH_SIZE) {
@@ -205,7 +205,7 @@ async function writeJob(tx: Db, job: NormalizedJobV1, context: IngestContext): P
         ${job.content_hash}, ${job.collector_version},
         ${job.official_url}, ${job.raw_text.slice(0, EXCERPT_LIMIT)}, ${context.batch_id ?? null}
       )
-      ON CONFLICT (job_id, observed_at, content_hash) DO NOTHING`;
+      ON CONFLICT (job_id, observed_at, content_hash, batch_id) DO NOTHING`;
     return "accepted";
   }
 
@@ -257,7 +257,7 @@ async function writeJob(tx: Db, job: NormalizedJobV1, context: IngestContext): P
         ${job.content_hash}, ${job.collector_version},
         ${job.official_url}, ${job.raw_text.slice(0, EXCERPT_LIMIT)}, ${context.batch_id ?? null}
       )
-      ON CONFLICT (job_id, observed_at, content_hash) DO NOTHING`;
+      ON CONFLICT (job_id, observed_at, content_hash, batch_id) DO NOTHING`;
     return "duplicates";
   }
 
@@ -297,7 +297,7 @@ async function writeJob(tx: Db, job: NormalizedJobV1, context: IngestContext): P
       ${job.content_hash}, ${job.collector_version},
       ${job.official_url}, ${job.raw_text.slice(0, EXCERPT_LIMIT)}, ${context.batch_id ?? null}
     )
-    ON CONFLICT (job_id, observed_at, content_hash) DO NOTHING`;
+      ON CONFLICT (job_id, observed_at, content_hash, batch_id) DO NOTHING`;
 
   return "updated";
 }
@@ -308,6 +308,7 @@ export async function ingestBatch(
   context: IngestContext = {},
 ): Promise<IngestResultV1> {
   assertIngestBatch(batch);
+  const batchId = context.batch_id ?? randomUUID();
 
   // 整批拒绝发生在任何写入之前：未登记、停用或非企业岗位源的批次都不许进入 career_jobs。
   // 首尾空白先 trim 再查表，避免带空格的键绕过注册表守卫。
@@ -347,8 +348,9 @@ export async function ingestBatch(
   return inTransaction(db, async (tx) => {
     const counts = { accepted: 0, updated: 0, duplicates: 0 };
     for (const job of valid) {
-      const outcome = await writeJob(tx, job, context);
+      const outcome = await writeJob(tx, job, { ...context, batch_id: batchId });
       counts[outcome] += 1;
+
     }
     return { ...counts, rejected, errors };
   });

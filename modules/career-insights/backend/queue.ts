@@ -2,7 +2,7 @@ import { sql } from "@aihot/backend/db";
 import { defineQueue, type ModuleQueue } from "@aihot/backend/modules";
 import type { CareerObservationBatchV1 } from "../contracts/api.ts";
 import { InvalidParameterError } from "./errors.ts";
-import { ingestBatch } from "./ingest.ts";
+import { ingestWithRun } from "./run-ingest.ts";
 
 export const careerIngestQueue: ModuleQueue<CareerObservationBatchV1> = defineQueue({
   name: "career-insights.ingest",
@@ -12,7 +12,7 @@ export const careerIngestQueue: ModuleQueue<CareerObservationBatchV1> = defineQu
     let written = 0;
     for (const batch of batches) {
       try {
-        const result = await ingestBatch(sql, batch);
+        const result = await ingestWithRun(sql, batch);
         written += result.accepted + result.updated + result.duplicates + result.rejected;
       } catch (error) {
         // 参数错误重试多少次都一样，按 retryLimit 重投只会拖住后续批次并放大延迟。

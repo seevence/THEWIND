@@ -56,9 +56,9 @@ test("美团地点去重且过滤空值", () => {
   assert.deepEqual(item?.locations, ["北京市", "上海市"]);
 });
 
-test("美团发布时间解析为 UTC 日期，非法格式返回 null", () => {
-  assert.equal(parseMeituanPublishedAt("2026-11-18"), "2026-11-18T00:00:00.000Z");
-  assert.equal(parseMeituanPublishedAt("2026-11-18 10:22:33"), "2026-11-18T00:00:00.000Z");
+test("美团发布时间按北京时区归一，非法格式返回 null", () => {
+  assert.equal(parseMeituanPublishedAt("2026-11-18"), "2026-11-17T16:00:00.000Z");
+  assert.equal(parseMeituanPublishedAt("2026-11-18 10:22:33"), "2026-11-17T16:00:00.000Z");
   assert.equal(parseMeituanPublishedAt("昨天"), null);
   assert.equal(parseMeituanPublishedAt(null), null);
 });

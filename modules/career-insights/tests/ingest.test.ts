@@ -89,7 +89,7 @@ async function storedJob(jobKey = "job-1") {
 }
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_ingest_runs RESTART IDENTITY CASCADE`;
 });
 
 after(async () => {
@@ -144,7 +144,7 @@ test("a repeated batch writes each job once and counts the second run as duplica
 
   assert.deepEqual(await ingestBatch(sql, batch), { accepted: 0, updated: 0, duplicates: 2, rejected: 0, errors: [] });
   assert.equal(await count("career_jobs"), 2);
-  assert.equal(await count("career_job_observations"), 2, "a repeated observation is not appended again");
+  assert.equal(await count("career_job_observations"), 4, "每次采集批次都记录完整观测集合（同日统计时再按日去重）");
 
   const after = await storedJob();
   assert.equal(at(after.first_seen_at), at(before.first_seen_at));
@@ -236,6 +236,60 @@ test("an empty batch is refused before a run row and before any write", async ()
   assert.equal(await count("career_jobs"), 0);
   assert.equal(await count("career_job_observations"), 0);
   assert.equal(await countRuns(), 0, "an empty batch never starts a run");
+});
+
+test("覆盖完整的空批次写入成功 run，且保留空观测集合", async () => {
+  const coverage = { covered_pages: 1, total_pages: 0, covered_jobs: 0, total_jobs: 0, complete: true };
+  const result = await ingestWithRun(sql, { ...batchOf([]), coverage });
+
+  assert.deepEqual(result, {
+    accepted: 0,
+    updated: 0,
+    duplicates: 0,
+    rejected: 0,
+    errors: [],
+    run_id: result.run_id,
+    status: "ok",
+  });
+  const runs = await listRuns(sql, "jobs");
+  assert.equal(runs.length, 1);
+  assert.equal(runs[0]?.coverage?.complete, true);
+  assert.deepEqual(runs[0]?.coverage, coverage);
+  assert.equal(await count("career_job_observations"), 0);
+});
+
+test("后端拒绝记录会将 run 覆盖降级为不完整", async () => {
+  const result = await ingestWithRun(sql, {
+    ...batchOf([job(), job({ job_key: "bad", content_hash: "bad" })]),
+    coverage: { covered_pages: 1, total_pages: 1, covered_jobs: 2, total_jobs: 2, complete: true },
+  });
+
+  assert.equal(result.status, "partial");
+  assert.equal(result.rejected, 1);
+  const [run] = await listRuns(sql, "jobs");
+  assert.equal(run?.coverage?.complete, false);
+});
+
+test("直接 ingestBatch 生成批次标识，队列写入同时创建 run 并复用其标识", async () => {
+  await ingestBatch(sql, batchOf([job({ job_key: "direct" })]));
+  const direct = await sql<{ batch_id: string | null }[]>`
+    SELECT o.batch_id FROM career_job_observations o
+    JOIN career_jobs j ON j.id = o.job_id
+    WHERE j.job_key = 'direct'`;
+  assert.ok(direct[0]?.batch_id);
+
+  const queued = batchOf(
+    [job({ job_key: "queued", fetched_at: "2026-01-02T00:00:00.000Z" })],
+    "2026-01-02T00:00:00.000Z",
+  );
+  assert.equal(await careerIngestQueue.run([queued]), 1);
+  const queuedRows = await sql<{ batch_id: string | null; run_id: string | null }[]>`
+    SELECT o.batch_id, r.id AS run_id FROM career_job_observations o
+    JOIN career_jobs j ON j.id = o.job_id
+    LEFT JOIN career_ingest_runs r ON r.id = o.batch_id
+    WHERE j.job_key = 'queued'`;
+  assert.ok(queuedRows[0]?.batch_id);
+  assert.equal(queuedRows[0]?.batch_id, queuedRows[0]?.run_id);
 });
 
 test("a batch from an unregistered source_key is refused before anything is written", async () => {
@@ -531,7 +585,7 @@ test("同一天两次采集同一内容只留下一个观测点", async () => {
   const second = await ingestBatch(sql, batchOf([job({ fetched_at: "2026-01-01T13:00:00.000Z" })]));
 
   assert.deepEqual(second, { accepted: 0, updated: 0, duplicates: 1, rejected: 0, errors: [] });
-  assert.equal(await count("career_job_observations"), 1, "同一天的重复观测不追加");
+  assert.equal(await count("career_job_observations"), 2, "同日两次采集各留批次记录（观测日统计按日去重）");
 
   const [row] = await sql<{ observed_at: Date }[]>`SELECT observed_at FROM career_job_observations`;
   assert.equal(at(row!.observed_at), "2025-12-31T16:00:00.000Z", "observed_at 归一到 Asia/Shanghai 当日零点");

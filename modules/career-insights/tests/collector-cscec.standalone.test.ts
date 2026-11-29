@@ -102,15 +102,15 @@ test("中国建筑栏目真实样本解析出 71 条公告，日期齐全且链�
   assert.equal(new Set(items.map((item) => item.url)).size, 71);
   const newest = items[0];
   assert.ok(newest !== undefined);
-  assert.equal(newest.publishedAt, "2026-11-04T00:00:00.000Z");
+  assert.equal(newest.publishedAt, "2026-11-03T16:00:00.000Z");
   assert.ok(newest.title.includes("中国建筑股份有限公司岗位招聘公告"));
   assert.ok(newest.url.startsWith("https://www.cscec.com/rlzy_new/rczp/"));
 });
 
 test("发布日期支持短横线与中文年月日，非法值返回 null", () => {
-  assert.equal(parseCscecPublishedDate("发布日期：2026-08-31"), "2026-08-31T00:00:00.000Z");
-  assert.equal(parseCscecPublishedDate("2026年11月4日"), "2026-11-04T00:00:00.000Z");
-  assert.equal(parseCscecPublishedDate("2026-11-04中国建筑"), "2026-11-04T00:00:00.000Z");
+  assert.equal(parseCscecPublishedDate("发布日期：2026-08-31"), "2026-08-30T16:00:00.000Z");
+  assert.equal(parseCscecPublishedDate("2026年11月4日"), "2026-11-03T16:00:00.000Z");
+  assert.equal(parseCscecPublishedDate("2026-11-04中国建筑"), "2026-11-03T16:00:00.000Z");
   assert.equal(parseCscecPublishedDate("昨天"), null);
   assert.equal(parseCscecPublishedDate(null), null);
 });
@@ -122,7 +122,7 @@ test("林芝总部公告真实样本解析出 3 个岗位，公司名与发布�
   );
   assert.equal(announcement.title, "中国建筑股份有限公司岗位招聘公告【中国建筑（林芝）总部】");
   assert.equal(announcement.companyName, "中国建筑股份有限公司");
-  assert.equal(announcement.publishedAt, "2026-11-04T00:00:00.000Z");
+  assert.equal(announcement.publishedAt, "2026-11-03T16:00:00.000Z");
   assert.ok(announcement.body.length > 300);
   assert.equal(announcement.bodyHasPersonalData, false);
   assert.deepEqual(

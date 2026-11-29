@@ -214,5 +214,5 @@ test("网易详情样本可与摘要合并映射为合法职位", async () => {
   assert.equal(job.hints?.locations?.[0], "杭州市");
   assert.equal(job.hints?.degree_raw, "本科");
   assert.equal(job.hints?.experience_raw, "3-5年");
-  assert.equal(job.published_at, parseNetEasePublishedAt(detail.updateTime));
+  assert.equal(job.published_at, null, "updateTime 仅表示更新时间，不回填发布时间");
 });

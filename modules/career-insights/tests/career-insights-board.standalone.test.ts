@@ -526,7 +526,7 @@ test("job trend lists families with window adds and keeps unknown on its own lin
     ["ai_algorithm", "data"],
   );
   assert.equal(section.find("[data-direction-row='ai_algorithm'] [data-direction-jobs]").text(), "6 个岗位");
-  assert.match(section.text(), /近 30 天新增 3/);
+  assert.match(section.text(), /近 30 天首次观测且近 7 日发布 3/);
   assert.match(section.find("[data-job-trend-unknown]").text(), /未分类职位 1 个 · 占比 8.3%/);
   assert.match(section.find("[data-job-trend-unknown]").text(), /不进入方向结构/);
 });

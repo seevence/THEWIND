@@ -271,13 +271,14 @@ interface PolicySupplyRow {
 
 export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOptions): Promise<CareerBriefInputV1> {
   const catalogOptions: CareerCatalogOptions = { limit: options.limit, window_days: options.window_days };
+  const shortTerm = await loadCareerShortTermTrend(db, { window_days: options.window_days });
+  const trendEvidenceJobIds = shortTerm.evidence_job_ids;
   const [
     catalog,
     observationDays,
     skillsSample,
     jobEvidence,
     policyEvidence,
-    shortTerm,
     policyExtractions,
     policySupply,
   ] = await Promise.all([
@@ -293,7 +294,10 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
     db<JobEvidenceRow[]>`
       SELECT id::text AS id, title
       FROM career_jobs
-      ORDER BY last_seen_at DESC, id ASC
+      ORDER BY
+        CASE WHEN id = ANY(${trendEvidenceJobIds}::uuid[]) THEN 0 ELSE 1 END,
+        array_position(${trendEvidenceJobIds}::uuid[], id) ASC NULLS LAST,
+        last_seen_at DESC, id ASC
       LIMIT ${JOB_EVIDENCE_LIMIT}`,
     db<PolicyEvidenceRow[]>`
       SELECT id::text AS id, title
@@ -301,7 +305,6 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
       WHERE ${careerPolicyRelevanceSql()}
       ORDER BY last_seen_at DESC, id ASC
       LIMIT ${POLICY_EVIDENCE_LIMIT}`,
-    loadCareerShortTermTrend(db, { window_days: options.window_days }),
     listPolicyExtractions(db),
     db<PolicySupplyRow[]>`
       SELECT l.policy_item_id,
@@ -692,9 +695,14 @@ export function composeCareerBrief(
   const facts = localizedFacts.map(clampFact);
 
   const earlyObservation = input.observation_days < MIN_OBSERVATION_DAYS;
+  const shortTermRestricted = input.short_term !== null && (
+    input.short_term.state !== "trend" || input.short_term.observation_days < SHORT_TERM_MIN_OBSERVATION_DAYS
+  );
   const confidence = earlyObservation ? "low" : parseConfidence(rawDraft.confidence);
-  if (earlyObservation) {
+  if (earlyObservation || shortTermRestricted) {
     inferences = inferences.filter((item) => !TREND_TERMS.some((term) => item.toLowerCase().includes(term)));
+  }
+  if (earlyObservation) {
     if (inferences.length === 0) inferences = [EARLY_INFERENCE];
     if (!limitations.includes(EARLY_LIMITATION)) limitations = [...limitations, EARLY_LIMITATION];
   }

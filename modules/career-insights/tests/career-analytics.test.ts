@@ -95,7 +95,7 @@ before(async () => {
 });
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY CASCADE`;
 });
 
 after(async () => {
@@ -246,7 +246,7 @@ test("the hot board respects the limit and answers an empty table with an empty 
   const top = await loadCareerHot(sql, { limit: 1, window_days: 30 });
   assert.deepEqual(top.entries.map((entry) => entry.company).sort(), ["乙"]);
 
-  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs RESTART IDENTITY CASCADE`;
   const empty = await loadCareerHot(sql, { limit: 10, window_days: 30 });
   assert.deepEqual(empty.entries, []);
   assert.equal(empty.as_of, EPOCH);

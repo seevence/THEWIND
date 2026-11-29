@@ -1,0 +1,1 @@
+ALTER TABLE career_ingest_runs ADD COLUMN IF NOT EXISTS complete boolean;

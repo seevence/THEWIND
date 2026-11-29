@@ -2952,15 +2952,15 @@ function parseZhiyeDataArray(body: Buffer | string): ZhiyeDataPage {
   if (!Array.isArray(data)) {
     throw new SchemaChangedError("zhiye 列表响应缺少 Data 数组");
   }
-  if (data.length === 0) {
-    throw new EmptyResultError("zhiye 列表响应 Data 为空数组");
-  }
   const rawTotal = parsed["Count"];
   const numericTotal = typeof rawTotal === "string" && rawTotal.trim() !== "" ? Number(rawTotal) : rawTotal;
   const total =
     typeof numericTotal === "number" && Number.isFinite(numericTotal) && numericTotal >= 0
       ? Math.trunc(numericTotal)
       : null;
+  if (data.length === 0 && total !== 0) {
+    throw new EmptyResultError("zhiye 列表响应 Data 为空数组");
+  }
   return { data, total };
 }
 
@@ -3203,7 +3203,12 @@ export function createZhiyeOfficialCareersAdapter(
           total_pages: totalPages,
           covered_jobs: jobs.length,
           total_jobs: totalJobs,
-          complete: totalPages === null ? null : coveredPages >= totalPages,
+          complete:
+            skipped.length > 0
+              ? false
+              : totalPages === null
+                ? null
+                : coveredPages >= totalPages && jobs.length === totalJobs,
         },
       };
     },

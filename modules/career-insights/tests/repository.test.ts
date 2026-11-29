@@ -82,7 +82,7 @@ async function titlesFor(filters: Partial<JobFiltersV1>): Promise<string[]> {
 }
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY CASCADE`;
 });
 
 after(async () => {

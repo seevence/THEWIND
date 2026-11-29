@@ -16,7 +16,7 @@ import {
 } from "../collector/adapters/feishu-official-careers.ts";
 import {
   AccessBlockedError,
-  EmptyResultError,
+
   ParseFailedError,
   SchemaChangedError,
 } from "../collector/fetch/errors.ts";
@@ -184,7 +184,7 @@ test("后续页空数组视为翻页到底，保留已采结果", async () => {
   assert.equal(jobs.length, 1);
 });
 
-test("首页空数组抛 EmptyResultError，CSRF 405 归为 access_blocked", async () => {
+test("首页完整空数组返回成功快照，CSRF 405 归为 access_blocked", async () => {
   const empty = fakeTransport((request) => {
     if (request.url.includes(FEISHU_CSRF_PATH)) {
       return response(request, csrfBody(), 200, csrfHeaders());
@@ -196,7 +196,17 @@ test("首页空数组抛 EmptyResultError，CSRF 405 归为 access_blocked", asy
     sourceKey: "xiaopeng-feishu-careers",
     companyName: "小鹏集团",
   });
-  await assert.rejects(adapter.collect(), EmptyResultError);
+  const emptyResult = await adapter.collect();
+  assert.deepEqual(emptyResult, {
+    jobs: [],
+    coverage: {
+      covered_pages: 1,
+      total_pages: 0,
+      covered_jobs: 0,
+      total_jobs: 0,
+      complete: true,
+    },
+  });
 
   const blocked = fakeTransport((request) => response(request, "", 405));
   const blockedAdapter = createFeishuOfficialCareersAdapter(blocked.transport, {

@@ -10,6 +10,7 @@ import type { CareerBriefV1, CareerShortTermTrendV1 } from "../contracts/insight
 import {
   CAREER_BRIEF_PROMPT_VERSION,
   CareerBriefValidationError,
+  buildCareerBriefInput,
   buildCareerBriefPrompt,
   composeCareerBrief,
   generateCareerBrief,
@@ -18,7 +19,7 @@ import {
   type CareerBriefLlmCaller,
 } from "../backend/brief.ts";
 import { registerCareerHttp } from "../backend/http.ts";
-import { ingestBatch } from "../backend/ingest.ts";
+import { ingestWithRun } from "../backend/run-ingest.ts";
 import type { CareerRepository } from "../backend/repository.ts";
 import { SKILL_ALIASES, SKILL_LABELS } from "../data/dictionaries.ts";
 import { NORMALIZER_VERSION } from "../data/normalize.ts";
@@ -79,7 +80,7 @@ function draft(overrides: Record<string, unknown> = {}): Record<string, unknown>
   };
 }
 
-function job(fetchedAt: string): NormalizedJobV1 {
+function job(fetchedAt: string, overrides: Partial<NormalizedJobV1> = {}): NormalizedJobV1 {
   return {
     schema_version: "1.0",
     normalizer_version: NORMALIZER_VERSION,
@@ -108,17 +109,19 @@ function job(fetchedAt: string): NormalizedJobV1 {
     content_hash: digest("brief-job-1"),
     raw_text: "岗位文本",
     raw_payload: { id: "brief-job-1" },
+    ...overrides,
   };
 }
 
-async function seedDay(fetchedAt: string): Promise<void> {
-  await ingestBatch(sql, {
+async function seedDay(fetchedAt: string, jobs: NormalizedJobV1[] = [job(fetchedAt)]): Promise<void> {
+  // 走生产 run 入口：run.id 同时作为观测批次号，短期趋势才能按 run 建批次。
+  await ingestWithRun(sql, {
     schema_version: "1.0",
     source_key: "iflytek-official-careers",
     fetched_at: fetchedAt,
     collector_version: "test-collector-1",
-    jobs: [job(fetchedAt)],
-  });
+    jobs,
+  }, "live");
 }
 
 function fakeRepository(read: () => Promise<CareerBriefV1 | null>): CareerRepository {
@@ -152,7 +155,7 @@ async function build(repository: CareerRepository) {
 }
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_policy_job_links, career_policy_extractions, career_briefs, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_policy_extractions, career_briefs, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY CASCADE`;
 });
 
 after(async () => {
@@ -394,14 +397,37 @@ test("the prompt includes long-term policy supply and Chinese short-term weekly 
   assert.ok(system.includes("观察窗口 X 天（不足 30 天），暂不给出短期趋势"));
 });
 
-test("a short observation window adds the same fixed limit to inferences and limitations", () => {
-  const record = composeCareerBrief(input({ short_term: shortTerm() }), draft(), {
-    generated_at: "2026-11-20T01:00:00.000Z",
-  });
+test("a short observation window removes contradictory claims and adds the same fixed limit", () => {
+  const record = composeCareerBrief(
+    input({ short_term: shortTerm() }),
+    draft({ inferences: ["需求持续增长", "观察窗 30 天内方向结构保持稳定"] }),
+    { generated_at: "2026-11-20T01:00:00.000Z" },
+  );
   const expected = "观察窗口 12 天（不足 30 天），暂不给出短期趋势";
 
+  assert.equal(record.inferences.some((line) => line.includes("增长")), false);
   assert.ok(record.inferences.includes(expected));
   assert.ok(record.limitations.includes(expected));
+});
+
+test("every non-trend state filters rise and fall claims even after 30 observation days", () => {
+  for (const state of ["snapshot", "change", "insufficient"] as const) {
+    const record = composeCareerBrief(
+      input({ short_term: shortTerm({ state, observation_days: 45 }) }),
+      draft({ inferences: ["需求持续增长", "岗位覆盖三个方向"] }),
+      { generated_at: "2026-11-20T01:00:00.000Z" },
+    );
+
+    assert.equal(record.inferences.some((line) => line.includes("增长")), false, state);
+    assert.ok(record.inferences.includes("岗位覆盖三个方向"), state);
+  }
+
+  const trend = composeCareerBrief(
+    input({ short_term: shortTerm({ state: "trend", observation_days: 45 }) }),
+    draft({ inferences: ["需求持续增长"] }),
+    { generated_at: "2026-11-20T01:00:00.000Z" },
+  );
+  assert.ok(trend.inferences.includes("需求持续增长"));
 });
 
 test("every skill alias maps to a skill with a display label", () => {
@@ -573,6 +599,33 @@ test("stored briefs are read back in contract shape and upserted per (as_of, pro
   assert.ok(loaded !== null);
   assert.equal(loaded.generated_at, "2026-11-20T13:00:00.000Z");
   assert.deepEqual(loaded.evidence, [{ kind: "job", id: seen[0]!.evidence_candidates[0]!.id, title: "算法工程师" }]);
+});
+
+test("short-term real-new evidence is the first job candidate", async () => {
+  await seedDay("2026-11-18T10:00:00.000Z");
+  await seedDay("2026-11-20T10:00:00.000Z", [
+    job("2026-11-20T10:00:00.000Z"),
+    job("2026-11-20T10:00:00.000Z", {
+      job_key: "brief-job-real-new",
+      title: "真实新增算法工程师",
+      official_url: "https://careers.example/jobs/brief-job-real-new",
+      published_at: "2026-11-19T01:00:00.000Z",
+      content_hash: digest("brief-job-real-new"),
+      raw_payload: { id: "brief-job-real-new" },
+    }),
+  ]);
+  const rows = await sql<{ id: string }[]>`
+    SELECT id::text AS id FROM career_jobs WHERE job_key = 'brief-job-real-new'`;
+  const realNewId = rows[0]!.id;
+
+  const briefInput = await buildCareerBriefInput(sql, { limit: 6, window_days: 30 });
+
+  assert.equal(briefInput.short_term?.evidence_job_ids.includes(realNewId), true);
+  assert.deepEqual(briefInput.evidence_candidates[0], {
+    kind: "job",
+    id: realNewId,
+    title: "真实新增算法工程师",
+  });
 });
 
 test("an empty catalog skips the model and writes nothing", async () => {

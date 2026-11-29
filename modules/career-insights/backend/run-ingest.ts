@@ -39,6 +39,7 @@ export async function ingestWithRun(
   try {
     const result = await ingestBatch(db, batch, { data_origin: dataOrigin, batch_id: started.id });
     const status: IngestRunStatus = result.rejected > 0 ? "partial" : "ok";
+    const finalCoverage = result.rejected > 0 ? { ...coverage, complete: false } : coverage;
     const runId = await finishRun(
       db,
       key,
@@ -51,7 +52,7 @@ export async function ingestWithRun(
         rejected: result.rejected,
       },
       result.rejected > 0 ? `${result.rejected} job(s) rejected` : null,
-      coverage,
+      finalCoverage,
     );
     return { ...result, run_id: runId, status };
   } catch (error) {
@@ -61,7 +62,7 @@ export async function ingestWithRun(
       "failed",
       { job_count: batch.jobs.length },
       error instanceof Error ? error.message : String(error),
-      coverage,
+      { ...coverage, complete: false },
     );
     throw error;
   }

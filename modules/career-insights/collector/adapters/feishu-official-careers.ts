@@ -1118,7 +1118,7 @@ export function parseFeishuListLenient(body: Buffer | string): FeishuListPage {
     throw new SchemaChangedError("飞书列表响应缺少 data.job_post_list 数组");
   }
   const total = typeof data["count"] === "number" ? data["count"] : null;
-  if (list.length === 0) {
+  if (list.length === 0 && total !== 0) {
     throw new EmptyResultError("飞书列表响应 job_post_list 为空数组");
   }
   const summaries: FeishuJobSummary[] = [];
@@ -1410,7 +1410,12 @@ export function createFeishuOfficialCareersAdapter(
           total_pages: totalPages,
           covered_jobs: jobs.length,
           total_jobs: totalJobs,
-          complete: totalPages === null ? null : coveredPages >= totalPages,
+          complete:
+            skipped.length > 0
+              ? false
+              : totalPages === null
+                ? null
+                : coveredPages >= totalPages && jobs.length === totalJobs,
         },
       };
     },

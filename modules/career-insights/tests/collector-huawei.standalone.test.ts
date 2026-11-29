@@ -103,8 +103,8 @@ test("华为地点按分隔符拆分去重，发布时间只接受显式日期",
   const [item] = parseHuaweiList(body);
   assert.deepEqual(item?.locations, ["东莞", "深圳"]);
 
-  assert.equal(parseHuaweiPublishedAt("2026-11-10"), "2026-11-10T00:00:00.000Z");
-  assert.equal(parseHuaweiPublishedAt("2026-11-10 18:30:00"), "2026-11-10T00:00:00.000Z");
+  assert.equal(parseHuaweiPublishedAt("2026-11-10"), "2026-11-09T16:00:00.000Z");
+  assert.equal(parseHuaweiPublishedAt("2026-11-10 18:30:00"), "2026-11-09T16:00:00.000Z");
   assert.equal(parseHuaweiPublishedAt("刚刚"), null);
   assert.equal(parseHuaweiPublishedAt(null), null);
 });
@@ -119,7 +119,7 @@ test("华为职位用 advertisementId 拼官方详情页，职责与要求拼成
   );
   assert.match(job.official_url, /^https:\/\//);
   assert.equal(job.raw_text, [first.mainBusiness, first.jobRequire].filter((part) => part !== null).join("\n\n"));
-  assert.equal(job.published_at, parseHuaweiPublishedAt(first.lastUpdateDate));
+  assert.equal(job.published_at, null, "lastUpdateDate 仅表示更新时间，不回填发布时间");
   assert.equal(job.hints?.experience_raw, first.workYear);
   assert.deepEqual(job.hints?.locations, [...first.locations]);
 });

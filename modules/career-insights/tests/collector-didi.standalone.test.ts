@@ -79,9 +79,9 @@ test("滴滴列表响应结构变化时抛 SchemaChangedError 而不是空结果
   assert.throws(() => parseDidiList(JSON.stringify({ data: null })), /data\.items/);
 });
 
-test("滴滴发布时间按 +08:00 读成 UTC ISO，非法格式返回 null", () => {
+test("滴滴发布时间按 +08:00 读成 UTC ISO，不回退 refreshTime", () => {
   assert.equal(parseDidiPublishedAt("2026-11-09 10:35:35", null), "2026-11-09T02:35:35.000Z");
-  assert.equal(parseDidiPublishedAt(null, "2026-11-20"), "2026-11-19T16:00:00.000Z");
+  assert.equal(parseDidiPublishedAt(null, "2026-11-20"), null);
   assert.equal(parseDidiPublishedAt(null, null, 1794191735000), "2026-11-09T02:35:35.000Z");
   assert.equal(parseDidiPublishedAt("昨天", "刚刚"), null);
   assert.equal(parseDidiPublishedAt(null, null), null);

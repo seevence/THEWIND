@@ -9,7 +9,7 @@ import { closeDb, sql } from "@aihot/backend/db";
 import type { NormalizedJobV1 } from "../contracts/index.ts";
 import { loadCareerSignals } from "../backend/career-signals.ts";
 import { registerCareerHttp } from "../backend/http.ts";
-import { ingestBatch } from "../backend/ingest.ts";
+import { ingestWithRun } from "../backend/run-ingest.ts";
 import { SqlCareerRepository } from "../backend/sql-repository.ts";
 import { NORMALIZER_VERSION } from "../data/normalize.ts";
 
@@ -51,7 +51,7 @@ function job(overrides: Partial<NormalizedJobV1> = {}): NormalizedJobV1 {
 }
 
 async function seed(...jobs: NormalizedJobV1[]): Promise<void> {
-  await ingestBatch(sql, {
+  await ingestWithRun(sql, {
     schema_version: "1.0",
     source_key: "baidu-official-careers",
     fetched_at: jobs[0]!.fetched_at,
@@ -65,7 +65,7 @@ async function ageJob(jobKey: string, days: number): Promise<void> {
 }
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY CASCADE`;
 });
 
 after(async () => {
@@ -167,12 +167,13 @@ test("a company with less than two days of history is skipped as insufficient_hi
   assert.ok(result.skipped[0]!.history_days < 2);
 });
 
-test("a company whose 24h intake is five-plus and three times its daily average reports surge", async () => {
+test("a company whose 24h intake is five-plus and three times its real_new daily average reports surge", async () => {
   await seed(
-    job({ job_key: "surge-old-1", company_name: "突增公司" }),
-    job({ job_key: "surge-old-2", company_name: "突增公司" }),
-    job({ job_key: "surge-old-3", company_name: "突增公司" }),
-    job({ job_key: "surge-old-4", company_name: "突增公司" }),
+    job({ job_key: "surge-old-1", company_name: "突增公司", published_at: daysAgoIso(3) }),
+    job({ job_key: "surge-old-2", company_name: "突增公司", published_at: daysAgoIso(3) }),
+    job({ job_key: "surge-old-3", company_name: "突增公司", published_at: daysAgoIso(3) }),
+    job({ job_key: "surge-old-4", company_name: "突增公司", published_at: daysAgoIso(3) }),
+    job({ job_key: "surge-old-backfill", company_name: "突增公司", published_at: daysAgoIso(31) }),
     job({ job_key: "surge-new-1", company_name: "突增公司", published_at: nowIso() }),
     job({ job_key: "surge-new-2", company_name: "突增公司", published_at: nowIso() }),
     job({ job_key: "surge-new-3", company_name: "突增公司", published_at: nowIso() }),
@@ -181,19 +182,47 @@ test("a company whose 24h intake is five-plus and three times its daily average 
     job({ job_key: "surge-new-6", company_name: "突增公司", published_at: nowIso() }),
     job({ job_key: "surge-late", company_name: "突增公司", published_at: daysAgoIso(8) }),
   );
-  for (const key of ["surge-old-1", "surge-old-2", "surge-old-3", "surge-old-4"]) {
-    await ageJob(key, 10);
+  for (const key of ["surge-old-1", "surge-old-2", "surge-old-3", "surge-old-4", "surge-old-backfill"]) {
+    await ageJob(key, 3);
   }
 
   const result = await loadCareerSignals(sql, { limit: 10, window_days: 30 });
   const signal = result.signals.find((entry) => entry.rule === "surge" && entry.company === "突增公司");
 
-  assert.ok(signal, "6 new jobs against a ~0.44/day baseline is a surge");
+  assert.ok(signal, "6 real_new jobs against a 2/day real_new baseline is a surge");
   assert.equal(signal.evidence.last_24h_jobs, 6);
-  assert.equal(signal.evidence.history_daily_average, 0.44);
+  assert.equal(signal.evidence.history_daily_average, 2, "the backfill job stays out of the historical baseline");
   assert.ok(typeof signal.evidence.history_days === "number" && signal.evidence.history_days >= 2);
   assert.ok(typeof signal.evidence.surge_ratio === "number" && signal.evidence.surge_ratio >= 3);
-  assert.match(signal.reason_text, /最近 24 小时真实新发布 6 个岗位/);
+  assert.match(signal.reason_text, /最近 24 小时首次观测且近 7 日发布 6 个岗位/);
+  assert.doesNotMatch(signal.reason_text, /最近 24 小时真实新发布/);
+});
+
+test("surge is not skipped as coverage_changed when only the real_new sample is insufficient", async () => {
+  const jobs = [
+    ...[1, 2, 3, 4].map((index) => job({
+      job_key: `sample-old-${index}`,
+      company_name: "样本不足公司",
+      published_at: daysAgoIso(3),
+    })),
+    ...[1, 2, 3, 4, 5, 6].map((index) => job({
+      job_key: `sample-new-${index}`,
+      company_name: "样本不足公司",
+      published_at: nowIso(),
+    })),
+  ];
+  await seed(...jobs);
+  // 第二个批次集合不变：短期趋势因 real_new 样本不足而 insufficient，但没有显式覆盖变化。
+  await seed(...jobs.map((item) => ({ ...item, fetched_at: nowIso() })));
+  for (const index of [1, 2, 3, 4]) await ageJob(`sample-old-${index}`, 3);
+
+  const result = await loadCareerSignals(sql, { limit: 10, window_days: 30 });
+
+
+  assert.ok(result.signals.some((entry) => entry.rule === "surge" && entry.company === "样本不足公司"));
+  assert.equal(result.skipped.some((entry) =>
+    entry.company === "样本不足公司" && entry.rule === "surge" && entry.reason === "coverage_changed"
+  ), false, "sample insufficiency must not be consumed as a coverage change");
 });
 
 test("surge is skipped when the observed source set changes beyond the coverage threshold", async () => {
