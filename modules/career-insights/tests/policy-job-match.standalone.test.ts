@@ -160,6 +160,7 @@ test("只链接政策的主行业，顺带提及的行业不建链", () => {
       { ...industry("新型储能", "储能电池及关键材料制造"), is_primary: true },
       { ...industry("人工智能"), is_primary: false },
     ],
+    occupations: [occupation("储能工程师", "hardware_engineering")],
   });
 
   const aiJob = matchPolicyToJob(
@@ -236,14 +237,17 @@ test("只有职业证据也能进入复核队列，但不到确认阈值", () =>
   assert.deepEqual(match.evidence.occupation_role_families, ["ai_algorithm"]);
 });
 
-test("画像链节点提供 JD 证据，复用行业节点权重并保留证据句", () => {
+test("画像链节点提供 JD 证据，配合职业职族证据进入复核", () => {
   const match = matchPolicyToJob(
-    policy({ industries: [industry("半导体设备")] }),
+    policy({
+      industries: [industry("半导体设备")],
+      occupations: [occupation("设备工程师", "manufacturing_quality")],
+    }),
     job({ title: "厂建安全工程师", profile: profile() }),
   );
 
-  assert.equal(match.status, "review");
-  assert.equal(match.score, 0.55);
+  assert.equal(match.status, "confirmed_candidate");
+  assert.equal(match.score, 0.8);
   const node = match.evidence.job_chain_nodes.find(
     (item) => item.chain_id === "semiconductor" && item.node_id === "semiconductor_equipment",
   );
@@ -402,7 +406,7 @@ test("自定义词典透传到政策、岗位与技能匹配", () => {
   assert.deepEqual(match?.evidence.shared_skills, ["custom_skill"]);
 });
 
-test("时间窗常量固定为一年，匹配版本升级为 0.2", () => {
+test("时间窗常量固定为一年，匹配版本升级为 0.3", () => {
   assert.equal(POLICY_JOB_MATCH_TIME_WINDOW_DAYS, 365);
-  assert.equal(POLICY_JOB_MATCH_VERSION, "0.2");
+  assert.equal(POLICY_JOB_MATCH_VERSION, "0.3");
 });

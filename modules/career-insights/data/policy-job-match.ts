@@ -28,7 +28,7 @@ import { resolveOccupationVocabulary } from "./occupation-vocabulary.ts";
  * - 抽取置信度低于 0.5 的行业/职业字段直接忽略，并在 limitations 中披露。
  * - 分数只用于排序与人工复核队列，页面必须同时展示证据路径。
  */
-export const POLICY_JOB_MATCH_VERSION = "0.2" as const;
+export const POLICY_JOB_MATCH_VERSION = "0.3" as const;
 
 export const POLICY_JOB_MATCH_WEIGHTS = {
   industry_node: 0.45,
@@ -478,12 +478,19 @@ export function matchPolicyToJob(
   }
 
   const hasFieldEvidence = hasIndustryEvidence || hasOccupationEvidence;
+  // 时间窗与人才政策只是“时点/身份”线索，不能单独证明岗位内容属于该环节。
+  // 复核至少要有内容层证据：职族一致、标题含政策职业词、或技能交集。
+  const hasStructuralEvidence =
+    occupationOverlap !== undefined || occupationTitleHit || sharedSkills.length > 0;
   const rounded = Math.min(1, Math.round(score * 100) / 100);
 
   let status: PolicyJobMatchStatusV1;
   if (!hasFieldEvidence) {
     status = "excluded";
     reasons.push("没有行业或职业证据，不建立链接");
+  } else if (!hasStructuralEvidence) {
+    status = "excluded";
+    reasons.push("只有行业节点与时间窗证据，缺少职族/标题/技能证据，仅保留为弱信号");
   } else if (rounded >= POLICY_JOB_MATCH_CONFIRM_THRESHOLD) {
     status = "confirmed_candidate";
   } else if (rounded >= POLICY_JOB_MATCH_REVIEW_THRESHOLD) {
