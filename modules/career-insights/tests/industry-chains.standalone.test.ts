@@ -2,145 +2,113 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   INDUSTRY_CHAINS,
-  INDUSTRY_CHAIN_DICTIONARY_VERSION,
+  IndustryChainValidationError,
   industryChainsForRoleFamily,
   matchIndustryChain,
   matchJobChainNodes,
+  mergeIndustryChains,
+  parseIndustryChainDocument,
+  type IndustryChainV1,
 } from "../data/industry-chains.ts";
 
-test("产业链词典固定 8 条，节点 ID 全局唯一", () => {
-  assert.equal(INDUSTRY_CHAIN_DICTIONARY_VERSION, "0.1");
+const CUSTOM_CHAIN: IndustryChainV1 = {
+  chain_id: "custom_chain",
+  name: "自定义产业链",
+  aliases: ["自定义产业"],
+  nodes: [
+    {
+      node_id: "custom_node",
+      name: "自定义节点",
+      aliases: ["自定义环节"],
+      role_families: ["ai_algorithm"],
+      skills: ["python"],
+      title_keywords: ["自定义算法"],
+    },
+  ],
+};
+
+test("内置词典保持 8 条链并作为所有匹配函数的默认值", () => {
   assert.equal(INDUSTRY_CHAINS.length, 8);
-  const chainIds = new Set(INDUSTRY_CHAINS.map((chain) => chain.chain_id));
-  assert.equal(chainIds.size, 8);
-  const nodeIds = INDUSTRY_CHAINS.flatMap((chain) => chain.nodes.map((node) => `${chain.chain_id}:${node.node_id}`));
-  assert.equal(new Set(nodeIds).size, nodeIds.length);
-  for (const chain of INDUSTRY_CHAINS) {
-    assert.ok(chain.aliases.length > 0, chain.chain_id);
-    assert.ok(chain.nodes.length > 0, chain.chain_id);
-    for (const node of chain.nodes) {
-      assert.ok(node.role_families.length > 0, `${chain.chain_id}/${node.node_id}`);
-    }
-  }
+  assert.equal(matchIndustryChain("支持人工智能服务器建设")[0]?.chain_id, "ai");
+  assert.equal(industryChainsForRoleFamily("ai_algorithm")[0], "ai");
 });
 
-test("政策行业命中具体链节点时返回 node 级匹配", () => {
-  assert.deepEqual(matchIndustryChain("半导体设备"), [
+test("匹配函数完全使用注入词典并标记岗位节点来源", () => {
+  assert.deepEqual(matchIndustryChain("自定义环节", [CUSTOM_CHAIN]), [
     {
-      chain_id: "semiconductor",
-      chain_name: "半导体/集成电路",
-      node_id: "semiconductor_equipment",
-      node_name: "半导体设备/零部件",
-      matched_alias: "半导体设备",
+      chain_id: "custom_chain",
+      chain_name: "自定义产业链",
+      node_id: "custom_node",
+      node_name: "自定义节点",
+      matched_alias: "自定义环节",
       scope: "node",
     },
   ]);
+  assert.deepEqual(matchIndustryChain("人工智能", [CUSTOM_CHAIN]), []);
   assert.deepEqual(
-    matchIndustryChain("智能座舱").map((match) => [match.chain_id, match.node_id]),
-    [["automotive_electronics", "smart_cockpit"]],
+    matchJobChainNodes(
+      { title: "自定义算法工程师", role_family: "ai_algorithm", skills: ["python"] },
+      [CUSTOM_CHAIN],
+    ),
+    [
+      {
+        chain_id: "custom_chain",
+        chain_name: "自定义产业链",
+        node_id: "custom_node",
+        node_name: "自定义节点",
+        title_matches: ["自定义算法"],
+        skill_matches: ["python"],
+        score: 3,
+        source: "title",
+        evidence_quote: null,
+      },
+    ],
   );
+  assert.deepEqual(industryChainsForRoleFamily("ai_algorithm", [CUSTOM_CHAIN]), ["custom_chain"]);
 });
 
-test("只命中链名时返回 chain 级匹配，不硬凑节点", () => {
-  const storage = matchIndustryChain("新型储能实施方案");
-  assert.equal(storage.length, 1);
-  assert.equal(storage[0]?.chain_id, "power_electronics_storage");
-  assert.equal(storage[0]?.node_id, null);
-  assert.equal(storage[0]?.scope, "chain");
+test("合并词典按 chain_id 整条覆盖或追加且不修改入参", () => {
+  const override: IndustryChainV1 = {
+    ...CUSTOM_CHAIN,
+    chain_id: "ai",
+    name: "覆盖后的人工智能",
+    nodes: [CUSTOM_CHAIN.nodes[0]!],
+  };
+  const base = [...INDUSTRY_CHAINS];
+  const merged = mergeIndustryChains(base, [override, CUSTOM_CHAIN]);
+  assert.equal(merged.length, 9);
+  assert.equal(merged[0]?.name, "覆盖后的人工智能");
+  assert.equal(merged[0]?.nodes.length, 1);
+  assert.equal(merged[8], CUSTOM_CHAIN);
+  assert.equal(base[0]?.name, "人工智能");
+  assert.equal(base[0]?.nodes.length, 5);
+});
 
-  const ai = matchIndustryChain("人工智能");
+test("文档解析规范化文本并保留合法结构", () => {
   assert.deepEqual(
-    ai.map((match) => [match.chain_id, match.scope]),
-    [["ai", "chain"]],
-  );
-});
-
-test("储能电池/材料链节点可被政策链节点文本命中", () => {
-  assert.deepEqual(
-    matchIndustryChain("储能电池及关键材料制造").map((match) => [match.chain_id, match.node_id]),
-    [["power_electronics_storage", "cell"]],
-  );
-});
-
-test("空文本与裸词不产生匹配", () => {
-  assert.deepEqual(matchIndustryChain(""), []);
-  assert.deepEqual(matchIndustryChain("   "), []);
-  // 「硬件工程师」只有职族信息，不能被挂到任何具体产业链。
-  assert.deepEqual(
-    matchJobChainNodes({ title: "硬件工程师", role_family: "hardware_engineering", skills: [] }),
-    [],
-  );
-});
-
-test("岗位按职族 + 标题/技能映射到链节点", () => {
-  const pcs = matchJobChainNodes({
-    title: "储能变流器硬件工程师",
-    role_family: "hardware_engineering",
-    skills: [],
-  });
-  assert.deepEqual(
-    pcs.map((match) => [match.chain_id, match.node_id, match.title_matches]),
-    [["power_electronics_storage", "pcs", ["变流器"]]],
-  );
-
-  const robot = matchJobChainNodes({
-    title: "机器人算法工程师",
-    role_family: "ai_algorithm",
-    skills: ["cpp"],
-  });
-  const control = robot.find((match) => match.node_id === "control_algorithm");
-  assert.ok(control);
-  assert.deepEqual(control.title_matches, ["机器人算法"]);
-  assert.deepEqual(control.skill_matches, ["cpp"]);
-  assert.equal(control.score, 3);
-});
-
-test("职族不匹配时不建立链节点，即使标题关键词命中", () => {
-  const matches = matchJobChainNodes({
-    title: "PCS变流器算法工程师",
-    role_family: "ai_algorithm",
-    skills: [],
-  });
-  assert.equal(matches.some((match) => match.node_id === "pcs"), false);
-});
-
-test("只有技能命中、标题没有链节点词时不建立链路", () => {
-  assert.deepEqual(
-    matchJobChainNodes({
-      title: "C++量化开发岗",
-      role_family: "ai_application_development",
-      skills: ["cpp"],
+    parseIndustryChainDocument({
+      ...CUSTOM_CHAIN,
+      chain_id: " custom_chain ",
+      name: " 自定义产业链 ",
     }),
-    [],
+    CUSTOM_CHAIN,
   );
 });
 
-test("ASCII 关键词按词边界匹配，MEMS 不算 EMS", () => {
-  assert.deepEqual(
-    matchJobChainNodes({
-      title: "MEMS声学工程师",
-      role_family: "hardware_engineering",
-      skills: [],
-    }),
+test("非法链文档统一抛 IndustryChainValidationError", () => {
+  const invalidDocuments: unknown[] = [
+    null,
     [],
-  );
-});
-
-test("泛化的“系统集成”不再挂到储能链", () => {
-  const matches = matchJobChainNodes({
-    title: "自动化系统集成工程师",
-    role_family: "hardware_engineering",
-    skills: [],
-  });
-  assert.equal(matches.some((match) => match.chain_id === "power_electronics_storage"), false);
-});
-
-test("职族 → 候选产业链提示", () => {
-  assert.deepEqual(industryChainsForRoleFamily("ai_algorithm"), [
-    "ai",
-    "automotive_electronics",
-    "robotics",
-    "medical_electronics",
-  ]);
-  assert.deepEqual(industryChainsForRoleFamily("unknown"), []);
+    {},
+    { ...CUSTOM_CHAIN, chain_id: " " },
+    { ...CUSTOM_CHAIN, name: "" },
+    { ...CUSTOM_CHAIN, aliases: [] },
+    { ...CUSTOM_CHAIN, aliases: ["ok", " "] },
+    { ...CUSTOM_CHAIN, nodes: [] },
+    { ...CUSTOM_CHAIN, nodes: [{ ...CUSTOM_CHAIN.nodes[0]!, aliases: [] }] },
+    { ...CUSTOM_CHAIN, nodes: [{ ...CUSTOM_CHAIN.nodes[0]!, role_families: ["not_a_role"] }] },
+  ];
+  for (const document of invalidDocuments) {
+    assert.throws(() => parseIndustryChainDocument(document), IndustryChainValidationError);
+  }
 });

@@ -52,6 +52,7 @@ export default [
     route("admin/runs", "routes/admin/runs.tsx"),
     route("admin/career", "routes/admin/career.tsx"),
     route("admin/career/company-industries", "routes/admin/career-company-industries.tsx"),
+    route("admin/career/industry-chains", "routes/admin/career-industry-chains.tsx"),
     route("admin/models", "routes/admin/models.tsx"),
     route("admin/selectbench", "routes/admin/selectbench.tsx"),
     route("admin/selectbench/:runId", "routes/admin/selectbench-run.tsx"),

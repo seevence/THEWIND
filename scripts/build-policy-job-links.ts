@@ -1,10 +1,9 @@
 // 政策—岗位链接重算：读取 career_policy_extractions + career_jobs → 打分 → 写 career_policy_job_links。
-// node scripts/build-policy-job-links.ts [--policy-limit N] [--job-limit N] [--policy-id ID ...] [--dry-run] [--json]
+// node scripts/build-policy-job-links.ts [--policy-limit N] [--job-limit N] [--policy-id ID ...] [--with-overrides] [--dry-run] [--json]
 // 不需要模型调用；只依赖数据库与已落库的抽取结果。
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parseEnv } from "node:util";
-import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const DEFAULT_POLICY_LIMIT = 50;
@@ -64,6 +63,7 @@ interface Summary {
 async function run(): Promise<void> {
   const jsonMode = process.argv.includes("--json");
   const dryRun = process.argv.includes("--dry-run");
+  const withOverrides = process.argv.includes("--with-overrides");
   const policyLimit = positiveIntArg("--policy-limit", DEFAULT_POLICY_LIMIT, MAX_POLICY_LIMIT);
   const jobLimit = positiveIntArg("--job-limit", DEFAULT_JOB_LIMIT, MAX_JOB_LIMIT);
   const policyIds = repeatedArg("--policy-id");
@@ -74,10 +74,14 @@ async function run(): Promise<void> {
     const { rebuildPolicyJobLinks } = await import(
       "../modules/career-insights/backend/policy-job-links.ts"
     );
+    const chains = withOverrides
+      ? await (await import("../modules/career-insights/backend/industry-chains-store.ts")).resolveIndustryChains(sql)
+      : undefined;
     const result = await rebuildPolicyJobLinks(sql, {
       policyLimit,
       jobLimit,
       ...(policyIds.length === 0 ? {} : { policyIds }),
+      ...(chains === undefined ? {} : { chains }),
       dryRun,
     });
     const summary: Summary = { ok: true, ...result };

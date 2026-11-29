@@ -12,15 +12,7 @@ import type { RoleFamily } from "../contracts/index.ts";
  */
 export const INDUSTRY_CHAIN_DICTIONARY_VERSION = "0.1" as const;
 
-export type IndustryChainId =
-  | "ai"
-  | "software"
-  | "semiconductor"
-  | "power_electronics_storage"
-  | "automotive_electronics"
-  | "robotics"
-  | "medical_electronics"
-  | "manufacturing";
+export type IndustryChainId = string;
 
 export interface IndustryChainNodeV1 {
   node_id: string;
@@ -472,12 +464,93 @@ function includesAlias(text: string, alias: string): boolean {
  * 政策行业/链节点文本 → 产业链节点。每条链优先返回节点级命中；
  * 只命中链名时返回 scope=chain、node=null。同一链不重复返回。
  */
-export function matchIndustryChain(text: string): IndustryChainMatchV1[] {
+export class IndustryChainValidationError extends Error {
+  override name: "IndustryChainValidationError" = "IndustryChainValidationError";
+}
+
+const ROLE_FAMILY_VALUES = new Set<string>([
+  "ai_algorithm",
+  "ai_application_development",
+  "data",
+  "ai_product_operations",
+  "hardware_engineering",
+  "manufacturing_quality",
+  "sales_business",
+  "corporate_functions",
+  "unknown",
+]);
+
+function documentRecord(value: unknown, label: string): Record<string, unknown> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    throw new IndustryChainValidationError(`${label} 必须是 JSON 对象。`);
+  }
+  return value as Record<string, unknown>;
+}
+
+function requiredText(value: unknown, label: string): string {
+  if (typeof value !== "string" || value.trim().length === 0) {
+    throw new IndustryChainValidationError(`${label} 必须是非空字符串。`);
+  }
+  return value.trim();
+}
+
+function stringArray(value: unknown, label: string, allowEmpty = true): string[] {
+  if (!Array.isArray(value)) throw new IndustryChainValidationError(`${label} 必须是数组。`);
+  if (!allowEmpty && value.length === 0) {
+    throw new IndustryChainValidationError(`${label} 不能为空。`);
+  }
+  return value.map((item, index) => requiredText(item, `${label}[${index}]`));
+}
+
+export function parseIndustryChainDocument(value: unknown): IndustryChainV1 {
+  const document = documentRecord(value, "产业链文档");
+  if (!Array.isArray(document.nodes) || document.nodes.length === 0) {
+    throw new IndustryChainValidationError("nodes 必须是非空数组。");
+  }
+  const nodes = document.nodes.map((value, index): IndustryChainNodeV1 => {
+    const node = documentRecord(value, `nodes[${index}]`);
+    const roleFamilies = stringArray(node.role_families, `nodes[${index}].role_families`);
+    for (const roleFamily of roleFamilies) {
+      if (!ROLE_FAMILY_VALUES.has(roleFamily)) {
+        throw new IndustryChainValidationError(`nodes[${index}].role_families 含非法职族：${roleFamily}。`);
+      }
+    }
+    return {
+      node_id: requiredText(node.node_id, `nodes[${index}].node_id`),
+      name: requiredText(node.name, `nodes[${index}].name`),
+      aliases: stringArray(node.aliases, `nodes[${index}].aliases`, false),
+      role_families: roleFamilies as RoleFamily[],
+      skills: stringArray(node.skills, `nodes[${index}].skills`),
+      title_keywords: stringArray(node.title_keywords, `nodes[${index}].title_keywords`),
+    };
+  });
+  return {
+    chain_id: requiredText(document.chain_id, "chain_id"),
+    name: requiredText(document.name, "name"),
+    aliases: stringArray(document.aliases, "aliases", false),
+    nodes,
+  };
+}
+
+export function mergeIndustryChains(
+  base: readonly IndustryChainV1[],
+  overrides: readonly IndustryChainV1[],
+): IndustryChainV1[] {
+  const merged = new Map<string, IndustryChainV1>();
+  for (const chain of base) merged.set(chain.chain_id, chain);
+  for (const chain of overrides) merged.set(chain.chain_id, chain);
+  return [...merged.values()];
+}
+
+export function matchIndustryChain(
+  text: string,
+  chains: readonly IndustryChainV1[] = INDUSTRY_CHAINS,
+): IndustryChainMatchV1[] {
   const haystack = text.trim().toLowerCase();
   if (haystack.length === 0) return [];
 
   const matches: IndustryChainMatchV1[] = [];
-  for (const chain of INDUSTRY_CHAINS) {
+  for (const chain of chains) {
     let nodeMatch: IndustryChainMatchV1 | null = null;
     for (const node of chain.nodes) {
       const alias = node.aliases.find((candidate) => includesAlias(haystack, candidate));
@@ -520,22 +593,27 @@ export interface JobChainNodeMatchV1 {
   skill_matches: string[];
   /** 标题命中 2 分/个（上限 4），技能命中 1 分/个（上限 2）。 */
   score: number;
+  source?: "title" | "profile";
+  evidence_quote?: string | null;
 }
 
 /**
  * 岗位 → 产业链节点。职族必须命中节点职族，且标题必须命中节点标题词；
  * 技能只加分，不能单独建立链路（否则「C++量化开发」会被技能 cpp 误挂到 BMS/EMS）。
  */
-export function matchJobChainNodes(job: {
-  title: string;
-  role_family: RoleFamily;
-  skills: readonly string[];
-}): JobChainNodeMatchV1[] {
+export function matchJobChainNodes(
+  job: {
+    title: string;
+    role_family: RoleFamily;
+    skills: readonly string[];
+  },
+  chains: readonly IndustryChainV1[] = INDUSTRY_CHAINS,
+): JobChainNodeMatchV1[] {
   const title = job.title.toLowerCase();
   const skills = new Set(job.skills);
   const matches: JobChainNodeMatchV1[] = [];
 
-  for (const chain of INDUSTRY_CHAINS) {
+  for (const chain of chains) {
     for (const node of chain.nodes) {
       if (!node.role_families.includes(job.role_family)) continue;
       const titleMatches = node.title_keywords.filter((keyword) => includesAlias(title, keyword));
@@ -549,23 +627,29 @@ export function matchJobChainNodes(job: {
         title_matches: titleMatches,
         skill_matches: skillMatches,
         score: Math.min(4, titleMatches.length * 2) + Math.min(2, skillMatches.length),
+        source: "title",
+        evidence_quote: null,
       });
     }
   }
 
+  const chainOrder = new Map(chains.map((chain, index) => [chain.chain_id, index]));
   return matches.sort(
     (left, right) =>
       right.score - left.score ||
-      INDUSTRY_CHAINS.findIndex((chain) => chain.chain_id === left.chain_id) -
-        INDUSTRY_CHAINS.findIndex((chain) => chain.chain_id === right.chain_id) ||
+      (chainOrder.get(left.chain_id) ?? Number.MAX_SAFE_INTEGER) -
+        (chainOrder.get(right.chain_id) ?? Number.MAX_SAFE_INTEGER) ||
       left.node_id.localeCompare(right.node_id),
   );
 }
 
 /** 某职族可能涉及的产业链，用于页面侧做候选链提示；不表示已建立链接。 */
-export function industryChainsForRoleFamily(roleFamily: RoleFamily): IndustryChainId[] {
-  const chainIds: IndustryChainId[] = [];
-  for (const chain of INDUSTRY_CHAINS) {
+export function industryChainsForRoleFamily(
+  roleFamily: RoleFamily,
+  chains: readonly IndustryChainV1[] = INDUSTRY_CHAINS,
+): string[] {
+  const chainIds: string[] = [];
+  for (const chain of chains) {
     if (chain.nodes.some((node) => node.role_families.includes(roleFamily))) {
       chainIds.push(chain.chain_id);
     }

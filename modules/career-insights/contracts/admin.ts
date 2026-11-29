@@ -184,3 +184,13 @@ export interface CareerAdminCompanyIndustryListV1 {
   /** 可选的行业链（词典全量），供后台编辑表单使用，避免网页端直接依赖 data 包。 */
   options: CareerAdminCompanyIndustryChain[];
 }
+/** 后台产业链词典的一行：document 是内置链与覆盖合并后的生效文档。 */
+export interface CareerAdminIndustryChainRow {
+  document: import("../data/industry-chains.ts").IndustryChainV1;
+  source: "admin" | "builtin";
+}
+
+/** GET /api/admin/career/industry-chains 的返回体。 */
+export interface CareerAdminIndustryChainListV1 {
+  rows: CareerAdminIndustryChainRow[];
+}

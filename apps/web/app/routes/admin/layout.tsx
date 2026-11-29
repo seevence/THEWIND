@@ -48,6 +48,7 @@ const nav = (): Array<{ group: string; items: AdminNavEntry[] }> => [
       { to: "/admin/runs", label: "运行", count: "runs", tone: "bad" },
       { to: "/admin/career", label: "就业数据" },
       { to: "/admin/career/company-industries", label: "公司行业" },
+      { to: "/admin/career/industry-chains", label: "产业链词典" },
       { to: "/admin/models", label: "模型与评测" },
       { to: "/admin/selectbench", label: "SelectBench" },
       { to: "/admin/settings", label: "设置" },

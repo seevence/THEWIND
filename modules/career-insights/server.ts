@@ -14,6 +14,7 @@ import { careerIngestQueue } from "./backend/queue.ts";
 import { careerSitemapEntries } from "./backend/sitemap.ts";
 import { registerCareerAdminOverview } from "./backend/admin-overview.ts";
 import { registerCareerCompanyIndustries } from "./backend/company-industries-http.ts";
+import { registerCareerIndustryChains } from "./backend/industry-chains-http.ts";
 import { careerAgent } from "./backend/agent.ts";
 import { llms as careerLlms } from "./backend/llms.ts";
 import { CAREER_MODEL_STEPS } from "./backend/models.ts";
@@ -336,6 +337,7 @@ const server: ServerModule = {
     registerCareerFeeds(app, repository);
     registerCareerAdminOverview(app);
     registerCareerCompanyIndustries(app);
+    registerCareerIndustryChains(app);
   },
   agent: careerAgent(repository),
   llms: careerLlms,
