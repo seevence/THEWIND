@@ -11,9 +11,15 @@ import { z } from "zod";
 import { assertAccepted, completeReceipt, ModelOutputError, ModelUnavailableError, paidRequest, rejectReceivedResponse } from "./receipts.ts";
 
 const own = !!credential("models", "EMBEDDING_API_KEY");
+/** 多模态 embedding（如豆包 doubao-embedding-vision）：端点、请求体、响应结构都与 OpenAI 文本接口不同。 */
+const EMBEDDING_STYLE = (process.env.EMBEDDING_STYLE ?? "").toLowerCase();
+const MULTIMODAL = EMBEDDING_STYLE === "multimodal"
+  || (EMBEDDING_STYLE !== "text" && /ark\.cn-beijing\.volces\.com/i.test(process.env.EMBEDDING_BASE_URL ?? ""));
+const MULTIMODAL_INSTRUCTIONS = process.env.EMBEDDING_INSTRUCTIONS
+  ?? "Target_modality: text.\nInstruction:Compress the text into one vector.\nQuery:";
 export const EMBEDDING_MODEL = process.env.EMBEDDING_MODEL || (own ? "text-embedding-3-small" : "text-embedding-v4");
 /** Requested dimensions, when the provider takes the parameter (0 leaves it to the model). */
-export const EMBEDDING_DIMS = Number(process.env.EMBEDDING_DIMS ?? (own ? 0 : 1024));
+export const EMBEDDING_DIMS = Number(process.env.EMBEDDING_DIMS ?? (own ? (MULTIMODAL ? 1024 : 0) : 1024));
 const SERVICE = own ? "embedding" : "dashscope";
 /** A vector of the configured size; a stored one of another size (EMBEDDING_DIMS changed) is computed again. */
 const VECTOR = EMBEDDING_DIMS > 0 ? z.array(z.number()).length(EMBEDDING_DIMS) : z.array(z.number()).min(1);
@@ -30,21 +36,67 @@ async function embedBatch(texts: string[], subject: string, attemptTag?: string)
   const key = own ? credential("models", "EMBEDDING_API_KEY") : credential("models", "DASHSCOPE_API_KEY");
   if (!key) throw new ModelUnavailableError("EMBEDDING_API_KEY (or DASHSCOPE_API_KEY) missing");
   const request = { service: SERVICE, model: EMBEDDING_MODEL, purpose: "embedding", subject, identity: { model: EMBEDDING_MODEL, dims: EMBEDDING_DIMS, texts: texts.map((t) => sha256(t)) }, requestSummary: { count: texts.length }, attemptTag };
+  const endpoint = `${base.replace(/\/$/, "")}${MULTIMODAL ? "/embeddings/multimodal" : "/embeddings"}`;
   const call = async () => {
-    const res = await fetch(`${base.replace(/\/$/, "")}/embeddings`, {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model: EMBEDDING_MODEL, input: texts, ...(EMBEDDING_DIMS > 0 ? { dimensions: EMBEDDING_DIMS } : {}), encoding_format: "float" }),
-      signal: AbortSignal.timeout(60_000),
-    });
-    const text = await res.text();
-    assertAccepted(SERVICE, res.status, text);
-    let response: unknown;
-    try { response = JSON.parse(text); }
-    catch { response = { unparsable: text.slice(0, 20000) }; }
-    const usage = response && typeof response === "object" && "usage" in response
-      ? response.usage as Record<string, unknown> : null;
-    return { response, usage, cost: null };
+    if (!MULTIMODAL) {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+        body: JSON.stringify({ model: EMBEDDING_MODEL, input: texts, ...(EMBEDDING_DIMS > 0 ? { dimensions: EMBEDDING_DIMS } : {}), encoding_format: "float" }),
+        signal: AbortSignal.timeout(60_000),
+      });
+      const text = await res.text();
+      assertAccepted(SERVICE, res.status, text);
+      let response: unknown;
+      try { response = JSON.parse(text); }
+      catch { response = { unparsable: text.slice(0, 20000) }; }
+      const usage = response && typeof response === "object" && "usage" in response
+        ? response.usage as Record<string, unknown> : null;
+      return { response, usage, cost: null };
+    }
+    // 多模态接口一次只返回一条向量（input 传多条也只回第一条），所以逐条调用后归一化成 OpenAI 形态。
+    // 一个 receipt 覆盖整批，预算按批计一次；embedding 单价低，低估一次可接受。
+    const vectors: number[][] = [];
+    let usage: Record<string, unknown> | null = null;
+    let totalTokens = 0;
+    const chunkSize = 6;
+    for (let offset = 0; offset < texts.length; offset += chunkSize) {
+      const chunk = texts.slice(offset, offset + chunkSize);
+      const bodies = await Promise.all(chunk.map(async (item) => {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
+          body: JSON.stringify({
+            model: EMBEDDING_MODEL,
+            instructions: MULTIMODAL_INSTRUCTIONS,
+            input: [{ type: "text", text: item }],
+            ...(EMBEDDING_DIMS > 0 ? { dimensions: EMBEDDING_DIMS } : {}),
+            encoding_format: "float",
+          }),
+          signal: AbortSignal.timeout(60_000),
+        });
+        const body = await res.text();
+        assertAccepted(SERVICE, res.status, body);
+        return body;
+      }));
+      for (const body of bodies) {
+        let parsed: unknown;
+        try { parsed = JSON.parse(body); }
+        catch { return { response: { unparsable: body.slice(0, 20000) }, usage, cost: null }; }
+        const envelope = parsed as { data?: { embedding?: unknown }; usage?: Record<string, unknown> };
+        const embedding = envelope?.data?.embedding;
+        if (!Array.isArray(embedding)) {
+          return { response: { unparsable: body.slice(0, 20000) }, usage, cost: null };
+        }
+        vectors.push(embedding as number[]);
+        const itemUsage = envelope?.usage;
+        if (itemUsage) {
+          totalTokens += Number(itemUsage.total_tokens ?? 0);
+          usage = { ...(usage ?? {}), ...itemUsage, total_tokens: totalTokens };
+        }
+      }
+    }
+    return { response: { data: vectors.map((embedding, index) => ({ index, embedding })) }, usage, cost: null };
   };
   const receipt = await paidRequest(request, call);
   if (receipt.reused && !(receipt.response && typeof receipt.response === "object" && "data" in receipt.response)) {
