@@ -14,7 +14,7 @@ import {
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const DEFAULT_LIMIT = 20;
-const MAX_LIMIT = 500;
+const MAX_LIMIT = 5_000;
 const LLM_MAX_TOKENS = 4_000;
 const LLM_TIMEOUT_MS = 120_000;
 const MAX_ATTEMPTS = 3;
@@ -90,6 +90,7 @@ async function run(): Promise<void> {
   const dryRun = process.argv.includes("--dry-run");
   const onlyMissing = process.argv.includes("--only-missing");
   const limit = positiveIntArg("--limit", DEFAULT_LIMIT, MAX_LIMIT);
+  const concurrency = positiveIntArg("--concurrency", 1, 8);
   const jobIdsIndex = process.argv.indexOf("--job-ids");
   const jobIds = jobIdsIndex < 0
     ? undefined
@@ -143,41 +144,55 @@ async function run(): Promise<void> {
     let extracted = 0;
     let failed = 0;
     let retried = 0;
-    for (const job of jobs) {
-      const prompt = buildJobProfilePrompt(job);
-      for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
-        try {
-          const result = await chatJson({
-            model,
-            purpose: JOB_PROFILE_PURPOSE,
-            subject: job.job_id,
-            promptVersion: JOB_PROFILE_PROMPT_VERSION,
-            system: prompt.system,
-            user: prompt.user,
-            schema: draftSchema,
-            temperature: 0.1,
-            maxTokens: LLM_MAX_TOKENS,
-            timeoutMs: LLM_TIMEOUT_MS,
-            attemptTag: `attempt-${attempt}`,
-          });
-          const profile = parseJobProfile(JSON.stringify(result.data), job, { model_version: result.model });
-          await saveJobProfile(sql, profile);
-          extracted += 1;
-          if (attempt > 1) retried += 1;
-          break;
-        } catch (error) {
-          if (attempt >= MAX_ATTEMPTS) {
-            failed += 1;
-            console.error(`${job.job_id}: ${describeError(error)}`);
+    let processed = 0;
+    let cursor = 0;
+    // 并发只影响吞吐：每条 upsert 独立、幂等，失败重试仍在单条内部完成。
+    const worker = async (): Promise<void> => {
+      while (true) {
+        const index = cursor;
+        cursor += 1;
+        const job = jobs[index];
+        if (job === undefined) return;
+        const prompt = buildJobProfilePrompt(job);
+        for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+          try {
+            const result = await chatJson({
+              model,
+              purpose: JOB_PROFILE_PURPOSE,
+              subject: job.job_id,
+              promptVersion: JOB_PROFILE_PROMPT_VERSION,
+              system: prompt.system,
+              user: prompt.user,
+              schema: draftSchema,
+              temperature: 0.1,
+              maxTokens: LLM_MAX_TOKENS,
+              timeoutMs: LLM_TIMEOUT_MS,
+              attemptTag: `attempt-${attempt}`,
+            });
+            const profile = parseJobProfile(JSON.stringify(result.data), job, { model_version: result.model });
+            await saveJobProfile(sql, profile);
+            extracted += 1;
+            if (attempt > 1) retried += 1;
             break;
+          } catch (error) {
+            if (attempt >= MAX_ATTEMPTS) {
+              failed += 1;
+              console.error(`${job.job_id}: ${describeError(error)}`);
+              break;
+            }
+            console.error(
+              `${job.job_id}: 第 ${attempt} 次失败，${RETRY_BASE_DELAY_MS * attempt}ms 后重试：${describeError(error)}`,
+            );
+            await sleep(RETRY_BASE_DELAY_MS * attempt);
           }
-          console.error(
-            `${job.job_id}: 第 ${attempt} 次失败，${RETRY_BASE_DELAY_MS * attempt}ms 后重试：${describeError(error)}`,
-          );
-          await sleep(RETRY_BASE_DELAY_MS * attempt);
+        }
+        processed += 1;
+        if (processed % 50 === 0) {
+          console.error(`进度 ${processed}/${jobs.length}（成功 ${extracted}，失败 ${failed}）`);
         }
       }
-    }
+    };
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
 
     const summary: Summary = {
       ok: failed === 0,

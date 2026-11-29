@@ -19,7 +19,7 @@ export async function listJobsForProfiling(
   const jobIds = options.jobIds === undefined ? null : [...new Set(options.jobIds)];
   if (jobIds?.length === 0) return [];
 
-  const limit = Math.min(Math.max(Math.trunc(options.limit ?? 20), 0), 500);
+  const limit = Math.min(Math.max(Math.trunc(options.limit ?? 20), 0), 5_000);
   const onlyMissing = options.onlyMissing ?? true;
   const profileJoin = onlyMissing
     ? postgresSql`LEFT JOIN career_job_profiles p ON p.job_id = j.id`
