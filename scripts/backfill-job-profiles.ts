@@ -90,6 +90,10 @@ async function run(): Promise<void> {
   const dryRun = process.argv.includes("--dry-run");
   const onlyMissing = process.argv.includes("--only-missing");
   const limit = positiveIntArg("--limit", DEFAULT_LIMIT, MAX_LIMIT);
+  const jobIdsIndex = process.argv.indexOf("--job-ids");
+  const jobIds = jobIdsIndex < 0
+    ? undefined
+    : (process.argv[jobIdsIndex + 1] ?? "").split(",").map((id) => id.trim()).filter((id) => id.length > 0);
 
   loadDotEnvIfPresent();
   const { config, credential } = await import("../packages/backend/src/config.ts");
@@ -105,7 +109,11 @@ async function run(): Promise<void> {
   const { sql, closeDb } = await import("../packages/backend/src/db.ts");
   try {
     const { listJobsForProfiling, saveJobProfile } = await import("../modules/career-insights/backend/job-profiles.ts");
-    const jobs = await listJobsForProfiling(sql, { limit, onlyMissing });
+    const jobs = await listJobsForProfiling(sql, {
+      limit,
+      ...(jobIds === undefined ? {} : { jobIds }),
+      ...(onlyMissing ? { onlyMissing: true } : {}),
+    });
     if (dryRun) {
       emit({ ...emptySummary(true), scanned: jobs.length, titles: jobs.map((job) => job.title) }, jsonMode);
       return;

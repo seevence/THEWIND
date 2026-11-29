@@ -4,7 +4,10 @@ import type { PolicyMatchInputV1 } from "../data/policy-job-match.ts";
 import {
   buildJobRecallText,
   buildPolicyRecallText,
+  chainScopedJobIds,
   lexicalOverlapScore,
+  phraseHitScore,
+  policyKeyPhrases,
   selectSemanticCandidates,
   SEMANTIC_RECALL_MIN_COSINE,
   SEMANTIC_RECALL_MIN_SCORE,
@@ -112,5 +115,42 @@ test("向量模式使用独立余弦阈值并支持显式覆盖", () => {
   assert.deepEqual(
     selectSemanticCandidates({ ...input, minScore: 0.91 }),
     [],
+  );
+});
+test("关键词短语只取主行业、链节点与职业核心词，并按命中比例计分", () => {
+  const phrases = policyKeyPhrases(policy);
+  assert.deepEqual(phrases, ["人工智能", "大模型", "算法"]);
+  assert.equal(phraseHitScore(phrases, "大模型算法工程师"), 2 / 3);
+  assert.equal(phraseHitScore(phrases, "完全无关的岗位"), 0);
+  assert.equal(phraseHitScore([], "大模型算法工程师"), 0);
+  assert.equal(
+    policyKeyPhrases({
+      ...policy,
+      industries: [{ ...policy.industries[0], is_primary: false }],
+      occupations: [],
+    }).length,
+    0,
+  );
+});
+
+test("链范围过滤只保留目标链及其相邻链岗位", () => {
+  const jobs = [
+    { id: "pcs", title: "电力电子工程师", company_name: "某电源公司", role_family: "hardware_engineering" as const, skills: [] },
+    { id: "chip", title: "行政专员", company_name: "示例半导体", role_family: "corporate_functions" as const, skills: [] },
+    { id: "unrelated", title: "销售经理", company_name: "某零售", role_family: "sales_business" as const, skills: [] },
+  ];
+  const scoped = chainScopedJobIds({
+    targetChainIds: ["power_electronics_storage"],
+    jobs,
+    companyTags: new Map([["示例半导体", ["semiconductor"]]]),
+  });
+  assert.ok(scoped.has("pcs"));
+  assert.ok(scoped.has("chip"), "公司行业命中相邻链应进入召回范围");
+  assert.ok(!scoped.has("unrelated"));
+  assert.equal(chainScopedJobIds({ targetChainIds: [], jobs }).size, 0);
+  assert.equal(
+    chainScopedJobIds({ targetChainIds: ["power_electronics_storage"], jobs, includeAdjacent: false })
+      .has("chip"),
+    false,
   );
 });

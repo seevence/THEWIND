@@ -8,11 +8,15 @@ import type { PolicyExtractionV1 } from "../modules/career-insights/contracts/po
 import { matchInferredJobs, type InferredLinkJobInputV1 } from "../modules/career-insights/data/adjacent-job-match.ts";
 import { matchIndustryChain, type IndustryChainId } from "../modules/career-insights/data/industry-chains.ts";
 import type { PolicyMatchInputV1 } from "../modules/career-insights/data/policy-job-match.ts";
+import { isPolicyEligibleForLinking } from "../modules/career-insights/data/policy-job-match.ts";
 import { loadCompanyIndustryOverrides } from "../modules/career-insights/backend/company-industries.ts";
 import {
   buildJobRecallText,
   buildPolicyRecallText,
+  chainScopedJobIds,
   lexicalOverlapScore,
+  phraseHitScore,
+  policyKeyPhrases,
   selectSemanticCandidates,
   SEMANTIC_RECALL_MIN_COSINE,
   SEMANTIC_RECALL_MIN_SCORE,
@@ -128,22 +132,33 @@ function inferredJobIdsFor(
   directJobIds: ReadonlySet<string>,
   companyTags: ReadonlyMap<string, readonly IndustryChainId[]> | null,
 ): Set<string> {
-  const targetChains = new Set<IndustryChainId>();
-  for (const industry of policy.industries) {
-    if (industry.is_primary === false) continue;
-    for (const match of matchIndustryChain(industry.industry_name)) {
-      targetChains.add(match.chain_id);
-    }
-  }
-  if (targetChains.size === 0) return new Set();
+  const targetChains = targetChainsFor(policy);
+  if (targetChains.length === 0) return new Set();
 
   const matches = matchInferredJobs(
-    { policy_item_id: policy.policy_item_id, target_chains: [...targetChains] },
+    { policy_item_id: policy.policy_item_id, target_chains: targetChains },
     jobs,
     directJobIds,
     { companyTags: companyTags ?? undefined },
   );
   return new Set(matches.map((match) => match.job.id));
+}
+
+function targetChainsFor(policy: PolicyMatchInputV1): IndustryChainId[] {
+  const targetChains = new Set<IndustryChainId>();
+  for (const industry of policy.industries) {
+    if (industry.is_primary === false) continue;
+    for (const text of [industry.industry_name, industry.chain_node ?? ""]) {
+      if (text.trim().length === 0) continue;
+      for (const match of matchIndustryChain(text)) {
+        // 只取节点级命中：链级泛化（如“人工智能”）会把整条链的岗位都当成召回范围，
+        // 漏链发现需要政策明确支持的具体环节，链级政策留给推断层与人工判断。
+        if (match.node_id === null) continue;
+        targetChains.add(match.chain_id);
+      }
+    }
+  }
+  return [...targetChains];
 }
 
 function markdownCell(value: string): string {
@@ -213,7 +228,7 @@ async function run(options: CliOptions): Promise<void> {
     loadCompanyIndustryOverrides(sql).catch(() => null),
   ]);
 
-  const policies = policyRows.map(toPolicyInput);
+  const policies = policyRows.map(toPolicyInput).filter((policy) => isPolicyEligibleForLinking(policy.title));
   const jobs = jobRows.map(toRecallJob);
   const jobsById = new Map(jobs.map((job) => [job.id, job]));
   const jobTexts = new Map(jobs.map((job) => [job.id, buildJobRecallText(job)]));
@@ -239,16 +254,30 @@ async function run(options: CliOptions): Promise<void> {
     const policyText = buildPolicyRecallText(policy);
     const directJobIds = directByPolicy.get(policy.policy_item_id) ?? new Set<string>();
     const inferredJobIds = inferredJobIdsFor(policy, jobs, directJobIds, companyTags);
+    const scopedJobIds = chainScopedJobIds({
+      targetChainIds: targetChainsFor(policy),
+      jobs,
+      companyTags,
+    });
     const scores = new Map<string, number>();
 
     if (method === "lexical") {
+      const phrases = policyKeyPhrases(policy);
       for (const job of jobs) {
-        scores.set(job.id, lexicalOverlapScore(policyText, jobTexts.get(job.id) ?? ""));
+        if (!scopedJobIds.has(job.id)) continue;
+        const jobText = jobTexts.get(job.id) ?? "";
+        scores.set(
+          job.id,
+          phrases.length > 0
+            ? phraseHitScore(phrases, jobText)
+            : lexicalOverlapScore(policyText, jobText),
+        );
       }
     } else {
       const policyVector = vectors?.get(`policy:${policy.policy_item_id}`);
       if (policyVector !== undefined) {
         for (const job of jobs) {
+          if (!scopedJobIds.has(job.id)) continue;
           const jobVector = vectors?.get(`job:${job.id}`);
           if (jobVector !== undefined) scores.set(job.id, cosine32(policyVector, jobVector));
         }
