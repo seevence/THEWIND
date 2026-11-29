@@ -5,6 +5,8 @@
 > 约束：所有判断必须能回溯到政策原文；没有证据句的判断不展示；没有统计证据时不写因果结论。
 >
 > 相关规划：短期趋势（岗位速度、技能变化、技术事件）见 [SHORT-TERM-TREND-ROADMAP.md](./SHORT-TERM-TREND-ROADMAP.md)。三层时钟分开展示、分别评估，不混成一个相关分。
+>
+> 匹配度升级（岗位画像、语义召回、词典数据化）见 [MATCHING-ARCHITECTURE.md](./MATCHING-ARCHITECTURE.md)。
 
 
 ## 1. 现状与问题
