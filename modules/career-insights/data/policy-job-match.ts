@@ -481,7 +481,10 @@ export function matchPolicyToJob(
   // 时间窗与人才政策只是“时点/身份”线索，不能单独证明岗位内容属于该环节。
   // 复核至少要有内容层证据：职族一致、标题含政策职业词、或技能交集。
   const hasStructuralEvidence =
-    occupationOverlap !== undefined || occupationTitleHit || sharedSkills.length > 0;
+    occupationOverlap !== undefined ||
+    occupationTitleHit ||
+    sharedSkills.length > 0 ||
+    (nodeOverlapJobNode?.title_matches.length ?? 0) > 0;
   const rounded = Math.min(1, Math.round(score * 100) / 100);
 
   let status: PolicyJobMatchStatusV1;

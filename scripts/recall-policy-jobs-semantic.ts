@@ -33,6 +33,7 @@ interface CliOptions {
   limit: number | null;
   top: number;
   method: RequestedMethod;
+  minScore: number | null;
 }
 
 interface PolicyRow {
@@ -67,7 +68,7 @@ function positiveInteger(value: string | undefined, flag: string): number {
 }
 
 function parseCliArgs(args: readonly string[]): CliOptions {
-  const options: CliOptions = { limit: null, top: SEMANTIC_RECALL_TOP_PER_POLICY, method: "auto" };
+  const options: CliOptions = { limit: null, top: SEMANTIC_RECALL_TOP_PER_POLICY, method: "auto", minScore: null };
   for (let index = 0; index < args.length; index += 1) {
     const flag = args[index];
     if (flag === "--limit") {
@@ -82,6 +83,13 @@ function parseCliArgs(args: readonly string[]): CliOptions {
         throw new Error("--method 仅支持 auto、embedding、lexical");
       }
       options.method = method;
+      index += 1;
+    } else if (flag === "--min-score") {
+      const value = Number(args[index + 1] ?? "");
+      if (!Number.isFinite(value) || value <= 0 || value >= 1) {
+        throw new Error("--min-score 需要 0 到 1 之间的小数");
+      }
+      options.minScore = value;
       index += 1;
     } else {
       throw new Error(`未知参数：${String(flag)}`);
@@ -171,9 +179,9 @@ function renderMarkdown(
   jobCount: number,
   method: RecallMethodV1,
   top: number,
+  minScore: number,
 ): string {
   const policyTitles = new Map(policies.map((policy) => [policy.policy_item_id, policy.title]));
-  const minScore = method === "embedding" ? SEMANTIC_RECALL_MIN_COSINE : SEMANTIC_RECALL_MIN_SCORE;
   const lines = [
     method === "lexical"
       ? "> 词法重叠召回，非向量语义。结果仅供人工标注，不进入任何线上分数。"
@@ -291,6 +299,7 @@ async function run(options: CliOptions): Promise<void> {
       inferredJobIds,
       method,
       top: options.top,
+      ...(options.minScore === null ? {} : { minScore: options.minScore }),
     });
     for (const item of selected) {
       const job = jobsById.get(item.job_id);
@@ -313,7 +322,9 @@ async function run(options: CliOptions): Promise<void> {
   const jsonl = candidates.length === 0
     ? ""
     : `${candidates.map((candidate) => JSON.stringify(candidate)).join("\n")}\n`;
-  const markdown = renderMarkdown(candidates, policies, jobs.length, method, options.top);
+  const minScore = options.minScore ??
+    (method === "embedding" ? SEMANTIC_RECALL_MIN_COSINE : SEMANTIC_RECALL_MIN_SCORE);
+  const markdown = renderMarkdown(candidates, policies, jobs.length, method, options.top, minScore);
   const outputDir = path.resolve(import.meta.dirname, "../.data");
   await mkdir(outputDir, { recursive: true });
   await Promise.all([
