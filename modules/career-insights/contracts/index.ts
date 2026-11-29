@@ -6,3 +6,4 @@ export * from "./policy-extraction.ts";
 export * from "./policy-job-links.ts";
 export * from "./policy-inferred-links.ts";
 export * from "./policy-event-study.ts";
+export * from "./job-profile.ts";
