@@ -324,7 +324,7 @@ async function runCommentStep(comment: () => Promise<CareerDailyCommentCronDetai
 
 /** career-insights 的全部 schedule：采集、兜底、研判与日报评论只能在这一条里串行，不要再拆出独立 cron。 */
 export function createCareerSchedules(deps: CareerDailyDeps): Scheduled[] {
-  return [{ name: "career.ingest", cron: "10 6 * * *", missed: "once", run: careerDailyRun(deps) }];
+  return [{ name: "career.ingest", cron: "10 6 * * *", missed: "once", expireInSeconds: 4 * 3600, run: careerDailyRun(deps) }];
 }
 
 const server: ServerModule = {
