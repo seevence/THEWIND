@@ -12,6 +12,8 @@ import {
   type PolicyJobMatchV1,
   type PolicyMatchInputV1,
 } from "../data/policy-job-match.ts";
+import type { IndustryChainV1 } from "../data/industry-chains.ts";
+import { listJobProfileMap } from "./job-profiles.ts";
 import { inTransaction } from "./transaction.ts";
 
 /**
@@ -106,13 +108,17 @@ export function toStoredPolicyJobLink(
 }
 
 export function fromStoredPolicyJobLink(row: PolicyJobLinkRow): PolicyJobMatchV1 {
+  const evidence = row.evidence as PolicyJobMatchV1["evidence"];
   return {
     policy_item_id: row.policy_item_id,
     job_id: row.job_id,
     score: Number(row.score),
     status: row.status,
     reasons: row.reasons as string[],
-    evidence: row.evidence as PolicyJobMatchV1["evidence"],
+    evidence: {
+      ...evidence,
+      job_profile_quotes: evidence.job_profile_quotes ?? [],
+    },
     time_window: row.time_window as PolicyJobMatchV1["time_window"],
     limitations: row.limitations as string[],
   };
@@ -182,7 +188,7 @@ export async function listPolicyMatchInputs(
   return rows.map(toPolicyMatchInput);
 }
 
-/** 读取岗位快照；只取有发布日期、可用于时间窗判断的岗位。 */
+/** 读取岗位快照并关联已抽取画像；只取有发布日期、可用于时间窗判断的岗位。 */
 export async function listJobMatchInputs(
   db: Db,
   options: { limit?: number } = {},
@@ -195,7 +201,9 @@ export async function listJobMatchInputs(
     WHERE published_at IS NOT NULL
     ORDER BY published_at DESC, id ASC
     LIMIT ${limit}`;
-  return rows.map(toJobMatchInput);
+  const jobs = rows.map(toJobMatchInput);
+  const profiles = await listJobProfileMap(db, jobs.map((job) => job.id));
+  return jobs.map((job) => ({ ...job, profile: profiles.get(job.id) ?? null }));
 }
 
 export interface SavePolicyJobLinksResultV1 {
@@ -290,12 +298,14 @@ export interface RebuildPolicyJobLinksOptionsV1 {
   policyIds?: readonly string[];
   dryRun?: boolean;
   now?: Date;
+  chains?: readonly IndustryChainV1[];
 }
 
 export interface RebuildPolicyJobLinksResultV1 {
   dry_run: boolean;
   policies: number;
   jobs: number;
+  profiled_jobs: number;
   candidates: number;
   persisted: number;
   deleted: number;
@@ -321,7 +331,7 @@ export async function rebuildPolicyJobLinks(
   const jobs = await listJobMatchInputs(db, {
     ...(options.jobLimit === undefined ? {} : { limit: options.jobLimit }),
   });
-  const candidates = policies.flatMap((policy) => matchPolicyToJobs(policy, jobs));
+  const candidates = policies.flatMap((policy) => matchPolicyToJobs(policy, jobs, options.chains));
   const persistable = selectPersistablePolicyJobMatches(candidates);
   const statusCounts = { confirmed_candidate: 0, review: 0, excluded: 0 };
   for (const match of candidates) statusCounts[match.status] += 1;
@@ -346,6 +356,7 @@ export async function rebuildPolicyJobLinks(
     dry_run: options.dryRun === true,
     policies: policies.length,
     jobs: jobs.length,
+    profiled_jobs: jobs.filter((job) => job.profile != null).length,
     candidates: candidates.length,
     persisted: saved,
     deleted,

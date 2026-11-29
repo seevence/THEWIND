@@ -20,6 +20,7 @@ function match(overrides: Partial<PolicyJobMatchV1> = {}): PolicyJobMatchV1 {
       policy_quotes: ["支持半导体设备产业发展"],
       industry_chain: [],
       job_chain_nodes: [],
+      job_profile_quotes: [],
       occupation_role_families: ["manufacturing_quality"],
       shared_skills: [],
     },
@@ -70,6 +71,24 @@ test("excluded 链接不得落库", () => {
   );
 });
 
+test("旧存储行缺少画像证据时自动补空数组", () => {
+  const stored = toStoredPolicyJobLink(match(), {
+    match_version: "0.1",
+    computed_at: "2026-11-28T00:00:00.000Z",
+  });
+  const back = fromStoredPolicyJobLink({
+    ...stored,
+    evidence: {
+      policy_quotes: stored.evidence.policy_quotes,
+      industry_chain: stored.evidence.industry_chain,
+      job_chain_nodes: stored.evidence.job_chain_nodes,
+      occupation_role_families: stored.evidence.occupation_role_families,
+      shared_skills: stored.evidence.shared_skills,
+    },
+  });
+  assert.deepEqual(back.evidence.job_profile_quotes, []);
+});
+
 test("只保留 confirmed/review 且有政策原文证据的链接", () => {
   const matches = [
     match(),
@@ -111,6 +130,7 @@ test("读侧行映射保留分数、证据、时间窗与政策/岗位字段", (
         },
       ],
       job_chain_nodes: [],
+      job_profile_quotes: [],
       occupation_role_families: ["manufacturing_quality"],
       shared_skills: ["python"],
     },

@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type {
+  JobProfileV1,
   PolicyIndustryLinkV1,
   PolicyInstrumentV1,
   PolicyOccupationLinkV1,
 } from "../contracts/index.ts";
+import type { IndustryChainV1 } from "../data/industry-chains.ts";
 import {
   POLICY_JOB_MATCH_TIME_WINDOW_DAYS,
+  POLICY_JOB_MATCH_VERSION,
   matchPolicyToJob,
   matchPolicyToJobs,
   resolveRoleFamilyFromText,
@@ -71,6 +74,29 @@ function job(overrides: Partial<JobMatchInputV1> = {}): JobMatchInputV1 {
     employment_type: "experienced",
     published_at: "2026-03-01",
     official_url: "https://example.com/job-1",
+    ...overrides,
+  };
+}
+
+function profile(overrides: Partial<JobProfileV1> = {}): JobProfileV1 {
+  return {
+    schema_version: "job-profile/1",
+    job_id: "job-1",
+    job_title: "半导体设备工程师",
+    model_version: "test-model",
+    prompt_version: "job-profile/1",
+    extracted_at: "2026-11-29T00:00:00.000Z",
+    chain_nodes: [
+      {
+        chain_id: "semiconductor",
+        node_id: "semiconductor_equipment",
+        confidence: 0.9,
+        evidence_quote: "岗位负责半导体设备研发与维护。",
+      },
+    ],
+    skills: [],
+    overall_confidence: 0.9,
+    limitations: [],
     ...overrides,
   };
 }
@@ -210,6 +236,75 @@ test("只有职业证据也能进入复核队列，但不到确认阈值", () =>
   assert.deepEqual(match.evidence.occupation_role_families, ["ai_algorithm"]);
 });
 
+test("画像链节点提供 JD 证据，复用行业节点权重并保留证据句", () => {
+  const match = matchPolicyToJob(
+    policy({ industries: [industry("半导体设备")] }),
+    job({ title: "厂建安全工程师", profile: profile() }),
+  );
+
+  assert.equal(match.status, "review");
+  assert.equal(match.score, 0.55);
+  const node = match.evidence.job_chain_nodes.find(
+    (item) => item.chain_id === "semiconductor" && item.node_id === "semiconductor_equipment",
+  );
+  assert.equal(node?.source, "profile");
+  assert.deepEqual(node?.title_matches, []);
+  assert.deepEqual(node?.skill_matches, []);
+  assert.equal(node?.score, 0);
+  assert.equal(node?.evidence_quote, "岗位负责半导体设备研发与维护。");
+  assert.deepEqual(match.evidence.job_profile_quotes, ["岗位负责半导体设备研发与维护。"]);
+  assert.ok(match.reasons.includes("行业链节点一致（岗位 JD 证据）：半导体/集成电路 / 半导体设备/零部件"));
+  assert.ok(match.limitations.includes("岗位链节点来自 JD 正文抽取，非岗位标题"));
+});
+
+test("标题已命中同一节点时不重复追加画像节点", () => {
+  const match = matchPolicyToJob(
+    policy({ industries: [industry("半导体设备")] }),
+    job({ profile: profile() }),
+  );
+
+  assert.equal(
+    match.evidence.job_chain_nodes.filter(
+      (item) => item.chain_id === "semiconductor" && item.node_id === "semiconductor_equipment",
+    ).length,
+    1,
+  );
+  assert.deepEqual(match.evidence.job_profile_quotes, []);
+  assert.ok(!match.limitations.includes("岗位链节点来自 JD 正文抽取，非岗位标题"));
+});
+
+test("低置信度或职族不匹配的画像节点不参与匹配", () => {
+  const lowConfidence = matchPolicyToJob(
+    policy({ industries: [industry("半导体设备")] }),
+    job({
+      title: "厂建安全工程师",
+      profile: profile({
+        chain_nodes: [
+          {
+            chain_id: "semiconductor",
+            node_id: "semiconductor_equipment",
+            confidence: 0.49,
+            evidence_quote: "低置信度证据。",
+          },
+        ],
+      }),
+    }),
+  );
+  assert.deepEqual(lowConfidence.evidence.job_chain_nodes, []);
+  assert.deepEqual(lowConfidence.evidence.job_profile_quotes, []);
+
+  const wrongRoleFamily = matchPolicyToJob(
+    policy({ industries: [industry("半导体设备")] }),
+    job({
+      title: "厂建安全工程师",
+      role_family: "corporate_functions",
+      profile: profile(),
+    }),
+  );
+  assert.deepEqual(wrongRoleFamily.evidence.job_chain_nodes, []);
+  assert.deepEqual(wrongRoleFamily.evidence.job_profile_quotes, []);
+});
+
 test("人才政策 × 校招岗位加分，链节点 + 职族 + 技能 + 时间窗可达确认", () => {
   const match = matchPolicyToJob(
     policy({
@@ -278,6 +373,36 @@ test("批量打分按分数排序，展示层过滤无证据链接", () => {
   assert.deepEqual(displayable.map((match) => match.job_id), ["job-strong"]);
 });
 
-test("时间窗常量固定为一年", () => {
+test("自定义词典透传到政策、岗位与技能匹配", () => {
+  const chains: IndustryChainV1[] = [
+    {
+      chain_id: "custom_chain",
+      name: "定制产业链",
+      aliases: ["定制产业"],
+      nodes: [
+        {
+          node_id: "custom_node",
+          name: "定制设备",
+          aliases: ["定制设备"],
+          role_families: ["manufacturing_quality"],
+          skills: ["custom_skill"],
+          title_keywords: ["定制设备"],
+        },
+      ],
+    },
+  ];
+  const inputPolicy = policy({ industries: [industry("定制设备")] });
+  const inputJob = job({ title: "定制设备工程师", skills: ["custom_skill"] });
+
+  assert.equal(matchPolicyToJob(inputPolicy, inputJob).status, "excluded");
+  const match = matchPolicyToJobs(inputPolicy, [inputJob], chains)[0];
+  assert.equal(match?.status, "confirmed_candidate");
+  assert.equal(match?.score, 0.6);
+  assert.deepEqual(match?.evidence.industry_chain.map((item) => item.chain_id), ["custom_chain"]);
+  assert.deepEqual(match?.evidence.shared_skills, ["custom_skill"]);
+});
+
+test("时间窗常量固定为一年，匹配版本升级为 0.2", () => {
   assert.equal(POLICY_JOB_MATCH_TIME_WINDOW_DAYS, 365);
+  assert.equal(POLICY_JOB_MATCH_VERSION, "0.2");
 });

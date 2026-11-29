@@ -1,5 +1,6 @@
 import type {
   EmploymentType,
+  JobProfileV1,
   PolicyIndustryLinkV1,
   PolicyInstrumentV1,
   PolicyOccupationLinkV1,
@@ -11,12 +12,14 @@ import {
   matchIndustryChain,
   matchJobChainNodes,
   type IndustryChainMatchV1,
+  type IndustryChainV1,
   type JobChainNodeMatchV1,
 } from "./industry-chains.ts";
+import { selectProfileChainNodes } from "./job-profile.ts";
 import { resolveOccupationVocabulary } from "./occupation-vocabulary.ts";
 
 /**
- * 政策—岗位候选链接打分（0.1）。
+ * 政策—岗位候选链接打分（0.2）。
  *
  * 只做「可解释的加权证据」，不训练模型、不输出因果：
  * - 必须有行业或职业交集，否则一律 excluded；技能/时间只能加分，不能单独建立链接。
@@ -25,7 +28,7 @@ import { resolveOccupationVocabulary } from "./occupation-vocabulary.ts";
  * - 抽取置信度低于 0.5 的行业/职业字段直接忽略，并在 limitations 中披露。
  * - 分数只用于排序与人工复核队列，页面必须同时展示证据路径。
  */
-export const POLICY_JOB_MATCH_VERSION = "0.1" as const;
+export const POLICY_JOB_MATCH_VERSION = "0.2" as const;
 
 export const POLICY_JOB_MATCH_WEIGHTS = {
   industry_node: 0.45,
@@ -64,6 +67,7 @@ export interface JobMatchInputV1 {
   employment_type: EmploymentType;
   published_at: string | null;
   official_url: string;
+  profile?: JobProfileV1 | null;
 }
 
 export interface PolicyJobMatchV1 {
@@ -77,6 +81,7 @@ export interface PolicyJobMatchV1 {
     policy_quotes: string[];
     industry_chain: IndustryChainMatchV1[];
     job_chain_nodes: JobChainNodeMatchV1[];
+    job_profile_quotes: string[];
     occupation_role_families: RoleFamily[];
     shared_skills: string[];
   };
@@ -181,7 +186,11 @@ function dedupe(values: readonly string[]): string[] {
   return [...new Set(values.filter((value) => value.trim().length > 0))];
 }
 
-function policyChainMatches(policy: PolicyMatchInputV1, limitations: string[]): IndustryChainMatchV1[] {
+function policyChainMatches(
+  policy: PolicyMatchInputV1,
+  limitations: string[],
+  chains?: readonly IndustryChainV1[],
+): IndustryChainMatchV1[] {
   const usable: PolicyIndustryLinkV1[] = [];
   for (const industry of policy.industries) {
     if (industry.confidence < POLICY_MATCH_MIN_FIELD_CONFIDENCE) {
@@ -198,7 +207,7 @@ function policyChainMatches(policy: PolicyMatchInputV1, limitations: string[]): 
   for (const industry of source) {
     const texts = [industry.industry_name, industry.chain_node ?? ""];
     for (const text of texts) {
-      for (const match of matchIndustryChain(text)) {
+      for (const match of matchIndustryChain(text, chains)) {
         const key = `${match.chain_id}\u0000${match.node_id ?? ""}`;
         if (matches.some((item) => `${item.chain_id}\u0000${item.node_id ?? ""}` === key)) continue;
         matches.push(match);
@@ -237,17 +246,55 @@ function occupationRoleFamilies(
   return roleFamilies;
 }
 
-function policyNodeSkills(matches: readonly IndustryChainMatchV1[]): string[] {
+function policyNodeSkills(
+  matches: readonly IndustryChainMatchV1[],
+  chains: readonly IndustryChainV1[] = INDUSTRY_CHAINS,
+): string[] {
   const skillIds: string[] = [];
   for (const match of matches) {
     if (match.node_id === null) continue;
-    const chain = INDUSTRY_CHAINS.find((item) => item.chain_id === match.chain_id);
+    const chain = chains.find((item) => item.chain_id === match.chain_id);
     const node = chain?.nodes.find((item) => item.node_id === match.node_id);
     for (const skillId of node?.skills ?? []) {
       if (!skillIds.includes(skillId)) skillIds.push(skillId);
     }
   }
   return skillIds;
+}
+
+function profileJobChainNodes(
+  job: JobMatchInputV1,
+  titleNodes: readonly JobChainNodeMatchV1[],
+  chains: readonly IndustryChainV1[] = INDUSTRY_CHAINS,
+): JobChainNodeMatchV1[] {
+  if (job.profile == null) return [];
+  const matches: JobChainNodeMatchV1[] = [];
+  for (const profileNode of selectProfileChainNodes(job.profile)) {
+    if (
+      titleNodes.some(
+        (node) => node.chain_id === profileNode.chain_id && node.node_id === profileNode.node_id,
+      )
+    ) {
+      continue;
+    }
+    const chain = chains.find((item) => item.chain_id === profileNode.chain_id);
+    const node = chain?.nodes.find((item) => item.node_id === profileNode.node_id);
+    if (chain === undefined || node === undefined || !node.role_families.includes(job.role_family)) {
+      continue;
+    }
+    matches.push({
+      chain_id: chain.chain_id,
+      chain_name: chain.name,
+      node_id: node.node_id,
+      node_name: node.name,
+      title_matches: [],
+      skill_matches: [],
+      score: 0,
+      source: "profile",
+      evidence_quote: profileNode.evidence_quote,
+    });
+  }
+  return matches;
 }
 
 /** 公示、名单、评选结果类标题不是产业政策，不参与政策-岗位链接。 */
@@ -302,6 +349,7 @@ export function occupationMatchesJobTitle(
 export function matchPolicyToJob(
   policy: PolicyMatchInputV1,
   job: JobMatchInputV1,
+  chains?: readonly IndustryChainV1[],
 ): PolicyJobMatchV1 {
   if (!isPolicyEligibleForLinking(policy.title)) {
     return {
@@ -314,6 +362,7 @@ export function matchPolicyToJob(
         policy_quotes: [],
         industry_chain: [],
         job_chain_nodes: [],
+        job_profile_quotes: [],
         occupation_role_families: [],
         shared_skills: [],
       },
@@ -328,9 +377,15 @@ export function matchPolicyToJob(
   }
 
   const limitations: string[] = [];
-  const chainMatches = policyChainMatches(policy, limitations);
+  const chainMatches = policyChainMatches(policy, limitations, chains);
   const roleFamilies = occupationRoleFamilies(policy, limitations);
-  const jobNodes = matchJobChainNodes(job);
+  const titleJobNodes = matchJobChainNodes(job, chains);
+  const profileJobNodes = profileJobChainNodes(job, titleJobNodes, chains);
+  const jobNodes = [...titleJobNodes, ...profileJobNodes];
+  const jobProfileQuotes = dedupe(profileJobNodes.map((node) => node.evidence_quote ?? ""));
+  if (profileJobNodes.length > 0) {
+    limitations.push("岗位链节点来自 JD 正文抽取，非岗位标题");
+  }
 
   const reasons: string[] = [];
   let score = 0;
@@ -343,6 +398,13 @@ export function matchPolicyToJob(
           jobNode.chain_id === policyMatch.chain_id && jobNode.node_id === policyMatch.node_id,
       ),
   );
+  const nodeOverlapJobNode =
+    nodeOverlap === undefined
+      ? undefined
+      : jobNodes.find(
+          (jobNode) =>
+            jobNode.chain_id === nodeOverlap.chain_id && jobNode.node_id === nodeOverlap.node_id,
+        );
   const chainOverlap = chainMatches.find((policyMatch) =>
     jobNodes.some((jobNode) => jobNode.chain_id === policyMatch.chain_id),
   );
@@ -350,7 +412,11 @@ export function matchPolicyToJob(
 
   if (nodeOverlap !== undefined) {
     score += POLICY_JOB_MATCH_WEIGHTS.industry_node;
-    reasons.push(`行业链节点一致：${nodeOverlap.chain_name} / ${nodeOverlap.node_name}`);
+    if (nodeOverlapJobNode?.source === "profile") {
+      reasons.push(`行业链节点一致（岗位 JD 证据）：${nodeOverlap.chain_name} / ${nodeOverlap.node_name}`);
+    } else {
+      reasons.push(`行业链节点一致：${nodeOverlap.chain_name} / ${nodeOverlap.node_name}`);
+    }
   } else if (chainOverlap !== undefined) {
     score += POLICY_JOB_MATCH_WEIGHTS.industry_chain;
     reasons.push(`产业链一致：${chainOverlap.chain_name}`);
@@ -374,7 +440,7 @@ export function matchPolicyToJob(
   }
 
   const jobSkills = new Set(job.skills);
-  const sharedSkills = policyNodeSkills(chainMatches).filter((skillId) => jobSkills.has(skillId));
+  const sharedSkills = policyNodeSkills(chainMatches, chains).filter((skillId) => jobSkills.has(skillId));
   if (sharedSkills.length > 0) {
     score += Math.min(
       POLICY_JOB_MATCH_WEIGHTS.shared_skill_max,
@@ -444,6 +510,7 @@ export function matchPolicyToJob(
       ),
       industry_chain: chainMatches,
       job_chain_nodes: jobNodes,
+      job_profile_quotes: jobProfileQuotes,
       occupation_role_families: hasOccupationEvidence ? roleFamilies : [],
       shared_skills: sharedSkills,
     },
@@ -461,9 +528,10 @@ export function matchPolicyToJob(
 export function matchPolicyToJobs(
   policy: PolicyMatchInputV1,
   jobs: readonly JobMatchInputV1[],
+  chains?: readonly IndustryChainV1[],
 ): PolicyJobMatchV1[] {
   return jobs
-    .map((job) => matchPolicyToJob(policy, job))
+    .map((job) => matchPolicyToJob(policy, job, chains))
     .sort((left, right) => right.score - left.score || left.job_id.localeCompare(right.job_id));
 }
 
