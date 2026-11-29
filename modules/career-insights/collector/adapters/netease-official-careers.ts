@@ -1,6 +1,7 @@
 import type { RawCollectedJobV1 } from "../../contracts/index.ts";
 import type {
   CareerCollectOptions,
+  CareerCollectResult,
   CareerSourceAdapter,
   CareerSourceDefinition,
 } from "../index.ts";
@@ -15,7 +16,7 @@ export const NETEASE_DETAIL_API_URL = "https://hr.163.com/api/hr163/position/que
 export const NETEASE_DETAIL_PAGE_URL = "https://hr.163.com/job-detail.html";
 const SOURCE_KEY = "netease-official-careers";
 const PAGE_SIZE = 10;
-const MAX_PAGE_LIMIT = 3;
+const MAX_PAGE_LIMIT = 20;
 const PAGE_TIMEOUT_MS = 20_000;
 const MIN_INTERVAL_MS = 1_000;
 
@@ -107,17 +108,38 @@ export function parseNetEasePublishedAt(raw: number | null): string | null {
   return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
-export function parseNetEaseList(body: Buffer | string): NetEasePostSummary[] {
+interface NetEaseListPage {
+  readonly summaries: NetEasePostSummary[];
+  readonly total: number | null;
+  readonly totalPages: number | null;
+}
+
+function parseNetEaseListPage(body: Buffer | string): NetEaseListPage {
   const parsed: unknown = typeof body === "string" ? JSON.parse(body) : JSON.parse(body.toString("utf8"));
   if (!isRecord(parsed) || !isRecord(parsed["data"]) || !Array.isArray(parsed["data"]["list"])) {
     throw new SchemaChangedError("网易列表响应缺少 data.list", SOURCE_KEY);
   }
-  return (parsed["data"]["list"] as unknown[]).map((item) => {
+  const data = parsed["data"];
+  const rawTotal = data["total"];
+  const rawTotalPages = data["pages"];
+  const total = typeof rawTotal === "number" && Number.isFinite(rawTotal) && rawTotal >= 0 ? Math.trunc(rawTotal) : null;
+  const totalPages =
+    typeof rawTotalPages === "number" && Number.isFinite(rawTotalPages) && rawTotalPages >= 0
+      ? Math.trunc(rawTotalPages)
+      : total === null
+        ? null
+        : Math.ceil(total / PAGE_SIZE);
+  const summaries = (data["list"] as unknown[]).map((item) => {
     if (!isRecord(item)) {
       throw new ParseFailedError("网易列表条目不是对象", SOURCE_KEY);
     }
     return toSummary(item);
   });
+  return { summaries, total, totalPages };
+}
+
+export function parseNetEaseList(body: Buffer | string): NetEasePostSummary[] {
+  return parseNetEaseListPage(body).summaries;
 }
 
 export function parseNetEaseDetail(body: Buffer | string, summary: NetEasePostSummary): NetEasePostDetail {
@@ -215,9 +237,12 @@ export function createNetEaseOfficialCareersAdapter(
     async collect(
       signal?: AbortSignal,
       callOptions?: CareerCollectOptions,
-    ): Promise<RawCollectedJobV1[]> {
+    ): Promise<CareerCollectResult> {
       const pageLimit = Math.max(1, Math.min(callOptions?.pageLimit ?? defaultPageLimit, MAX_PAGE_LIMIT));
       const jobs: RawCollectedJobV1[] = [];
+      let coveredPages = 0;
+      let totalJobs: number | null = null;
+      let expectedPages: number | null = null;
       for (let page = 1; page <= pageLimit; page += 1) {
         if (isAborted(signal)) {
           throw new DOMException("采集被取消", "AbortError");
@@ -228,8 +253,15 @@ export function createNetEaseOfficialCareersAdapter(
         const listResponse = await transport.fetchPage(
           buildListRequest(page, definition.source_key, signal),
         );
-        const summaries = parseNetEaseList(listResponse.body);
-        for (const summary of summaries) {
+        const listPage = parseNetEaseListPage(listResponse.body);
+        coveredPages = page;
+        if (listPage.total !== null) {
+          totalJobs = listPage.total;
+        }
+        if (listPage.totalPages !== null) {
+          expectedPages = listPage.totalPages;
+        }
+        for (const summary of listPage.summaries) {
           if (isAborted(signal)) {
             throw new DOMException("采集被取消", "AbortError");
           }
@@ -243,8 +275,20 @@ export function createNetEaseOfficialCareersAdapter(
           }
           jobs.push(toNetEaseRawJob(detail, now()));
         }
+        if (listPage.summaries.length === 0 || (expectedPages !== null && coveredPages >= expectedPages)) {
+          break;
+        }
       }
-      return jobs;
+      return {
+        jobs,
+        coverage: {
+          covered_pages: coveredPages,
+          total_pages: expectedPages,
+          covered_jobs: jobs.length,
+          total_jobs: totalJobs,
+          complete: expectedPages === null ? null : coveredPages >= expectedPages,
+        },
+      };
     },
   };
 }

@@ -8,6 +8,8 @@ import type {
 } from "../contracts/insights.ts";
 import type { DataOrigin, RoleFamily } from "../contracts/job.ts";
 import { ROLE_FAMILY_LABELS } from "../data/dictionaries.ts";
+import { classifyPublicationBucket } from "../data/publication-buckets.ts";
+import { loadCareerShortTermTrend } from "./career-trends.ts";
 import { InvalidParameterError } from "./errors.ts";
 import { resolveDataOrigin } from "./provenance.ts";
 
@@ -104,6 +106,7 @@ interface SignalJobRow {
   skills: string[] | null;
   source_key: string;
   official_url: string;
+  published_at: string | null;
   first_seen_at: Date;
   last_seen_at: Date;
   data_origin: DataOrigin;
@@ -200,16 +203,16 @@ function crossIndustry(
   return drafts;
 }
 
-/** 全站数据覆盖：最早一次观测至今多少天，以及最早观测的北京时间日期。 */
+/** 全站数据覆盖：最早一次观测至今多少天、最早观测日期与采集完整性。 */
 interface DataCoverage {
   days: number;
   startDate: string;
+  complete: boolean | null;
 }
 
 /**
  * 某公司在 window_days 内首次出现的职族：该族最早的 first_seen_at 落在窗口内。
- * 数据覆盖不足 window_days 时，窗口内「最早」只能说明本站观察到，不能断言近 N 天首次：
- * 措辞改为「本站自 YYYY-MM-DD 起观察到…」，不写「此前无该族招聘记录」，confidence 降为 low。
+ * 数据覆盖不足 window_days 或采集覆盖不完整时，只能说明本站观察到，不能断言近 N 天首次。
  */
 function newFamilies(
   jobs: SignalJobRow[],
@@ -225,12 +228,18 @@ function newFamilies(
     groups.set(job.role_family, list);
   }
 
+  const coverageLimitations: string[] = [];
+  if (coverage.days < windowDays) {
+    coverageLimitations.push(`数据仅覆盖 ${round2(coverage.days)} 天（不足 ${windowDays} 天）`);
+  }
+  if (coverage.complete === false) coverageLimitations.push("采集覆盖不完整");
+
   const drafts: SignalDraft[] = [];
   for (const [family, familyJobs] of groups) {
     const earliest = Math.min(...familyJobs.map((job) => new Date(job.first_seen_at).getTime()));
     if (earliest < windowStart) continue;
     const latest = familyJobs[0]!;
-    const insufficientCoverage = coverage.days < windowDays;
+    const insufficientCoverage = coverageLimitations.length > 0;
     drafts.push(draft(
       "new_family",
       latest,
@@ -242,7 +251,7 @@ function newFamilies(
         data_coverage_days: round2(coverage.days),
       },
       insufficientCoverage
-        ? `本站自 ${coverage.startDate} 起观察到该公司首次出现「${FAMILY_LABELS[family as RoleFamily]}」职族岗位，窗口内 ${familyJobs.length} 个；数据仅覆盖 ${round2(coverage.days)} 天（不足 ${windowDays} 天），不代表近 ${windowDays} 天首次出现。`
+        ? `本站自 ${coverage.startDate} 起观察到该公司首次出现「${FAMILY_LABELS[family as RoleFamily]}」职族岗位，窗口内 ${familyJobs.length} 个；${coverageLimitations.join("，")}，不代表近 ${windowDays} 天首次出现。`
         : `该公司近 ${windowDays} 天首次出现「${FAMILY_LABELS[family as RoleFamily]}」职族岗位，窗口内 ${familyJobs.length} 个，此前无该族招聘记录。`,
       insufficientCoverage ? "low" : familyJobs.length >= 2 ? "high" : "medium",
     ));
@@ -251,19 +260,36 @@ function newFamilies(
 }
 
 /**
- * 最近 24h 的 first_seen_at 数量是否 ≥5 且 ≥历史日均 3 倍。
- * 历史不足 2 天时日均没有意义，直接记为 insufficient_history 跳过该规则。
+ * 最近 24h 真实新发布岗位数是否 ≥5 且 ≥历史日均 3 倍。
+ * 覆盖变化超阈值时不输出突增结论；历史不足 2 天时记为 insufficient_history。
  */
 function surges(
   company: string,
   jobs: SignalJobRow[],
   now: number,
+  coverageChanged: boolean,
 ): { drafts: SignalDraft[]; skipped: CareerSignalSkippedV1[] } {
   const recentStart = now - SURGE_WINDOW_MS;
-  const recent = jobs.filter((job) => new Date(job.first_seen_at).getTime() >= recentStart);
+  const currentTime = new Date(now);
+  const recent = jobs.filter((job) =>
+    new Date(job.first_seen_at).getTime() >= recentStart
+    && classifyPublicationBucket(job.published_at, currentTime) === "real_new"
+  );
   const history = jobs.filter((job) => new Date(job.first_seen_at).getTime() < recentStart);
   const historyStart = Math.min(...jobs.map((job) => new Date(job.first_seen_at).getTime()));
   const historyDays = (recentStart - historyStart) / DAY_MS;
+
+  if (coverageChanged) {
+    return {
+      drafts: [],
+      skipped: [{
+        rule: "surge",
+        company,
+        reason: "coverage_changed",
+        history_days: round2(Math.max(historyDays, 0)),
+      }],
+    };
+  }
 
   if (historyDays < MIN_HISTORY_DAYS) {
     return {
@@ -294,8 +320,8 @@ function surges(
         surge_ratio: ratio === null ? null : round2(ratio),
       },
       ratio === null
-        ? `该公司最近 24 小时新增 ${recent.length} 个岗位，历史 ${round2(historyDays)} 天内没有新增记录。`
-        : `该公司最近 24 小时新增 ${recent.length} 个岗位，为历史日均（${round2(dailyAverage)} 个/天，${round2(historyDays)} 天）的 ${round2(ratio)} 倍。`,
+        ? `该公司最近 24 小时真实新发布 ${recent.length} 个岗位，历史 ${round2(historyDays)} 天内没有新增记录。`
+        : `该公司最近 24 小时真实新发布 ${recent.length} 个岗位，为历史日均（${round2(dailyAverage)} 个/天，${round2(historyDays)} 天）的 ${round2(ratio)} 倍。`,
       "high",
       "surge",
     )],
@@ -365,17 +391,26 @@ export async function loadCareerSignals(db: Db, options: CareerSignalsOptions): 
     );
   }
 
-  const rows = await db<SignalJobRow[]>`
-    SELECT id, company_name, title, role_family, skills, source_key, official_url,
-           first_seen_at, last_seen_at, data_origin
-    FROM career_jobs
-    ORDER BY first_seen_at DESC, id ASC`;
+  const [rows, shortTerm] = await Promise.all([
+    db<SignalJobRow[]>`
+      SELECT id, company_name, title, role_family, skills, source_key, official_url,
+             published_at, first_seen_at, last_seen_at, data_origin
+      FROM career_jobs
+      ORDER BY first_seen_at DESC, id ASC`,
+    loadCareerShortTermTrend(db),
+  ]);
 
   const now = Date.now();
   const windowDays = options.window_days;
   const windowStart = now - windowDays * DAY_MS;
+  const coverageComplete = shortTerm.weeks.some((week) => week.coverage_complete === false)
+    ? false
+    : shortTerm.weeks.length > 0 && shortTerm.weeks.every((week) => week.coverage_complete === true)
+      ? true
+      : null;
+  const coverageChanged = shortTerm.state === "insufficient" || coverageComplete === false;
 
-  // 数据覆盖天数决定 new_family 能不能断言「近 N 天首次」；generated_at 取最新一次观测，
+  // 数据覆盖天数与采集完整性决定 new_family 能否断言「近 N 天首次」；generated_at 取最新一次观测，
   // 同一份数据下保持稳定，公开缓存 / ETag 才能命中 304。
   let earliestFirstSeen = Number.POSITIVE_INFINITY;
   let latestLastSeen = Number.NEGATIVE_INFINITY;
@@ -384,15 +419,19 @@ export async function loadCareerSignals(db: Db, options: CareerSignalsOptions): 
     latestLastSeen = Math.max(latestLastSeen, new Date(row.last_seen_at).getTime());
   }
   const coverage: DataCoverage = rows.length === 0
-    ? { days: 0, startDate: beijingDate(new Date(now)) }
-    : { days: (now - earliestFirstSeen) / DAY_MS, startDate: beijingDate(new Date(earliestFirstSeen)) };
+    ? { days: 0, startDate: beijingDate(new Date(now)), complete: coverageComplete }
+    : {
+      days: (now - earliestFirstSeen) / DAY_MS,
+      startDate: beijingDate(new Date(earliestFirstSeen)),
+      complete: coverageComplete,
+    };
 
   const drafts: SignalDraft[] = [];
   const skipped: CareerSignalSkippedV1[] = [];
   for (const [company, jobs] of byCompany(rows)) {
     drafts.push(...crossIndustry(company, jobs));
     drafts.push(...newFamilies(jobs, windowStart, windowDays, coverage));
-    const surge = surges(company, jobs, now);
+    const surge = surges(company, jobs, now, coverageChanged);
     drafts.push(...surge.drafts);
     skipped.push(...surge.skipped);
   }

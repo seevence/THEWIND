@@ -17,7 +17,7 @@ import { LLM_NORMALIZER_VERSION_PREFIX, NORMALIZER_VERSION } from "../data/norma
 import { InvalidParameterError } from "./errors.ts";
 import { inTransaction } from "./transaction.ts";
 
-const MAX_BATCH_SIZE = 100;
+const MAX_BATCH_SIZE = 1000;
 const MAX_REPORTED_ISSUES = 3;
 const EXCERPT_LIMIT = 500;
 

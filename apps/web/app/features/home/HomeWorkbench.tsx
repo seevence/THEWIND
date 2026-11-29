@@ -78,7 +78,7 @@ function Overview({ summary, catalog }: { summary: SummaryResponseV1 | null; cat
           </dl>
           {!summary.has_multiple_snapshots && (
             <p className="mt-3 text-[12px] leading-relaxed text-ink-4 break-words">
-              当前只有一次观测；新增岗位与变化趋势的数据不足，不作趋势推断。
+              当前只有一次观测，观察窗口不足 30 天；仅展示批次变动事实，暂不给出短期趋势。
             </p>
           )}
         </>
@@ -114,7 +114,7 @@ function Brief({ brief }: { brief: HomeBriefState }) {
           <dl className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div>
               <dt className="flex flex-wrap items-baseline gap-2 text-[12px] font-medium text-ink-4">
-                趋势判断
+                长期趋势（政策方向）与短期趋势（岗位需求波动）
                 <span className="rounded-full bg-bg-sunk px-2 py-0.5 text-[11px] font-normal text-ink-3">
                   {confidenceLabel(brief.data.confidence)}
                 </span>
@@ -127,7 +127,7 @@ function Brief({ brief }: { brief: HomeBriefState }) {
             </div>
           </dl>
           <p className="mt-3 text-[11.5px] text-ink-4 break-words">
-            离线生成于 <CareerTime value={brief.data.generated_at} /> · 基于样本 {brief.data.sample_size} 个岗位，读者打开页面不调用模型。
+            离线生成于 <CareerTime value={brief.data.generated_at} /> · 基于样本 {brief.data.sample_size} 个岗位，读者打开页面不调用模型。观察窗口不足 30 天时，暂不给出短期趋势；政策方向与岗位供给仅作并列观察，不表示因果关系。
           </p>
         </>
       )}

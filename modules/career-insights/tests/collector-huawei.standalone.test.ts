@@ -146,8 +146,15 @@ test("华为 3 页真实样本回放产出 60 条合法原始职位，零网络�
     sleep: async () => {},
     now: () => FIXED_NOW,
   });
-  const jobs = await adapter.collect();
+  const { jobs, coverage } = await adapter.collect();
   assert.equal(jobs.length, 60);
+  assert.deepEqual(coverage, {
+    covered_pages: 3,
+    total_pages: 31,
+    covered_jobs: 60,
+    total_jobs: 603,
+    complete: false,
+  });
   const report = validateCollectedJobs(jobs);
   assert.equal(report.invalid.length, 0, JSON.stringify(report.invalid.slice(0, 2)));
   assert.equal(report.valid.length, 60);
@@ -159,7 +166,7 @@ test("华为 3 页真实样本回放产出 60 条合法原始职位，零网络�
   assert.ok(jobs.every((job) => job.raw_text.length > 0));
 });
 
-test("华为 collect 最多请求 3 页，请求体按页码区分且带公开 appId", async () => {
+test("华为 collect 按 pageLimit=3 翻页，请求体按页码区分且带公开 appId", async () => {
   const calls: PageRequest[] = [];
   const body = await listBody(1);
   const transport: FetchTransport = {
@@ -172,7 +179,7 @@ test("华为 collect 最多请求 3 页，请求体按页码区分且带公开 a
     sleep: async () => {},
     now: () => FIXED_NOW,
   });
-  const jobs = await adapter.collect(undefined, { pageLimit: 9 });
+  const { jobs } = await adapter.collect(undefined, { pageLimit: 3 });
 
   assert.equal(calls.length, 3);
   assert.deepEqual(

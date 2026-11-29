@@ -133,6 +133,14 @@ export interface JobDetailResponseV1 {
   notice: string;
 }
 
+export interface CareerCoverageV1 {
+  covered_pages: number;
+  total_pages: number | null;
+  covered_jobs: number;
+  total_jobs: number | null;
+  complete: boolean | null;
+}
+
 export interface CareerObservationBatchV1 {
   schema_version: "1.0";
   /**
@@ -146,6 +154,7 @@ export interface CareerObservationBatchV1 {
   fetched_at: string;
   collector_version: string;
   jobs: NormalizedJobV1[];
+  coverage?: CareerCoverageV1;
 }
 
 export interface IngestResultV1 {

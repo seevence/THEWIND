@@ -136,8 +136,15 @@ test("适配器先取 CSRF，再按请求体 offset 分页，字段映射到原�
     sourceKey: "nio-feishu-careers",
     companyName: "蔚来",
   });
-  const jobs = await adapter.collect(undefined, { pageLimit: 2 });
+  const { jobs, coverage } = await adapter.collect(undefined, { pageLimit: 2 });
   assert.equal(jobs.length, 4);
+  assert.deepEqual(coverage, {
+    covered_pages: 2,
+    total_pages: 3,
+    covered_jobs: 4,
+    total_jobs: 45,
+    complete: false,
+  });
   assert.deepEqual(
     jobs.map((item) => item.title),
     ["电气工程师", "嵌入式软件工程师", "PLC工程师", "硬件工程师"],
@@ -173,7 +180,7 @@ test("后续页空数组视为翻页到底，保留已采结果", async () => {
     sourceKey: "li-feishu-careers",
     companyName: "理想汽车",
   });
-  const jobs = await adapter.collect(undefined, { pageLimit: 3 });
+  const { jobs } = await adapter.collect(undefined, { pageLimit: 3 });
   assert.equal(jobs.length, 1);
 });
 

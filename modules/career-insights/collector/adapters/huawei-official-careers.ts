@@ -1,5 +1,5 @@
 import type { RawCollectedJobV1 } from "../../contracts/index.ts";
-import type { CareerCollectOptions, CareerSourceAdapter, CareerSourceDefinition } from "../index.ts";
+import type { CareerCollectOptions, CareerCollectResult, CareerSourceAdapter, CareerSourceDefinition } from "../index.ts";
 import { CAREER_SOURCE_DEFINITIONS } from "../sources.ts";
 import { ParseFailedError, SchemaChangedError } from "../fetch/errors.ts";
 import { createPageRequest } from "../fetch/transport.ts";
@@ -14,8 +14,8 @@ const SOURCE_KEY = "huawei-official-careers";
 const HUAWEI_APP_ID = "app_000000035886";
 const PAGE_TIMEOUT_MS = 20_000;
 const MIN_INTERVAL_MS = 1_000;
-/** 单次采集最多 3 页：华为在招社招职位约 600 条，取前 3 页已覆盖最新列表。 */
-const MAX_PAGE_LIMIT = 3;
+/** 每日任务最多 20 页；接口返回 totalPages 时在末页提前停止。 */
+const MAX_PAGE_LIMIT = 20;
 const PAGE_SIZE = 20;
 
 /**
@@ -92,7 +92,13 @@ export function parseHuaweiPublishedAt(raw: string | null): string | null {
   return Number.isNaN(parsed.getTime()) ? null : iso;
 }
 
-export function parseHuaweiList(body: Buffer | string): HuaweiJobSummary[] {
+interface HuaweiListPage {
+  readonly summaries: HuaweiJobSummary[];
+  readonly total: number | null;
+  readonly totalPages: number | null;
+}
+
+function parseHuaweiListPage(body: Buffer | string): HuaweiListPage {
   const parsed: unknown = typeof body === "string" ? JSON.parse(body) : JSON.parse(body.toString("utf8"));
   if (!isRecord(parsed)) {
     throw new SchemaChangedError("华为列表响应不是对象", SOURCE_KEY);
@@ -105,7 +111,17 @@ export function parseHuaweiList(body: Buffer | string): HuaweiJobSummary[] {
   if (!isRecord(data) || !Array.isArray(data["result"])) {
     throw new SchemaChangedError("华为列表响应缺少 data.result", SOURCE_KEY);
   }
-  return (data["result"] as unknown[]).map((item) => {
+  const pageVo = isRecord(data["pageVO"]) ? data["pageVO"] : null;
+  const rawTotal = pageVo?.["totalRows"];
+  const rawTotalPages = pageVo?.["totalPages"];
+  const total = typeof rawTotal === "number" && Number.isFinite(rawTotal) && rawTotal >= 0 ? Math.trunc(rawTotal) : null;
+  const totalPages =
+    typeof rawTotalPages === "number" && Number.isFinite(rawTotalPages) && rawTotalPages >= 0
+      ? Math.trunc(rawTotalPages)
+      : total === null
+        ? null
+        : Math.ceil(total / PAGE_SIZE);
+  const summaries = (data["result"] as unknown[]).map((item) => {
     if (!isRecord(item)) {
       throw new ParseFailedError("华为列表条目不是对象", SOURCE_KEY);
     }
@@ -131,6 +147,11 @@ export function parseHuaweiList(body: Buffer | string): HuaweiJobSummary[] {
       raw: item,
     };
   });
+  return { summaries, total, totalPages };
+}
+
+export function parseHuaweiList(body: Buffer | string): HuaweiJobSummary[] {
+  return parseHuaweiListPage(body).summaries;
 }
 
 export function toHuaweiRawJob(item: HuaweiJobSummary, fetchedAt: string): RawCollectedJobV1 {
@@ -208,9 +229,12 @@ export function createHuaweiOfficialCareersAdapter(
     async collect(
       signal?: AbortSignal,
       callOptions?: CareerCollectOptions,
-    ): Promise<RawCollectedJobV1[]> {
+    ): Promise<CareerCollectResult> {
       const pageLimit = Math.max(1, Math.min(callOptions?.pageLimit ?? defaultPageLimit, MAX_PAGE_LIMIT));
       const jobs: RawCollectedJobV1[] = [];
+      let coveredPages = 0;
+      let totalJobs: number | null = null;
+      let expectedPages: number | null = null;
       for (let page = 1; page <= pageLimit; page += 1) {
         if (page > 1) {
           await sleep(MIN_INTERVAL_MS);
@@ -218,12 +242,31 @@ export function createHuaweiOfficialCareersAdapter(
         const listResponse = await transport.fetchPage(
           buildListRequest(page, definition.source_key, signal),
         );
-        const summaries = parseHuaweiList(listResponse.body);
-        for (const summary of summaries) {
+        const listPage = parseHuaweiListPage(listResponse.body);
+        coveredPages = page;
+        if (listPage.total !== null) {
+          totalJobs = listPage.total;
+        }
+        if (listPage.totalPages !== null) {
+          expectedPages = listPage.totalPages;
+        }
+        for (const summary of listPage.summaries) {
           jobs.push(toHuaweiRawJob(summary, now()));
         }
+        if (listPage.summaries.length === 0 || (expectedPages !== null && coveredPages >= expectedPages)) {
+          break;
+        }
       }
-      return jobs;
+      return {
+        jobs,
+        coverage: {
+          covered_pages: coveredPages,
+          total_pages: expectedPages,
+          covered_jobs: jobs.length,
+          total_jobs: totalJobs,
+          complete: expectedPages === null ? null : coveredPages >= expectedPages,
+        },
+      };
     },
   };
 }

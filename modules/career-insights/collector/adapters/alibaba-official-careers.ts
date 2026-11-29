@@ -1,5 +1,5 @@
-import type { RawCollectedJobV1 } from "../../contracts/index.ts";
-import type { CareerSourceAdapter } from "../index.ts";
+
+import type { CareerCollectResult, CareerSourceAdapter } from "../index.ts";
 import { CAREER_SOURCE_DEFINITIONS } from "../sources.ts";
 import { ConfigError, SchemaChangedError } from "../fetch/errors.ts";
 import type { FetchTransport, PageRequest } from "../fetch/transport.ts";
@@ -20,7 +20,7 @@ export function createAlibabaOfficialCareersAdapter(transport: FetchTransport): 
 
   return {
     definition,
-    async collect(signal?: AbortSignal): Promise<RawCollectedJobV1[]> {
+    async collect(signal?: AbortSignal): Promise<CareerCollectResult> {
       const request: PageRequest = {
         url: definition.entry_url,
         method: "GET",

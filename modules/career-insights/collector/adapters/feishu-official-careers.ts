@@ -1,6 +1,7 @@
 import type { EmploymentType, RawCollectedJobV1 } from "../../contracts/index.ts";
 import type {
   CareerCollectOptions,
+  CareerCollectResult,
   CareerSourceAdapter,
   CareerSourceDefinition,
 } from "../index.ts";
@@ -34,7 +35,7 @@ export const FEISHU_CSRF_PATH = "/api/v1/csrf/token";
 export const FEISHU_LIST_PATH = "/api/v1/search/job/posts";
 
 const PAGE_SIZE = 20;
-const MAX_PAGE_LIMIT = 3;
+const MAX_PAGE_LIMIT = 20;
 const PAGE_TIMEOUT_MS = 20_000;
 const MIN_INTERVAL_MS = 1_000;
 const CSRF_COOKIE_NAME = "atsx-csrf-token";
@@ -1312,7 +1313,7 @@ export function createFeishuOfficialCareersAdapter(
     async collect(
       signal?: AbortSignal,
       callOptions?: CareerCollectOptions,
-    ): Promise<RawCollectedJobV1[]> {
+    ): Promise<CareerCollectResult> {
       const pageLimit = Math.max(
         1,
         Math.min(callOptions?.pageLimit ?? defaultPageLimit, MAX_PAGE_LIMIT),
@@ -1334,6 +1335,8 @@ export function createFeishuOfficialCareersAdapter(
       const jobs: RawCollectedJobV1[] = [];
       const skipped: string[] = [];
       const seenJobIds = new Set<string>();
+      let coveredPages = 0;
+      let totalJobs: number | null = null;
       for (let pageIndex = 0; pageIndex < pageLimit; pageIndex += 1) {
         if (isAborted(signal)) {
           throw new DOMException("采集被取消", "AbortError");
@@ -1356,9 +1359,14 @@ export function createFeishuOfficialCareersAdapter(
           page = parseFeishuListLenient(response.body);
         } catch (error) {
           if (pageIndex > 0 && error instanceof EmptyResultError) {
+            coveredPages = pageIndex + 1;
             break;
           }
           throw attachSourceKey(error, definition.source_key);
+        }
+        coveredPages = pageIndex + 1;
+        if (page.total !== null) {
+          totalJobs = page.total;
         }
         skipped.push(...page.skipped);
         for (const summary of page.summaries) {
@@ -1384,7 +1392,7 @@ export function createFeishuOfficialCareersAdapter(
             skipped.push(error.message);
           }
         }
-        if (page.total !== null && (pageIndex + 1) * PAGE_SIZE >= page.total) {
+        if (totalJobs !== null && coveredPages * PAGE_SIZE >= totalJobs) {
           break;
         }
       }
@@ -1394,7 +1402,17 @@ export function createFeishuOfficialCareersAdapter(
           definition.source_key,
         );
       }
-      return jobs;
+      const totalPages = totalJobs === null ? null : Math.ceil(totalJobs / PAGE_SIZE);
+      return {
+        jobs,
+        coverage: {
+          covered_pages: coveredPages,
+          total_pages: totalPages,
+          covered_jobs: jobs.length,
+          total_jobs: totalJobs,
+          complete: totalPages === null ? null : coveredPages >= totalPages,
+        },
+      };
     },
   };
 }

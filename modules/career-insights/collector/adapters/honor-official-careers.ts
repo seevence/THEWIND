@@ -2,6 +2,7 @@ import { beijingAt } from "@aihot/contracts/time";
 import type { RawCollectedJobV1 } from "../../contracts/index.ts";
 import type {
   CareerCollectOptions,
+  CareerCollectResult,
   CareerSourceAdapter,
   CareerSourceDefinition,
 } from "../index.ts";
@@ -21,7 +22,7 @@ import type { FetchTransport, PageRequest } from "../fetch/transport.ts";
  * https://career.honor.com/<站点ID>/pb/posDetail.html?postId= 公开可访问，作为 official_url。
  *
  * 2026-11-21 真实试抓：3 页列表 + 2 条详情均 HTTP 200，未触发 403/405/429/验证码；
- * 同域请求间隔 >= 1s，单次最多 3 页。站点分页存在排序抖动（置顶职位跨页重复），按 postId 去重。
+ * 同域请求间隔 >= 1s，单次最多 20 页。站点分页存在排序抖动（置顶职位跨页重复），按 postId 去重。
  */
 export const HONOR_COLLECTOR_VERSION = "collector/0.1.0";
 /** 荣耀在北森社招站点中的公开站点 ID（取自公开页面路径 /SU5ff669649b0d78e6f4296c9a/pb/social.html）。 */
@@ -31,7 +32,7 @@ export const HONOR_DETAIL_URL = `https://career.honor.com/wecruit/positionInfo/l
 export const HONOR_DETAIL_PAGE_URL = `https://career.honor.com/${HONOR_SITE_ID}/pb/posDetail.html`;
 const SOURCE_KEY = "honor-official-careers";
 const PAGE_SIZE = 12;
-const MAX_PAGE_LIMIT = 3;
+const MAX_PAGE_LIMIT = 20;
 const PAGE_TIMEOUT_MS = 20_000;
 const MIN_INTERVAL_MS = 1_000;
 const CN_DATE_TIME_PATTERN = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{1,2}):(\d{1,2}))?$/;
@@ -155,7 +156,13 @@ function toSummary(item: Record<string, unknown>): HonorJobSummary {
   };
 }
 
-export function parseHonorList(body: Buffer | string): HonorJobSummary[] {
+interface HonorListPage {
+  readonly summaries: HonorJobSummary[];
+  readonly total: number | null;
+  readonly totalPages: number | null;
+}
+
+function parseHonorListPage(body: Buffer | string): HonorListPage {
   const parsed: unknown = typeof body === "string" ? JSON.parse(body) : JSON.parse(body.toString("utf8"));
   if (!isRecord(parsed)) {
     throw new SchemaChangedError("荣耀列表响应不是对象", SOURCE_KEY);
@@ -169,12 +176,26 @@ export function parseHonorList(body: Buffer | string): HonorJobSummary[] {
   if (!isRecord(pageForm) || !Array.isArray(pageForm["pageData"])) {
     throw new SchemaChangedError("荣耀列表响应缺少 data.pageForm.pageData", SOURCE_KEY);
   }
-  return (pageForm["pageData"] as unknown[]).map((item) => {
+  const rawTotal = pageForm["totalCount"] ?? pageForm["totalRows"] ?? pageForm["total"];
+  const rawTotalPages = pageForm["totalPage"];
+  const total = typeof rawTotal === "number" && Number.isFinite(rawTotal) && rawTotal >= 0 ? Math.trunc(rawTotal) : null;
+  const totalPages =
+    typeof rawTotalPages === "number" && Number.isFinite(rawTotalPages) && rawTotalPages >= 0
+      ? Math.trunc(rawTotalPages)
+      : total === null
+        ? null
+        : Math.ceil(total / PAGE_SIZE);
+  const summaries = (pageForm["pageData"] as unknown[]).map((item) => {
     if (!isRecord(item)) {
       throw new ParseFailedError("荣耀列表条目不是对象", SOURCE_KEY);
     }
     return toSummary(item);
   });
+  return { summaries, total, totalPages };
+}
+
+export function parseHonorList(body: Buffer | string): HonorJobSummary[] {
+  return parseHonorListPage(body).summaries;
 }
 
 export function parseHonorDetail(body: Buffer | string, summary: HonorJobSummary): HonorJobDetail {
@@ -308,11 +329,14 @@ export function createHonorOfficialCareersAdapter(
     async collect(
       signal?: AbortSignal,
       callOptions?: CareerCollectOptions,
-    ): Promise<RawCollectedJobV1[]> {
+    ): Promise<CareerCollectResult> {
       const pageLimit = Math.max(1, Math.min(callOptions?.pageLimit ?? defaultPageLimit, MAX_PAGE_LIMIT));
       const jobs: RawCollectedJobV1[] = [];
       const seen = new Set<string>();
       let requestCount = 0;
+      let coveredPages = 0;
+      let totalJobs: number | null = null;
+      let expectedPages: number | null = null;
       for (let page = 1; page <= pageLimit; page += 1) {
         if (isAborted(signal)) {
           throw new DOMException("采集被取消", "AbortError");
@@ -324,8 +348,15 @@ export function createHonorOfficialCareersAdapter(
         const listResponse = await transport.fetchPage(
           buildListRequest(page, definition.source_key, signal),
         );
-        const summaries = parseHonorList(listResponse.body);
-        for (const summary of summaries) {
+        const listPage = parseHonorListPage(listResponse.body);
+        coveredPages = page;
+        if (listPage.total !== null) {
+          totalJobs = listPage.total;
+        }
+        if (listPage.totalPages !== null) {
+          expectedPages = listPage.totalPages;
+        }
+        for (const summary of listPage.summaries) {
           if (seen.has(summary.postId)) {
             continue;
           }
@@ -342,8 +373,20 @@ export function createHonorOfficialCareersAdapter(
           );
           jobs.push(toHonorRawJob(parseHonorDetail(detailResponse.body, summary), now()));
         }
+        if (listPage.summaries.length === 0 || (expectedPages !== null && coveredPages >= expectedPages)) {
+          break;
+        }
       }
-      return jobs;
+      return {
+        jobs,
+        coverage: {
+          covered_pages: coveredPages,
+          total_pages: expectedPages,
+          covered_jobs: jobs.length,
+          total_jobs: totalJobs,
+          complete: expectedPages === null ? null : coveredPages >= expectedPages,
+        },
+      };
     },
   };
 }

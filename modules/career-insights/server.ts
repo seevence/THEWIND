@@ -27,8 +27,8 @@ import { SqlCareerRepository } from "./backend/sql-repository.ts";
 
 const repository = new SqlCareerRepository();
 
-/** 每个来源抓几页；与兜底/研判同属一个 job，测试按这个值断言注入的采集参数。 */
-const INGEST_PAGE_LIMIT = 2;
+/** 每个来源尽量抓取全量列表；适配器取得 total 后会在末页提前停止。 */
+const INGEST_PAGE_LIMIT = 20;
 
 /** 研判脚本：每次调用模型输出一份研判并按 (as_of, prompt_version) upsert 到 career_briefs。 */
 const CAREER_BRIEF_CLI = "scripts/build-career-brief.ts";

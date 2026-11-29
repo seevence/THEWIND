@@ -1,5 +1,5 @@
 import type { RawCollectedJobV1 } from "../../contracts/index.ts";
-import type { CareerCollectOptions, CareerSourceAdapter } from "../index.ts";
+import type { CareerCollectOptions, CareerCollectResult, CareerSourceAdapter } from "../index.ts";
 import { CAREER_SOURCE_DEFINITIONS } from "../sources.ts";
 import { ConfigError, ParseFailedError, SchemaChangedError } from "../fetch/errors.ts";
 import { createPageRequest } from "../fetch/transport.ts";
@@ -60,12 +60,24 @@ export function parseMeituanPublishedAt(raw: string | null): string | null {
   return Number.isNaN(parsed.getTime()) ? null : iso;
 }
 
-export function parseMeituanList(body: Buffer | string): MeituanPostSummary[] {
+interface MeituanListPage {
+  readonly summaries: MeituanPostSummary[];
+  readonly total: number | null;
+}
+
+function parseMeituanListPage(body: Buffer | string): MeituanListPage {
   const parsed: unknown = typeof body === "string" ? JSON.parse(body) : JSON.parse(body.toString("utf8"));
   if (!isRecord(parsed) || !isRecord(parsed["data"]) || !Array.isArray(parsed["data"]["list"])) {
     throw new SchemaChangedError("美团列表响应缺少 data.list", SOURCE_KEY);
   }
-  return (parsed["data"]["list"] as unknown[]).map((item) => {
+  const data = parsed["data"];
+  const rawTotal = data["total"] ?? data["totalCount"];
+  const numericTotal = typeof rawTotal === "string" && rawTotal.trim() !== "" ? Number(rawTotal) : rawTotal;
+  const total =
+    typeof numericTotal === "number" && Number.isFinite(numericTotal) && numericTotal >= 0
+      ? Math.trunc(numericTotal)
+      : null;
+  const summaries = (data["list"] as unknown[]).map((item) => {
     if (!isRecord(item)) {
       throw new ParseFailedError("美团列表条目不是对象", SOURCE_KEY);
     }
@@ -87,6 +99,11 @@ export function parseMeituanList(body: Buffer | string): MeituanPostSummary[] {
       raw: item,
     };
   });
+  return { summaries, total };
+}
+
+export function parseMeituanList(body: Buffer | string): MeituanPostSummary[] {
+  return parseMeituanListPage(body).summaries;
 }
 
 export function toMeituanRawJob(item: MeituanPostSummary, fetchedAt: string): RawCollectedJobV1 {
@@ -156,7 +173,7 @@ export function createMeituanOfficialCareersAdapter(
   if (definition === undefined) {
     throw new ConfigError(`来源 ${SOURCE_KEY} 未在 CAREER_SOURCE_DEFINITIONS 中登记`);
   }
-  const defaultPageLimit = Math.max(1, Math.min(options.pageLimit ?? 1, 10));
+  const defaultPageLimit = Math.max(1, Math.min(options.pageLimit ?? 1, 20));
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
   const now = options.now ?? (() => new Date().toISOString());
 
@@ -165,9 +182,11 @@ export function createMeituanOfficialCareersAdapter(
     async collect(
       signal?: AbortSignal,
       callOptions?: CareerCollectOptions,
-    ): Promise<RawCollectedJobV1[]> {
-      const pageLimit = Math.max(1, Math.min(callOptions?.pageLimit ?? defaultPageLimit, 10));
+    ): Promise<CareerCollectResult> {
+      const pageLimit = Math.max(1, Math.min(callOptions?.pageLimit ?? defaultPageLimit, 20));
       const jobs: RawCollectedJobV1[] = [];
+      let coveredPages = 0;
+      let totalJobs: number | null = null;
       for (let page = 1; page <= pageLimit; page += 1) {
         if (page > 1) {
           await sleep(MIN_INTERVAL_MS);
@@ -175,12 +194,29 @@ export function createMeituanOfficialCareersAdapter(
         const listResponse = await transport.fetchPage(
           buildListRequest(page, definition.source_key, signal),
         );
-        const summaries = parseMeituanList(listResponse.body);
-        for (const summary of summaries) {
+        const listPage = parseMeituanListPage(listResponse.body);
+        coveredPages = page;
+        if (listPage.total !== null) {
+          totalJobs = listPage.total;
+        }
+        for (const summary of listPage.summaries) {
           jobs.push(toMeituanRawJob(summary, now()));
         }
+        if (listPage.summaries.length === 0 || (totalJobs !== null && coveredPages * 10 >= totalJobs)) {
+          break;
+        }
       }
-      return jobs;
+      const totalPages = totalJobs === null ? null : Math.ceil(totalJobs / 10);
+      return {
+        jobs,
+        coverage: {
+          covered_pages: coveredPages,
+          total_pages: totalPages,
+          covered_jobs: jobs.length,
+          total_jobs: totalJobs,
+          complete: totalPages === null ? null : coveredPages >= totalPages,
+        },
+      };
     },
   };
 }

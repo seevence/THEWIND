@@ -87,6 +87,7 @@ export async function ingestJobSources(pageLimit: number): Promise<JobRoundRecor
         fetched_at: first?.fetched_at ?? result.attempted_at,
         collector_version: first?.collector_version ?? "collector/0.1.0",
         jobs: normalized.normalized,
+        coverage: result.coverage,
       },
       "live",
     );

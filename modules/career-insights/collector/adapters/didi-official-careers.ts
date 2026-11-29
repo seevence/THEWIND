@@ -2,6 +2,7 @@ import { beijingAt } from "@aihot/contracts/time";
 import type { RawCollectedJobV1 } from "../../contracts/index.ts";
 import type {
   CareerCollectOptions,
+  CareerCollectResult,
   CareerSourceAdapter,
   CareerSourceDefinition,
 } from "../index.ts";
@@ -18,7 +19,7 @@ export const DIDI_DETAIL_API_URL =
 export const DIDI_DETAIL_PAGE_URL = "https://talent.didiglobal.com/social/jobDetail";
 const SOURCE_KEY = "didi-official-careers";
 const PAGE_SIZE = 10;
-const MAX_PAGE_LIMIT = 3;
+const MAX_PAGE_LIMIT = 20;
 const PAGE_TIMEOUT_MS = 20_000;
 const MIN_INTERVAL_MS = 1_000;
 
@@ -161,17 +162,30 @@ function normalizeLocations(value: unknown): string[] {
   return single === null ? [] : [single.trim()];
 }
 
-export function parseDidiList(body: Buffer | string): DidiJobSummary[] {
+interface DidiListPage {
+  readonly summaries: DidiJobSummary[];
+  readonly total: number | null;
+}
+
+function parseDidiListPage(body: Buffer | string): DidiListPage {
   const parsed: unknown = typeof body === "string" ? JSON.parse(body) : JSON.parse(body.toString("utf8"));
   if (!isRecord(parsed) || !isRecord(parsed["data"]) || !Array.isArray(parsed["data"]["items"])) {
     throw new SchemaChangedError("滴滴列表响应缺少 data.items", SOURCE_KEY);
   }
-  return (parsed["data"]["items"] as unknown[]).map((item) => {
+  const data = parsed["data"];
+  const rawTotal = data["total"];
+  const total = typeof rawTotal === "number" && Number.isFinite(rawTotal) && rawTotal >= 0 ? Math.trunc(rawTotal) : null;
+  const summaries = (data["items"] as unknown[]).map((item) => {
     if (!isRecord(item)) {
       throw new ParseFailedError("滴滴列表条目不是对象", SOURCE_KEY);
     }
     return toSummary(item);
   });
+  return { summaries, total };
+}
+
+export function parseDidiList(body: Buffer | string): DidiJobSummary[] {
+  return parseDidiListPage(body).summaries;
 }
 
 export function parseDidiDetail(body: Buffer | string, summary: DidiJobSummary): DidiJobSummary {
@@ -267,9 +281,11 @@ export function createDidiOfficialCareersAdapter(
     async collect(
       signal?: AbortSignal,
       callOptions?: CareerCollectOptions,
-    ): Promise<RawCollectedJobV1[]> {
+    ): Promise<CareerCollectResult> {
       const pageLimit = Math.max(1, Math.min(callOptions?.pageLimit ?? defaultPageLimit, MAX_PAGE_LIMIT));
       const jobs: RawCollectedJobV1[] = [];
+      let coveredPages = 0;
+      let totalJobs: number | null = null;
       for (let page = 1; page <= pageLimit; page += 1) {
         if (isAborted(signal)) {
           throw new DOMException("采集被取消", "AbortError");
@@ -280,8 +296,12 @@ export function createDidiOfficialCareersAdapter(
         const listResponse = await transport.fetchPage(
           buildListRequest(page, definition.source_key, signal),
         );
-        const summaries = parseDidiList(listResponse.body);
-        for (const summary of summaries) {
+        const listPage = parseDidiListPage(listResponse.body);
+        coveredPages = page;
+        if (listPage.total !== null) {
+          totalJobs = listPage.total;
+        }
+        for (const summary of listPage.summaries) {
           if (isAborted(signal)) {
             throw new DOMException("采集被取消", "AbortError");
           }
@@ -295,8 +315,21 @@ export function createDidiOfficialCareersAdapter(
           }
           jobs.push(toDidiRawJob(detail, now()));
         }
+        if (listPage.summaries.length === 0 || (totalJobs !== null && coveredPages * PAGE_SIZE >= totalJobs)) {
+          break;
+        }
       }
-      return jobs;
+      const totalPages = totalJobs === null ? null : Math.ceil(totalJobs / PAGE_SIZE);
+      return {
+        jobs,
+        coverage: {
+          covered_pages: coveredPages,
+          total_pages: totalPages,
+          covered_jobs: jobs.length,
+          total_jobs: totalJobs,
+          complete: totalPages === null ? null : coveredPages >= totalPages,
+        },
+      };
     },
   };
 }

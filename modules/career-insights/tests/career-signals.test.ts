@@ -16,6 +16,7 @@ import { NORMALIZER_VERSION } from "../data/normalize.ts";
 const repository = new SqlCareerRepository(sql);
 const digest = (seed: string) => createHash("sha256").update(seed).digest("hex");
 const nowIso = () => new Date().toISOString();
+const daysAgoIso = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 
 function job(overrides: Partial<NormalizedJobV1> = {}): NormalizedJobV1 {
   const jobKey = overrides.job_key ?? "job-1";
@@ -172,12 +173,13 @@ test("a company whose 24h intake is five-plus and three times its daily average 
     job({ job_key: "surge-old-2", company_name: "突增公司" }),
     job({ job_key: "surge-old-3", company_name: "突增公司" }),
     job({ job_key: "surge-old-4", company_name: "突增公司" }),
-    job({ job_key: "surge-new-1", company_name: "突增公司" }),
-    job({ job_key: "surge-new-2", company_name: "突增公司" }),
-    job({ job_key: "surge-new-3", company_name: "突增公司" }),
-    job({ job_key: "surge-new-4", company_name: "突增公司" }),
-    job({ job_key: "surge-new-5", company_name: "突增公司" }),
-    job({ job_key: "surge-new-6", company_name: "突增公司" }),
+    job({ job_key: "surge-new-1", company_name: "突增公司", published_at: nowIso() }),
+    job({ job_key: "surge-new-2", company_name: "突增公司", published_at: nowIso() }),
+    job({ job_key: "surge-new-3", company_name: "突增公司", published_at: nowIso() }),
+    job({ job_key: "surge-new-4", company_name: "突增公司", published_at: nowIso() }),
+    job({ job_key: "surge-new-5", company_name: "突增公司", published_at: nowIso() }),
+    job({ job_key: "surge-new-6", company_name: "突增公司", published_at: nowIso() }),
+    job({ job_key: "surge-late", company_name: "突增公司", published_at: daysAgoIso(8) }),
   );
   for (const key of ["surge-old-1", "surge-old-2", "surge-old-3", "surge-old-4"]) {
     await ageJob(key, 10);
@@ -191,7 +193,36 @@ test("a company whose 24h intake is five-plus and three times its daily average 
   assert.equal(signal.evidence.history_daily_average, 0.44);
   assert.ok(typeof signal.evidence.history_days === "number" && signal.evidence.history_days >= 2);
   assert.ok(typeof signal.evidence.surge_ratio === "number" && signal.evidence.surge_ratio >= 3);
-  assert.match(signal.reason_text, /最近 24 小时新增 6 个岗位/);
+  assert.match(signal.reason_text, /最近 24 小时真实新发布 6 个岗位/);
+});
+
+test("surge is skipped when the observed source set changes beyond the coverage threshold", async () => {
+  const oldFetchedAt = daysAgoIso(10);
+  const oldJobs = [1, 2, 3, 4].map((index) => job({
+    job_key: `coverage-old-${index}`,
+    company_name: "覆盖变化公司",
+    published_at: oldFetchedAt,
+    fetched_at: oldFetchedAt,
+  }));
+  await seed(...oldJobs);
+
+  const fetchedAt = nowIso();
+  await seed(
+    ...oldJobs.map((oldJob) => job({ ...oldJob, fetched_at: fetchedAt })),
+    ...[1, 2, 3, 4, 5, 6].map((index) => job({
+      job_key: `coverage-new-${index}`,
+      company_name: "覆盖变化公司",
+      published_at: fetchedAt,
+      fetched_at: fetchedAt,
+    })),
+  );
+
+  const result = await loadCareerSignals(sql, { limit: 10, window_days: 30 });
+
+  assert.equal(result.signals.some((entry) => entry.rule === "surge"), false);
+  assert.ok(result.skipped.some((entry) =>
+    entry.company === "覆盖变化公司" && entry.rule === "surge" && entry.reason === "coverage_changed"
+  ));
 });
 
 test("an algorithm-titled job requiring mechanical skills reports skill_mismatch", async () => {

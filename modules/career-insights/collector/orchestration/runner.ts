@@ -1,4 +1,5 @@
 import type { PolicyEvidenceRefV1, RawCollectedJobV1 } from "../../contracts/index.ts";
+import type { CareerCoverageV1 } from "../../contracts/api.ts";
 import type { CareerSourceAdapter } from "../index.ts";
 import type { PolicySourceAdapter } from "../adapters/policy-sources.ts";
 import {
@@ -26,6 +27,7 @@ export interface SourceRunResult {
   readonly original_error_name: string | null;
   readonly original_error_message: string | null;
   readonly jobs: readonly RawCollectedJobV1[];
+  readonly coverage: CareerCoverageV1;
   readonly invalid: readonly { index: number; messages: readonly string[] }[];
   readonly counts: {
     readonly collected: number;
@@ -38,7 +40,7 @@ export interface RunContext {
   readonly collectEnabled: boolean;
   readonly signal?: AbortSignal;
   readonly now?: () => string;
-  /** 每个来源翻页数，1..10；缺省时由适配器自身配置决定（默认 1，即首屏）。 */
+  /** 每个来源翻页数，1..20；缺省时由适配器自身配置决定（默认 1，即首屏）。 */
   readonly pageLimit?: number;
 }
 
@@ -72,6 +74,10 @@ function failureName(error: unknown): string | null {
 
 function limitationType(error: unknown): string | null {
   return error instanceof AccessBlockedError ? error.limitationType : null;
+}
+
+function emptyCoverage(): CareerCoverageV1 {
+  return { covered_pages: 0, total_pages: null, covered_jobs: 0, total_jobs: null, complete: null };
 }
 
 export function validateCollectedJobs(jobs: readonly unknown[]): {
@@ -111,6 +117,7 @@ export async function runSource(
       original_error_name: null,
       original_error_message: null,
       jobs: [],
+      coverage: emptyCoverage(),
       invalid: [],
       counts: { collected: 0, invalid: 0 },
       error: null,
@@ -118,11 +125,11 @@ export async function runSource(
   }
 
   try {
-    const raw = await adapter.collect(
+    const collected = await adapter.collect(
       context.signal,
       context.pageLimit === undefined ? undefined : { pageLimit: context.pageLimit },
     );
-    const checked = validateCollectedJobs(raw);
+    const checked = validateCollectedJobs(collected.jobs);
     const failure = checked.valid.length === 0 && checked.invalid.length === 0 ? "empty_result" : null;
     const decision = decideSourceStatus({
       enabled: adapter.definition.enabled,
@@ -142,6 +149,7 @@ export async function runSource(
       original_error_name: null,
       original_error_message: null,
       jobs: checked.valid,
+      coverage: collected.coverage,
       invalid: checked.invalid,
       counts: { collected: checked.valid.length, invalid: checked.invalid.length },
       error: null,
@@ -158,6 +166,7 @@ export async function runSource(
       original_error_name: failureName(error),
       original_error_message: failureMessage(error),
       jobs: [],
+      coverage: emptyCoverage(),
       invalid: [],
       counts: { collected: 0, invalid: 0 },
       error: new Error(`[${sourceKey}] ${failureMessage(error)}`, { cause: error }),

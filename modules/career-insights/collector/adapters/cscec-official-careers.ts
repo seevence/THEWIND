@@ -1,6 +1,7 @@
 import type { RawCollectedJobV1 } from "../../contracts/index.ts";
 import type {
   CareerCollectOptions,
+  CareerCollectResult,
   CareerSourceAdapter,
   CareerSourceDefinition,
 } from "../index.ts";
@@ -523,7 +524,7 @@ export function createCscecOfficialCareersAdapter(
     async collect(
       signal?: AbortSignal,
       _callOptions?: CareerCollectOptions,
-    ): Promise<RawCollectedJobV1[]> {
+    ): Promise<CareerCollectResult> {
       if (isAborted(signal)) {
         throw new DOMException("采集被取消", "AbortError");
       }
@@ -570,7 +571,16 @@ export function createCscecOfficialCareersAdapter(
           SOURCE_KEY,
         );
       }
-      return jobs;
+      return {
+        jobs,
+        coverage: {
+          covered_pages: 1,
+          total_pages: null,
+          covered_jobs: jobs.length,
+          total_jobs: null,
+          complete: null,
+        },
+      };
     },
   };
 }

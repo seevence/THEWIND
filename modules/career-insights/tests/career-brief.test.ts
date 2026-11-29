@@ -6,7 +6,7 @@ import { after, beforeEach, test } from "node:test";
 import Fastify from "fastify";
 import { closeDb, sql } from "@aihot/backend/db";
 import type { NormalizedJobV1 } from "../contracts/index.ts";
-import type { CareerBriefV1 } from "../contracts/insights.ts";
+import type { CareerBriefV1, CareerShortTermTrendV1 } from "../contracts/insights.ts";
 import {
   CAREER_BRIEF_PROMPT_VERSION,
   CareerBriefValidationError,
@@ -36,7 +36,33 @@ function input(overrides: Partial<CareerBriefInputV1> = {}): CareerBriefInputV1 
     directions: [],
     titles: [],
     skills: [],
+    short_term: null,
+    long_term: null,
     evidence_candidates: [{ kind: "job", id: JOB_ID, title: "算法工程师" }],
+    ...overrides,
+  };
+}
+
+function shortTerm(overrides: Partial<CareerShortTermTrendV1> = {}): CareerShortTermTrendV1 {
+  return {
+    state: "change",
+    observation_days: 12,
+    window_days: 30,
+    weeks: [{
+      week_start: "2026-11-09",
+      real_new: 2,
+      late_discovered: 1,
+      backfill: 0,
+      unknown_date: 0,
+      gone_confirmed: 0,
+      rolling: 4,
+      coverage_complete: true,
+      sample_size: 7,
+      top_company_share: 0.5,
+    }],
+    reasons: ["覆盖完整"],
+    evidence_job_ids: [JOB_ID],
+    generated_at: "2026-11-20T00:00:00.000Z",
     ...overrides,
   };
 }
@@ -126,7 +152,7 @@ async function build(repository: CareerRepository) {
 }
 
 beforeEach(async () => {
-  await sql`TRUNCATE career_policy_job_links, career_briefs, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
+  await sql`TRUNCATE career_policy_job_links, career_policy_extractions, career_briefs, career_job_observations, career_jobs, career_policies, career_ingest_runs RESTART IDENTITY`;
 });
 
 after(async () => {
@@ -323,11 +349,11 @@ test("the prompt input uses Chinese display names and percentages instead of int
   assert.ok(user.includes("可引用证据"));
 });
 
-test("the default prompt version is career-brief/4", () => {
+test("the default prompt version is career-brief/5", () => {
   const record = composeCareerBrief(input(), draft(), { generated_at: "2026-11-20T01:00:00.000Z" });
 
   assert.equal(record.prompt_version, CAREER_BRIEF_PROMPT_VERSION);
-  assert.equal(record.prompt_version, "career-brief/4");
+  assert.equal(record.prompt_version, "career-brief/5");
 });
 
 test("the system prompt keeps the Chinese-only, Chinese-name and percentage constraints", () => {
@@ -342,6 +368,40 @@ test("the system prompt keeps the Chinese-only, Chinese-name and percentage cons
   ]) {
     assert.ok(system.includes(constraint), constraint);
   }
+});
+
+test("the prompt includes long-term policy supply and Chinese short-term weekly facts", () => {
+  const { system, user } = buildCareerBriefPrompt(input({
+    long_term: {
+      policies: [{
+        policy_item_id: "policy-long-1",
+        title: "人工智能人才政策",
+        target_chains: ["大模型"],
+        relevant_job_count: 8,
+        company_count: 3,
+      }],
+    },
+    short_term: shortTerm(),
+  }));
+
+  for (const text of ["长期趋势", "政策方向", "目标产业链节点", "相关岗位数", "短期趋势", "仅批次变动", "真实新发布岗位数", "50.0%"]) {
+    assert.ok(user.includes(text), text);
+  }
+  for (const internal of ["policy_item_id", "short_term", "long_term", "real_new", "evidence_job_ids"]) {
+    assert.equal(user.includes(internal), false, internal);
+  }
+  assert.ok(system.includes("不得把政策写成岗位变化的原因，不作因果推断"));
+  assert.ok(system.includes("观察窗口 X 天（不足 30 天），暂不给出短期趋势"));
+});
+
+test("a short observation window adds the same fixed limit to inferences and limitations", () => {
+  const record = composeCareerBrief(input({ short_term: shortTerm() }), draft(), {
+    generated_at: "2026-11-20T01:00:00.000Z",
+  });
+  const expected = "观察窗口 12 天（不足 30 天），暂不给出短期趋势";
+
+  assert.ok(record.inferences.includes(expected));
+  assert.ok(record.limitations.includes(expected));
 });
 
 test("every skill alias maps to a skill with a display label", () => {

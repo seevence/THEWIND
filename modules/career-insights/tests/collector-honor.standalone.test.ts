@@ -219,8 +219,15 @@ test("荣耀列表回放两页（筛选后）产出 2 条合法原始职位，�
     ...ADAPTER_OPTIONS,
     pageLimit: 1,
   });
-  const jobs = await adapter.collect();
+  const { jobs, coverage } = await adapter.collect();
   assert.equal(jobs.length, 2);
+  assert.deepEqual(coverage, {
+    covered_pages: 1,
+    total_pages: 33,
+    covered_jobs: 2,
+    total_jobs: null,
+    complete: false,
+  });
   const report = validateCollectedJobs(jobs);
   assert.equal(report.invalid.length, 0, JSON.stringify(report.invalid.slice(0, 2)));
   assert.equal(report.valid.length, 2);
@@ -231,7 +238,7 @@ test("荣耀列表回放两页（筛选后）产出 2 条合法原始职位，�
   assert.equal(new Set(jobs.map((job) => job.source_job_id)).size, 2);
 });
 
-test("荣耀 collect 最多请求 3 页，请求体按页码区分且每条职位取一次详情", async () => {
+test("荣耀 collect 按 pageLimit=3 翻页，每条职位取一次详情", async () => {
   const listBodies = new Map<number, Buffer>([
     [1, await readSampleBuffer("list-1.json")],
     [2, await readSampleBuffer("list-2.json")],
@@ -280,7 +287,7 @@ test("荣耀 collect 最多请求 3 页，请求体按页码区分且每条职�
     },
     now: () => FIXED_NOW,
   });
-  const jobs = await adapter.collect(undefined, { pageLimit: 9 });
+  const { jobs } = await adapter.collect(undefined, { pageLimit: 3 });
   assert.equal(jobs.length, 36);
   const listCalls = calls.filter((call) => call.url === HONOR_LIST_URL);
   const detailCalls = calls.filter((call) => call.url === HONOR_DETAIL_URL);

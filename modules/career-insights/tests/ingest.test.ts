@@ -10,6 +10,7 @@ import { InvalidParameterError } from "../backend/errors.ts";
 import { ingestBatch } from "../backend/ingest.ts";
 import { careerIngestQueue } from "../backend/queue.ts";
 import { ingestWithRun } from "../backend/run-ingest.ts";
+import { listRuns } from "../backend/run-repository.ts";
 import { CAREER_SOURCE_DEFINITIONS } from "../collector/sources.ts";
 
 const digest = (seed: string) => createHash("sha256").update(seed).digest("hex");
@@ -93,6 +94,34 @@ beforeEach(async () => {
 
 after(async () => {
   await closeDb();
+});
+
+test("ingestWithRun 持久化覆盖字段，缺省coverage使用未知覆盖且重复运行保持同值", async () => {
+  const coverage = {
+    covered_pages: 2,
+    total_pages: 5,
+    covered_jobs: 1,
+    total_jobs: 100,
+    complete: false,
+  };
+  const coveredBatch = { ...batchOf([job()]), coverage };
+  const first = await ingestWithRun(sql, coveredBatch);
+  await ingestWithRun(sql, coveredBatch);
+  const second = await ingestWithRun(
+    sql,
+    batchOf([job({ job_key: "job-2", fetched_at: "2026-01-02T00:00:00.000Z" })], "2026-01-02T00:00:00.000Z"),
+  );
+
+  const runs = await listRuns(sql, "jobs");
+  assert.equal(runs.length, 2);
+  assert.deepEqual(runs.find((run) => run.id === first.run_id)?.coverage, coverage);
+  assert.deepEqual(runs.find((run) => run.id === second.run_id)?.coverage, {
+    covered_pages: 0,
+    total_pages: null,
+    covered_jobs: 1,
+    total_jobs: null,
+    complete: null,
+  });
 });
 
 test("a repeated batch writes each job once and counts the second run as duplicates", async () => {
@@ -179,8 +208,8 @@ test("an invalid entry is rejected by index while the valid entries of the batch
   assert.equal(await count("career_job_observations"), 1);
 });
 
-test("a batch over one hundred jobs is refused before anything is written", async () => {
-  const many = Array.from({ length: 101 }, (_, index) => job({ job_key: `bulk-${index}` }));
+test("a batch over one thousand jobs is refused before anything is written", async () => {
+  const many = Array.from({ length: 1001 }, (_, index) => job({ job_key: `bulk-${index}` }));
   await assert.rejects(() => ingestBatch(sql, batchOf(many)), InvalidParameterError);
   assert.equal(await count("career_jobs"), 0);
   assert.equal(await count("career_job_observations"), 0);

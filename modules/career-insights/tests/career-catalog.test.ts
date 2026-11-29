@@ -16,6 +16,7 @@ import { NORMALIZER_VERSION } from "../data/normalize.ts";
 const repository = new SqlCareerRepository(sql);
 const digest = (seed: string) => createHash("sha256").update(seed).digest("hex");
 const nowIso = () => new Date().toISOString();
+const daysAgoIso = (days: number) => new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
 
 function job(overrides: Partial<NormalizedJobV1> = {}): NormalizedJobV1 {
   const jobKey = overrides.job_key ?? "job-1";
@@ -73,9 +74,9 @@ after(async () => {
 
 test("directions aggregate by role_family without the unknown bucket and honour the window", async () => {
   await seed(
-    job({ job_key: "dir-1", company_name: "深智公司", title: "算法工程师", skills: ["python", "大模型"], student_friendly: "yes" }),
-    job({ job_key: "dir-2", company_name: "云图公司", title: "推荐算法工程师", skills: ["python"] }),
-    job({ job_key: "dir-3", company_name: "深智公司", title: "大模型算法工程师", skills: ["大模型"] }),
+    job({ job_key: "dir-1", company_name: "深智公司", title: "算法工程师", skills: ["python", "大模型"], student_friendly: "yes", published_at: nowIso() }),
+    job({ job_key: "dir-2", company_name: "云图公司", title: "推荐算法工程师", skills: ["python"], published_at: nowIso() }),
+    job({ job_key: "dir-3", company_name: "深智公司", title: "大模型算法工程师", skills: ["大模型"], published_at: nowIso() }),
     job({ job_key: "dir-4", company_name: "深智公司", title: "数据工程师", role_family: "data", skills: ["sql"] }),
     job({ job_key: "dir-5", company_name: "深智公司", title: "机械设计工程师", role_family: "unknown", skills: ["cad"], student_friendly: "yes" }),
   );
@@ -111,6 +112,22 @@ test("directions aggregate by role_family without the unknown bucket and honour 
     result.sample_size,
     "directions + unclassified account for the whole sample",
   );
+});
+
+test("new_in_window counts only real_new publications first seen inside the window", async () => {
+  await seed(
+    job({ job_key: "publication-real", published_at: nowIso() }),
+    job({ job_key: "publication-late", published_at: daysAgoIso(8) }),
+    job({ job_key: "publication-backfill", published_at: daysAgoIso(31) }),
+    job({ job_key: "publication-unknown", published_at: null }),
+    job({ job_key: "publication-old-seen", published_at: nowIso() }),
+  );
+  await ageJob("publication-old-seen", 31);
+
+  const result = await loadCareerCatalog(sql, { limit: 6, window_days: 30 });
+
+  assert.equal(result.directions[0]!.job_count, 5);
+  assert.equal(result.directions[0]!.new_in_window, 1);
 });
 
 test("titles merge city and bracket variants of the same title without double counting", async () => {

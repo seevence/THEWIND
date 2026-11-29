@@ -109,7 +109,7 @@ export interface CareerSignalV1 {
 export interface CareerSignalSkippedV1 {
   rule: "surge";
   company: string;
-  reason: "insufficient_history";
+  reason: "insufficient_history" | "coverage_changed";
   history_days: number;
 }
 
@@ -228,4 +228,41 @@ export interface JobAvailabilityResponseV1 {
   contract_version: "0.1";
   /** 键为小写 UUID，每个请求 id（去重后）都有一项。 */
   ids: Record<string, JobAvailabilityStatus>;
+}
+/** 短期趋势输出状态：snapshot 仅一次采集；change 仅批次变动事实；trend 可写趋势（标注参考性）；insufficient 样本或覆盖不足。 */
+export type CareerTrendState = "snapshot" | "change" | "trend" | "insufficient";
+
+/**
+ * 周度趋势桶：按北京时间自然周（周一起）聚合相邻批次 diff 的新增与消失事件。
+ * 新增按 published_at 分桶，只有 real_new 计入需求增长；sample_size 为四个发布桶合计；
+ * coverage_complete 聚合该周有变化事件的批次覆盖（false 优先，存在未知为 null）；
+ * top_company_share 为该周 real_new 中最大公司占比，无 real_new 时为 null。
+ */
+export interface CareerTrendWeekV1 {
+  week_start: string;
+  real_new: number;
+  late_discovered: number;
+  backfill: number;
+  unknown_date: number;
+  gone_confirmed: number;
+  rolling: number;
+  coverage_complete: boolean | null;
+  sample_size: number;
+  top_company_share: number | null;
+}
+
+/**
+ * 短期趋势聚合（backend/career-trends.ts 的 loadCareerShortTermTrend）：
+ * 证据源为 career_job_observations 批次集合而非 career_jobs 库存；
+ * observation_days 为最早至最晚观测天数；evidence_job_ids 取最近 real_new 岗位去重后前 10；
+ * generated_at 取最新观测时间以保证同一份数据结果稳定，无观测时为 1970-01-01T00:00:00.000Z。
+ */
+export interface CareerShortTermTrendV1 {
+  state: CareerTrendState;
+  observation_days: number;
+  window_days: number;
+  weeks: CareerTrendWeekV1[];
+  reasons: string[];
+  evidence_job_ids: string[];
+  generated_at: string;
 }

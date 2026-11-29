@@ -197,8 +197,15 @@ test("腾讯 collect 经注入传输取列表与详情，产出 5 条", async ()
     sleep: async () => undefined,
     now: () => "2026-11-18T08:00:00.000Z",
   });
-  const jobs = await adapter.collect();
+  const { jobs, coverage } = await adapter.collect();
   assert.equal(jobs.length, 5);
+  assert.deepEqual(coverage, {
+    covered_pages: 1,
+    total_pages: 1,
+    covered_jobs: 5,
+    total_jobs: 5,
+    complete: true,
+  });
   for (const job of jobs) {
     assert.equal(validateRawCollectedJob(job).ok, true);
     assert.equal(job.fetched_at, "2026-11-18T08:00:00.000Z");

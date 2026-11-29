@@ -28,7 +28,10 @@ function stubAdapter(received: (number | undefined)[]): CareerSourceAdapter {
     },
     collect: async (_signal, options) => {
       received.push(options?.pageLimit);
-      return [];
+      return {
+        jobs: [],
+        coverage: { covered_pages: 0, total_pages: null, covered_jobs: 0, total_jobs: null, complete: null },
+      };
     },
   };
 }
@@ -145,4 +148,5 @@ test("runCareerIngest 供定时任务直接调用，不读 argv、不写文件�
   for (const step of ["ingestJobSources", "ingestPolicySources", "buildIngestReport"]) {
     assert.ok(body.includes(step), `runCareerIngest 走 ${step}`);
   }
+  assert.ok(source.includes("coverage: result.coverage"), "岗位批次必须透传采集覆盖字段");
 });

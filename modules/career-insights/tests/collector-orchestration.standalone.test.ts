@@ -42,7 +42,19 @@ function job(overrides: Partial<RawCollectedJobV1> = {}): RawCollectedJobV1 {
 
 const adapter = (sourceKey: string, collect: () => Promise<RawCollectedJobV1[]>): CareerSourceAdapter => ({
   definition: definition(sourceKey),
-  collect,
+  collect: async () => {
+    const jobs = await collect();
+    return {
+      jobs,
+      coverage: {
+        covered_pages: 1,
+        total_pages: null,
+        covered_jobs: jobs.length,
+        total_jobs: null,
+        complete: null,
+      },
+    };
+  },
 });
 
 test("单来源失败不影响其他来源，并记录 source_key", async () => {
@@ -190,7 +202,10 @@ test("pageLimit 经 RunContext 传给 adapter；缺省时不传覆盖项", async
     definition: definition("tencent-official-careers"),
     collect: async (_signal, options) => {
       received.push(options?.pageLimit);
-      return [job({ source_key: "tencent-official-careers" })];
+      return {
+        jobs: [job({ source_key: "tencent-official-careers" })],
+        coverage: { covered_pages: 1, total_pages: 1, covered_jobs: 1, total_jobs: 1, complete: true },
+      };
     },
   };
 
@@ -198,4 +213,16 @@ test("pageLimit 经 RunContext 传给 adapter；缺省时不传覆盖项", async
   await runSource(target, { collectEnabled: true });
 
   assert.deepEqual(received, [3, undefined]);
+});
+
+test("runSource 原样透传适配器覆盖字段", async () => {
+  const coverage = { covered_pages: 2, total_pages: 5, covered_jobs: 40, total_jobs: 100, complete: false };
+  const result = await runSource(
+    {
+      definition: definition("tencent-official-careers"),
+      collect: async () => ({ jobs: [job({ source_key: "tencent-official-careers" })], coverage }),
+    },
+    { collectEnabled: true },
+  );
+  assert.equal(result.coverage, coverage);
 });

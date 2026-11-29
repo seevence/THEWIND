@@ -12,7 +12,7 @@ import { CareerSignalItems } from "./CareerSignals.ts";
 import { CATALOG_PATH, buildCatalogHref } from "./JobsCatalogBoard.ts";
 
 export const INSUFFICIENT_DATA_TEXT = "继续积累观测";
-export const INSUFFICIENT_DATA_HINT = "观测日不足 2 天或样本过少，只展示已有观测，不给出趋势预测。";
+export const INSUFFICIENT_DATA_HINT = "观察窗口不足 30 天或样本过少，只展示已有观测，暂不给出短期趋势。";
 export const BLOCK_UNAVAILABLE_TEXT = "本区块暂时不可用";
 export const BRIEF_EMPTY_TEXT = "暂无研判";
 export const HOT_DEFINITION = "热门指当前有效岗位数量，不表示新闻热度、公司热度或未来增长。";
@@ -264,7 +264,7 @@ function BriefSection({ brief, catalog }: { brief: CareerBriefV1 | null; catalog
     briefMeta(brief),
     brief.facts.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "数据事实") : null,
     brief.facts.length > 0 ? localizedBullets(brief.facts, "data-brief-fact") : null,
-    brief.inferences.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "趋势推断") : null,
+    brief.inferences.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "长期趋势（政策方向）与短期趋势（岗位需求波动）") : null,
     brief.inferences.length > 0 ? localizedBullets(brief.inferences, "data-brief-inference") : null,
     brief.actions.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "行动建议") : null,
     brief.actions.length > 0 ? localizedBullets(brief.actions, "data-brief-action") : null,
@@ -333,7 +333,7 @@ function JobTrendSection({ summary, catalog }: { summary: SummaryResponseV1 | nu
     h(
       "p",
       { className: BODY_CLASS },
-      `按职族聚合当前有效岗位；观察窗 ${catalog.window_days} 天，样本 ${catalog.sample_size} 个岗位。`,
+      `短期趋势（岗位需求波动）只依据真实新发布岗位；观察窗口不足 30 天时，仅展示批次变动，暂不给出短期趋势。当前按职族聚合有效岗位，观察窗 ${catalog.window_days} 天，样本 ${catalog.sample_size} 个岗位。`,
     ),
     mutedLine(`${unknownMetricText(unknownFamily, "未分类职位")}；未分类单列，不进入方向结构，也不并入已分类职族的分母。`, "data-job-trend-unknown"),
     jobTrendRows(catalog),
@@ -404,7 +404,7 @@ function PolicyJobsSection({ summary }: { summary: SummaryResponseV1 | null }): 
   if (summary.shared_themes.length === 0) return null;
 
   return section("career-policy-jobs", [
-    h("p", { className: MUTED_CLASS }, "只表示政策方向与招聘需求的呼应，不表示因果关系。"),
+    h("p", { className: MUTED_CLASS }, "长期趋势（政策方向）用于并列观察政策方向与岗位供给，不表示因果关系。"),
     h(
       "ul",
       { className: "mt-3 space-y-3" },
@@ -507,7 +507,7 @@ export function CareerInsightsBoard({ summary, catalog, signals, brief }: {
       ? h("div", { role: "note", className: "rounded-card border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] font-medium text-amber-900 break-words" }, "联调样例（非真实数据）")
       : null,
     singleSnapshot
-      ? h("div", { role: "note", className: "rounded-card border border-line bg-bg-sunk px-4 py-3 text-[13px] leading-relaxed text-ink-3 break-words" }, "当前仅有单快照，新增岗位与变化趋势数据不足，不作趋势推断。")
+      ? h("div", { role: "note", className: "rounded-card border border-line bg-bg-sunk px-4 py-3 text-[13px] leading-relaxed text-ink-3 break-words" }, "当前仅有单快照，观察窗口不足 30 天；仅展示批次变动事实，暂不给出短期趋势。")
       : null,
     h(BriefSection, { brief, catalog }),
     h(SignalsSection, { signals }),

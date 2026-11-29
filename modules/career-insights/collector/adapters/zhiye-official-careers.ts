@@ -2,6 +2,7 @@ import { beijingAt } from "@aihot/contracts/time";
 import type { EmploymentType, RawCollectedJobV1 } from "../../contracts/index.ts";
 import type {
   CareerCollectOptions,
+  CareerCollectResult,
   CareerSourceAdapter,
   CareerSourceDefinition,
 } from "../index.ts";
@@ -36,7 +37,7 @@ export const ZHIYE_DISPLAY_FIELDS: readonly string[] = [
 ];
 
 const PAGE_SIZE = 20;
-const MAX_PAGE_LIMIT = 3;
+const MAX_PAGE_LIMIT = 20;
 const PAGE_TIMEOUT_MS = 20_000;
 const MIN_INTERVAL_MS = 1_000;
 const POST_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})/;
@@ -2925,8 +2926,13 @@ function toSummary(item: Record<string, unknown>): ZhiyeJobSummary {
   };
 }
 
-/** 统一校验响应信封，返回 Data 数组；非法 JSON / Code 非 200 / Data 非数组 / 空数组按原分类抛错。 */
-function parseZhiyeDataArray(body: Buffer | string): unknown[] {
+interface ZhiyeDataPage {
+  readonly data: unknown[];
+  readonly total: number | null;
+}
+
+/** 统一校验响应信封，返回 Data 数组与可选 Count；空数组仍按原分类抛错。 */
+function parseZhiyeDataArray(body: Buffer | string): ZhiyeDataPage {
   let parsed: unknown;
   try {
     parsed = typeof body === "string" ? JSON.parse(body) : JSON.parse(body.toString("utf8"));
@@ -2949,11 +2955,17 @@ function parseZhiyeDataArray(body: Buffer | string): unknown[] {
   if (data.length === 0) {
     throw new EmptyResultError("zhiye 列表响应 Data 为空数组");
   }
-  return data;
+  const rawTotal = parsed["Count"];
+  const numericTotal = typeof rawTotal === "string" && rawTotal.trim() !== "" ? Number(rawTotal) : rawTotal;
+  const total =
+    typeof numericTotal === "number" && Number.isFinite(numericTotal) && numericTotal >= 0
+      ? Math.trunc(numericTotal)
+      : null;
+  return { data, total };
 }
 
 export function parseZhiyeList(body: Buffer | string): ZhiyeJobSummary[] {
-  return parseZhiyeDataArray(body).map((item) => {
+  return parseZhiyeDataArray(body).data.map((item) => {
     if (!isRecord(item)) {
       throw new ParseFailedError("zhiye 列表条目不是对象");
     }
@@ -2964,6 +2976,7 @@ export function parseZhiyeList(body: Buffer | string): ZhiyeJobSummary[] {
 export interface ZhiyeListPage {
   readonly summaries: readonly ZhiyeJobSummary[];
   readonly skipped: readonly string[];
+  readonly total: number | null;
 }
 
 /**
@@ -2973,7 +2986,8 @@ export interface ZhiyeListPage {
 export function parseZhiyeListLenient(body: Buffer | string): ZhiyeListPage {
   const summaries: ZhiyeJobSummary[] = [];
   const skipped: string[] = [];
-  for (const item of parseZhiyeDataArray(body)) {
+  const page = parseZhiyeDataArray(body);
+  for (const item of page.data) {
     if (!isRecord(item)) {
       skipped.push("zhiye 列表条目不是对象");
       continue;
@@ -2987,7 +3001,7 @@ export function parseZhiyeListLenient(body: Buffer | string): ZhiyeListPage {
       skipped.push(error.message);
     }
   }
-  return { summaries, skipped };
+  return { summaries, skipped, total: page.total };
 }
 
 export interface ZhiyeRawJobContext {
@@ -3114,11 +3128,13 @@ export function createZhiyeOfficialCareersAdapter(
     async collect(
       signal?: AbortSignal,
       callOptions?: CareerCollectOptions,
-    ): Promise<RawCollectedJobV1[]> {
+    ): Promise<CareerCollectResult> {
       const pageLimit = Math.max(1, Math.min(callOptions?.pageLimit ?? defaultPageLimit, MAX_PAGE_LIMIT));
       const jobs: RawCollectedJobV1[] = [];
       const skipped: string[] = [];
       const seenJobIds = new Set<string>();
+      let coveredPages = 0;
+      let totalJobs: number | null = null;
       for (let pageIndex = 0; pageIndex < pageLimit; pageIndex += 1) {
         if (isAborted(signal)) {
           throw new DOMException("采集被取消", "AbortError");
@@ -3136,9 +3152,14 @@ export function createZhiyeOfficialCareersAdapter(
         } catch (error) {
           // 首页空 Data 视为该源当前无在招岗位；后续页空 Data 只表示翻页到底，保留已采结果。
           if (pageIndex > 0 && error instanceof EmptyResultError) {
+            coveredPages = pageIndex + 1;
             break;
           }
           throw attachSourceKey(error, definition.source_key);
+        }
+        coveredPages = pageIndex + 1;
+        if (page.total !== null) {
+          totalJobs = page.total;
         }
         skipped.push(...page.skipped);
         for (const summary of page.summaries) {
@@ -3164,6 +3185,9 @@ export function createZhiyeOfficialCareersAdapter(
             skipped.push(error.message);
           }
         }
+        if (totalJobs !== null && coveredPages * PAGE_SIZE >= totalJobs) {
+          break;
+        }
       }
       if (jobs.length === 0 && skipped.length > 0) {
         throw new ParseFailedError(
@@ -3171,7 +3195,17 @@ export function createZhiyeOfficialCareersAdapter(
           definition.source_key,
         );
       }
-      return jobs;
+      const totalPages = totalJobs === null ? null : Math.ceil(totalJobs / PAGE_SIZE);
+      return {
+        jobs,
+        coverage: {
+          covered_pages: coveredPages,
+          total_pages: totalPages,
+          covered_jobs: jobs.length,
+          total_jobs: totalJobs,
+          complete: totalPages === null ? null : coveredPages >= totalPages,
+        },
+      };
     },
   };
 }

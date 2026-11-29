@@ -1,4 +1,12 @@
 import type { RawCollectedJobV1 } from "../contracts/index.ts";
+import type { CareerCoverageV1 } from "../contracts/api.ts";
+
+export type { CareerCoverageV1 } from "../contracts/api.ts";
+
+export interface CareerCollectResult {
+  jobs: RawCollectedJobV1[];
+  coverage: CareerCoverageV1;
+}
 
 export interface CareerSourceDefinition {
   source_key: string;
@@ -17,7 +25,7 @@ export interface CareerCollectOptions {
 
 export interface CareerSourceAdapter {
   readonly definition: CareerSourceDefinition;
-  collect(signal?: AbortSignal, options?: CareerCollectOptions): Promise<RawCollectedJobV1[]>;
+  collect(signal?: AbortSignal, options?: CareerCollectOptions): Promise<CareerCollectResult>;
 }
 
 export { CAREER_SOURCE_DEFINITIONS } from "./sources.ts";

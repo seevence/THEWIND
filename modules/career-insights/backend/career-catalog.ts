@@ -7,6 +7,7 @@ import type {
 } from "../contracts/insights.ts";
 import type { DataOrigin, RoleFamily, StudentFriendly } from "../contracts/job.ts";
 import { CITY_ALIASES, CITY_NAMES } from "../data/dictionaries.ts";
+import { classifyPublicationBucket } from "../data/publication-buckets.ts";
 import { InvalidParameterError } from "./errors.ts";
 import { resolveDataOrigin } from "./provenance.ts";
 
@@ -87,7 +88,7 @@ function companyCount(jobs: readonly CatalogJobRow[]): number {
   return new Set(jobs.map((job) => job.company_name)).size;
 }
 
-function directions(jobs: readonly CatalogJobRow[], windowStart: number, limit: number): CareerDirectionV1[] {
+function directions(jobs: readonly CatalogJobRow[], windowStart: number, limit: number, now: Date): CareerDirectionV1[] {
   const groups = new Map<RoleFamily, CatalogJobRow[]>();
   for (const job of jobs) {
     if (job.role_family === "unknown") continue;
@@ -101,7 +102,10 @@ function directions(jobs: readonly CatalogJobRow[], windowStart: number, limit: 
       role_family,
       job_count: familyJobs.length,
       company_count: companyCount(familyJobs),
-      new_in_window: familyJobs.filter((job) => new Date(job.first_seen_at).getTime() >= windowStart).length,
+      new_in_window: familyJobs.filter((job) =>
+        new Date(job.first_seen_at).getTime() >= windowStart
+        && classifyPublicationBucket(job.published_at, now) === "real_new"
+      ).length,
       student_friendly_count: familyJobs.filter((job) => job.student_friendly === "yes").length,
       top_skills: topSkills(familyJobs, TOP_SKILLS_PER_ITEM),
     }))
@@ -204,7 +208,8 @@ export async function loadCareerCatalog(db: Db, options: CareerCatalogOptions): 
     if (row.student_friendly === "yes") unclassifiedStudentFriendlyCount += 1;
   }
 
-  const windowStart = Date.now() - options.window_days * DAY_MS;
+  const now = new Date();
+  const windowStart = now.getTime() - options.window_days * DAY_MS;
   return {
     contract_version: "0.1",
     data_origin: resolveDataOrigin(origins),
@@ -214,7 +219,7 @@ export async function loadCareerCatalog(db: Db, options: CareerCatalogOptions): 
     unclassified_job_count: unclassifiedJobCount,
     unclassified_student_friendly_count: unclassifiedStudentFriendlyCount,
     unclassified_ratio: rows.length === 0 ? null : unclassifiedJobCount / rows.length,
-    directions: directions(rows, windowStart, options.limit),
+    directions: directions(rows, windowStart, options.limit, now),
     titles: titles(rows, options.limit),
     skills: skills(rows),
   };

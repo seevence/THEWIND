@@ -51,7 +51,7 @@ function ingestResult(overrides: { rejected?: number; failedSources?: string[] }
     report: buildIngestReport({
       startedAt: "2026-11-20T22:10:00.000Z",
       finishedAt: "2026-11-20T22:10:53.000Z",
-      pageLimit: 2,
+      pageLimit: 20,
       jobs: [],
       policies: [],
       counts: { jobs: 34 },
@@ -142,7 +142,7 @@ test("同一个 run 里串行四步：fake 调用序列为 ingest → llm → br
   const deps: CareerDailyDeps = {
     async ingest(options) {
       calls.push("ingest:start");
-      assert.equal(options.pageLimit, 2);
+      assert.equal(options.pageLimit, 20);
       // 模拟采集耗时（实测 53s）：后三步必须等 ingest 的 promise resolve 之后才开始。
       await new Promise((resolve) => setTimeout(resolve, 5));
       calls.push("ingest:done");
@@ -183,7 +183,7 @@ test("同一个 run 里串行四步：fake 调用序列为 ingest → llm → br
 
   assert.deepEqual(calls, ["ingest:start", "ingest:done", "llm", "brief", "comment"], "四步严格串行");
   assert.equal(result.report.kind, "career-ingest");
-  assert.equal(result.report.page_limit, 2);
+  assert.equal(result.report.page_limit, 20);
   assert.equal(result.llm.ok, true);
   assert.equal(result.brief.ok, true);
   assert.equal(result.brief.receipt_id, 290);

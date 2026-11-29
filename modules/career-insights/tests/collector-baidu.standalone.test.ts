@@ -77,8 +77,15 @@ test("百度回放产出 10 条合法原始职位，且零网络请求", async (
     sleep: async () => {},
     now: () => "2026-11-18T12:00:00.000Z",
   });
-  const jobs = await adapter.collect();
+  const { jobs, coverage } = await adapter.collect();
   assert.equal(jobs.length, 10);
+  assert.deepEqual(coverage, {
+    covered_pages: 1,
+    total_pages: 7,
+    covered_jobs: 10,
+    total_jobs: 61,
+    complete: false,
+  });
   const report = validateCollectedJobs(jobs);
   assert.equal(report.invalid.length, 0, JSON.stringify(report.invalid.slice(0, 2)));
   assert.equal(report.valid.length, 10);

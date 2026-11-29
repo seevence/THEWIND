@@ -260,8 +260,15 @@ test("zhiye 职责与要求同时空白时 toZhiyeRawJob 抛 ParseFailedError", 
 test("zhiye 单页采集发出一次 POST 请求并按契约映射为原始职位", async () => {
   const transport = createTransport(() => listBody([JOB_FULL]));
   const adapter = createZhiyeOfficialCareersAdapter(transport, ADAPTER_OPTIONS);
-  const jobs = await adapter.collect();
+  const { jobs, coverage } = await adapter.collect();
   assert.equal(transport.requests.length, 1);
+  assert.deepEqual(coverage, {
+    covered_pages: 1,
+    total_pages: null,
+    covered_jobs: 1,
+    total_jobs: null,
+    complete: null,
+  });
   const request = transport.requests[0];
   assert.ok(request !== undefined);
   assert.equal(request.method, "POST");
@@ -311,7 +318,7 @@ test("zhiye 按 PageIndex 0 基翻页，每页一次请求且页间 sleep 1000ms
       sleeps.push(ms);
     },
   });
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.deepEqual(
     transport.requests.map((request) => (JSON.parse(request.body ?? "{}") as Record<string, number>)["PageIndex"]),
     [0, 1],
@@ -332,7 +339,7 @@ test("zhiye 后续页空 Data 结束采集并保留已采结果", async () => {
     ...ADAPTER_OPTIONS,
     pageLimit: 3,
   });
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.equal(transport.requests.length, 2);
   assert.deepEqual(jobs.map((job) => job.source_job_id), ["1001"]);
 });
@@ -350,7 +357,7 @@ test("zhiye 跨页重复 JobAdId 只保留首条", async () => {
     ...ADAPTER_OPTIONS,
     pageLimit: 2,
   });
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.deepEqual(jobs.map((job) => job.source_job_id), ["1001", "1002", "1003"]);
   assert.deepEqual(jobs.map((job) => job.title), ["AI 算法工程师", "算法平台工程师", "嵌入式工程师"]);
 });
@@ -361,22 +368,22 @@ test("zhiye fetched_at 取响应采集时刻而非适配器本地时钟", async 
     ...ADAPTER_OPTIONS,
     now: () => "2026-11-22T00:00:00.000Z",
   });
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.equal(jobs[0]?.fetched_at, "2026-11-20T08:30:00.000Z");
 });
 
-test("zhiye pageLimit 上限为 3", async () => {
+test("zhiye pageLimit 上限为 20", async () => {
   const transport = createTransport((request) => {
     const body = JSON.parse(request.body ?? "{}") as Record<string, number>;
     return listBody([{ ...JOB_FULL, JobAdId: body["PageIndex"] + 1 }]);
   });
   const adapter = createZhiyeOfficialCareersAdapter(transport, {
     ...ADAPTER_OPTIONS,
-    pageLimit: 9,
+    pageLimit: 99,
   });
-  const jobs = await adapter.collect();
-  assert.equal(transport.requests.length, 3);
-  assert.equal(jobs.length, 3);
+  const { jobs } = await adapter.collect();
+  assert.equal(transport.requests.length, 20);
+  assert.equal(jobs.length, 20);
 });
 
 test("zhiye invt 分页正常：pageLimit=3 按 PageIndex 0/1/2 请求，p2 空后停止，产出 40 条（PageSize 20）", async () => {
@@ -401,7 +408,7 @@ test("zhiye invt 分页正常：pageLimit=3 按 PageIndex 0/1/2 请求，p2 空�
     pageLimit: 3,
     sleep: async () => {},
   });
-  const jobs = await adapter.collect(undefined, { pageLimit: 3 });
+  const { jobs } = await adapter.collect(undefined, { pageLimit: 3 });
   const bodies = transport.requests.map(
     (request) => JSON.parse(request.body ?? "{}") as Record<string, number>,
   );
@@ -519,7 +526,7 @@ test("zhiye 单条缺职责与要求被跳过，同页成功条目照常返回",
     ]),
   );
   const adapter = createZhiyeOfficialCareersAdapter(transport, ADAPTER_OPTIONS);
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.equal(jobs.length, 1);
   assert.equal(jobs[0]?.source_job_id, "1001");
 });
@@ -527,7 +534,7 @@ test("zhiye 单条缺职责与要求被跳过，同页成功条目照常返回",
 test("zhiye 单条缺 JobAdId 的脏条目被跳过，不影响同页其他岗位", async () => {
   const transport = createTransport(() => listBody([{ JobAdName: "缺少主键" }, JOB_FULL]));
   const adapter = createZhiyeOfficialCareersAdapter(transport, ADAPTER_OPTIONS);
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.equal(jobs.length, 1);
   assert.equal(jobs[0]?.source_job_id, "1001");
 });

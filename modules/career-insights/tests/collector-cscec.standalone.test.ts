@@ -220,8 +220,15 @@ test("最新 4 条公告回放产出 34 条合法原始职位，且零网络请�
     ...ADAPTER_OPTIONS,
     itemLimit: 4,
   });
-  const jobs = await adapter.collect();
+  const { jobs, coverage } = await adapter.collect();
   assert.equal(jobs.length, 34);
+  assert.deepEqual(coverage, {
+    covered_pages: 1,
+    total_pages: null,
+    covered_jobs: 34,
+    total_jobs: null,
+    complete: null,
+  });
   const report = validateCollectedJobs(jobs);
   assert.equal(report.invalid.length, 0, JSON.stringify(report.invalid.slice(0, 2)));
   assert.equal(report.valid.length, 34);
@@ -258,7 +265,7 @@ test("回放按发布日期从新到旧取公告，itemLimit=1 时只请求列�
       sleeps.push(ms);
     },
   });
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.equal(jobs.length, 3);
   assert.equal(calls.length, 2);
   assert.equal(calls[0]?.url, CSCEC_LIST_URL);
@@ -290,7 +297,7 @@ test("itemLimit 超过上限时按 10 条公告截断并逐条限速", async () 
       sleeps.push(ms);
     },
   });
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.equal(calls.length, 11);
   assert.equal(sleeps.length, 10);
   assert.deepEqual(sleeps, new Array(10).fill(1000));
@@ -338,7 +345,7 @@ test("公告正文含个人联系方式时整条跳过，不产出职位也不�
     ...ADAPTER_OPTIONS,
     itemLimit: 5,
   });
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.equal(requests.length, 6);
   assert.equal(jobs.length, 34);
   assert.ok(jobs.every((job) => job.company_name !== "中建资本控股有限公司"));

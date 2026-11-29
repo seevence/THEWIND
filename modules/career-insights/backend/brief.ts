@@ -4,12 +4,14 @@
 // 落库前再做一次确定性中文化清洗，任何数字都仍然必须已在输入中出现。
 import type { Db } from "@aihot/backend/db";
 import { BEIJING_TIMEZONE } from "@aihot/contracts/time";
-import type { CareerBriefV1 } from "../contracts/insights.ts";
+import type { CareerBriefV1, CareerShortTermTrendV1 } from "../contracts/insights.ts";
 import { ROLE_FAMILY_LABELS, SKILL_LABELS } from "../data/dictionaries.ts";
 import { loadCareerCatalog, type CareerCatalogOptions } from "./career-catalog.ts";
+import { loadCareerShortTermTrend } from "./career-trends.ts";
+import { listPolicyExtractions } from "./policy-extraction.ts";
 import { careerPolicyRelevanceSql } from "./policy-relevance.ts";
 
-export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/4";
+export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/5";
 export const CAREER_BRIEF_PURPOSE = "career-brief";
 export const CAREER_BRIEF_CONTRACT_VERSION = "0.1" as const;
 
@@ -17,6 +19,7 @@ const MAX_FACT_CHARS = 60;
 const JOB_EVIDENCE_LIMIT = 10;
 const POLICY_EVIDENCE_LIMIT = 5;
 const MIN_OBSERVATION_DAYS = 2;
+const SHORT_TERM_MIN_OBSERVATION_DAYS = 30;
 const MAX_TOKENS_HINT = "不超过 60 个字";
 
 const EARLY_LIMITATION = "观测日不足两个，只反映当前已观测到的岗位，不构成走势判断。";
@@ -42,10 +45,12 @@ const YEAR_MIN = 1900;
 const YEAR_MAX = 2100;
 
 const SYSTEM_PROMPT = [
-  "你是学生就业数据研判助手。输入是一份中文 JSON 聚合统计：数据截止、观察窗天数、样本量、观测日数、方向、职位、技能、技能占比分母，以及可引用证据；所有名称都是中文展示值。",
+  "你是学生就业数据研判助手。输入是一份中文 JSON 聚合统计：数据截止、观察窗天数、样本量、观测日数、方向、职位、技能、技能占比分母、政策长期方向、岗位供给、短期周度变化，以及可引用证据；所有名称都是中文展示值。",
   "只输出一个 JSON 对象，字段为 facts、inferences、actions、limitations、confidence、evidence，不要输出 JSON 之外的文字。",
   "正文（facts、inferences、actions、limitations 的文本）必须全部使用中文，不得出现任何内部 ID、英文标识或英文字段名（例如 role_family、skills、share、ai_application_development、data_analysis 都不得出现在正文里）；JSON 字段名（facts、inferences、actions、limitations、confidence、evidence）、枚举值（job/policy、low/medium/high）与证据编号（UUID）属于接口格式，不在此限。引用职族或技能必须使用输入里的中文名称；引用技能占比必须写成百分比并在同一处说明分母（例如「占 166 个有技能岗位的 43.4%」），不要单独写百分比、不要写小数或 share；facts、inferences、actions、limitations 都适用。日期只写中文年月日（如 2026年11月25日），不要写 ISO 时间戳、T、Z、毫秒或生成时间。",
   "facts：只陈述输入中已有的事实，每条只写一件事（不要在一句里罗列多个方向或技能），每条不超过 60 个字；inferences：趋势推断，必须写明观察窗或置信度措辞；actions：给学生可执行的准备建议；limitations：数据与方法的限制。",
+  "长期趋势只陈述政策目标产业链节点与相关岗位数、公司数等供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
+  "短期趋势只依据输入的短期状态、原因和周度数据。短期观察窗口不足 30 天时，在 inferences 和 limitations 中写明“观察窗口 X 天（不足 30 天），暂不给出短期趋势”，不得输出需求上升或下降判断。",
   `只能使用输入中已经出现的数字，禁止编造或自行推算新数字（facts 每条${MAX_TOKENS_HINT}）。禁止任何算术运算（加、减、乘、除、求和、合并、平均、占比换算）；不要把一个以上输入数字组合成一个新数字，也不要写“合计/总共/累计”等汇总数；需要比较时分别引用两个原始数字。`,
   "evidence：只能引用输入「可引用证据」中已有的编号；输出时 kind 取 job（对应类型 岗位）或 policy（对应类型 政策），id 填该编号，title 原样返回；没有可引用项时给空数组。",
   "confidence：low、medium、high 之一。观测日不足两个时不要写增长、下降、走势一类判断。",
@@ -133,6 +138,16 @@ export interface CareerBriefInputV1 {
   directions: CareerCatalogResponseDirectionsV1;
   titles: CareerCatalogResponseTitlesV1;
   skills: CareerCatalogResponseSkillsV1;
+  short_term: CareerShortTermTrendV1 | null;
+  long_term: {
+    policies: Array<{
+      policy_item_id: string;
+      title: string;
+      target_chains: string[];
+      relevant_job_count: number;
+      company_count: number;
+    }>;
+  } | null;
   evidence_candidates: CareerBriefEvidenceV1[];
 }
 
@@ -165,6 +180,32 @@ interface CareerBriefPromptInputV1 {
     岗位数: number;
     占比: string;
   }>;
+  长期趋势: {
+    政策方向: Array<{
+      政策标题: string;
+      目标产业链节点: string[];
+      相关岗位数: number;
+      相关公司数: number;
+    }>;
+  } | null;
+  短期趋势: {
+    状态: string;
+    观察窗口天数: number;
+    统计窗口天数: number;
+    状态原因: string[];
+    周度: Array<{
+      周开始日期: string;
+      真实新发布岗位数: number;
+      延迟发现岗位数: number;
+      历史回填岗位数: number;
+      发布日期未知岗位数: number;
+      确认消失岗位数: number;
+      持续观察岗位数: number;
+      覆盖完整性: string;
+      样本量: number;
+      头部公司岗位占比: string | null;
+    }>;
+  } | null;
   可引用证据: Array<{
     类型: "岗位" | "政策";
     编号: string;
@@ -222,9 +263,24 @@ interface PolicyEvidenceRow {
   title: string;
 }
 
+interface PolicySupplyRow {
+  policy_item_id: string;
+  relevant_job_count: number;
+  company_count: number;
+}
+
 export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOptions): Promise<CareerBriefInputV1> {
   const catalogOptions: CareerCatalogOptions = { limit: options.limit, window_days: options.window_days };
-  const [catalog, observationDays, skillsSample, jobEvidence, policyEvidence] = await Promise.all([
+  const [
+    catalog,
+    observationDays,
+    skillsSample,
+    jobEvidence,
+    policyEvidence,
+    shortTerm,
+    policyExtractions,
+    policySupply,
+  ] = await Promise.all([
     loadCareerCatalog(db, catalogOptions),
     db<ObservationDaysRow[]>`
       SELECT COUNT(DISTINCT (observed_at AT TIME ZONE ${BEIJING_TIMEZONE})::date)::int AS days
@@ -245,7 +301,32 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
       WHERE ${careerPolicyRelevanceSql()}
       ORDER BY last_seen_at DESC, id ASC
       LIMIT ${POLICY_EVIDENCE_LIMIT}`,
+    loadCareerShortTermTrend(db, { window_days: options.window_days }),
+    listPolicyExtractions(db),
+    db<PolicySupplyRow[]>`
+      SELECT l.policy_item_id,
+             COUNT(DISTINCT l.job_id)::int AS relevant_job_count,
+             COUNT(DISTINCT j.company_name)::int AS company_count
+      FROM career_policy_job_links l
+      JOIN career_jobs j ON j.id = l.job_id
+      GROUP BY l.policy_item_id`,
   ]);
+
+  const supplyByPolicy = new Map(policySupply.map((row) => [row.policy_item_id, row]));
+  const policies = policyExtractions.map((extraction) => {
+    const supply = supplyByPolicy.get(extraction.policy_item_id);
+    const targetChains = (extraction.industries ?? [])
+      .filter((industry) => industry.is_primary !== false)
+      .map((industry) => industry.chain_node?.trim() ?? "")
+      .filter((node) => node !== "");
+    return {
+      policy_item_id: extraction.policy_item_id,
+      title: extraction.policy_title,
+      target_chains: [...new Set(targetChains)],
+      relevant_job_count: supply?.relevant_job_count ?? 0,
+      company_count: supply?.company_count ?? 0,
+    };
+  });
 
   return {
     as_of: catalog.as_of,
@@ -256,6 +337,8 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
     directions: catalog.directions,
     titles: catalog.titles,
     skills: catalog.skills,
+    short_term: shortTerm,
+    long_term: policies.length === 0 ? null : { policies },
     evidence_candidates: [
       ...jobEvidence.map((row) => ({ kind: "job" as const, id: row.id, title: row.title })),
       ...policyEvidence.map((row) => ({ kind: "policy" as const, id: row.id, title: row.title })),
@@ -280,6 +363,19 @@ function skillLabels(skills: ReadonlyArray<{ skill: string }>): string[] {
 /** 一位小数的百分比，与日报评论同一写法；模型可以直接引用这个字符串。 */
 function percentText(share: number): string {
   return (share * 100).toFixed(1) + "%";
+}
+
+const SHORT_TERM_STATE_LABELS: Readonly<Record<CareerShortTermTrendV1["state"], string>> = {
+  snapshot: "单次快照",
+  change: "仅批次变动",
+  trend: "可参考趋势",
+  insufficient: "样本不足",
+};
+
+function coverageLabel(complete: boolean | null): string {
+  if (complete === true) return "完整";
+  if (complete === false) return "不完整";
+  return "未知";
 }
 
 /** 把内部聚合输入翻成模型可见的中文输入：不出现职族/技能 id 和小数占比。 */
@@ -310,6 +406,32 @@ function buildCareerBriefPromptInput(input: CareerBriefInputV1): CareerBriefProm
       const label = skillLabel(entry.skill);
       return label === null ? [] : [{ 技能: label, 岗位数: entry.job_count, 占比: percentText(entry.share) }];
     }),
+    长期趋势: input.long_term === null ? null : {
+      政策方向: input.long_term.policies.map((policy) => ({
+        政策标题: policy.title,
+        目标产业链节点: policy.target_chains,
+        相关岗位数: policy.relevant_job_count,
+        相关公司数: policy.company_count,
+      })),
+    },
+    短期趋势: input.short_term === null ? null : {
+      状态: SHORT_TERM_STATE_LABELS[input.short_term.state],
+      观察窗口天数: input.short_term.observation_days,
+      统计窗口天数: input.short_term.window_days,
+      状态原因: input.short_term.reasons,
+      周度: input.short_term.weeks.map((week) => ({
+        周开始日期: week.week_start,
+        真实新发布岗位数: week.real_new,
+        延迟发现岗位数: week.late_discovered,
+        历史回填岗位数: week.backfill,
+        发布日期未知岗位数: week.unknown_date,
+        确认消失岗位数: week.gone_confirmed,
+        持续观察岗位数: week.rolling,
+        覆盖完整性: coverageLabel(week.coverage_complete),
+        样本量: week.sample_size,
+        头部公司岗位占比: week.top_company_share === null ? null : percentText(week.top_company_share),
+      })),
+    },
     可引用证据: input.evidence_candidates.map((candidate) => ({
       类型: candidate.kind === "job" ? ("岗位" as const) : ("政策" as const),
       编号: candidate.id,
@@ -575,6 +697,11 @@ export function composeCareerBrief(
     inferences = inferences.filter((item) => !TREND_TERMS.some((term) => item.toLowerCase().includes(term)));
     if (inferences.length === 0) inferences = [EARLY_INFERENCE];
     if (!limitations.includes(EARLY_LIMITATION)) limitations = [...limitations, EARLY_LIMITATION];
+  }
+  if (input.short_term !== null && input.short_term.observation_days < SHORT_TERM_MIN_OBSERVATION_DAYS) {
+    const observationLimit = `观察窗口 ${input.short_term.observation_days} 天（不足 30 天），暂不给出短期趋势`;
+    if (!inferences.includes(observationLimit)) inferences.push(observationLimit);
+    if (!limitations.includes(observationLimit)) limitations.push(observationLimit);
   }
   if (!inferences.some((item) => WINDOW_WORDS.some((word) => item.includes(word)))) {
     inferences.push(`以上基于 ${input.window_days} 天观察窗，置信度：${CONFIDENCE_LABELS[confidence]}。`);

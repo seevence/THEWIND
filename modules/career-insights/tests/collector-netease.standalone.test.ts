@@ -85,8 +85,15 @@ test("网易 3 页列表回放产出 30 条合法原始职位，且零网络请�
     ...ADAPTER_OPTIONS,
     pageLimit: 3,
   });
-  const jobs = await adapter.collect();
+  const { jobs, coverage } = await adapter.collect();
   assert.equal(jobs.length, 30);
+  assert.deepEqual(coverage, {
+    covered_pages: 3,
+    total_pages: 261,
+    covered_jobs: 30,
+    total_jobs: 2602,
+    complete: false,
+  });
   const report = validateCollectedJobs(jobs);
   assert.equal(report.invalid.length, 0, JSON.stringify(report.invalid.slice(0, 2)));
   assert.equal(report.valid.length, 30);
@@ -135,7 +142,7 @@ test("网易列表缺正文时回退公开详情接口，产出 1 条合法职�
     },
   ]);
   const adapter = createNetEaseOfficialCareersAdapter(replay, { ...ADAPTER_OPTIONS, pageLimit: 1 });
-  const jobs = await adapter.collect();
+  const { jobs } = await adapter.collect();
   assert.equal(jobs.length, 1);
   const [job] = jobs;
   assert.ok(job !== undefined);
@@ -144,7 +151,7 @@ test("网易列表缺正文时回退公开详情接口，产出 1 条合法职�
   assert.equal(job.source_job_id, "15318");
 });
 
-test("网易列表已含正文时不请求详情接口，页数不超过 3", async () => {
+test("网易列表已含正文时不请求详情接口，按 pageLimit=3 翻页", async () => {
   const listBody = await readFile(join(SAMPLES_DIR, "list-1.json"));
   const calls: PageRequest[] = [];
   const transport: FetchTransport = {
@@ -161,8 +168,8 @@ test("网易列表已含正文时不请求详情接口，页数不超过 3", asy
       };
     },
   };
-  const adapter = createNetEaseOfficialCareersAdapter(transport, { ...ADAPTER_OPTIONS, pageLimit: 9 });
-  const jobs = await adapter.collect();
+  const adapter = createNetEaseOfficialCareersAdapter(transport, { ...ADAPTER_OPTIONS, pageLimit: 3 });
+  const { jobs } = await adapter.collect();
   assert.equal(jobs.length, 30);
   assert.equal(calls.length, 3);
   assert.ok(calls.every((call) => call.method === "POST"));
