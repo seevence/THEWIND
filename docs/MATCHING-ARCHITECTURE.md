@@ -218,6 +218,34 @@ career_industry_chains ─────┴─→ mergeIndustryChains
 - 重建：口径上线后重跑 `rebuildPolicyJobLinks` 落库（同时修复当前“落库 152 条 vs 实时重算 154 条”的不一致：规则变更后未重建）。
 - 评估：重出证据链复核清单与 180 条分层负样本，新增产业岗部分单独抽检；回归样本必须包含技术岗结果不变的对照。
 
+### 5.5 事实标注复核 schema（2026-11-29 试点验证）
+
+复核不再让人主观判定“相关/无关”，改为“标事实 + 规则推导结论”，供多模型盲标与人工只看证据链分歧。
+
+**字段**
+
+| 字段 | 取值 | 说明 |
+|---|---|---|
+| `application_domain` | energy_storage / power_electronics / data_center / automotive / consumer_electronics / industrial_automation / manufacturing / other / unspecified / conflict | 岗位产品/业务应用领域；依据岗位标题 + JD 原文；标题明确写储能/电芯/BMS 时可判对应领域；标题与 JD 矛盾填 `conflict` |
+| `domain_in_policy_scope` | true / false / null | 应用领域是否落在本政策明确支持、提及或要求的产业、环节、场景内；`unspecified` / `conflict` 时为 null |
+| `tech_hits_policy_chain` | true / false | **宽口径**：岗位技术属于储能产业相关技术门类（电芯/电池、BMS、PCS/变流器、EMS、系统集成、电站运维、电力电子、电源、嵌入式控制）即 true；纯业务软件、纯机械结构、纯销售/行政/财务职能岗为 false |
+| `evidence_quote` | 字符串 | 逐字引用政策证据句或 JD 原文，程序校验为原文连续子串 |
+| `reason` | 字符串 | 一句话依据（标题辅助时注明“依据来自岗位标题”） |
+
+**结论推导（机械规则，不允许模型主观改）**
+
+- `domain_in_policy_scope === true` → `relevant`（进证据链）
+- `=== null && tech_hits` → `uncertain`
+- `=== false && tech_hits` → `adjacent_skill`（进技能可迁移池，不进证据链）
+- 其他 → `irrelevant`（照常展示在岗位列表，只是不标政策相关）
+
+**复核操作口径**
+
+- 证据链只认 `relevant`；`adjacent_skill` 只做“技术同源可迁移”标注；`irrelevant` 不影响岗位展示与搜索——不命中不等于下架。
+- 多模型盲标（DeepSeek + GLM）后，人工只看 **`relevant` 结论不一致** 的条目；`adjacent_skill` / `irrelevant` 之间的分歧不阻塞证据链，按宽口径统一。
+- 2026-11-29 试点（40 条，两模型盲标）：结论一致 30/40（75%）；但对证据链有实质影响的分歧仅 **5 条**；事实字段一致率 `application_domain` 75%、`domain_in_policy_scope` 82.5%、`tech_hits` 87.5%。人工工作量由 40 条降至 5 条。
+- 应用领域归类的固有模糊（电力电子 vs 数据中心 vs 汽车）不阻塞证据链，因为多数字段分歧最终落在 `adjacent_skill` / `irrelevant` 之间；只有 `relevant` 与非 `relevant` 的分歧才进入人工。
+
 ## 6. 数据模型与证据归属
 
 以下是逻辑模型，具体字段以对应迁移和契约为准。
