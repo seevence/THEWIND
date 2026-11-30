@@ -734,7 +734,7 @@ export function degreeLabel(degree: string): string {
   return (DEGREE_LABELS as Readonly<Record<string, string>>)[degree] ?? DEGREE_LABELS.unknown;
 }
 
-/** 与 data/dictionaries.ts 的 SKILL_LABELS 全量同步（76 项）；web 不能直接 import 后者，因为 data 包依赖 node:crypto。 */
+/** 与 data/dictionaries.ts 的 SKILL_LABELS 全量同步（100 项）；web 不能直接 import 后者，因为 data 包依赖 node:crypto。 */
 export const SKILL_LABELS: Readonly<Record<string, string>> = {
   python: "Python",
   sql: "SQL",
@@ -812,6 +812,30 @@ export const SKILL_LABELS: Readonly<Record<string, string>> = {
   labview: "LabVIEW",
   matlab: "MATLAB",
   csharp: "C#",
+  it_operations: "IT 运维",
+  project_management: "项目管理",
+  enterprise_software: "企业信息化系统",
+  ic_design: "集成电路设计",
+  quality_management: "质量管理体系",
+  software_engineering: "软件工程",
+  network_engineering: "网络工程",
+  ehs: "安全环保",
+  semiconductor_process: "半导体工艺",
+  database: "数据库",
+  storage: "存储技术",
+  automotive_engineering: "汽车工程",
+  hvac: "暖通空调",
+  packaging: "封装工艺",
+  cloud_computing: "云计算",
+  industrial_engineering: "工业工程",
+  frontend_development: "前端开发",
+  big_data: "大数据",
+  communications: "通信技术",
+  battery_energy: "电池与储能",
+  middleware: "中间件",
+  mobile_development: "移动端开发",
+  cybersecurity: "信息安全",
+  software_architecture: "系统架构",
 };
 
 export function skillLabel(skillId: string): string {
