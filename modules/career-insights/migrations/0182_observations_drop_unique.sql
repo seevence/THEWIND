@@ -1,0 +1,1 @@
+ALTER TABLE career_job_observations DROP CONSTRAINT IF EXISTS career_job_observations_job_id_observed_at_content_hash_key;

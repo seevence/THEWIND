@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS career_job_observations_batch_unique ON career_job_observations (job_id, observed_at, content_hash, batch_id);

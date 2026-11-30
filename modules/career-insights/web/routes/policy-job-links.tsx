@@ -1,7 +1,7 @@
 import { Link, isRouteErrorResponse, useLoaderData, useNavigation, useRouteError } from "react-router";
 import type { LoaderArgs } from "@aihot/web/lib/route-types";
 import type { PolicyJobLinkListResponseV1 } from "@aihot/career-insights/contracts";
-import { loadCareerApi } from "../api";
+import { careerApiPath, loadCareerApi } from "../api";
 import {
   buildPolicyJobLinksHref,
   policyJobLinkApiPath,
@@ -62,7 +62,7 @@ export function PolicyJobLinksView({ links, filters }: {
 
 export async function loader({ request }: LoaderArgs) {
   const filters = parsePolicyJobLinkFiltersOrThrow(new URL(request.url).searchParams);
-  const links = await loadCareerApi<PolicyJobLinkListResponseV1>(policyJobLinkApiPath(filters), request.signal);
+  const links = await loadCareerApi<PolicyJobLinkListResponseV1>(careerApiPath(policyJobLinkApiPath(filters)), request.signal);
   return { links, filters };
 }
 

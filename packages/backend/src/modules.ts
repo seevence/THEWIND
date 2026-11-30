@@ -21,6 +21,8 @@ export interface Scheduled {
   missed?: "skip" | "once";
   /** Read when the worker starts, after the modules are installed: false removes the schedule and its execution queue; run history remains. */
   when?: () => boolean;
+  /** Per-schedule job timeout; defaults to 3600s. Long collection rounds override it. */
+  expireInSeconds?: number;
 }
 
 /** A model step (editorial/models.ts); its default model comes from site/models.ts, else `default`. */

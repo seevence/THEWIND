@@ -3,6 +3,7 @@ import { policyContentHash } from "../adapters/policy-fingerprint.ts";
 import { HttpTransport } from "../fetch/http-transport.ts";
 import { createCareerAdapters } from "../registry.ts";
 import { runEnabledPolicySources, runEnabledSources, type RunContext } from "../orchestration/runner.ts";
+import type { CareerSourceAdapter } from "../index.ts";
 import { DEFAULT_PAGE_LIMIT, parsePageLimit } from "./args.ts";
 import { normalizeRawJobs } from "../../data/index.ts";
 import { ingestWithRun } from "../../backend/run-ingest.ts";
@@ -52,59 +53,81 @@ export function ingestRunContext(pageLimit: number): RunContext {
   return { collectEnabled: true, pageLimit };
 }
 
+/** HTTP 来源并发上限；Playwright 来源一律串行，避免共享浏览器实例。 */
+const HTTP_CONCURRENCY = 10;
+
+async function ingestJobSource(
+  adapter: CareerSourceAdapter,
+  pageLimit: number,
+): Promise<JobRoundRecord | null> {
+  const started = Date.now();
+  const [result] = await runEnabledSources([adapter], ingestRunContext(pageLimit));
+  if (result === undefined) {
+    return null;
+  }
+  const normalized = normalizeRawJobs(result.jobs);
+  const coverage = normalized.rejected.length > 0 ? { ...result.coverage, complete: false } : result.coverage;
+  if (normalized.normalized.length === 0 && coverage.complete !== true) {
+    return {
+      source: result.source_key,
+      phase: "jobs",
+      status: "failed",
+      run_id: "",
+      collected: result.counts.collected,
+      normalized: 0,
+      rejected: normalized.rejected.length,
+      accepted: 0,
+      updated: 0,
+      duplicates: 0,
+      elapsed_ms: Date.now() - started,
+    };
+  }
+  const first = result.jobs[0];
+  const ingested = await ingestWithRun(
+    sql,
+    {
+      schema_version: "1.0",
+      source_key: result.source_key,
+      fetched_at: first?.fetched_at ?? result.attempted_at,
+      collector_version: first?.collector_version ?? "collector/0.1.0",
+      jobs: normalized.normalized,
+      coverage,
+    },
+    "live",
+  );
+  return {
+    source: result.source_key,
+    phase: "jobs",
+    status: ingested.status,
+    run_id: ingested.run_id,
+    collected: result.counts.collected,
+    normalized: normalized.normalized.length,
+    rejected: normalized.rejected.length + ingested.rejected,
+    accepted: ingested.accepted,
+    updated: ingested.updated,
+    duplicates: ingested.duplicates,
+    elapsed_ms: Date.now() - started,
+  };
+}
+
 export async function ingestJobSources(pageLimit: number): Promise<JobRoundRecord[]> {
   const { jobs: adapters } = createCareerAdapters(new HttpTransport());
   const records: JobRoundRecord[] = [];
-  for (const adapter of adapters) {
-    const started = Date.now();
-    const [result] = await runEnabledSources([adapter], ingestRunContext(pageLimit));
-    if (result === undefined) {
-      continue;
+  // HTTP 来源并发；Playwright 来源串行（不共享浏览器实例）。
+  const httpAdapters = adapters.filter((adapter) => adapter.definition.access === "http");
+  const serialAdapters = adapters.filter((adapter) => adapter.definition.access !== "http");
+  let next = 0;
+  const workers = Array.from({ length: Math.min(HTTP_CONCURRENCY, httpAdapters.length) }, async () => {
+    while (next < httpAdapters.length) {
+      const adapter = httpAdapters[next++]!;
+      const record = await ingestJobSource(adapter, pageLimit);
+      if (record !== null) records.push(record);
     }
-    const normalized = normalizeRawJobs(result.jobs);
-    const coverage = normalized.rejected.length > 0 ? { ...result.coverage, complete: false } : result.coverage;
-    if (normalized.normalized.length === 0 && coverage.complete !== true) {
-      records.push({
-        source: result.source_key,
-        phase: "jobs",
-        status: "failed",
-        run_id: "",
-        collected: result.counts.collected,
-        normalized: 0,
-        rejected: normalized.rejected.length,
-        accepted: 0,
-        updated: 0,
-        duplicates: 0,
-        elapsed_ms: Date.now() - started,
-      });
-      continue;
-    }
-    const first = result.jobs[0];
-    const ingested = await ingestWithRun(
-      sql,
-      {
-        schema_version: "1.0",
-        source_key: result.source_key,
-        fetched_at: first?.fetched_at ?? result.attempted_at,
-        collector_version: first?.collector_version ?? "collector/0.1.0",
-        jobs: normalized.normalized,
-        coverage,
-      },
-      "live",
-    );
-    records.push({
-      source: result.source_key,
-      phase: "jobs",
-      status: ingested.status,
-      run_id: ingested.run_id,
-      collected: result.counts.collected,
-      normalized: normalized.normalized.length,
-      rejected: normalized.rejected.length + ingested.rejected,
-      accepted: ingested.accepted,
-      updated: ingested.updated,
-      duplicates: ingested.duplicates,
-      elapsed_ms: Date.now() - started,
-    });
+  });
+  await Promise.all(workers);
+  for (const adapter of serialAdapters) {
+    const record = await ingestJobSource(adapter, pageLimit);
+    if (record !== null) records.push(record);
   }
   return records;
 }

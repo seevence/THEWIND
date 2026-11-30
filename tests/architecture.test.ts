@@ -184,6 +184,12 @@ const CONVERTS_BEIJING_TIME: Record<string, string> = {
   "clients/watchdog/watchdog.mjs": "installed as one file away from the repository, so it cannot import time.ts",
   "clients/mp-watch/articles.ts": "installed away from the repository with only its module's contracts, so it cannot import time.ts",
   "modules/career-insights/web/time.ts": "career timestamps use a fixed Asia/Shanghai Intl formatter so SSR and hydration render the same visible text",
+  "modules/career-insights/backend/career-trends.ts": "a natural-week bucket starts at Beijing Monday; the week start cannot be expressed by a single beijingDate call",
+  "modules/career-insights/collector/adapters/baidu-official-careers.ts": "the official list carries calendar days only; parsing their Beijing midnight keeps the same instant as beijingMidnight",
+  "modules/career-insights/collector/adapters/huawei-official-careers.ts": "the official list carries calendar days only; parsing their Beijing midnight keeps the same instant as beijingMidnight",
+  "modules/career-insights/collector/adapters/meituan-official-careers.ts": "the official list carries calendar days only; parsing their Beijing midnight keeps the same instant as beijingMidnight",
+  "modules/career-insights/collector/adapters/tencent-official-careers.ts": "the official detail carries calendar days only; parsing their Beijing midnight keeps the same instant as beijingMidnight",
+  "modules/career-insights/data/publication-buckets.ts": "publication age is compared on Beijing natural days; shifting by the fixed offset cannot use beijingDate without a second parse",
 };
 
 test("Beijing time is converted only in contracts/time.ts", () => {

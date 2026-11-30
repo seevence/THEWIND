@@ -148,5 +148,5 @@ test("runCareerIngest 供定时任务直接调用，不读 argv、不写文件�
   for (const step of ["ingestJobSources", "ingestPolicySources", "buildIngestReport"]) {
     assert.ok(body.includes(step), `runCareerIngest 走 ${step}`);
   }
-  assert.ok(source.includes("        coverage,"), "岗位批次必须透传归一化后的采集覆盖字段");
+  assert.ok(/^\s+coverage,\s*$/m.test(source), "岗位批次必须透传归一化后的采集覆盖字段");
 });
