@@ -15,14 +15,11 @@ import { CareerSignalItems } from "../web/components/CareerSignals.ts";
 import { CareerHotList } from "../web/components/CareerHotList.ts";
 import { CareerDailyReport } from "../web/components/CareerDailyReport.ts";
 
-const FIXTURE_PORT = 3102;
-process.env.CAREER_FIXTURE_PORT = String(FIXTURE_PORT);
-process.env.API_BASE_URL = `http://127.0.0.1:${FIXTURE_PORT}`;
-
-const { fixtureServer, feedRequests } = await import("../web/fixture-server.ts");
-const { loadCareerDaily, loadCareerHot, loadCareerSignals } = await import("../web/feeds.server.ts");
+const { fixtureServer, fixtureOrigin, feedRequests } = await import("../web/fixture-server.ts");
 
 if (!fixtureServer.listening) await once(fixtureServer, "listening");
+process.env.API_BASE_URL = fixtureOrigin();
+const { loadCareerDaily, loadCareerHot, loadCareerSignals } = await import("../web/feeds.server.ts");
 after(() => new Promise<void>((resolve) => {
   fixtureServer.closeAllConnections();
   fixtureServer.close(() => resolve());
