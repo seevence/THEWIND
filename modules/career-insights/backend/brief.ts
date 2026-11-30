@@ -86,9 +86,22 @@ const FIELD_NAME_TERMS: ReadonlyArray<readonly [string, string]> = [
  * 保证 data_analysis 先于 data 命中；两侧用词边界，避免把 Google、email、metadata、
  * database 这类普通英文词拆开。词典里没有的技能不展示（宁可不出现内部 id）。
  */
+/** 这些技能 id 本身是普通英文词，正文里出现时不应被当成内部标识替换成中文。 */
+const SKILL_IDS_NOT_REWRITTEN: ReadonlySet<string> = new Set([
+  "database",
+  "testing",
+  "automation",
+  "materials",
+  "storage",
+  "packaging",
+  "communications",
+  "middleware",
+  "electronics",
+]);
+
 const DOMAIN_TERM_ENTRIES: ReadonlyArray<readonly [string, string]> = [
   ...Object.entries(ROLE_FAMILY_LABELS),
-  ...Object.entries(SKILL_LABELS),
+  ...Object.entries(SKILL_LABELS).filter(([id]) => !SKILL_IDS_NOT_REWRITTEN.has(id)),
   ...FIELD_NAME_TERMS,
 ];
 
