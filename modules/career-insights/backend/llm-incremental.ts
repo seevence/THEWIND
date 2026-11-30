@@ -18,13 +18,12 @@ import { parseLastJsonLine, runModelCli, type ModelCliOutcome } from "./model-cl
  * 仍是旧 normalizer_version，但下一轮 sinceHours 窗口已不含它们（除非当天又被采集到），等于永久漏掉，
  * 所以行数预算要够处理完一天的批次。
  */
-export const DEFAULT_BUDGET_ROWS = 80;
+export const DEFAULT_BUDGET_ROWS = 400;
 /**
- * 每次兜底的 prompt token 估算上限。估算公式按 chars/1.5 保守估计：2026-11-21 实测 27 行估算 48645
- * （≈1802 token/行），120000 按这个比例只够约 60-67 行；一天新增约 30-50 行，余量充足。避免因估算
- * 偏保守提前触顶、把行留给已经不覆盖它们的下一轮。
+ * 每次兜底的 prompt token 估算上限。估算公式按 chars/1.5 保守估计（≈1802 token/行）；
+ * 600000 按这个比例约够 330 行，配合 400 行上限可覆盖采集扩面后的日增量。
  */
-export const DEFAULT_BUDGET_PROMPT_TOKENS = 120_000;
+export const DEFAULT_BUDGET_PROMPT_TOKENS = 600_000;
 /** 默认只处理最近这么小时内被采集更新过的行（每天 06:10 采集成功后立即兜底，2 小时窗口覆盖整轮采集）。 */
 export const DEFAULT_SINCE_HOURS = 2;
 /** 与手工回填一致：中文按 1.5 字符约等于 1 token 估算。 */
