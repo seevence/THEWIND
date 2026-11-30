@@ -881,6 +881,11 @@ async function main(): Promise<void> {
   if (limitIndex >= 0 && (limit === null || !Number.isFinite(limit) || limit < 1)) {
     throw new Error("--limit 需要一个正整数");
   }
+  const concurrencyIndex = process.argv.indexOf("--concurrency");
+  const concurrency = concurrencyIndex >= 0 ? Number.parseInt(process.argv[concurrencyIndex + 1] ?? "", 10) : undefined;
+  if (concurrencyIndex >= 0 && (concurrency === undefined || !Number.isFinite(concurrency) || concurrency < 1 || concurrency > 30)) {
+    throw new Error("--concurrency 需要一个 1-30 的正整数");
+  }
 
   loadDotEnvIfPresent();
   const { config } = await import("../packages/backend/src/config.ts");
@@ -921,6 +926,7 @@ async function main(): Promise<void> {
       rerunAipo,
       onlyIds,
       force,
+      concurrency,
       callLlm,
       store,
       log: (line) => console.log(line),
