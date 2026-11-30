@@ -15,8 +15,7 @@ import {
 import { POLICY_SOURCE_OPTIONS, THEME_LABELS } from "./labels.ts";
 
 const HOST = "127.0.0.1";
-/** 断言时用 CAREER_FIXTURE_PORT 避开并行测试的 3101。 */
-const PORT = Number(process.env.CAREER_FIXTURE_PORT) || 3101;
+
 const MAX_PAGE = 10_000;
 const MAX_PAGE_SIZE = 100;
 const MAX_LIMIT = 50;
@@ -73,7 +72,7 @@ export const fixtureServer = createServer((req, res) => {
       return;
     }
 
-    const url = new URL(req.url ?? "/", `http://${HOST}:${PORT}`);
+    const url = new URL(req.url ?? "/", "http://fixture.invalid");
     const { pathname, searchParams } = url;
     if (pathname === "/api/site/career-insights/summary") {
       send(res, 200, FIXTURE_SUMMARY_V1);
@@ -253,6 +252,15 @@ export const fixtureServer = createServer((req, res) => {
   }
 });
 
-fixtureServer.listen(PORT, HOST, () => {
-  console.log(`Career Insights fixture API: http://${HOST}:${PORT}（联调样例，非真实数据）`);
+fixtureServer.listen(0, HOST, () => {
+  const address = fixtureServer.address();
+  const port = typeof address === "object" && address !== null ? address.port : 0;
+  console.log(`Career Insights fixture API: http://${HOST}:${port}（联调样例，非真实数据）`);
 });
+
+/** 实际监听的地址；动态端口避免并行测试争用同一个固定端口。 */
+export function fixtureOrigin(): string {
+  const address = fixtureServer.address();
+  if (address === null || typeof address === "string") throw new Error("fixture server 尚未监听");
+  return `http://${HOST}:${address.port}`;
+}

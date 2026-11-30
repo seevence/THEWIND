@@ -14,11 +14,12 @@ import { FIXTURE_POLICY_EVENT_STUDY_V1 } from "../fixtures/api.ts";
 import { POLICY_EVENT_STUDY_API_PATH } from "../web/policy-event-study.ts";
 import { PolicyEventStudyList } from "../web/components/PolicyEventStudyList.ts";
 import { POLICY_EVENT_STUDY_PATH, careerPolicyEventStudyMeta } from "../web/seo.ts";
-import { fixtureServer, policyEventStudyRequests } from "../web/fixture-server.ts";
+import { fixtureOrigin, fixtureServer, policyEventStudyRequests } from "../web/fixture-server.ts";
 
-const FIXTURE_ORIGIN = "http://127.0.0.1:3101";
+let FIXTURE_ORIGIN = "";
 
 if (!fixtureServer.listening) await once(fixtureServer, "listening");
+FIXTURE_ORIGIN = fixtureOrigin();
 after(() => new Promise<void>((resolve) => {
   fixtureServer.closeAllConnections();
   fixtureServer.close(() => resolve());
