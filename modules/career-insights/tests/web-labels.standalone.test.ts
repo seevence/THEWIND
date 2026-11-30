@@ -11,7 +11,7 @@ import { localizeDomainTerms, ROLE_FAMILY_LABELS, SKILL_LABELS } from "../web/la
 test("the web skill dictionary matches data/dictionaries.ts exactly", () => {
   // 键集完全相等：一个不缺、一个不多；值也保持一致，避免同一 ID 在两处显示不同文案。
   assert.deepEqual(Object.keys(SKILL_LABELS).sort(), Object.keys(DICTIONARY_SKILL_LABELS).sort());
-  assert.equal(Object.keys(SKILL_LABELS).length, 45);
+  assert.equal(Object.keys(SKILL_LABELS).length, 76);
   for (const [id, label] of Object.entries(DICTIONARY_SKILL_LABELS)) {
     assert.equal(SKILL_LABELS[id], label, `技能 ${id} 的展示名与词典不一致`);
   }
