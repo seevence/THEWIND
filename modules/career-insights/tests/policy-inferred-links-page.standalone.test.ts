@@ -19,13 +19,13 @@ import {
   type PolicyInferredLinkFilters,
 } from "../web/policy-inferred-links.ts";
 import { PolicyInferredLinkList } from "../web/components/PolicyInferredLinkList.ts";
-import { fixtureServer, policyInferredLinkRequests } from "../web/fixture-server.ts";
+import { fixtureOrigin, fixtureServer, policyInferredLinkRequests } from "../web/fixture-server.ts";
 
-const PORT = Number(process.env.CAREER_FIXTURE_PORT) || 3101;
-const FIXTURE_ORIGIN = `http://127.0.0.1:${PORT}`;
+let FIXTURE_ORIGIN = "";
 const FILTERS: PolicyInferredLinkFilters = { page: 1, page_size: POLICY_INFERRED_LINK_PAGE_SIZE };
 
 if (!fixtureServer.listening) await once(fixtureServer, "listening");
+FIXTURE_ORIGIN = fixtureOrigin();
 after(() => new Promise<void>((resolve) => {
   fixtureServer.closeAllConnections();
   fixtureServer.close(() => resolve());

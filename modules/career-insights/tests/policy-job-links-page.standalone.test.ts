@@ -19,12 +19,13 @@ import {
   type PolicyJobLinkFilters,
 } from "../web/policy-job-links.ts";
 import { PolicyJobLinkList } from "../web/components/PolicyJobLinkList.ts";
-import { fixtureServer, policyJobLinkRequests } from "../web/fixture-server.ts";
+import { fixtureOrigin, fixtureServer, policyJobLinkRequests } from "../web/fixture-server.ts";
 
-const FIXTURE_ORIGIN = "http://127.0.0.1:3101";
+let FIXTURE_ORIGIN = "";
 const FILTERS: PolicyJobLinkFilters = { page: 1, page_size: POLICY_JOB_LINK_PAGE_SIZE };
 
 if (!fixtureServer.listening) await once(fixtureServer, "listening");
+FIXTURE_ORIGIN = fixtureOrigin();
 after(() => new Promise<void>((resolve) => {
   fixtureServer.closeAllConnections();
   fixtureServer.close(() => resolve());
