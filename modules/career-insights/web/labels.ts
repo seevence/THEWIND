@@ -734,7 +734,7 @@ export function degreeLabel(degree: string): string {
   return (DEGREE_LABELS as Readonly<Record<string, string>>)[degree] ?? DEGREE_LABELS.unknown;
 }
 
-/** 与 data/dictionaries.ts 的 SKILL_LABELS 全量同步（45 项）；web 不能直接 import 后者，因为 data 包依赖 node:crypto。 */
+/** 与 data/dictionaries.ts 的 SKILL_LABELS 全量同步（76 项）；web 不能直接 import 后者，因为 data 包依赖 node:crypto。 */
 export const SKILL_LABELS: Readonly<Record<string, string>> = {
   python: "Python",
   sql: "SQL",
@@ -781,6 +781,37 @@ export const SKILL_LABELS: Readonly<Record<string, string>> = {
   algorithms: "数据结构与算法",
   english: "英语",
   electron: "Electron",
+  mechanical_design: "机械设计",
+  electrical: "电气工程",
+  electronics: "电子电路",
+  automation: "自动化",
+  manufacturing_process: "制造工艺",
+  testing: "测试",
+  structural_design: "结构设计",
+  pcb: "PCB 设计",
+  mcu: "嵌入式与单片机",
+  plc: "PLC",
+  bms: "BMS 电池管理",
+  power_electronics: "电力电子",
+  simulation: "仿真分析",
+  cad: "CAD 建模",
+  welding: "焊接工艺",
+  mold_design: "模具设计",
+  injection_molding: "注塑成型",
+  materials: "材料工程",
+  chemistry: "化学",
+  biology: "生物",
+  pharma: "制药",
+  inspection: "检测检验",
+  reliability: "可靠性",
+  rf: "射频",
+  optics: "光学",
+  thermal_design: "热设计",
+  emc: "电磁兼容",
+  fpga: "FPGA",
+  labview: "LabVIEW",
+  matlab: "MATLAB",
+  csharp: "C#",
 };
 
 export function skillLabel(skillId: string): string {
