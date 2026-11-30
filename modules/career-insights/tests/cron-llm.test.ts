@@ -399,7 +399,7 @@ test("默认预算覆盖一天的批次：不少于 80 行 / 120000 prompt token
 });
 
 test("CLI 默认 dry-run 与默认预算/窗口，显式参数覆盖；非法取值直接报错", () => {
-  assert.deepEqual(parseBackfillArgs([]), { apply: false, budgetRows: 80, budgetTokens: 120_000, sinceHours: 2 });
+  assert.deepEqual(parseBackfillArgs([]), { apply: false, budgetRows: 400, budgetTokens: 600_000, sinceHours: 2 });
   assert.deepEqual(
     parseBackfillArgs(["--apply", "--budget-rows", "12", "--budget-tokens", "3456", "--since-hours", "5"]),
     { apply: true, budgetRows: 12, budgetTokens: 3456, sinceHours: 5 },
@@ -407,8 +407,8 @@ test("CLI 默认 dry-run 与默认预算/窗口，显式参数覆盖；非法取
   assert.throws(() => parseBackfillArgs(["--budget-rows", "0"]), /正整数/);
   assert.throws(() => parseBackfillArgs(["--budget-tokens"]), /正整数/);
   assert.throws(() => parseBackfillArgs(["--since-hours", "2.5"]), /正整数/);
-  assert.deepEqual(incrementalLlmArgs(), ["--apply", "--budget-rows", "80", "--budget-tokens", "120000", "--since-hours", "2"]);
-  assert.deepEqual(incrementalLlmArgs({ apply: false }), ["--budget-rows", "80", "--budget-tokens", "120000", "--since-hours", "2"]);
+  assert.deepEqual(incrementalLlmArgs(), ["--apply", "--budget-rows", "400", "--budget-tokens", "600000", "--since-hours", "2"]);
+  assert.deepEqual(incrementalLlmArgs({ apply: false }), ["--budget-rows", "400", "--budget-tokens", "600000", "--since-hours", "2"]);
 });
 
 test("汇总 JSON 取 stdout 最后一行的对象，日志行与坏行被跳过", () => {
