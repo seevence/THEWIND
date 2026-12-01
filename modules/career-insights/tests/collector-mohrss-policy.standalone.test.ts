@@ -74,12 +74,12 @@ function listHtml(items: readonly string[]): string {
   return `<html><body><div class="list_con_left"><ul>${items.join("")}</ul></div></body></html>`;
 }
 
-test("来源定义登记人社部中国就业网中央政策栏目，接线前保持禁用", () => {
+test("来源定义登记人社部中国就业网中央政策栏目，已启用", () => {
   assert.equal(MOHRSS_SOURCE_DEFINITION.source_key, "mohrss-policy");
   assert.equal(MOHRSS_SOURCE_DEFINITION.kind, "government_policy");
   assert.equal(MOHRSS_SOURCE_DEFINITION.access, "http");
   assert.equal(MOHRSS_SOURCE_DEFINITION.entry_url, MOHRSS_POLICY_LIST_URL);
-  assert.equal(MOHRSS_SOURCE_DEFINITION.enabled, false);
+  assert.equal(MOHRSS_SOURCE_DEFINITION.enabled, true);
   assert.match(MOHRSS_POLICY_LIST_URL, /^https:\/\/chinajob\.mohrss\.gov\.cn\/zcfg\/zxzc\/zy\/$/);
   assert.ok(MOHRSS_SOURCE_DEFINITION.notes.includes("EO_Bot_Ssid"));
 });

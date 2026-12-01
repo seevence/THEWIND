@@ -78,6 +78,15 @@ export const SKILL_ALIASES: Readonly<Record<string, string>> = {
   "算法基础": "algorithms",
   英语: "english",
   english: "english",
+  "cet-4": "english",
+  cet4: "english",
+  "cet-6": "english",
+  cet6: "english",
+  "英语四级": "english",
+  "英语六级": "english",
+  "四级": "english",
+  "六级": "english",
+  "大学英语": "english",
   electron: "electron",
   // 硬件 / 制造 / 质量 / 工艺类技能（0.2 补充：覆盖中文工程岗位 JD 与常见英文缩写）。
   // 不含单字「结构」：「数据结构」已有独立 id，避免一行同时命中 algorithms 与 structural_design。
@@ -474,7 +483,7 @@ export const SKILL_LABELS: Readonly<Record<string, string>> = {
   testing: "测试",
   structural_design: "结构设计",
   pcb: "PCB 设计",
-  mcu: "嵌入式与单片机",
+  mcu: "单片机（MCU）",
   plc: "PLC",
   bms: "BMS 电池管理",
   power_electronics: "电力电子",
@@ -522,6 +531,46 @@ export const SKILL_LABELS: Readonly<Record<string, string>> = {
   cybersecurity: "信息安全",
   software_architecture: "系统架构",
 };
+
+/**
+ * 泛化技术类别 id 集合。这些名称过于宽泛（如「自动化」「电子电路」「测试」），
+ * 研判与技能榜应让具体技能优先补位，泛化类别只在具体技能不足时出现。
+ */
+export const GENERIC_SKILL_IDS: ReadonlySet<string> = new Set([
+  "automation",
+  "electronics",
+  "testing",
+  "mechanical_design",
+  "electrical",
+  "manufacturing_process",
+  "structural_design",
+  "materials",
+  "it_operations",
+  "project_management",
+  "enterprise_software",
+  "quality_management",
+  "software_engineering",
+  "network_engineering",
+  "ehs",
+  "database",
+  "storage",
+  "automotive_engineering",
+  "cloud_computing",
+  "industrial_engineering",
+  "frontend_development",
+  "big_data",
+  "communications",
+  "battery_energy",
+  "middleware",
+  "mobile_development",
+  "cybersecurity",
+  "software_architecture",
+]);
+
+/** 是否为泛化技术类别。未知技能 id 不属于集合，按具体技能处理。 */
+export function isGenericSkill(skillId: string): boolean {
+  return GENERIC_SKILL_IDS.has(skillId);
+}
 
 export const THEME_LABELS: Readonly<Record<string, string>> = {
   artificial_intelligence: "人工智能",

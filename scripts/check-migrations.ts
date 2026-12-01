@@ -12,10 +12,13 @@ export function checkMigrations(root: string, base: string): string[] {
   const before = new Set(git("ls-tree", "-r", "--name-only", base).split("\n").filter(isMigration));
   const current = git("ls-files", "--cached", "--others", "--exclude-standard").split("\n").filter((file) => isMigration(file) && existsSync(path.join(root, file)));
   const problems: string[] = [];
+  const beforeNumbers = new Set<string>();
   for (const file of before) {
+    beforeNumbers.add(path.basename(file).slice(0, 4));
     if (!existsSync(path.join(root, file)) || readFileSync(path.join(root, file), "utf8") !== git("show", `${base}:${file}`)) problems.push(`${file}: deployed migrations are immutable; add a new migration`);
   }
   const names = new Set<string>();
+  const newNumbers = new Set<string>();
   for (const file of current) {
     const name = path.basename(file);
     if (names.has(name)) problems.push(`${file}: two migrations are named ${name}`);
@@ -25,6 +28,12 @@ export function checkMigrations(root: string, base: string): string[] {
       problems.push(`${file}: new migrations start at ${String(FIRST_ONLINE_MIGRATION).padStart(4, "0")} and use NNNN_name.sql`);
       continue;
     }
+    const prefix = name.slice(0, 4);
+    if (beforeNumbers.has(prefix) || newNumbers.has(prefix)) {
+      problems.push(`${file}: migration number ${prefix} is already used`);
+      continue;
+    }
+    newNumbers.add(prefix);
     try { migrationPlan(readFileSync(path.join(root, file), "utf8")); }
     catch (error) { problems.push(`${file}: ${(error as Error).message}`); }
   }
