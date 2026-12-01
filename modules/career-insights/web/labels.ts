@@ -789,7 +789,7 @@ export const SKILL_LABELS: Readonly<Record<string, string>> = {
   testing: "测试",
   structural_design: "结构设计",
   pcb: "PCB 设计",
-  mcu: "嵌入式与单片机",
+  mcu: "单片机（MCU）",
   plc: "PLC",
   bms: "BMS 电池管理",
   power_electronics: "电力电子",

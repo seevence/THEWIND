@@ -19,7 +19,7 @@ import { resolveDataOrigin, type OriginCounts } from "./provenance.ts";
 
 const EPOCH_ISO = "1970-01-01T00:00:00.000Z";
 const POLICY_LIMIT = 20;
-const JOB_LIMIT = 5_000;
+
 const PLACEBO_SHIFT_WEEKS = 8;
 
 const LIMITATIONS = [
@@ -100,7 +100,7 @@ function toJobInput(job: JobEventRow): { title: string; role_family: RoleFamily;
 
 /**
  * 政策事件研究：读取有结构化抽取且有发布日期的政策（最多 20 条，按日期倒序），
- * 与岗位快照（最多 5000 条）按产业链节点分组，计算目标组/对照组的前后周均与双重差分，
+ * 与全量岗位快照按产业链节点分组，计算目标组/对照组的前后周均与双重差分，
  * 并对每条政策跑一次安慰剂检验。样本不足时原样返回 insufficient_data，不补数据、不回退为 0。
  */
 export async function listPolicyEventStudies(db: Db): Promise<PolicyEventStudyResponseV1> {
@@ -116,8 +116,7 @@ export async function listPolicyEventStudies(db: Db): Promise<PolicyEventStudyRe
     db<JobEventRow[]>`
       SELECT title, role_family, skills, published_at, first_seen_at
       FROM career_jobs
-      ORDER BY last_seen_at DESC, id ASC
-      LIMIT ${JOB_LIMIT}`,
+      ORDER BY last_seen_at DESC, id ASC`,
   ]);
 
   const counts: OriginCounts = { live: 0, verified_import: 0, synthetic_fixture: 0 };

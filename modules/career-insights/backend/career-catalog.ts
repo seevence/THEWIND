@@ -6,7 +6,7 @@ import type {
   CareerTitleV1,
 } from "../contracts/insights.ts";
 import type { DataOrigin, RoleFamily, StudentFriendly } from "../contracts/job.ts";
-import { CITY_ALIASES, CITY_NAMES } from "../data/dictionaries.ts";
+import { CITY_ALIASES, CITY_NAMES, isGenericSkill } from "../data/dictionaries.ts";
 import { classifyPublicationBucket } from "../data/publication-buckets.ts";
 import { InvalidParameterError } from "./errors.ts";
 import { resolveDataOrigin } from "./provenance.ts";
@@ -74,12 +74,23 @@ function byDescendingCount(counts: Map<string, number>): Array<{ value: string; 
     .map(([value, count]) => ({ value, count }));
 }
 
+// 具体技能优先：泛化技术类别（如 automation、testing）排在具体技能之后，组内仍按计数降序、名称升序。
+function bySpecificSkillThenCount(counts: Map<string, number>): Array<{ value: string; count: number }> {
+  return [...counts]
+    .sort((left, right) =>
+      Number(isGenericSkill(left[0])) - Number(isGenericSkill(right[0]))
+      || right[1] - left[1]
+      || left[0].localeCompare(right[0])
+    )
+    .map(([value, count]) => ({ value, count }));
+}
+
 function topSkills(jobs: readonly CatalogJobRow[], limit: number): SkillCountV1[] {
   const counts = new Map<string, number>();
   for (const job of jobs) {
     for (const skill of new Set(job.skills ?? [])) counts.set(skill, (counts.get(skill) ?? 0) + 1);
   }
-  return byDescendingCount(counts)
+  return bySpecificSkillThenCount(counts)
     .slice(0, limit)
     .map(({ value, count }) => ({ skill: value, count }));
 }
@@ -169,7 +180,7 @@ function skills(jobs: readonly CatalogJobRow[]): CareerSkillV1[] {
   for (const job of withSkills) {
     for (const skill of new Set(job.skills ?? [])) counts.set(skill, (counts.get(skill) ?? 0) + 1);
   }
-  return byDescendingCount(counts)
+  return bySpecificSkillThenCount(counts)
     .slice(0, TOP_SKILLS)
     .map(({ value, count }) => ({
       skill: value,

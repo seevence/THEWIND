@@ -45,7 +45,7 @@ export const MOHRSS_SOURCE_DEFINITION: CareerSourceDefinition = {
   kind: "government_policy",
   entry_url: MOHRSS_POLICY_LIST_URL,
   access: "http",
-  enabled: false,
+  enabled: true,
   notes:
     "2026-11-21 真实试抓：www.mohrss.gov.cn 首页与各栏目页均返回 EdgeOne JS 混淆挑战（EO_Bot_Ssid），按 access_blocked 记录、不绕过；改用人社部主办的中国就业网 chinajob.mohrss.gov.cn 公开静态 HTML：列表 /zcfg/zxzc/zy/（中央）、详情 /c/YYYY-MM-DD/<id>.shtml，标题 .detail_con h4、来源 .detail_info .link、日期 .detail_info .date、正文 .detail_article。已存 1 列表 + 4 详情真实样本与离线回放用例；接线时由 lead 把 enabled 改为 true。",
 };
