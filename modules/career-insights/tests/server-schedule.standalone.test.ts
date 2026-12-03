@@ -32,6 +32,7 @@ import { buildIngestReport } from "../collector/cli/ingest-career.ts";
 import server, {
   CAREER_BRIEF_ARGS,
   CAREER_DAILY_COMMENT_ARGS,
+  CAREER_INGEST_STARTUP_GRACE_MS,
   createCareerSchedules,
   parseCareerBriefSummary,
   parseCareerDailyCommentSummary,
@@ -135,6 +136,43 @@ test("career-insights 只有一条每日 06:10 的 schedule，missed 只补一�
   assert.equal(schedule.cron, "10 6 * * *");
   assert.equal(schedule.missed, "once");
   assert.equal(typeof schedule.run, "function");
+});
+
+test("补跑启动宽限：worker 启动不足 2 分钟时先等剩余时间，已运行够久则立即采集", async () => {
+  const calls: string[] = [];
+  const deps: CareerDailyDeps = {
+    ingest: async () => {
+      calls.push("ingest");
+      return ingestResult();
+    },
+    llm: async () => llmResult(true),
+    brief: async () => briefResult(true),
+    comment: async () => commentResult(true),
+  };
+
+  const sleeps: number[] = [];
+  const [starting] = createCareerSchedules(deps, {
+    startupGraceMs: CAREER_INGEST_STARTUP_GRACE_MS,
+    uptimeMs: () => 30_000,
+    sleep: async (ms) => {
+      sleeps.push(ms);
+      assert.deepEqual(calls, [], "等待期间不开始采集");
+    },
+  });
+  await starting!.run();
+  assert.deepEqual(sleeps, [CAREER_INGEST_STARTUP_GRACE_MS - 30_000], "只补足到启动满 2 分钟");
+  assert.deepEqual(calls, ["ingest"]);
+
+  const noSleep: number[] = [];
+  const [ready] = createCareerSchedules(deps, {
+    startupGraceMs: CAREER_INGEST_STARTUP_GRACE_MS,
+    uptimeMs: () => CAREER_INGEST_STARTUP_GRACE_MS + 1,
+    sleep: async (ms) => {
+      noSleep.push(ms);
+    },
+  });
+  await ready!.run();
+  assert.deepEqual(noSleep, [], "已运行的 worker 每天 06:10 正常触发时不额外等待");
 });
 
 test("同一个 run 里串行四步：fake 调用序列为 ingest → llm → brief → comment", async () => {

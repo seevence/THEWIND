@@ -30,6 +30,12 @@ const repository = new SqlCareerRepository();
 /** 每个来源尽量抓取全量列表；适配器取得 total 后会在末页提前停止。 */
 const INGEST_PAGE_LIMIT = 20;
 
+/**
+ * 补跑启动宽限：worker 随机器一起启动时，Docker 网络/DNS 可能还没就绪。2026-12-02 21:21 的补跑里
+ * 593 个岗位源在 0.5 秒内全部失败，数据停在昨天；所以补跑至少等进程启动满 2 分钟再开始采集。
+ */
+export const CAREER_INGEST_STARTUP_GRACE_MS = 2 * 60_000;
+
 /** 研判脚本：每次调用模型输出一份研判并按 (as_of, prompt_version) upsert 到 career_briefs。 */
 const CAREER_BRIEF_CLI = "scripts/build-career-brief.ts";
 /** 与 LLM 兜底同口径的超时（脚本内部单次模型调用 120s）。 */
@@ -245,6 +251,15 @@ export async function runCareerDailyCommentCron(
   }
 }
 
+/** 补跑启动宽限的注入点；生产用默认值，测试用假 uptime/sleep，不真的等两分钟。 */
+export interface CareerDailyScheduleOptions {
+  /** 进程启动后至少等这么多毫秒再开始采集；0 表示不等。 */
+  startupGraceMs?: number;
+  /** 进程已运行的毫秒数；默认 process.uptime()。 */
+  uptimeMs?: () => number;
+  sleep?: (ms: number) => Promise<void>;
+}
+
 /** 每日 job 的四个步骤；测试注入 fake，不碰真实数据库、子进程与模型。 */
 export interface CareerDailyDeps {
   ingest: (options: { pageLimit?: number }) => Promise<CareerIngestRunResult>;
@@ -279,8 +294,17 @@ export type CareerDailyResult = CareerIngestRunResult & {
  * 最坏耗时 = 采集约 53s + 兜底 CLI 15min + 研判 CLI 15min + 评论 CLI 15min < cron 队列 expireInSeconds=3600
  * （apps/worker/src/schedules.ts 统一给 cron.* 队列设的过期时间），不会被 pg-boss 判过期。
  */
-function careerDailyRun(deps: CareerDailyDeps): () => Promise<CareerDailyResult> {
+function careerDailyRun(
+  deps: CareerDailyDeps,
+  options: CareerDailyScheduleOptions = {},
+): () => Promise<CareerDailyResult> {
+  const graceMs = options.startupGraceMs ?? 0;
+  const uptimeMs = options.uptimeMs ?? (() => process.uptime() * 1000);
+  const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
   return async () => {
+    // 只拦「进程刚起来就补跑」：已运行的 worker 在 06:10 正常触发时 uptime 早已超过宽限，不会等待。
+    const remainingMs = graceMs - uptimeMs();
+    if (remainingMs > 0) await sleep(remainingMs);
     const ingest = await deps.ingest({ pageLimit: INGEST_PAGE_LIMIT });
     const llm = await deps.llm({
       budgetRows: DEFAULT_BUDGET_ROWS,
@@ -323,8 +347,11 @@ async function runCommentStep(comment: () => Promise<CareerDailyCommentCronDetai
 }
 
 /** career-insights 的全部 schedule：采集、兜底、研判与日报评论只能在这一条里串行，不要再拆出独立 cron。 */
-export function createCareerSchedules(deps: CareerDailyDeps): Scheduled[] {
-  return [{ name: "career.ingest", cron: "10 6 * * *", missed: "once", expireInSeconds: 4 * 3600, run: careerDailyRun(deps) }];
+export function createCareerSchedules(
+  deps: CareerDailyDeps,
+  options: CareerDailyScheduleOptions = {},
+): Scheduled[] {
+  return [{ name: "career.ingest", cron: "10 6 * * *", missed: "once", expireInSeconds: 4 * 3600, run: careerDailyRun(deps, options) }];
 }
 
 const server: ServerModule = {
@@ -349,12 +376,15 @@ const server: ServerModule = {
   alerts: careerIngestAlerts,
   queues: [careerIngestQueue],
   schedules: [
-    ...createCareerSchedules({
-      ingest: runCareerIngest,
-      llm: runIncrementalLlmCron,
-      brief: () => runCareerBriefCron(),
-      comment: () => runCareerDailyCommentCron(),
-    }),
+    ...createCareerSchedules(
+      {
+        ingest: runCareerIngest,
+        llm: runIncrementalLlmCron,
+        brief: () => runCareerBriefCron(),
+        comment: () => runCareerDailyCommentCron(),
+      },
+      { startupGraceMs: CAREER_INGEST_STARTUP_GRACE_MS },
+    ),
     // 就业日报/新增岗位推送：默认关闭，配置 CAREER_PUSH_ENABLED + webhook 后生效（backend/notify.ts）。
     careerPushDailySchedule(),
   ],
