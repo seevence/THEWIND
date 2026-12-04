@@ -6,12 +6,12 @@ import type { Db } from "@aihot/backend/db";
 import { BEIJING_TIMEZONE, beijingDate, isValidDate } from "@aihot/contracts/time";
 import type { CareerDailyCommentResponseV1 } from "../contracts/insights.ts";
 import type { RoleFamily } from "../contracts/job.ts";
-import { ROLE_FAMILY_LABELS, SKILL_LABELS } from "../data/dictionaries.ts";
+import { isGenericSkill, ROLE_FAMILY_LABELS, SKILL_LABELS } from "../data/dictionaries.ts";
 import { assertKnownNumbers, CareerBriefValidationError } from "./brief.ts";
 import { InvalidParameterError } from "./errors.ts";
 import { careerPolicyRelevanceSql } from "./policy-relevance.ts";
 
-export const CAREER_DAILY_COMMENT_PROMPT_VERSION = "career-daily-comment/1";
+export const CAREER_DAILY_COMMENT_PROMPT_VERSION = "career-daily-comment/2";
 export const CAREER_DAILY_COMMENT_PURPOSE = "career-daily-comment";
 export const CAREER_DAILY_COMMENT_CONTRACT_VERSION = "0.1" as const;
 
@@ -33,6 +33,7 @@ const SYSTEM_PROMPT = [
   "comment：用 2-3 句中文点评当日的岗位、技能与政策变化，并说明这对学生意味着什么（值得关注的方向、需要准备的技能）；只依据输入里的数字与 facts，不要复述整份汇总。",
   `只能使用输入里已经出现的数字，禁止编造或自行推算新数字；comment 不超过 ${MAX_COMMENT_CHARS} 个字。`,
   "当日新增岗位为 0 且当日没有新增政策时，如实写「今日无新增」，不要编造变化；输入里没有的方向、职位或技能不要写。",
+  "引用技能时必须使用输入里的具体技能名称（如 Python、数据分析、PCB、单片机），不得用泛化技术类别（如自动化、电子电路、测试）替代；输入里没有具体技能时不要编造。",
   "引用技能占比（share）时必须同时说明分母：「当日带技能岗位 N 个」；未归类（unknown）岗位单列，不进入任何占比的分母，不要把 unknown 计入方向或技能占比。",
   "confidence：low、medium、high 之一；样本量小或观察日数不足两个时用 low。",
 ].join("\n");
@@ -169,6 +170,15 @@ function topTitles(jobs: readonly DailyJobRow[]): CareerDailyCommentInputV1["tit
     .map(([title, job_count]) => ({ title, job_count }));
 }
 
+/** 具体技能优先：泛化技术类别（如 automation、testing）排在具体技能之后，组内按计数降序、名称升序。 */
+function bySpecificSkillThenCount(counts: Map<string, number>): Array<[string, number]> {
+  return [...counts].sort((left, right) =>
+    Number(isGenericSkill(left[0])) - Number(isGenericSkill(right[0]))
+    || right[1] - left[1]
+    || left[0].localeCompare(right[0]),
+  );
+}
+
 /** 技能 share = 技能岗位数 / 当日带技能岗位数，与岗位目录同口径（未识别技能的岗位不进分母）。 */
 function topSkills(jobs: readonly DailyJobRow[]): CareerDailyCommentInputV1["skills"] {
   const withSkills = jobs.filter((job) => (job.skills ?? []).length > 0);
@@ -176,7 +186,7 @@ function topSkills(jobs: readonly DailyJobRow[]): CareerDailyCommentInputV1["ski
   for (const job of withSkills) {
     for (const skill of new Set(job.skills ?? [])) counts.set(skill, (counts.get(skill) ?? 0) + 1);
   }
-  return byDescendingCount(counts)
+  return bySpecificSkillThenCount(counts)
     .slice(0, TOP_SKILLS)
     .map(([skill, job_count]) => ({ skill, job_count, share: job_count / withSkills.length }));
 }
