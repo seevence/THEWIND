@@ -1,11 +1,15 @@
 import { createHash } from "node:crypto";
+import { sql, type Db } from "@aihot/backend/db";
 import { beijingDate, isValidDate } from "@aihot/contracts/time";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import type { ApiErrorResponseV1, JobFiltersV1 } from "../contracts/api.ts";
+import type { FactorId } from "../contracts/factors.ts";
 import type { EmploymentType, PolicyInferredBasisV1, PolicyInferredLinkFiltersV1, PolicyJobLinkFiltersV1, PolicyJobLinkStatusV1, RoleFamily, StudentFriendly } from "../contracts/index.ts";
 import { CAREER_SOURCE_DEFINITIONS } from "../collector/sources.ts";
 import { THEME_KEYWORDS } from "../data/dictionaries.ts";
+import { FACTOR_SPECS_V1 } from "../data/factor-specs.ts";
 import { CareerApiError, InvalidParameterError, NotFoundError } from "./errors.ts";
+import { readActiveFactors } from "./factor-read.ts";
 import {
   DEFAULT_HOT_LIMIT,
   DEFAULT_HOT_WINDOW_DAYS,
@@ -48,6 +52,10 @@ const POLICY_JOB_LINK_STATUSES: readonly PolicyJobLinkStatusV1[] = ["confirmed_c
 const HOT_FILTER_KEYS = new Set(["limit", "window_days"]);
 const SIGNAL_FILTER_KEYS = new Set(["limit", "window_days"]);
 const CATALOG_FILTER_KEYS = new Set(["limit", "window_days"]);
+const FACTOR_FILTER_KEYS = new Set(["window_days", "factor_ids"]);
+const DEFAULT_FACTOR_WINDOW_DAYS = 30;
+const MAX_FACTOR_WINDOW_DAYS = 365;
+const FACTOR_IDS: readonly FactorId[] = FACTOR_SPECS_V1.map((spec) => spec.factor_id);
 const DAILY_COMMENT_FILTER_KEYS = new Set(["date"]);
 const JOB_AVAILABILITY_FILTER_KEYS = new Set(["ids"]);
 /**
@@ -230,6 +238,37 @@ function parsePolicyInferredLinkFilters(query: unknown): PolicyInferredLinkFilte
   };
 }
 
+/** factor_ids：逗号分隔的已知 FactorId，去重后保留传入顺序；空片段与未知 id 都按参数错误返回 400。 */
+function parseFactorIds(input: Record<string, unknown>): FactorId[] | undefined {
+  const raw = input.factor_ids;
+  if (raw === undefined) return undefined;
+  if (typeof raw !== "string") {
+    throw invalidParameter("factor_ids", "Query parameter must be a comma-separated string: factor_ids.");
+  }
+  const ids: FactorId[] = [];
+  for (const part of raw.split(",")) {
+    const id = part.trim();
+    if (id === "") {
+      throw invalidParameter("factor_ids", "Query parameter must be a comma-separated list of factor ids: factor_ids.");
+    }
+    if (!FACTOR_IDS.includes(id as FactorId)) throw invalidParameter("factor_ids", `Unknown factor: ${id}.`);
+    if (!ids.includes(id as FactorId)) ids.push(id as FactorId);
+  }
+  return ids;
+}
+
+function parseFactorOptions(query: unknown): { window_days: number; factor_ids?: readonly FactorId[] } {
+  const input = queryRecord(query);
+  const unsupported = Object.keys(input).find((key) => !FACTOR_FILTER_KEYS.has(key));
+  if (unsupported !== undefined) throw invalidParameter(unsupported, `Unsupported query parameter: ${unsupported}.`);
+
+  const factorIds = parseFactorIds(input);
+  return {
+    window_days: pageNumber(input, "window_days", DEFAULT_FACTOR_WINDOW_DAYS, MAX_FACTOR_WINDOW_DAYS),
+    ...(factorIds === undefined ? {} : { factor_ids: factorIds }),
+  };
+}
+
 function parseHotOptions(query: unknown): HotCompanyOptions {
   const input = queryRecord(query);
   const unsupported = Object.keys(input).find((key) => !HOT_FILTER_KEYS.has(key));
@@ -381,7 +420,7 @@ async function respondPublic(
   }
 }
 
-export function registerCareerHttp(app: FastifyInstance, repository: CareerRepository): void {
+export function registerCareerHttp(app: FastifyInstance, repository: CareerRepository, db: Db = sql): void {
   app.get("/api/site/career-insights/summary", async (request, reply) => respondPublic(request, reply, "career-summary", async () => {
     assertNoQuery(request.query);
     return repository.summary();
@@ -441,6 +480,10 @@ export function registerCareerHttp(app: FastifyInstance, repository: CareerRepos
 
   app.get("/api/site/career-insights/catalog", async (request, reply) => respondPublic(request, reply, "career-catalog", async () => {
     return repository.careerCatalog(parseCatalogOptions(request.query));
+  }));
+
+  app.get("/api/site/career-insights/factors", async (request, reply) => respondPublic(request, reply, "career-factors", async () => {
+    return readActiveFactors(db, parseFactorOptions(request.query));
   }));
 
   app.get("/api/site/career-insights/brief", async (request, reply) => respondPublic(request, reply, "career-brief", async () => {
