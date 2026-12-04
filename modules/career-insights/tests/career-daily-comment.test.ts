@@ -10,6 +10,7 @@ import type { NormalizedJobV1 } from "../contracts/index.ts";
 import {
   CAREER_DAILY_COMMENT_PROMPT_VERSION,
   CareerCommentValidationError,
+  buildCareerDailyCommentPrompt,
   composeCareerDailyComment,
   generateCareerDailyComment,
   loadCareerDailyComment,
@@ -301,6 +302,34 @@ test("the daily input aggregates the Asia/Shanghai day: sample, new jobs, top di
   assert.ok(day.facts.some((fact) => fact.includes("当日方向未归类（unknown）岗位 1 个")));
   assert.ok(day.facts.some((fact) => fact.includes("当日新增政策 1 条：关于促进人工智能就业的通知")));
   assert.equal(JSON.stringify(day).includes("测试科技有限公司"), false, "模型输入里没有公司名");
+});
+
+test("the daily skills rank specific skills ahead of generic categories", async () => {
+  await seedJobs(FETCHED_TWO, [
+    job({ job_key: "g1", skills: ["automation", "electronics", "testing"] }),
+    job({ job_key: "g2", skills: ["automation", "electronics", "testing"] }),
+    job({ job_key: "g3", skills: ["automation", "electronics", "testing"] }),
+    job({ job_key: "s1", skills: ["python", "data_analysis"] }),
+    job({ job_key: "s2", skills: ["python", "data_analysis"] }),
+    job({ job_key: "s3", skills: ["mcu"] }),
+    job({ job_key: "s4", skills: ["pcb"] }),
+  ]);
+
+  const day = await loadDailyCommentInput(sql, DAY_TWO);
+  assert.deepEqual(day.skills, [
+    { skill: "data_analysis", job_count: 2, share: 2 / 7 },
+    { skill: "python", job_count: 2, share: 2 / 7 },
+    { skill: "mcu", job_count: 1, share: 1 / 7 },
+  ]);
+  for (const generic of ["automation", "electronics", "testing"]) {
+    assert.equal(day.skills.some((entry) => entry.skill === generic), false, `${generic} 不应进入技能 Top3`);
+  }
+});
+
+test("the daily comment prompt requires specific skill names", () => {
+  const prompt = buildCareerDailyCommentPrompt(input());
+  assert.match(prompt.system, /具体技能名称/);
+  assert.match(prompt.system, /自动化、电子电路、测试/);
 });
 
 test("a day with no new jobs or policies says so in the facts", async () => {

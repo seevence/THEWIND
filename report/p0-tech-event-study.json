@@ -1,0 +1,858 @@
+{
+  "generated_at": "2026-12-01T06:31:35.319Z",
+  "data": {
+    "job_rows": 40902,
+    "months_covered": 35,
+    "range": "2024-01..2026-11",
+    "target_jobs": 855
+  },
+  "events": [
+    {
+      "id": "figure-01-openai-2024-03",
+      "title": "Figure 01 接入 OpenAI 大模型演示",
+      "event_month": "2024-03",
+      "usable": false,
+      "pre_target_jobs": 1,
+      "post_target_jobs": 2,
+      "target_share_pre": 0.18,
+      "target_share_post": 0.17,
+      "target_share_delta_pp": -0.01,
+      "skills": [
+        {
+          "skill": "python",
+          "target_share_pre": 0,
+          "target_share_post": 50,
+          "control_share_pre": 2.9,
+          "control_share_post": 10.1,
+          "did_pp": 42.81
+        },
+        {
+          "skill": "cpp",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 2.4,
+          "control_share_post": 7.4,
+          "did_pp": -5.01
+        },
+        {
+          "skill": "simulation",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 3.7,
+          "control_share_post": 3.8,
+          "did_pp": -0.13
+        },
+        {
+          "skill": "computer_vision",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 1.8,
+          "control_share_post": 4.1,
+          "did_pp": -2.22
+        },
+        {
+          "skill": "pytorch",
+          "target_share_pre": 0,
+          "target_share_post": 50,
+          "control_share_pre": 0.5,
+          "control_share_post": 3.1,
+          "did_pp": 47.45
+        },
+        {
+          "skill": "large_language_models",
+          "target_share_pre": 0,
+          "target_share_post": 50,
+          "control_share_pre": 0.3,
+          "control_share_post": 4.7,
+          "did_pp": 45.59
+        },
+        {
+          "skill": "mcu",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 2.9,
+          "control_share_post": 2.3,
+          "did_pp": 0.56
+        },
+        {
+          "skill": "algorithms",
+          "target_share_pre": 0,
+          "target_share_post": 50,
+          "control_share_pre": 3.9,
+          "control_share_post": 10.6,
+          "did_pp": 43.37
+        },
+        {
+          "skill": "linux",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 4.5,
+          "control_share_post": 5.3,
+          "did_pp": -0.82
+        }
+      ]
+    },
+    {
+      "id": "nvidia-gtc-gr00t-2024-03",
+      "title": "NVIDIA GTC 2024 发布 Project GR00T 人形机器人基础模型计划",
+      "event_month": "2024-03",
+      "usable": false,
+      "pre_target_jobs": 1,
+      "post_target_jobs": 2,
+      "target_share_pre": 0.18,
+      "target_share_post": 0.17,
+      "target_share_delta_pp": -0.01,
+      "skills": [
+        {
+          "skill": "python",
+          "target_share_pre": 0,
+          "target_share_post": 50,
+          "control_share_pre": 2.9,
+          "control_share_post": 10.1,
+          "did_pp": 42.81
+        },
+        {
+          "skill": "cpp",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 2.4,
+          "control_share_post": 7.4,
+          "did_pp": -5.01
+        },
+        {
+          "skill": "simulation",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 3.7,
+          "control_share_post": 3.8,
+          "did_pp": -0.13
+        },
+        {
+          "skill": "computer_vision",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 1.8,
+          "control_share_post": 4.1,
+          "did_pp": -2.22
+        },
+        {
+          "skill": "pytorch",
+          "target_share_pre": 0,
+          "target_share_post": 50,
+          "control_share_pre": 0.5,
+          "control_share_post": 3.1,
+          "did_pp": 47.45
+        },
+        {
+          "skill": "large_language_models",
+          "target_share_pre": 0,
+          "target_share_post": 50,
+          "control_share_pre": 0.3,
+          "control_share_post": 4.7,
+          "did_pp": 45.59
+        },
+        {
+          "skill": "mcu",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 2.9,
+          "control_share_post": 2.3,
+          "did_pp": 0.56
+        },
+        {
+          "skill": "algorithms",
+          "target_share_pre": 0,
+          "target_share_post": 50,
+          "control_share_pre": 3.9,
+          "control_share_post": 10.6,
+          "did_pp": 43.37
+        },
+        {
+          "skill": "linux",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 4.5,
+          "control_share_post": 5.3,
+          "did_pp": -0.82
+        }
+      ]
+    },
+    {
+      "id": "unitree-g1-2024-05",
+      "title": "宇树科技发布 G1 人形机器人",
+      "event_month": "2024-05",
+      "usable": false,
+      "pre_target_jobs": 1,
+      "post_target_jobs": 7,
+      "target_share_pre": 0.09,
+      "target_share_post": 0.61,
+      "target_share_delta_pp": 0.52,
+      "skills": [
+        {
+          "skill": "python",
+          "target_share_pre": 0,
+          "target_share_post": 57.1,
+          "control_share_pre": 6.9,
+          "control_share_post": 8.6,
+          "did_pp": 55.52
+        },
+        {
+          "skill": "cpp",
+          "target_share_pre": 0,
+          "target_share_post": 57.1,
+          "control_share_pre": 6,
+          "control_share_post": 8.1,
+          "did_pp": 55
+        },
+        {
+          "skill": "simulation",
+          "target_share_pre": 0,
+          "target_share_post": 28.6,
+          "control_share_pre": 4.5,
+          "control_share_post": 2.9,
+          "did_pp": 30.21
+        },
+        {
+          "skill": "computer_vision",
+          "target_share_pre": 0,
+          "target_share_post": 28.6,
+          "control_share_pre": 2.3,
+          "control_share_post": 5.2,
+          "did_pp": 25.59
+        },
+        {
+          "skill": "pytorch",
+          "target_share_pre": 0,
+          "target_share_post": 57.1,
+          "control_share_pre": 1.6,
+          "control_share_post": 4.3,
+          "did_pp": 54.46
+        },
+        {
+          "skill": "large_language_models",
+          "target_share_pre": 0,
+          "target_share_post": 28.6,
+          "control_share_pre": 3.1,
+          "control_share_post": 4,
+          "did_pp": 27.64
+        },
+        {
+          "skill": "mcu",
+          "target_share_pre": 0,
+          "target_share_post": 14.3,
+          "control_share_pre": 3.5,
+          "control_share_post": 2.8,
+          "did_pp": 14.99
+        },
+        {
+          "skill": "algorithms",
+          "target_share_pre": 0,
+          "target_share_post": 85.7,
+          "control_share_pre": 7.6,
+          "control_share_post": 11.9,
+          "did_pp": 81.45
+        },
+        {
+          "skill": "linux",
+          "target_share_pre": 0,
+          "target_share_post": 0,
+          "control_share_pre": 4.4,
+          "control_share_post": 6.5,
+          "did_pp": -2.09
+        }
+      ]
+    },
+    {
+      "id": "nvidia-gtc-gr00t-n1-2025-03",
+      "title": "NVIDIA GTC 2025 发布 GR00T N1 人形机器人基础模型",
+      "event_month": "2025-03",
+      "usable": false,
+      "pre_target_jobs": 2,
+      "post_target_jobs": 13,
+      "target_share_pre": 0.13,
+      "target_share_post": 0.74,
+      "target_share_delta_pp": 0.61,
+      "skills": [
+        {
+          "skill": "python",
+          "target_share_pre": 50,
+          "target_share_post": 53.8,
+          "control_share_pre": 6.4,
+          "control_share_post": 10.4,
+          "did_pp": -0.16
+        },
+        {
+          "skill": "cpp",
+          "target_share_pre": 50,
+          "target_share_post": 69.2,
+          "control_share_pre": 4.8,
+          "control_share_post": 9.1,
+          "did_pp": 14.91
+        },
+        {
+          "skill": "simulation",
+          "target_share_pre": 0,
+          "target_share_post": 30.8,
+          "control_share_pre": 3.8,
+          "control_share_post": 5.7,
+          "did_pp": 28.92
+        },
+        {
+          "skill": "computer_vision",
+          "target_share_pre": 50,
+          "target_share_post": 7.7,
+          "control_share_pre": 1.4,
+          "control_share_post": 2.7,
+          "did_pp": -43.61
+        },
+        {
+          "skill": "pytorch",
+          "target_share_pre": 50,
+          "target_share_post": 15.4,
+          "control_share_pre": 1.6,
+          "control_share_post": 2.4,
+          "did_pp": -35.37
+        },
+        {
+          "skill": "large_language_models",
+          "target_share_pre": 0,
+          "target_share_post": 15.4,
+          "control_share_pre": 2.4,
+          "control_share_post": 5.1,
+          "did_pp": 12.69
+        },
+        {
+          "skill": "mcu",
+          "target_share_pre": 0,
+          "target_share_post": 15.4,
+          "control_share_pre": 2.8,
+          "control_share_post": 3.1,
+          "did_pp": 15.08
+        },
+        {
+          "skill": "algorithms",
+          "target_share_pre": 50,
+          "target_share_post": 53.8,
+          "control_share_pre": 7.5,
+          "control_share_post": 10.2,
+          "did_pp": 1.13
+        },
+        {
+          "skill": "linux",
+          "target_share_pre": 50,
+          "target_share_post": 46.2,
+          "control_share_pre": 8.4,
+          "control_share_post": 6.8,
+          "did_pp": -2.23
+        }
+      ]
+    },
+    {
+      "id": "waic-2025-07",
+      "title": "WAIC 2025 具身智能与机器人相关论坛",
+      "event_month": "2025-07",
+      "usable": true,
+      "pre_target_jobs": 24,
+      "post_target_jobs": 30,
+      "target_share_pre": 1.39,
+      "target_share_post": 1.14,
+      "target_share_delta_pp": -0.25,
+      "skills": [
+        {
+          "skill": "python",
+          "target_share_pre": 39.1,
+          "target_share_post": 36.7,
+          "control_share_pre": 13.4,
+          "control_share_post": 11,
+          "did_pp": -0.01
+        },
+        {
+          "skill": "cpp",
+          "target_share_pre": 43.5,
+          "target_share_post": 50,
+          "control_share_pre": 10.1,
+          "control_share_post": 8.7,
+          "did_pp": 7.83
+        },
+        {
+          "skill": "simulation",
+          "target_share_pre": 26.1,
+          "target_share_post": 23.3,
+          "control_share_pre": 6.6,
+          "control_share_post": 5.5,
+          "did_pp": -1.58
+        },
+        {
+          "skill": "computer_vision",
+          "target_share_pre": 13,
+          "target_share_post": 3.3,
+          "control_share_pre": 3.2,
+          "control_share_post": 2.3,
+          "did_pp": -8.82
+        },
+        {
+          "skill": "pytorch",
+          "target_share_pre": 17.4,
+          "target_share_post": 10,
+          "control_share_pre": 2.8,
+          "control_share_post": 3.4,
+          "did_pp": -8.02
+        },
+        {
+          "skill": "large_language_models",
+          "target_share_pre": 30.4,
+          "target_share_post": 20,
+          "control_share_pre": 6.3,
+          "control_share_post": 4.7,
+          "did_pp": -8.84
+        },
+        {
+          "skill": "mcu",
+          "target_share_pre": 13,
+          "target_share_post": 20,
+          "control_share_pre": 3.7,
+          "control_share_post": 3.6,
+          "did_pp": 7.14
+        },
+        {
+          "skill": "algorithms",
+          "target_share_pre": 56.5,
+          "target_share_post": 36.7,
+          "control_share_pre": 11.4,
+          "control_share_post": 11.1,
+          "did_pp": -19.49
+        },
+        {
+          "skill": "linux",
+          "target_share_pre": 34.8,
+          "target_share_post": 26.7,
+          "control_share_pre": 8,
+          "control_share_post": 6.7,
+          "did_pp": -6.8
+        }
+      ]
+    },
+    {
+      "id": "wrc-2025-08",
+      "title": "2025 世界机器人大会",
+      "event_month": "2025-08",
+      "usable": true,
+      "pre_target_jobs": 31,
+      "post_target_jobs": 54,
+      "target_share_pre": 1.53,
+      "target_share_post": 2.15,
+      "target_share_delta_pp": 0.62,
+      "skills": [
+        {
+          "skill": "python",
+          "target_share_pre": 33.3,
+          "target_share_post": 38.9,
+          "control_share_pre": 12.6,
+          "control_share_post": 10.2,
+          "did_pp": 7.97
+        },
+        {
+          "skill": "cpp",
+          "target_share_pre": 36.7,
+          "target_share_post": 44.4,
+          "control_share_pre": 8.7,
+          "control_share_post": 9.3,
+          "did_pp": 7.12
+        },
+        {
+          "skill": "simulation",
+          "target_share_pre": 20,
+          "target_share_post": 33.3,
+          "control_share_pre": 6.2,
+          "control_share_post": 6.5,
+          "did_pp": 13.06
+        },
+        {
+          "skill": "computer_vision",
+          "target_share_pre": 6.7,
+          "target_share_post": 11.1,
+          "control_share_pre": 3.3,
+          "control_share_post": 2.6,
+          "did_pp": 5.17
+        },
+        {
+          "skill": "pytorch",
+          "target_share_pre": 16.7,
+          "target_share_post": 7.4,
+          "control_share_pre": 2.8,
+          "control_share_post": 3.4,
+          "did_pp": -9.85
+        },
+        {
+          "skill": "large_language_models",
+          "target_share_pre": 30,
+          "target_share_post": 20.4,
+          "control_share_pre": 5,
+          "control_share_post": 4.6,
+          "did_pp": -9.22
+        },
+        {
+          "skill": "mcu",
+          "target_share_pre": 16.7,
+          "target_share_post": 20.4,
+          "control_share_pre": 3.5,
+          "control_share_post": 4.5,
+          "did_pp": 2.71
+        },
+        {
+          "skill": "algorithms",
+          "target_share_pre": 46.7,
+          "target_share_post": 48.1,
+          "control_share_pre": 11.1,
+          "control_share_post": 11.3,
+          "did_pp": 1.22
+        },
+        {
+          "skill": "linux",
+          "target_share_pre": 23.3,
+          "target_share_post": 22.2,
+          "control_share_pre": 6.2,
+          "control_share_post": 7.1,
+          "did_pp": -1.95
+        }
+      ]
+    },
+    {
+      "id": "figure-03-2025-10",
+      "title": "Figure 03 人形机器人发布",
+      "event_month": "2025-10",
+      "usable": true,
+      "pre_target_jobs": 30,
+      "post_target_jobs": 65,
+      "target_share_pre": 1.14,
+      "target_share_post": 2.52,
+      "target_share_delta_pp": 1.38,
+      "skills": [
+        {
+          "skill": "python",
+          "target_share_pre": 36.7,
+          "target_share_post": 40,
+          "control_share_pre": 11,
+          "control_share_post": 10.9,
+          "did_pp": 3.39
+        },
+        {
+          "skill": "cpp",
+          "target_share_pre": 50,
+          "target_share_post": 43.1,
+          "control_share_pre": 8.7,
+          "control_share_post": 9.6,
+          "did_pp": -7.79
+        },
+        {
+          "skill": "simulation",
+          "target_share_pre": 23.3,
+          "target_share_post": 30.8,
+          "control_share_pre": 5.5,
+          "control_share_post": 6.9,
+          "did_pp": 5.96
+        },
+        {
+          "skill": "computer_vision",
+          "target_share_pre": 3.3,
+          "target_share_post": 16.9,
+          "control_share_pre": 2.3,
+          "control_share_post": 3.1,
+          "did_pp": 12.8
+        },
+        {
+          "skill": "pytorch",
+          "target_share_pre": 10,
+          "target_share_post": 9.2,
+          "control_share_pre": 3.4,
+          "control_share_post": 2.8,
+          "did_pp": -0.11
+        },
+        {
+          "skill": "large_language_models",
+          "target_share_pre": 20,
+          "target_share_post": 18.5,
+          "control_share_pre": 4.7,
+          "control_share_post": 5.6,
+          "did_pp": -2.39
+        },
+        {
+          "skill": "mcu",
+          "target_share_pre": 20,
+          "target_share_post": 23.1,
+          "control_share_pre": 3.6,
+          "control_share_post": 5,
+          "did_pp": 1.66
+        },
+        {
+          "skill": "algorithms",
+          "target_share_pre": 36.7,
+          "target_share_post": 46.2,
+          "control_share_pre": 11.1,
+          "control_share_post": 12,
+          "did_pp": 8.56
+        },
+        {
+          "skill": "linux",
+          "target_share_pre": 26.7,
+          "target_share_post": 16.9,
+          "control_share_pre": 6.7,
+          "control_share_post": 6.4,
+          "did_pp": -9.41
+        }
+      ]
+    },
+    {
+      "id": "xpeng-iron-2025-11",
+      "title": "小鹏科技日发布 IRON 人形机器人",
+      "event_month": "2025-11",
+      "usable": true,
+      "pre_target_jobs": 54,
+      "post_target_jobs": 76,
+      "target_share_pre": 2.15,
+      "target_share_post": 2.47,
+      "target_share_delta_pp": 0.32,
+      "skills": [
+        {
+          "skill": "python",
+          "target_share_pre": 38.9,
+          "target_share_post": 38.7,
+          "control_share_pre": 10.2,
+          "control_share_post": 12.3,
+          "did_pp": -2.32
+        },
+        {
+          "skill": "cpp",
+          "target_share_pre": 44.4,
+          "target_share_post": 45.3,
+          "control_share_pre": 9.3,
+          "control_share_post": 9.8,
+          "did_pp": 0.4
+        },
+        {
+          "skill": "simulation",
+          "target_share_pre": 33.3,
+          "target_share_post": 32,
+          "control_share_pre": 6.5,
+          "control_share_post": 6.4,
+          "did_pp": -1.25
+        },
+        {
+          "skill": "computer_vision",
+          "target_share_pre": 11.1,
+          "target_share_post": 24,
+          "control_share_pre": 2.6,
+          "control_share_post": 2.5,
+          "did_pp": 13.04
+        },
+        {
+          "skill": "pytorch",
+          "target_share_pre": 7.4,
+          "target_share_post": 14.7,
+          "control_share_pre": 3.4,
+          "control_share_post": 2.5,
+          "did_pp": 8.2
+        },
+        {
+          "skill": "large_language_models",
+          "target_share_pre": 20.4,
+          "target_share_post": 16,
+          "control_share_pre": 4.6,
+          "control_share_post": 5.7,
+          "did_pp": -5.45
+        },
+        {
+          "skill": "mcu",
+          "target_share_pre": 20.4,
+          "target_share_post": 18.7,
+          "control_share_pre": 4.5,
+          "control_share_post": 4.7,
+          "did_pp": -1.86
+        },
+        {
+          "skill": "algorithms",
+          "target_share_pre": 48.1,
+          "target_share_post": 57.3,
+          "control_share_pre": 11.3,
+          "control_share_post": 11.1,
+          "did_pp": 9.39
+        },
+        {
+          "skill": "linux",
+          "target_share_pre": 22.2,
+          "target_share_post": 16,
+          "control_share_pre": 7.1,
+          "control_share_post": 6.6,
+          "did_pp": -5.7
+        }
+      ]
+    },
+    {
+      "id": "ces-2026-01",
+      "title": "CES 2026 具身智能与人形机器人展示",
+      "event_month": "2026-01",
+      "usable": true,
+      "pre_target_jobs": 65,
+      "post_target_jobs": 132,
+      "target_share_pre": 2.52,
+      "target_share_post": 2.75,
+      "target_share_delta_pp": 0.22,
+      "skills": [
+        {
+          "skill": "python",
+          "target_share_pre": 40,
+          "target_share_post": 35.2,
+          "control_share_pre": 10.9,
+          "control_share_post": 10.8,
+          "did_pp": -4.74
+        },
+        {
+          "skill": "cpp",
+          "target_share_pre": 43.1,
+          "target_share_post": 39.8,
+          "control_share_pre": 9.6,
+          "control_share_post": 9,
+          "did_pp": -2.59
+        },
+        {
+          "skill": "simulation",
+          "target_share_pre": 30.8,
+          "target_share_post": 31.3,
+          "control_share_pre": 6.9,
+          "control_share_post": 6.7,
+          "did_pp": 0.73
+        },
+        {
+          "skill": "computer_vision",
+          "target_share_pre": 16.9,
+          "target_share_post": 23.4,
+          "control_share_pre": 3.1,
+          "control_share_post": 2.4,
+          "did_pp": 7.23
+        },
+        {
+          "skill": "pytorch",
+          "target_share_pre": 9.2,
+          "target_share_post": 17.2,
+          "control_share_pre": 2.8,
+          "control_share_post": 2.5,
+          "did_pp": 8.2
+        },
+        {
+          "skill": "large_language_models",
+          "target_share_pre": 18.5,
+          "target_share_post": 21.1,
+          "control_share_pre": 5.6,
+          "control_share_post": 6,
+          "did_pp": 2.21
+        },
+        {
+          "skill": "mcu",
+          "target_share_pre": 23.1,
+          "target_share_post": 14.1,
+          "control_share_pre": 5,
+          "control_share_post": 4.6,
+          "did_pp": -8.65
+        },
+        {
+          "skill": "algorithms",
+          "target_share_pre": 46.2,
+          "target_share_post": 60.2,
+          "control_share_pre": 12,
+          "control_share_post": 11.8,
+          "did_pp": 14.23
+        },
+        {
+          "skill": "linux",
+          "target_share_pre": 16.9,
+          "target_share_post": 19.5,
+          "control_share_pre": 6.4,
+          "control_share_post": 5.8,
+          "did_pp": 3.12
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "usable_events": 5,
+    "total_events": 9,
+    "mean_target_share_delta_pp": 0.46,
+    "target_placebo_p": 0.417,
+    "placebo_months": 11,
+    "skills": [
+      {
+        "skill": "computer_vision",
+        "mean_did_pp": 5.88,
+        "positive_events": 4,
+        "usable_events": 5,
+        "placebo_p": 0.5,
+        "placebo_months": 11
+      },
+      {
+        "skill": "simulation",
+        "mean_did_pp": 3.38,
+        "positive_events": 3,
+        "usable_events": 5,
+        "placebo_p": 0.417,
+        "placebo_months": 11
+      },
+      {
+        "skill": "algorithms",
+        "mean_did_pp": 2.78,
+        "positive_events": 4,
+        "usable_events": 5,
+        "placebo_p": 0.75,
+        "placebo_months": 11
+      },
+      {
+        "skill": "cpp",
+        "mean_did_pp": 0.99,
+        "positive_events": 3,
+        "usable_events": 5,
+        "placebo_p": 1,
+        "placebo_months": 11
+      },
+      {
+        "skill": "python",
+        "mean_did_pp": 0.86,
+        "positive_events": 2,
+        "usable_events": 5,
+        "placebo_p": 0.917,
+        "placebo_months": 11
+      },
+      {
+        "skill": "mcu",
+        "mean_did_pp": 0.2,
+        "positive_events": 3,
+        "usable_events": 5,
+        "placebo_p": 1,
+        "placebo_months": 11
+      },
+      {
+        "skill": "pytorch",
+        "mean_did_pp": -0.32,
+        "positive_events": 2,
+        "usable_events": 5,
+        "placebo_p": 1,
+        "placebo_months": 11
+      },
+      {
+        "skill": "linux",
+        "mean_did_pp": -4.15,
+        "positive_events": 1,
+        "usable_events": 5,
+        "placebo_p": 0.5,
+        "placebo_months": 11
+      },
+      {
+        "skill": "large_language_models",
+        "mean_did_pp": -4.74,
+        "positive_events": 1,
+        "usable_events": 5,
+        "placebo_p": 0.333,
+        "placebo_months": 11
+      }
+    ],
+    "verdict": "not_validated"
+  }
+}

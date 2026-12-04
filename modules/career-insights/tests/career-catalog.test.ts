@@ -180,6 +180,35 @@ test("skill share is computed over jobs that list skills", async () => {
   assert.equal(result.skills[1]!.share, 2 / 3, "the job without skills stays out of the denominator");
 });
 
+test("skill combos count same-job co-occurrence of specific skills only", async () => {
+  await seed(
+    job({ job_key: "combo-1", skills: ["python", "data_analysis", "automation"] }),
+    job({ job_key: "combo-2", skills: ["python", "data_analysis"] }),
+    job({ job_key: "combo-3", skills: ["python", "automation", "testing"] }),
+    job({ job_key: "combo-4", role_family: "data", skills: [] }),
+  );
+
+  const result = await loadCareerCatalog(sql, { limit: 6, window_days: 30 });
+
+  assert.deepEqual(result.skill_combos, [
+    { skill_a: "data_analysis", skill_b: "python", job_count: 2, share: 2 / 3 },
+  ]);
+  // 泛化类别（automation/testing）不参与组合，避免无信息组合霸榜。
+  assert.equal(
+    result.skill_combos!.some((entry) => entry.skill_a === "automation" || entry.skill_b === "automation"),
+    false,
+  );
+  assert.equal(
+    result.skill_combos!.some((entry) => entry.skill_a === "testing" || entry.skill_b === "testing"),
+    false,
+  );
+
+  const algorithm = result.directions.find((entry) => entry.role_family === "ai_algorithm")!;
+  assert.deepEqual(algorithm.top_skill_combos, [
+    { skill_a: "data_analysis", skill_b: "python", job_count: 2, share: 2 / 3 },
+  ]);
+});
+
 test("the catalog route enforces parameter bounds, a public cache, defaults, and an empty table", async () => {
   const app = Fastify();
   registerCareerHttp(app, repository);

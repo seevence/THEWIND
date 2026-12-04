@@ -3,7 +3,7 @@
 import { createElement as h, type ReactElement } from "react";
 import { Link } from "react-router";
 import type { JobFiltersV1, MetricResultV1, SummaryResponseV1 } from "@aihot/career-insights/contracts";
-import type { CareerBriefV1, CareerCatalogResponseV1, CareerSignalsResponseV1 } from "../../contracts/index.ts";
+import type { CareerBriefV1, CareerCatalogResponseV1, CareerSignalsResponseV1, CareerSkillComboV1 } from "../../contracts/index.ts";
 import { formatRatioPercent } from "../feeds.ts";
 import { JOB_PAGE_SIZES } from "../filters.ts";
 import { confidenceLabel, localizeDomainTerms, ROLE_FAMILY_LABELS, skillLabel } from "../labels.ts";
@@ -116,6 +116,25 @@ function skillChips(skills: readonly { skill: string; count: number }[]): ReactE
     { className: "mt-2 flex flex-wrap gap-1.5" },
     ...skills.map((entry) =>
       h("span", { key: entry.skill, "data-skill-chip": entry.skill, className: CHIP_CLASS }, `${skillLabel(entry.skill)} ${entry.count}`),
+    ),
+  );
+}
+
+function comboChips(combos: readonly CareerSkillComboV1[]): ReactElement | null {
+  if (combos.length === 0) return null;
+  return h(
+    "div",
+    { className: "mt-2 flex flex-wrap gap-1.5" },
+    ...combos.map((entry) =>
+      h(
+        "span",
+        {
+          key: `${entry.skill_a}+${entry.skill_b}`,
+          "data-skill-combo": `${entry.skill_a}+${entry.skill_b}`,
+          className: CHIP_CLASS,
+        },
+        `${skillLabel(entry.skill_a)} + ${skillLabel(entry.skill_b)} · ${entry.job_count}`,
+      ),
     ),
   );
 }
@@ -346,11 +365,15 @@ function SkillTrendSection({ summary, catalog }: { summary: SummaryResponseV1 | 
   if (!catalog) return section("career-skill-trend", [statusNote("unavailable", "data-section-unavailable")]);
 
   const skills = catalog.skills;
+  const combos = catalog.skill_combos ?? [];
   const unknownSkill = unknownSkillMetric(summary);
   const unknownText = unknownSkill
     ? `${unknownMetricText(unknownSkill, "未识别技能岗位")}`
     : "未识别技能比例暂无数据";
-  const groups = catalog.directions.filter((direction) => direction.top_skills.length > 0);
+  const groups = catalog.directions.filter((direction) =>
+    (direction.top_skill_combos ?? []).length > 0 || direction.top_skills.length > 0,
+  );
+  const hasDirectionCombos = groups.some((direction) => (direction.top_skill_combos ?? []).length > 0);
 
   if (skills.length === 0) {
     return section("career-skill-trend", [
@@ -377,9 +400,46 @@ function SkillTrendSection({ summary, catalog }: { summary: SummaryResponseV1 | 
         ),
       ),
     ),
+    groups.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "高频技能组合（同一职位共现）") : null,
+    combos.length > 0
+      ? h(
+          "ul",
+          { className: "mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2" },
+          ...combos.map((entry) =>
+            h(
+              "li",
+              {
+                key: `${entry.skill_a}+${entry.skill_b}`,
+                "data-skill-combo-row": `${entry.skill_a}+${entry.skill_b}`,
+                className: "rounded-card border border-line bg-bg-sunk px-3 py-2",
+              },
+              h(
+                "div",
+                { className: "flex flex-wrap items-baseline justify-between gap-x-2" },
+                h(
+                  "span",
+                  { className: "text-[13px] font-medium text-ink break-words" },
+                  `${skillLabel(entry.skill_a)} + ${skillLabel(entry.skill_b)}`,
+                ),
+                h(
+                  "span",
+                  { className: "num text-[12px] text-ink-3 whitespace-nowrap" },
+                  `${entry.job_count} 个岗位共现 · ${formatRatioPercent(entry.share)}`,
+                ),
+              ),
+            ),
+          ),
+        )
+      : null,
     groups.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "方向内高频技能组合") : null,
     groups.length > 0
-      ? h("p", { className: MUTED_CLASS }, "按方向统计的高频技能清单，不是同一职位的共现统计。")
+      ? h(
+          "p",
+          { className: MUTED_CLASS },
+          hasDirectionCombos
+            ? "按方向统计的同一职位技能共现组合，只算具体技能；泛化技术类别不参与组合。"
+            : "按方向统计的高频技能清单，不是同一职位的共现统计。",
+        )
       : null,
     groups.length > 0
       ? h(
@@ -390,7 +450,7 @@ function SkillTrendSection({ summary, catalog }: { summary: SummaryResponseV1 | 
               "li",
               { key: direction.role_family, className: "rounded-card border border-line bg-bg-sunk px-3 py-2" },
               h("div", { className: "text-[13px] font-medium text-ink break-words" }, ROLE_FAMILY_LABELS[direction.role_family]),
-              skillChips(direction.top_skills),
+              comboChips(direction.top_skill_combos ?? []) ?? skillChips(direction.top_skills),
             ),
           ),
         )

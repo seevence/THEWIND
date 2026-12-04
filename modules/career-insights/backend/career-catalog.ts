@@ -2,6 +2,7 @@ import type { Db } from "@aihot/backend/db";
 import type {
   CareerCatalogResponseV1,
   CareerDirectionV1,
+  CareerSkillComboV1,
   CareerSkillV1,
   CareerTitleV1,
 } from "../contracts/insights.ts";
@@ -18,6 +19,7 @@ export const MAX_CATALOG_WINDOW_DAYS = 365;
 
 const TOP_SKILLS_PER_ITEM = 3;
 const TOP_SKILLS = 10;
+const TOP_SKILL_COMBOS = 10;
 const TOP_CITIES = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const EPOCH_ISO = "1970-01-01T00:00:00.000Z";
@@ -120,6 +122,7 @@ function directions(jobs: readonly CatalogJobRow[], windowStart: number, limit: 
       ).length,
       student_friendly_count: familyJobs.filter((job) => job.student_friendly === "yes").length,
       top_skills: topSkills(familyJobs, TOP_SKILLS_PER_ITEM),
+      top_skill_combos: skillCombos(familyJobs, TOP_SKILLS_PER_ITEM),
     }))
     .sort((left, right) => right.job_count - left.job_count || left.role_family.localeCompare(right.role_family))
     .slice(0, limit);
@@ -189,6 +192,42 @@ function skills(jobs: readonly CatalogJobRow[]): CareerSkillV1[] {
     }));
 }
 
+/**
+ * 具体技能两两共现：同一职位的 skills 去重后取「非泛化技能」的两两组合。
+ * 泛化类别（automation/testing 等）不参与，否则 Top 组合会全是 electronics+testing 这类无信息组合。
+ * share 与技能榜同分母：有技能岗位数（未识别技能的岗位不进分母）。
+ */
+function skillCombos(jobs: readonly CatalogJobRow[], limit: number): CareerSkillComboV1[] {
+  const withSkills = jobs.filter((job) => (job.skills ?? []).length > 0);
+  const counts = new Map<string, { skill_a: string; skill_b: string; count: number }>();
+  for (const job of withSkills) {
+    const skills = [...new Set(job.skills ?? [])].filter((skill) => !isGenericSkill(skill)).sort();
+    for (let left = 0; left < skills.length; left += 1) {
+      for (let right = left + 1; right < skills.length; right += 1) {
+        const skillA = skills[left]!;
+        const skillB = skills[right]!;
+        const key = `${skillA}\u0000${skillB}`;
+        const entry = counts.get(key) ?? { skill_a: skillA, skill_b: skillB, count: 0 };
+        entry.count += 1;
+        counts.set(key, entry);
+      }
+    }
+  }
+  return [...counts.values()]
+    .sort((left, right) =>
+      right.count - left.count
+      || left.skill_a.localeCompare(right.skill_a)
+      || left.skill_b.localeCompare(right.skill_b),
+    )
+    .slice(0, limit)
+    .map(({ skill_a, skill_b, count }) => ({
+      skill_a,
+      skill_b,
+      job_count: count,
+      share: count / withSkills.length,
+    }));
+}
+
 export async function loadCareerCatalog(db: Db, options: CareerCatalogOptions): Promise<CareerCatalogResponseV1> {
   if (!Number.isSafeInteger(options.limit) || options.limit < 1 || options.limit > MAX_CATALOG_LIMIT) {
     throw new InvalidParameterError(`Query parameter must be between 1 and ${MAX_CATALOG_LIMIT}: limit.`, {
@@ -234,5 +273,6 @@ export async function loadCareerCatalog(db: Db, options: CareerCatalogOptions): 
     directions: directions(rows, windowStart, options.limit, now),
     titles: titles(rows, options.limit),
     skills: skills(rows),
+    skill_combos: skillCombos(rows, TOP_SKILL_COMBOS),
   };
 }

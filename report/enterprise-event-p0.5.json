@@ -1,0 +1,585 @@
+{
+  "generated_at": "2026-12-04T09:14:12.993Z",
+  "data": {
+    "job_rows": 41874,
+    "months_covered": 36,
+    "range": "2024-01..2026-12",
+    "covered_companies": 3,
+    "fixture": "scripts\\p0-enterprise-events.json"
+  },
+  "events": [
+    {
+      "id": "tesla-shanghai-megafactory-2025-02",
+      "title": "特斯拉上海储能超级工厂投产",
+      "event_month": "2025-02",
+      "event_type": "line_ramp",
+      "sector": "energy_storage",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "特斯拉",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 159,
+      "post_target_jobs": 308,
+      "target_share_pre": 0.16324435318275154,
+      "target_share_post": 0.14722753346080306,
+      "target_share_delta_pp": -1.6016819721948488,
+      "usable": true
+    },
+    {
+      "id": "byd-thailand-plant-2024-07",
+      "title": "比亚迪泰国工厂竣工投产",
+      "event_month": "2024-07",
+      "event_type": "line_ramp",
+      "sector": "automotive",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "比亚迪",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 130,
+      "post_target_jobs": 126,
+      "target_share_pre": 0.11343804537521815,
+      "target_share_post": 0.11140583554376658,
+      "target_share_delta_pp": -0.20322098314515674,
+      "usable": true
+    },
+    {
+      "id": "xiaomi-auto-beijing-plant-2024-03",
+      "title": "小米汽车北京工厂投产（SU7 上市）",
+      "event_month": "2024-03",
+      "event_type": "line_ramp",
+      "sector": "automotive",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "小米",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 80,
+      "post_target_jobs": 189,
+      "target_share_pre": 0.1415929203539823,
+      "target_share_post": 0.16016949152542373,
+      "target_share_delta_pp": 1.857657117144143,
+      "usable": true
+    },
+    {
+      "id": "seres-superfactory-2024-02",
+      "title": "赛力斯超级工厂投产",
+      "event_month": "2024-02",
+      "event_type": "line_ramp",
+      "sector": "automotive",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "赛力斯",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 35,
+      "post_target_jobs": 194,
+      "target_share_pre": 0.1388888888888889,
+      "target_share_post": 0.17636363636363636,
+      "target_share_delta_pp": 3.7474747474747465,
+      "usable": true
+    },
+    {
+      "id": "catl-luoyang-base-2024-07",
+      "title": "宁德时代洛阳基地一期投产",
+      "event_month": "2024-07",
+      "event_type": "line_ramp",
+      "sector": "energy_storage",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "宁德时代",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 130,
+      "post_target_jobs": 126,
+      "target_share_pre": 0.11343804537521815,
+      "target_share_post": 0.11140583554376658,
+      "target_share_delta_pp": -0.20322098314515674,
+      "usable": true
+    },
+    {
+      "id": "huahong-wuxi-phase2-2024-12",
+      "title": "华虹无锡二期建成投片",
+      "event_month": "2024-12",
+      "event_type": "line_ramp",
+      "sector": "semiconductor_display",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "华虹半导体",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 112,
+      "post_target_jobs": 235,
+      "target_share_pre": 0.11715481171548117,
+      "target_share_post": 0.1525974025974026,
+      "target_share_delta_pp": 3.544259088192142,
+      "usable": true
+    },
+    {
+      "id": "boe-chengdu-86-2024-03",
+      "title": "京东方成都 8.6 代 AMOLED 生产线开工",
+      "event_month": "2024-03",
+      "event_type": "line_ramp",
+      "sector": "semiconductor_display",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "京东方",
+      "company_covered": true,
+      "company_pre_jobs": 7,
+      "company_post_jobs": 11,
+      "company_share_delta_pp": -0.30673466326683657,
+      "company_usable": false,
+      "pre_target_jobs": 80,
+      "post_target_jobs": 189,
+      "target_share_pre": 0.1415929203539823,
+      "target_share_post": 0.16016949152542373,
+      "target_share_delta_pp": 1.857657117144143,
+      "usable": true
+    },
+    {
+      "id": "byd-dm5-2024-05",
+      "title": "比亚迪第五代 DM 技术发布并量产",
+      "event_month": "2024-05",
+      "event_type": "mass_production",
+      "sector": "automotive",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "比亚迪",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 194,
+      "post_target_jobs": 117,
+      "target_share_pre": 0.17636363636363636,
+      "target_share_post": 0.10173913043478261,
+      "target_share_delta_pp": -7.462450592885375,
+      "usable": true
+    },
+    {
+      "id": "xpeng-mona-m03-2024-08",
+      "title": "小鹏 MONA M03 上市量产",
+      "event_month": "2024-08",
+      "event_type": "mass_production",
+      "sector": "automotive",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "小鹏",
+      "company_covered": true,
+      "company_pre_jobs": 6,
+      "company_post_jobs": 6,
+      "company_share_delta_pp": 0.06477113349483613,
+      "company_usable": false,
+      "pre_target_jobs": 117,
+      "post_target_jobs": 111,
+      "target_share_pre": 0.10173913043478261,
+      "target_share_post": 0.10850439882697947,
+      "target_share_delta_pp": 0.6765268392196864,
+      "usable": true
+    },
+    {
+      "id": "nio-et9-2024-12",
+      "title": "蔚来 ET9 上市",
+      "event_month": "2024-12",
+      "event_type": "mass_production",
+      "sector": "automotive",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "蔚来",
+      "company_covered": true,
+      "company_pre_jobs": 9,
+      "company_post_jobs": 14,
+      "company_share_delta_pp": -0.032331685051350395,
+      "company_usable": false,
+      "pre_target_jobs": 112,
+      "post_target_jobs": 235,
+      "target_share_pre": 0.11715481171548117,
+      "target_share_post": 0.1525974025974026,
+      "target_share_delta_pp": 3.544259088192142,
+      "usable": true
+    },
+    {
+      "id": "li-auto-mega-2024-03",
+      "title": "理想 MEGA 上市",
+      "event_month": "2024-03",
+      "event_type": "mass_production",
+      "sector": "automotive",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "理想汽车",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 80,
+      "post_target_jobs": 189,
+      "target_share_pre": 0.1415929203539823,
+      "target_share_post": 0.16016949152542373,
+      "target_share_delta_pp": 1.857657117144143,
+      "usable": true
+    },
+    {
+      "id": "li-auto-l6-2024-04",
+      "title": "理想 L6 上市",
+      "event_month": "2024-04",
+      "event_type": "mass_production",
+      "sector": "automotive",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "理想汽车",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 175,
+      "post_target_jobs": 130,
+      "target_share_pre": 0.17326732673267325,
+      "target_share_post": 0.11343804537521815,
+      "target_share_delta_pp": -5.98292813574551,
+      "usable": true
+    },
+    {
+      "id": "huawei-mate70-2024-11",
+      "title": "华为 Mate 70 系列发布",
+      "event_month": "2024-11",
+      "event_type": "mass_production",
+      "sector": "consumer_electronics",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "华为",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 111,
+      "post_target_jobs": 159,
+      "target_share_pre": 0.10850439882697947,
+      "target_share_post": 0.16324435318275154,
+      "target_share_delta_pp": 5.473995435577208,
+      "usable": true
+    },
+    {
+      "id": "huawei-trifold-2024-09",
+      "title": "华为 Mate XT 三折叠发布",
+      "event_month": "2024-09",
+      "event_type": "mass_production",
+      "sector": "consumer_electronics",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "华为",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 124,
+      "post_target_jobs": 112,
+      "target_share_pre": 0.11282984531392175,
+      "target_share_post": 0.11715481171548117,
+      "target_share_delta_pp": 0.4324966401559424,
+      "usable": true
+    },
+    {
+      "id": "unitree-b-plus-2024-02",
+      "title": "宇树科技完成 B+ 轮融资",
+      "event_month": "2024-02",
+      "event_type": "financing",
+      "sector": "robotics",
+      "target_role_families": [
+        "ai_algorithm",
+        "hardware_engineering"
+      ],
+      "company": "宇树科技",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 15,
+      "post_target_jobs": 105,
+      "target_share_pre": 0.05952380952380952,
+      "target_share_post": 0.09545454545454546,
+      "target_share_delta_pp": 3.5930735930735938,
+      "usable": true
+    },
+    {
+      "id": "galaxy-general-angel-2024-06",
+      "title": "银河通用完成 7 亿元天使轮融资",
+      "event_month": "2024-06",
+      "event_type": "financing",
+      "sector": "robotics",
+      "target_role_families": [
+        "ai_algorithm",
+        "hardware_engineering"
+      ],
+      "company": "银河通用",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 129,
+      "post_target_jobs": 85,
+      "target_share_pre": 0.10932203389830508,
+      "target_share_post": 0.07734303912647862,
+      "target_share_delta_pp": -3.197899477182646,
+      "usable": true
+    },
+    {
+      "id": "fourier-e-round-2024-01",
+      "title": "傅利叶智能完成 E 轮融资",
+      "event_month": "2024-01",
+      "event_type": "financing",
+      "sector": "robotics",
+      "target_role_families": [
+        "ai_algorithm",
+        "hardware_engineering"
+      ],
+      "company": "傅利叶智能",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": null,
+      "company_usable": false,
+      "pre_target_jobs": 0,
+      "post_target_jobs": 75,
+      "target_share_pre": null,
+      "target_share_post": 0.07425742574257425,
+      "target_share_delta_pp": null,
+      "usable": false
+    },
+    {
+      "id": "zhiyuan-a-round-2024-09",
+      "title": "智元机器人完成 A 轮融资",
+      "event_month": "2024-09",
+      "event_type": "financing",
+      "sector": "robotics",
+      "target_role_families": [
+        "ai_algorithm",
+        "hardware_engineering"
+      ],
+      "company": "智元机器人",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 85,
+      "post_target_jobs": 70,
+      "target_share_pre": 0.07734303912647862,
+      "target_share_post": 0.07322175732217573,
+      "target_share_delta_pp": -0.41212818043028926,
+      "usable": true
+    },
+    {
+      "id": "sungrow-saudi-order-2024-07",
+      "title": "阳光电源签约沙特 7.8GWh 储能订单",
+      "event_month": "2024-07",
+      "event_type": "order",
+      "sector": "energy_storage",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "阳光电源",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 130,
+      "post_target_jobs": 126,
+      "target_share_pre": 0.11343804537521815,
+      "target_share_post": 0.11140583554376658,
+      "target_share_delta_pp": -0.20322098314515674,
+      "usable": true
+    },
+    {
+      "id": "eve-powin-order-2024-06",
+      "title": "亿纬锂能获 Powin 10GWh 储能订单",
+      "event_month": "2024-06",
+      "event_type": "order",
+      "sector": "energy_storage",
+      "target_role_families": [
+        "hardware_engineering",
+        "manufacturing_quality"
+      ],
+      "company": "亿纬锂能",
+      "company_covered": false,
+      "company_pre_jobs": 0,
+      "company_post_jobs": 0,
+      "company_share_delta_pp": 0,
+      "company_usable": false,
+      "pre_target_jobs": 189,
+      "post_target_jobs": 124,
+      "target_share_pre": 0.16016949152542373,
+      "target_share_post": 0.11282984531392175,
+      "target_share_delta_pp": -4.733964621150198,
+      "usable": true
+    }
+  ],
+  "summary": {
+    "total_events": 20,
+    "usable_events": 19,
+    "company_covered_events": 3,
+    "company_usable_events": 0,
+    "mean_target_share_delta_pp": 0.13601793969966067,
+    "target_placebo_p": 1,
+    "by_type": [
+      {
+        "event_type": "line_ramp",
+        "events": 7,
+        "usable": 7,
+        "mean_delta_pp": 1.2855605902100018
+      },
+      {
+        "event_type": "mass_production",
+        "events": 7,
+        "usable": 7,
+        "mean_delta_pp": -0.20863480119168054
+      },
+      {
+        "event_type": "financing",
+        "events": 4,
+        "usable": 3,
+        "mean_delta_pp": -0.005651354846447132
+      },
+      {
+        "event_type": "order",
+        "events": 2,
+        "usable": 2,
+        "mean_delta_pp": -2.4685928021476773
+      }
+    ],
+    "skills": [
+      {
+        "skill": "python",
+        "mean_did_pp": -1.0441677224146861,
+        "positive_events": 7,
+        "usable_events": 19,
+        "placebo_p": 0.8321167883211679
+      },
+      {
+        "skill": "cpp",
+        "mean_did_pp": -1.0995232120364633,
+        "positive_events": 8,
+        "usable_events": 19,
+        "placebo_p": 0.9197080291970803
+      },
+      {
+        "skill": "algorithms",
+        "mean_did_pp": -0.45920751850941505,
+        "positive_events": 7,
+        "usable_events": 19,
+        "placebo_p": 0.9124087591240876
+      },
+      {
+        "skill": "data_analysis",
+        "mean_did_pp": -0.676216526311241,
+        "positive_events": 10,
+        "usable_events": 19,
+        "placebo_p": 0.9051094890510949
+      },
+      {
+        "skill": "large_language_models",
+        "mean_did_pp": -0.29700857758001176,
+        "positive_events": 9,
+        "usable_events": 19,
+        "placebo_p": 0.9343065693430657
+      },
+      {
+        "skill": "mcu",
+        "mean_did_pp": -1.2974606418500476,
+        "positive_events": 6,
+        "usable_events": 19,
+        "placebo_p": 0.7226277372262774
+      },
+      {
+        "skill": "simulation",
+        "mean_did_pp": -1.9916643123298463,
+        "positive_events": 4,
+        "usable_events": 19,
+        "placebo_p": 0.9051094890510949
+      },
+      {
+        "skill": "electronics",
+        "mean_did_pp": 1.181809917222361,
+        "positive_events": 10,
+        "usable_events": 19,
+        "placebo_p": 0.9635036496350365
+      },
+      {
+        "skill": "automation",
+        "mean_did_pp": -1.1295933677174819,
+        "positive_events": 9,
+        "usable_events": 19,
+        "placebo_p": 0.8978102189781022
+      },
+      {
+        "skill": "testing",
+        "mean_did_pp": -0.7481284499731352,
+        "positive_events": 10,
+        "usable_events": 19,
+        "placebo_p": 0.9562043795620438
+      }
+    ],
+    "verdict": "not_validated",
+    "limitations": [
+      "事件日期为公开报道月份，可能有 ±1 月误差；事件库为人工实验输入，不进入产品数据。",
+      "岗位历史来自 career_jobs.published_at 的存量回填，不是逐月真实流量；593 个来源在 2026-11 才建立，早期月份受来源扩张影响。",
+      "企业级事件的公司覆盖不足：593 个采集来源只覆盖少数事件企业，公司层样本通常 <10 个岗位窗口。",
+      "结论仅用于判断「是否值得投入自动采集企业事件」，不作为因果或预测证据。"
+    ]
+  }
+}

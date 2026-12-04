@@ -1,0 +1,21 @@
+CREATE TABLE career_factor_snapshots (
+  factor_id text NOT NULL,
+  factor_version text NOT NULL,
+  entity_type text NOT NULL,
+  entity_id text NOT NULL,
+  window_days integer NOT NULL,
+  as_of timestamptz NOT NULL,
+  value double precision,
+  numerator_count integer NOT NULL,
+  denominator_count integer,
+  sample_size integer NOT NULL,
+  state text NOT NULL,
+  direction text NOT NULL,
+  strength double precision,
+  confidence text NOT NULL,
+  inputs_hash text NOT NULL,
+  evidence_job_ids jsonb NOT NULL DEFAULT '[]'::jsonb,
+  disclaimer text NOT NULL,
+  generated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (factor_id, factor_version, entity_type, entity_id, window_days, as_of)
+);

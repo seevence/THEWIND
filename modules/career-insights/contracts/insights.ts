@@ -134,6 +134,8 @@ export interface CareerDirectionV1 {
   new_in_window: number;
   student_friendly_count: number;
   top_skills: Array<{ skill: string; count: number }>;
+  /** 方向内的具体技能两两共现 Top3；兼容旧响应时可为空。 */
+  top_skill_combos?: CareerSkillComboV1[];
 }
 
 /** 职位榜：同一 title_key 的岗位跨城市只计一次，cities 与 top_skills 各取前 3。 */
@@ -151,6 +153,17 @@ export interface CareerTitleV1 {
 /** 技能榜：share = job_count / 有技能岗位数，未识别技能的岗位不进分母。 */
 export interface CareerSkillV1 {
   skill: string;
+  job_count: number;
+  share: number;
+}
+
+/**
+ * 同一职位内的两技能共现（具体技能组合）。
+ * share = job_count / 有技能岗位数；泛化技术类别（automation/testing 等）不参与组合，避免无信息组合霸榜。
+ */
+export interface CareerSkillComboV1 {
+  skill_a: string;
+  skill_b: string;
   job_count: number;
   share: number;
 }
@@ -176,6 +189,8 @@ export interface CareerCatalogResponseV1 {
   directions: CareerDirectionV1[];
   titles: CareerTitleV1[];
   skills: CareerSkillV1[];
+  /** 全站具体技能两两共现 Top10；兼容旧响应时可为空。 */
+  skill_combos?: CareerSkillComboV1[];
 }
 
 /**
