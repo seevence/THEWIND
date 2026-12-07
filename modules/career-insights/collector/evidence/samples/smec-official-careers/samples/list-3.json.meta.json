@@ -1,0 +1,15 @@
+{
+  "sample_id": "653ce50c8a91ed0b",
+  "request_key": "POST https://smec.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://smec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://smec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "653ce50c8a91ed0b476e01ce77eafb795588fbbfb7500d902024fde347cbbd6c",
+  "captured_at": "2026-12-07T11:32:19.963Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "smec-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "b478297ccb906c7d",
+  "request_key": "POST https://cmhk.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://cmhk.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cmhk.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b478297ccb906c7d149f207c53f13b447d1e522a388173160b39f1883fc60236",
+  "captured_at": "2026-12-07T11:31:27.311Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cmhk-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "e38f89c05b73d83d",
+  "request_key": "POST https://brightchip.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://brightchip.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://brightchip.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e38f89c05b73d83db5b3328a9a6cff728b5fe44bd60a099142333293e3fb056f",
+  "captured_at": "2026-12-07T11:40:04.541Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "brightchip-feishu-careers/samples/csrf.json"
+}

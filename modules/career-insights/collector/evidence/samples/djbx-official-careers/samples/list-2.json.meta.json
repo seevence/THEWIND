@@ -1,0 +1,15 @@
+{
+  "sample_id": "3ac6bd860a566f9a",
+  "request_key": "POST https://djbx.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://djbx.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://djbx.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3ac6bd860a566f9a70543a8392d6c58cf5d923cb498d8d548b632a59132b14e4",
+  "captured_at": "2026-12-07T11:31:41.978Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "djbx-official-careers/samples/list-2.json"
+}

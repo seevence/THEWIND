@@ -1,0 +1,15 @@
+{
+  "sample_id": "ca7eaed910c88369",
+  "request_key": "POST https://geek3.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://geek3.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://geek3.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ca7eaed910c88369ab75af8e180eba5d42110f3a187f2ab1c8ca12adae6f0b8b",
+  "captured_at": "2026-12-07T11:36:28.496Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "geek3-official-careers/samples/list-5.json"
+}

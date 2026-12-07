@@ -1,0 +1,15 @@
+{
+  "sample_id": "fef7bf566ab3940f",
+  "request_key": "POST https://charleskeith.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://charleskeith.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://charleskeith.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fef7bf566ab3940f3fa3c53e3c02810c06f9d6b71c979315b803a0d393650cee",
+  "captured_at": "2026-12-07T11:32:33.603Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "charleskeith-official-careers/samples/list-2.json"
+}

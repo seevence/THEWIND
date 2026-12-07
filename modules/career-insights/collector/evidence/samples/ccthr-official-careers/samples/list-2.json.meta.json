@@ -1,0 +1,15 @@
+{
+  "sample_id": "61ee9ad6bc27630f",
+  "request_key": "POST https://ccthr.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://ccthr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ccthr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "61ee9ad6bc27630fb33e27613b1efa90bc3d3a8d071ffa0ec243f05ab1fd4b38",
+  "captured_at": "2026-12-07T11:32:03.616Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ccthr-official-careers/samples/list-2.json"
+}

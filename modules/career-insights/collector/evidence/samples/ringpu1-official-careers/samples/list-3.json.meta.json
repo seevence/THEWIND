@@ -1,0 +1,15 @@
+{
+  "sample_id": "75a0ffe939cc14c9",
+  "request_key": "POST https://ringpu1.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://ringpu1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ringpu1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "75a0ffe939cc14c98d06054cda546980268c2fb636d22c3545f819e0e2889c11",
+  "captured_at": "2026-12-07T11:38:29.717Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ringpu1-official-careers/samples/list-3.json"
+}

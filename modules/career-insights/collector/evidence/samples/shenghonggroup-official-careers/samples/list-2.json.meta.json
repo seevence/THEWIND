@@ -1,0 +1,15 @@
+{
+  "sample_id": "afd6124f29db5459",
+  "request_key": "POST https://shenghonggroup.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://shenghonggroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shenghonggroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "afd6124f29db5459ff6569e92827a3c582ca5199875ba26469f7095185f5902a",
+  "captured_at": "2026-12-07T11:35:48.777Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shenghonggroup-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "e35d02c2041095f1",
+  "request_key": "POST https://stonkam.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+  "request_url": "https://stonkam.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://stonkam.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e35d02c2041095f1a42a190e0167aad0ebfe34bb27628ddf07047aed0def27b8",
+  "captured_at": "2026-12-07T11:36:20.137Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "stonkam-official-careers/samples/list-4.json"
+}

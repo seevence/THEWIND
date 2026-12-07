@@ -1,0 +1,15 @@
+{
+  "sample_id": "6087b33faae34ad8",
+  "request_key": "POST https://xpgco.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://xpgco.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xpgco.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6087b33faae34ad820dcf5c8c545505e3962a89a08487233861dbf69a8d6b52c",
+  "captured_at": "2026-12-07T11:37:55.323Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xpgco-official-careers/samples/list-1.json"
+}

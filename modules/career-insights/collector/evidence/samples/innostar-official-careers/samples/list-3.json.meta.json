@@ -1,0 +1,15 @@
+{
+  "sample_id": "5f433d5d6f66afbb",
+  "request_key": "POST https://innostar.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://innostar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://innostar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5f433d5d6f66afbb563e01351772f0adbd96176f9d4ec3a81559c6c40b5c5af7",
+  "captured_at": "2026-12-07T11:36:11.558Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "innostar-official-careers/samples/list-3.json"
+}

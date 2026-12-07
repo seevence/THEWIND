@@ -1,0 +1,15 @@
+{
+  "sample_id": "a91fe6c280f94763",
+  "request_key": "POST https://iwhalecloud1.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://iwhalecloud1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://iwhalecloud1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a91fe6c280f947631d90b51dab9615e00c07be1b1db2f376824b5ccd707cda34",
+  "captured_at": "2026-12-07T11:36:41.484Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "iwhalecloud1-official-careers/samples/list-4.json"
+}

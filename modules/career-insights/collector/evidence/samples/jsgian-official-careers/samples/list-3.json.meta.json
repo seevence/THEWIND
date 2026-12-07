@@ -1,0 +1,15 @@
+{
+  "sample_id": "148f2e95f39834b7",
+  "request_key": "POST https://jsgian.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+  "request_url": "https://jsgian.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jsgian.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "148f2e95f39834b723d1c55621055b9fee8543702a276977f405f1710e382a5f",
+  "captured_at": "2026-12-07T11:33:46.803Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jsgian-official-careers/samples/list-3.json"
+}

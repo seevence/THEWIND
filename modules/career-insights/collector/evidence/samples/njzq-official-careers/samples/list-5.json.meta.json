@@ -1,0 +1,15 @@
+{
+  "sample_id": "eaad055fcb42f26c",
+  "request_key": "POST https://njzq.zhiye.com/api/Jobad/GetJobAdPageList#6abe912da4c56564",
+  "request_url": "https://njzq.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://njzq.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "eaad055fcb42f26ce5d3690949869b9cc74d8697acd1cca83ddb974e9f02a466",
+  "captured_at": "2026-12-07T11:33:06.322Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "njzq-official-careers/samples/list-5.json"
+}

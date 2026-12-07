@@ -1,0 +1,14 @@
+{
+  "sample_id": "436066216470577b",
+  "request_key": "POST https://echotech.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://echotech.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://echotech.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "436066216470577bfab23869beb1fe5f8daef1c09c472ac056330cdffc5ab839",
+  "captured_at": "2026-12-07T11:38:45.510Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "echotech-feishu-careers/samples/csrf.json"
+}

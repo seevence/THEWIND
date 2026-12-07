@@ -1,0 +1,15 @@
+{
+  "sample_id": "4788332321a57e4e",
+  "request_key": "POST https://xtransfer.zhiye.com/api/Jobad/GetJobAdPageList#4d51bc56e71a03a6",
+  "request_url": "https://xtransfer.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xtransfer.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4788332321a57e4e6cb5db8c267230f8a3e73aa45960c2da1a4ad0d90f108d5a",
+  "captured_at": "2026-12-07T11:32:09.866Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xtransfer-official-careers/samples/list-1.json"
+}

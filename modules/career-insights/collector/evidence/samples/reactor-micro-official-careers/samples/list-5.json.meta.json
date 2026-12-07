@@ -1,0 +1,15 @@
+{
+  "sample_id": "a0ef3af290275fd9",
+  "request_key": "POST https://reactor-micro.zhiye.com/api/Jobad/GetJobAdPageList#989d936862858f96",
+  "request_url": "https://reactor-micro.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://reactor-micro.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a0ef3af290275fd96c724af303a888210aba4c3c24068a5dc1b68d1161efad22",
+  "captured_at": "2026-12-07T11:33:20.610Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "reactor-micro-official-careers/samples/list-5.json"
+}

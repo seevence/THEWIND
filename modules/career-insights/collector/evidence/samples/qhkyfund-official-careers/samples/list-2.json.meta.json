@@ -1,0 +1,15 @@
+{
+  "sample_id": "3934dba4d058f99c",
+  "request_key": "POST https://qhkyfund.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://qhkyfund.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://qhkyfund.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3934dba4d058f99c513f98328e9a02914ff312d7143d4fdb3d2537b19eeb0c52",
+  "captured_at": "2026-12-07T11:35:55.958Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "qhkyfund-official-careers/samples/list-2.json"
+}

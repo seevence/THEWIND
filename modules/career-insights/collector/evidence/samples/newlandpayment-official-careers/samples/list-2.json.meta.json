@@ -1,0 +1,15 @@
+{
+  "sample_id": "6767a6dc77359b0f",
+  "request_key": "POST https://newlandpayment.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://newlandpayment.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://newlandpayment.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6767a6dc77359b0f14bb502d0f9486576b485fd76c22ba2173ee26f829a86f4e",
+  "captured_at": "2026-12-07T11:37:32.983Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "newlandpayment-official-careers/samples/list-2.json"
+}

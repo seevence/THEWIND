@@ -1,0 +1,15 @@
+{
+  "sample_id": "9995b25db7df0430",
+  "request_key": "POST https://ldrobot.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+  "request_url": "https://ldrobot.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ldrobot.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9995b25db7df0430bd749a89f1c3e524914365285414a42ceedc1ebf44c24642",
+  "captured_at": "2026-12-07T11:34:01.619Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ldrobot-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "1a25443f06802c12",
+  "request_key": "POST https://ronbay.zhiye.com/api/Jobad/GetJobAdPageList#9c0244c5b0bd11e5",
+  "request_url": "https://ronbay.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ronbay.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1a25443f06802c1213d93afe1219e8730d4e184778a9481b24a130ffa2f017b5",
+  "captured_at": "2026-12-07T11:32:57.856Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ronbay-official-careers/samples/list-4.json"
+}

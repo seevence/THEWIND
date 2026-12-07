@@ -1,0 +1,14 @@
+{
+  "sample_id": "73a14edccc27d294",
+  "request_key": "POST https://baiyangai.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://baiyangai.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://baiyangai.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "73a14edccc27d2946cb32f4868df494ad778c1e15915c9266e8f595578039e2c",
+  "captured_at": "2026-12-07T11:40:41.097Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "baiyangai-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "1a88883670baafe6",
+  "request_key": "POST https://suzhoubank.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://suzhoubank.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://suzhoubank.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1a88883670baafe65ed9053806bdb60293ac5969a45ac6de5299cd2344147b69",
+  "captured_at": "2026-12-07T11:34:10.065Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "suzhoubank-official-careers/samples/list-4.json"
+}

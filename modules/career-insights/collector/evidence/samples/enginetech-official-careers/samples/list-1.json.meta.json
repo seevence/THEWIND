@@ -1,0 +1,15 @@
+{
+  "sample_id": "6f2b51536d2d10a1",
+  "request_key": "POST https://enginetech.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://enginetech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://enginetech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6f2b51536d2d10a1dd90c0a6e01a4edc2501e2fef667c30a0044a4bd2ce76963",
+  "captured_at": "2026-12-07T11:36:52.538Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "enginetech-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "c345fbb25cde004b",
+  "request_key": "POST https://hoshine.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://hoshine.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hoshine.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c345fbb25cde004bfe0e8379471b157061d3730db35a737c298d21c00a845503",
+  "captured_at": "2026-12-07T11:31:57.606Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hoshine-official-careers/samples/list-3.json"
+}

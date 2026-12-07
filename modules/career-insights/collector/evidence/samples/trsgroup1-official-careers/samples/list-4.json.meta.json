@@ -1,0 +1,15 @@
+{
+  "sample_id": "999e72436c623ffc",
+  "request_key": "POST https://trsgroup1.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+  "request_url": "https://trsgroup1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://trsgroup1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "999e72436c623ffc2b47aef57abc757f8d8f6933205a219e3eb82fd6341823ec",
+  "captured_at": "2026-12-07T11:35:29.447Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "trsgroup1-official-careers/samples/list-4.json"
+}

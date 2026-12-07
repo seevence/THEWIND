@@ -1,0 +1,15 @@
+{
+  "sample_id": "aea1b7e43ecad1c4",
+  "request_key": "POST https://southsurvey.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://southsurvey.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://southsurvey.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "aea1b7e43ecad1c4ade24c468f518584313f1c5739c8e48b311b738095f716ac",
+  "captured_at": "2026-12-07T11:37:26.118Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "southsurvey-official-careers/samples/list-3.json"
+}

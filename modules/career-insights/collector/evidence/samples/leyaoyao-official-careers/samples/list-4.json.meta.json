@@ -1,0 +1,15 @@
+{
+  "sample_id": "d3a10c8cef5b6827",
+  "request_key": "POST https://leyaoyao.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://leyaoyao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://leyaoyao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d3a10c8cef5b68276c7598e9f63da98acee938cffb0212afdefb3f282d1024ab",
+  "captured_at": "2026-12-07T11:37:43.022Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "leyaoyao-official-careers/samples/list-4.json"
+}
