@@ -768,6 +768,11 @@ export const ROLE_FAMILY_KEYWORDS: Readonly<
     "外贸",
     "市场开发",
     "售后",
+    "店长",
+    "店员",
+    "导购",
+    "收银",
+    "门店",
   ],
   corporate_functions: [
     "财务",
@@ -803,6 +808,10 @@ export const ROLE_FAMILY_KEYWORDS: Readonly<
     "车险",
     "非车险",
     "核保",
+    "柜员",
+    "营业部",
+    "大堂",
+    "理财经理",
     "法务",
   ],
 };
