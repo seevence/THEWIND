@@ -324,4 +324,34 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
     notes:
       "2026-12-07 实测：泉州市人社局政策法规，列表 div.warp li 含发布日期，详情正文 div.word_con；index_1.htm 起可翻页。",
   },
+  {
+    sourceKey: "ndrc-ghs-policy",
+    label: "国家发展改革委规划司重要工作",
+    issuer: "国家发展和改革委员会",
+    listUrl: "https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/",
+    itemSelector: "ul.u-list li",
+    bodySelector: "div.article",
+    notes:
+      "2026-12-07 实测：发改委规划司「重要工作」栏目，列表 ul.u-list li 含发布日期（含国家“十五五”规划公众建言等），详情正文 div.article；公开静态 HTML，用于补充规划类政策线索。",
+  },
+  {
+    sourceKey: "gd-gov-plan-policy",
+    label: "广东省人民政府文件（粤府）",
+    issuer: "广东省人民政府",
+    listUrl: "https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/index.html",
+    itemSelector: "div.viewList li",
+    bodySelector: "div.con",
+    notes:
+      "2026-12-07 实测：广东省政府「粤府」文件库首屏 20 条含发布日期，覆盖《广东省卫生健康事业发展“十五五”规划》等规划文件；详情正文 div.con；公开静态 HTML。",
+  },
+  {
+    sourceKey: "bj-gov-plan-policy",
+    label: "北京市人民政府文件",
+    issuer: "北京市人民政府",
+    listUrl: "https://www.beijing.gov.cn/zhengce/zfwj/",
+    itemSelector: "ul.default_news li",
+    bodySelector: "div.leftbox.clearfix",
+    notes:
+      "2026-12-07 实测：北京市政府文件栏目列表 ul.default_news li 含发布日期，覆盖《北京市“十五五”时期城市更新规划》等；详情正文 div.leftbox.clearfix；公开静态 HTML。",
+  },
 ];

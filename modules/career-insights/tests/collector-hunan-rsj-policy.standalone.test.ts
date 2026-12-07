@@ -402,8 +402,8 @@ test("AbortSignal 透传给每个请求，预取消时不发起请求", async ()
   assert.equal(untouched.requests.length, 0);
 });
 
-test("itemLimit 上限 10，超出部分不请求详情", async () => {
-  const items = Array.from({ length: 12 }, (_value, index) =>
+test("itemLimit 上限 30，超出部分不请求详情", async () => {
+  const items = Array.from({ length: 32 }, (_value, index) =>
     listItem(
       `/rst/xxgk/tzgg/202611/t202611${String(10 + index).padStart(2, "0")}_1180001${index}.html`,
       `第${index + 1}条就业政策公告`,
@@ -420,6 +420,6 @@ test("itemLimit 上限 10，超出部分不请求详情", async () => {
     sleep: async () => undefined,
   });
   const policies = await adapter.collect();
-  assert.equal(policies.length, 10);
-  assert.equal(transport.requests.length, 11);
+  assert.equal(policies.length, 30);
+  assert.equal(transport.requests.length, 31);
 });

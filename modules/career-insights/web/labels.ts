@@ -56,6 +56,9 @@ const GENERIC_POLICY_LABELS: ReadonlyArray<{ value: string; label: string }> = [
   { value: "gz-hrss-policy", label: "贵州省人力资源和社会保障厅政策文件" },
   { value: "yt-hrss-policy", label: "烟台市人力资源和社会保障局政策文件" },
   { value: "qz-hrss-policy", label: "泉州市人力资源和社会保障局政策法规" },
+  { value: "ndrc-ghs-policy", label: "国家发展改革委规划司重要工作" },
+  { value: "gd-gov-plan-policy", label: "广东省人民政府文件（粤府）" },
+  { value: "bj-gov-plan-policy", label: "北京市人民政府文件" },
 ];
 
 /** 政策来源与 collector/sources.ts 中 `enabled: true` 的政策源一致，顺序即注册表顺序。 */

@@ -97,7 +97,7 @@ test("注册表只构造已启用来源，job 与 policy 分离且不发起网�
       "hunan-rsj-policy",
     ],
   );
-  assert.equal(set.policies.length, 37);
+  assert.equal(set.policies.length, 40);
   assert.equal(calls.length, 0);
 });
 

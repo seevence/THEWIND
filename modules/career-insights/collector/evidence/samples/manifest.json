@@ -1,87 +1,14 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-07T01:29:12.745Z",
+  "generated_at": "2026-12-07T02:32:43.007Z",
   "capture_notes": [
     "note: hwatsing/amphenol/sosen 在招各 1 条（Count=1），各落盘 1 份数据页正文；空页响应与其他源字节相同，受 sample_id 全局唯一约束已跨源去重，配额 required=min(5,1)=1，无缺口。",
     "note: 运行期采集记录（打码 note 与缺口 gap）以 run: 前缀追加到本字段，并同时写 stderr；--only 重抓只替换 run: 条目，规格性说明保留。",
     "note: 稀疏源配额按 min(5, max(1, Count)) 计算（risen 4→4、apsystems 1→1、benq 3→3），不再按 Count+1 计，避免把跨源去重后的空页算成缺份。",
     "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。",
-    "run: note: mof-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: mof-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: mof-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: gd-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: gd-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: gd-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: sd-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: sd-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: sd-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: bj-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: bj-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: bj-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: wh-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: wh-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: wh-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: xa-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: xa-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: xa-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: sc-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: sc-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: sc-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: js-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone）",
-    "run: note: fj-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: fj-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: fj-hrss-policy/samples/detail-2.html: sanitized=true（redacted:email=1）",
-    "run: note: sx-hrss-policy/samples/list-1.html: sanitized=false（false_positive:org_phone）",
-    "run: note: sx-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone）",
-    "run: note: sx-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone）",
-    "run: note: hi-hrss-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: hi-hrss-policy/samples/detail-1.html: sanitized=true（redacted:email=2）",
-    "run: note: hi-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: cq-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: cq-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: cq-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: tj-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: tj-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: tj-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: gy-hrss-policy/samples/list-1.html: sanitized=true（redacted:email=1）",
-    "run: note: gy-hrss-policy/samples/detail-2.html: sanitized=true（redacted:email=1）",
-    "run: note: ln-jyt-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: ln-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: ln-jyt-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: fj-jyt-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: fj-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: fj-jyt-policy/samples/detail-2.html: sanitized=true（redacted:email=1）",
-    "run: note: hb-jyt-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: hb-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: hb-jyt-policy/samples/detail-2.html: sanitized=true（redacted:phone=1,contact=1）",
-    "run: note: sc-jyt-policy/samples/list-1.html: sanitized=true（redacted:email=3）",
-    "run: note: sc-jyt-policy/samples/detail-1.html: sanitized=true（redacted:email=3）",
-    "run: note: sc-jyt-policy/samples/detail-2.html: sanitized=true（redacted:email=3）",
-    "run: note: sn-jyt-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: sn-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: sn-jyt-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: hi-jyt-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: hi-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: hi-jyt-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: nc-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: nc-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: nc-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: yc-hrss-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: yc-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: yc-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: sasac-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: ty-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: ty-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: ty-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: xj-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: xj-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: xj-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: gz-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: gz-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: gz-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: qz-hrss-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: qz-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
-    "run: note: qz-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）"
+    "run: note: gd-gov-plan-policy/samples/list-1.html: sanitized=true（redacted:email=2）",
+    "run: note: gd-gov-plan-policy/samples/detail-1.html: sanitized=true（redacted:email=2）",
+    "run: note: gd-gov-plan-policy/samples/detail-2.html: sanitized=true（redacted:email=2）"
   ],
   "sources": [
     {
@@ -32094,6 +32021,108 @@
           "extraction_ref": "detail-2",
           "body_file": "qz-hrss-policy/samples/detail-2.html",
           "body_sha256": "f2ca6e51709b09046faadfc04e23693bd5734a25c23543d1c12ee7c228e230ac"
+        }
+      ]
+    },
+    {
+      "source_key": "ndrc-ghs-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "3695a2b308ab46cd",
+          "request_key": "GET https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/",
+          "request_url": "https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/",
+          "captured_at": "2026-12-07T02:32:32.761Z",
+          "extraction_ref": "list-1",
+          "body_file": "ndrc-ghs-policy/samples/list-1.html",
+          "body_sha256": "3695a2b308ab46cd18d938b801fc68e4778846fa8f870048b7b762592ae64fd6"
+        },
+        {
+          "sample_id": "a221c9b96964e8f6",
+          "request_key": "GET https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/202511/t20251112_1401566.html",
+          "request_url": "https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/202511/t20251112_1401566.html",
+          "captured_at": "2026-12-07T02:32:33.833Z",
+          "extraction_ref": "detail-1",
+          "body_file": "ndrc-ghs-policy/samples/detail-1.html",
+          "body_sha256": "a221c9b96964e8f6a8b45e123c6e66736af15a6af2f2b1d6369d1b42205c4cbc"
+        },
+        {
+          "sample_id": "89e487ba37a4221e",
+          "request_key": "GET https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/202408/t20240805_1392234.html",
+          "request_url": "https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/202408/t20240805_1392234.html",
+          "captured_at": "2026-12-07T02:32:35.012Z",
+          "extraction_ref": "detail-2",
+          "body_file": "ndrc-ghs-policy/samples/detail-2.html",
+          "body_sha256": "89e487ba37a4221e8d60e749e55a3c648d0aec17b68a739bc2b494fadeef7f0a"
+        }
+      ]
+    },
+    {
+      "source_key": "gd-gov-plan-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "12371de6f9f0c0df",
+          "request_key": "GET https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/index.html",
+          "request_url": "https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/index.html",
+          "captured_at": "2026-12-07T02:32:36.817Z",
+          "extraction_ref": "list-1",
+          "body_file": "gd-gov-plan-policy/samples/list-1.html",
+          "body_sha256": "12371de6f9f0c0dfaa3684b4c373c8df7328e8f8ac1acac8c8a35e61eea5fd9a"
+        },
+        {
+          "sample_id": "8714a6c672d9f442",
+          "request_key": "GET https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/content/post_4988300.html",
+          "request_url": "https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/content/post_4988300.html",
+          "captured_at": "2026-12-07T02:32:38.193Z",
+          "extraction_ref": "detail-1",
+          "body_file": "gd-gov-plan-policy/samples/detail-1.html",
+          "body_sha256": "8714a6c672d9f442be5ca450526022a865cacf29a6e1a2ea6d8ef96a120928d2"
+        },
+        {
+          "sample_id": "d23224d182e0cf9d",
+          "request_key": "GET https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/content/post_4981178.html",
+          "request_url": "https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/content/post_4981178.html",
+          "captured_at": "2026-12-07T02:32:39.287Z",
+          "extraction_ref": "detail-2",
+          "body_file": "gd-gov-plan-policy/samples/detail-2.html",
+          "body_sha256": "d23224d182e0cf9d40a1fae1938f687a715f50618d9268cd96f0171ee07abd9e"
+        }
+      ]
+    },
+    {
+      "source_key": "bj-gov-plan-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "ac78af253b56b938",
+          "request_key": "GET https://www.beijing.gov.cn/zhengce/zfwj/",
+          "request_url": "https://www.beijing.gov.cn/zhengce/zfwj/",
+          "captured_at": "2026-12-07T02:32:40.577Z",
+          "extraction_ref": "list-1",
+          "body_file": "bj-gov-plan-policy/samples/list-1.html",
+          "body_sha256": "ac78af253b56b9384e950285336e30cb42819bc5079d1314e8883a5ca18f9db9"
+        },
+        {
+          "sample_id": "40c47f88d13562e4",
+          "request_key": "GET https://www.beijing.gov.cn/zhengce/zfwj/zfwj2016/szfwj/202611/t20261123_4955122.html",
+          "request_url": "https://www.beijing.gov.cn/zhengce/zfwj/zfwj2016/szfwj/202611/t20261123_4955122.html",
+          "captured_at": "2026-12-07T02:32:41.766Z",
+          "extraction_ref": "detail-1",
+          "body_file": "bj-gov-plan-policy/samples/detail-1.html",
+          "body_sha256": "40c47f88d13562e4a4672169e179daf9ac81d1e31a852e4402ef14aaffeb959f"
+        },
+        {
+          "sample_id": "2605d3c730f6dae6",
+          "request_key": "GET https://www.beijing.gov.cn/zhengce/zfwj/zfwj2016/szfwj/202611/t20261120_4954777.html",
+          "request_url": "https://www.beijing.gov.cn/zhengce/zfwj/zfwj2016/szfwj/202611/t20261120_4954777.html",
+          "captured_at": "2026-12-07T02:32:43.000Z",
+          "extraction_ref": "detail-2",
+          "body_file": "bj-gov-plan-policy/samples/detail-2.html",
+          "body_sha256": "2605d3c730f6dae6bc3a9446577082127317f995a447d40f2388e31e1e2e99a6"
         }
       ]
     }

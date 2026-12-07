@@ -1,0 +1,14 @@
+{
+  "sample_id": "89e487ba37a4221e",
+  "request_key": "GET https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/202408/t20240805_1392234.html",
+  "request_url": "https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/202408/t20240805_1392234.html",
+  "final_url": "https://www.ndrc.gov.cn/fzggw/jgsj/ghs/sjdt/202408/t20240805_1392234.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "89e487ba37a4221e8d60e749e55a3c648d0aec17b68a739bc2b494fadeef7f0a",
+  "captured_at": "2026-12-07T02:32:35.012Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": true,
+  "body_file": "ndrc-ghs-policy/samples/detail-2.html"
+}
