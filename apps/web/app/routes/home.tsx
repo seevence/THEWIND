@@ -46,7 +46,7 @@ async function settledBrief(signal: AbortSignal): Promise<HomeBriefState> {
   try {
     const data = await loadCareerBrief<CareerBriefV1>(signal);
     if (data === null) return { status: "empty" };
-    const { generated_at, sample_size, confidence, inferences, actions } = data;
+    const { generated_at, sample_size, confidence, inferences, actions, long_term } = data;
     // 首页只放结论：多出来的推断/建议既不渲染，也不进页面 payload。
     return {
       status: "ok",
@@ -57,6 +57,7 @@ async function settledBrief(signal: AbortSignal): Promise<HomeBriefState> {
         // 领域词在 loader 就中文化：页面可见文本与内联 payload 都不带内部英文 ID。
         inferences: inferences.slice(0, HOME_BRIEF_LIMIT).map(localizeDomainTerms),
         actions: actions.slice(0, HOME_BRIEF_LIMIT).map(localizeDomainTerms),
+        long_term: (long_term ?? []).slice(0, HOME_BRIEF_LIMIT),
       },
     };
   } catch (error) {
