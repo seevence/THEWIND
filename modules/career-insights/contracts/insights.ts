@@ -199,6 +199,8 @@ export interface CareerCatalogResponseV1 {
  */
 export type CareerBriefLongTermDirectionV1 = {
   policy_title: string;
+  /** 该方向最主要的产业链：由模型从目标产业链中选一个，页面标题使用。 */
+  primary_chain: string;
   /** 具体产业链或目标行业（政策原文方向优先，如「半导体和集成电路」「现代农业」）。 */
   target_chains: string[];
   relevant_job_count: number;

@@ -213,19 +213,38 @@ function briefMeta(brief: CareerBriefV1): ReactElement {
 function LongTermBlock({ brief }: { brief: CareerBriefV1 }): ReactElement | null {
   const directions: CareerBriefLongTermDirectionV1[] = brief.long_term ?? [];
   if (directions.length === 0) return null;
+
+  const changeLabel = (direction: CareerBriefLongTermDirectionV1): string => {
+    if (direction.observed_job_delta === null) return "历史不足，升降待观察";
+    if (direction.observed_job_delta === 0) return "与上一周期持平";
+    return direction.observed_job_delta > 0
+      ? `较上一周期增加 ${direction.observed_job_delta} 个`
+      : `较上一周期减少 ${Math.abs(direction.observed_job_delta)} 个`;
+  };
+
   return h(
     "div",
     { "data-brief-long-term": "", className: "mt-4" },
     h("h3", { className: SUBTITLE_CLASS }, "长期方向（政策方向）"),
     mutedLine(
-      `按岗位供给列出前 ${directions.length} 个政策方向；产业链、岗位数与观测变化均由后端聚合，不表示因果关系。`,
+      `按岗位供给列出前 ${directions.length} 个政策方向；数字由后端聚合，不表示因果关系。`,
       "data-long-term-definition",
     ),
     h(
       "ul",
       { className: "mt-2 space-y-2" },
-      ...directions.map((direction, index) =>
-        h(
+      ...directions.map((direction, index) => {
+        const primary = direction.primary_chain || direction.target_chains[0] || "未匹配具体方向";
+        const others = direction.target_chains.filter((chain) => chain !== primary);
+        const observedLine = direction.new_job_count === 0
+          ? `近 ${brief.window_days} 天：有观测 ${direction.observed_job_count} 个 · ${changeLabel(direction)}`
+          : direction.new_job_count === direction.observed_job_count
+            ? `近 ${brief.window_days} 天：有观测 ${direction.observed_job_count} 个，均为首次观测 · ${changeLabel(direction)}`
+            : `近 ${brief.window_days} 天：有观测 ${direction.observed_job_count} 个 · 其中首次观测 ${direction.new_job_count} 个 · ${changeLabel(direction)}`;
+        const takeaway = index === 0
+          ? `怎么看：在 ${directions.length} 个方向中岗位最多，可先从代表岗位核对入行门槛。`
+          : `怎么看：在 ${directions.length} 个方向中岗位${index === 1 ? "次之" : "较少"}，可作备选方向了解。`;
+        return h(
           "li",
           {
             key: `${direction.policy_title}-${index}`,
@@ -237,8 +256,11 @@ function LongTermBlock({ brief }: { brief: CareerBriefV1 }): ReactElement | null
             { className: "flex flex-wrap items-baseline justify-between gap-x-2" },
             h(
               "span",
-              { className: "text-[13px] font-medium text-ink break-words" },
-              `方向 ${index + 1}｜${direction.policy_title}`,
+              {
+                "data-long-term-primary-chain": primary,
+                className: "text-[13px] font-medium text-ink break-words",
+              },
+              `方向 ${index + 1}｜${primary}`,
             ),
             h(
               "span",
@@ -246,31 +268,52 @@ function LongTermBlock({ brief }: { brief: CareerBriefV1 }): ReactElement | null
                 "data-long-term-supply": String(direction.relevant_job_count),
                 className: "num text-[12px] text-ink-3 whitespace-nowrap",
               },
-              `相关岗位 ${direction.relevant_job_count} 个 · 公司 ${direction.company_count} 家`,
-            ),
-          ),
-          h(
-            "div",
-            { className: "mt-1.5 flex flex-wrap gap-1.5" },
-            ...direction.target_chains.map((chain) =>
-              h("span", { key: chain, "data-long-term-chain": chain, className: CHIP_CLASS }, chain),
+              `${direction.relevant_job_count} 个岗位 · ${direction.company_count} 家公司`,
             ),
           ),
           h(
             "p",
-            { "data-long-term-trend": "", className: `mt-1.5 ${MUTED_CLASS}` },
-            `近 ${brief.window_days} 天观测 ${direction.observed_job_count} 个岗位，${direction.observed_job_delta === null ? "暂无上一周期数据可比" : `较上一周期 ${direction.observed_job_delta >= 0 ? "+" : ""}${direction.observed_job_delta}`}；新增 ${direction.new_job_count} 个`,
+            { className: "mt-0.5 text-[12px] text-ink-3 break-words" },
+            `政策：${direction.policy_title}`,
           ),
           direction.representative_jobs.length > 0
             ? h(
                 "p",
-                { "data-long-term-jobs": "", className: `mt-1 ${MUTED_CLASS}` },
+                { "data-long-term-jobs": "", className: `mt-1.5 ${MUTED_CLASS}` },
                 "代表岗位：",
                 direction.representative_jobs.join("、"),
               )
             : null,
-        ),
-      ),
+          h(
+            "p",
+            { "data-long-term-trend": "", className: `mt-1 ${MUTED_CLASS}` },
+            observedLine,
+          ),
+          h(
+            "p",
+            { "data-long-term-takeaway": "", className: `mt-1 ${MUTED_CLASS}` },
+            takeaway,
+          ),
+          others.length > 0
+            ? h(
+                "details",
+                { className: "mt-1.5" },
+                h(
+                  "summary",
+                  { className: "cursor-pointer text-[12px] text-ink-3" },
+                  `还有 ${others.length} 个相关方向`,
+                ),
+                h(
+                  "div",
+                  { className: "mt-1.5 flex flex-wrap gap-1.5" },
+                  ...others.map((chain) =>
+                    h("span", { key: chain, "data-long-term-chain": chain, className: CHIP_CLASS }, chain),
+                  ),
+                ),
+              )
+            : null,
+        );
+      }),
     ),
   );
 }
@@ -349,7 +392,7 @@ function BriefSection({ brief, catalog }: { brief: CareerBriefV1 | null; catalog
     LongTermBlock({ brief }),
     brief.facts.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "数据事实") : null,
     brief.facts.length > 0 ? localizedBullets(brief.facts, "data-brief-fact") : null,
-    brief.inferences.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "长期趋势（政策方向）与短期趋势（岗位需求波动）") : null,
+    brief.inferences.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "短期趋势与技能信号") : null,
     brief.inferences.length > 0 ? localizedBullets(brief.inferences, "data-brief-inference") : null,
     brief.actions.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "行动建议") : null,
     brief.actions.length > 0 ? localizedBullets(brief.actions, "data-brief-action") : null,

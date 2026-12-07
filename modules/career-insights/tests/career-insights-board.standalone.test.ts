@@ -177,6 +177,7 @@ const BRIEF = {
   confidence: "low" as const,
   long_term: [{
     policy_title: "十五五规划纲要",
+    primary_chain: "半导体和集成电路",
     target_chains: ["半导体和集成电路", "人工智能（模型/算法）"],
     relevant_job_count: 452,
     company_count: 109,
@@ -957,9 +958,12 @@ test("the brief section lays out long-term directions as fields with chain, supp
   const block = html("[data-brief-long-term]");
   assert.equal(block.length, 1);
   assert.equal(block.find("[data-long-term-direction]").length, 1);
-  assert.match(block.text(), /方向 1｜十五五规划纲要/);
-  assert.match(block.text(), /相关岗位 452 个 · 公司 109 家/);
-  assert.equal(block.find("[data-long-term-chain]").length, 2);
-  assert.match(block.text(), /近 30 天观测 210 个岗位，较上一周期 \+35；新增 40 个/);
+  assert.match(block.text(), /方向 1｜半导体和集成电路/);
+  assert.match(block.text(), /452 个岗位 · 109 家公司/);
+  assert.equal(block.find("[data-long-term-primary-chain]").length, 1);
+  assert.equal(block.find("[data-long-term-chain]").length, 1);
+  assert.match(block.text(), /还有 1 个相关方向/);
+  assert.match(block.text(), /近 30 天：有观测 210 个 · 其中首次观测 40 个 · 较上一周期增加 35 个/);
+  assert.match(block.text(), /怎么看：在 1 个方向中岗位最多，可先从代表岗位核对入行门槛/);
   assert.match(block.text(), /代表岗位：集成电路工程技术人员、人工智能工程技术人员/);
 });

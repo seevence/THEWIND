@@ -2782,6 +2782,7 @@
               "type": "object",
               "required": [
                 "policy_title",
+                "primary_chain",
                 "target_chains",
                 "relevant_job_count",
                 "company_count",
@@ -2793,6 +2794,7 @@
               ],
               "properties": {
                 "policy_title": { "type": "string" },
+                "primary_chain": { "type": "string" },
                 "target_chains": { "type": "array", "items": { "type": "string" } },
                 "relevant_job_count": { "type": "integer", "minimum": 0 },
                 "company_count": { "type": "integer", "minimum": 0 },

@@ -13,7 +13,7 @@ import { loadCareerShortTermTrend } from "./career-trends.ts";
 import { listPolicyExtractions } from "./policy-extraction.ts";
 import { careerPolicyRelevanceSql } from "./policy-relevance.ts";
 
-export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/16";
+export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/18";
 export const CAREER_BRIEF_PURPOSE = "career-brief";
 export const CAREER_BRIEF_CONTRACT_VERSION = "0.1" as const;
 
@@ -51,11 +51,12 @@ const YEAR_MAX = 2100;
 
 const SYSTEM_PROMPT = [
   "你是学生就业数据研判助手。输入是一份中文 JSON 聚合统计：数据截止、观察窗天数、样本量、观测日数、方向、职位、技能、技能占比分母、政策长期方向、岗位供给、短期周度变化，以及可引用证据；所有名称都是中文展示值。",
-  "只输出一个 JSON 对象，字段为 facts、inferences、actions、limitations、confidence、evidence，不要输出 JSON 之外的文字。",
+  "只输出一个 JSON 对象，字段为 facts、inferences、actions、limitations、confidence、evidence、primary_chains，不要输出 JSON 之外的文字。",
   "正文（facts、inferences、actions、limitations 的文本）必须全部使用中文，不得出现任何内部 ID、英文标识或英文字段名（例如 role_family、skills、share、ai_application_development、data_analysis 都不得出现在正文里）；JSON 字段名（facts、inferences、actions、limitations、confidence、evidence）、枚举值（job/policy、low/medium/high）与证据编号（UUID）属于接口格式，不在此限。引用职族或技能必须使用输入里的中文名称；引用技能占比必须写成百分比并在同一处说明分母（例如「占 166 个有技能岗位的 43.4%」），不要单独写百分比、不要写小数或 share；facts、inferences、actions、limitations 都适用。日期只写中文年月日（如 2026年11月25日），不要写 ISO 时间戳、T、Z、毫秒或生成时间。",
   "facts：只陈述输入中已有的事实，每条只写一件事（不要在一句里罗列多个方向或技能），每条不超过 60 个字；inferences：趋势推断，必须写明观察窗或置信度措辞；actions：给学生可执行的准备建议；limitations：数据与方法的限制。",
-  "长期趋势由页面按字段展示（政策方向、产业链、相关岗位数、公司数、近 30 天观测岗位数与变化、代表岗位），facts 与 inferences 都不要重复罗列这些字段：facts 不写长期方向条目；inferences 为每一个长期方向写一句判断，句中只出现一个产业链名称（该方向最主要的产业链），不写岗位数、公司数与代表岗位。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
-  "短期趋势只依据输入的短期状态、原因和周度数据。短期观察窗口不足 30 天时，在 inferences 和 limitations 中写明“观察窗口 X 天（不足 30 天），暂不给出短期趋势”，不得输出需求上升或下降判断。",
+  "长期趋势由页面按字段展示（政策方向、产业链、相关岗位数、公司数、近 30 天观测岗位数与变化、代表岗位），facts 与 inferences 都不要写长期方向条目，也不要在正文重复这些字段；inferences 只写短期趋势、技能信号和总体判断。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
+  "primary_chains：按输入「长期趋势.政策方向」的顺序，为每个方向选择一个最相关的产业链，必须原样取自该方向的「目标产业链」；只输出字符串数组，不写解释，不要输出内部 ID。",
+  "短期趋势只依据输入的短期状态、原因和周度数据。短期观察窗口不足 30 天时，只在 limitations 中写明“观察窗口 X 天（不足 30 天），暂不给出短期趋势”，不得输出需求上升或下降判断。",
   `只能使用输入中已经出现的数字，禁止编造或自行推算新数字（facts 每条${MAX_TOKENS_HINT}）。禁止任何算术运算（加、减、乘、除、求和、合并、平均、占比换算）；不要把一个以上输入数字组合成一个新数字，也不要写“合计/总共/累计”等汇总数；需要比较时分别引用两个原始数字。`,
   "引用技能必须使用输入「技能」中的具体技能名称（如 Python、英语、数据分析、单片机、PLC），不得用「自动化」「电子电路」「测试」等宽泛技术类别替代；输入没有具体技能时不要编造。",
   "evidence：只能引用输入「可引用证据」中已有的编号；输出时 kind 取 job（对应类型 岗位）或 policy（对应类型 政策），id 填该编号，title 原样返回；没有可引用项时给空数组。",
@@ -378,6 +379,38 @@ export function policyTargetLabels(extraction: PolicyExtractionV1): string[] {
     .map((entry) =>
       entry.chainName === null ? entry.label : `${entry.chainName}（${entry.nodes.join("、")}）`,
     );
+}
+
+const TECH_ENABLER_MARKERS = ["人工智能", "软件", "机器人", "脑机接口", "智能消费", "新材料", "新能源", "半导体", "集成电路"];
+const BROAD_PLAN_MARKERS = ["规划纲要", "五年规划", "建议", "国民经济和社会发展"];
+
+/**
+ * 选择卡片标题使用的“最主要产业链”：
+ * - 规划纲要/建议这类宽口径文件，尊重模型选择；
+ * - 农业、残疾人、教育、医疗等非科技政策，优先选非技术使能类方向，避免所有卡片都写成人工智能；
+ * - 模型选择不在候选内时回退到第一个候选。
+ */
+export function choosePrimaryChain(
+  policyTitle: string,
+  chains: readonly string[],
+  modelChoice?: string,
+): string {
+  if (chains.length === 0) return "";
+  const validChoice = modelChoice !== undefined && chains.includes(modelChoice) ? modelChoice : undefined;
+  const broad = BROAD_PLAN_MARKERS.some((marker) => policyTitle.includes(marker));
+  const sameTerm = (chain: string): boolean => {
+    const core = chain.replace(/（.*?）/g, "");
+    return policyTitle.includes(core) || (core.length >= 2 && policyTitle.includes(core.slice(0, 2)));
+  };
+  const enabler = (chain: string): boolean => TECH_ENABLER_MARKERS.some((marker) => chain.includes(marker));
+  if (validChoice !== undefined && (broad || !enabler(validChoice) || sameTerm(validChoice))) {
+    return validChoice;
+  }
+  if (!broad) {
+    const specific = chains.find((chain) => !enabler(chain));
+    if (specific !== undefined) return specific;
+  }
+  return validChoice ?? chains[0] ?? "";
 }
 
 export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOptions): Promise<CareerBriefInputV1> {
@@ -866,6 +899,9 @@ export function composeCareerBrief(
   let limitations = textItems(rawDraft.limitations, "limitations").map(localizeDomainTerms);
   const actions = textItems(rawDraft.actions, "actions").map(localizeDomainTerms);
   const evidence = knownEvidence(input, rawDraft.evidence);
+  const primaryChains = Array.isArray(rawDraft.primary_chains)
+    ? textItems(rawDraft.primary_chains, "primary_chains")
+    : [];
   assertNoInternalTerms([...localizedFacts, ...inferences, ...actions, ...limitations]);
   assertOnlyKnownNumbers(input, [...localizedFacts, ...inferences, ...actions, ...limitations]);
   const facts = localizedFacts.map(clampFact);
@@ -883,13 +919,21 @@ export function composeCareerBrief(
     if (!limitations.includes(EARLY_LIMITATION)) limitations = [...limitations, EARLY_LIMITATION];
   }
   if (input.short_term !== null && input.short_term.observation_days < SHORT_TERM_MIN_OBSERVATION_DAYS) {
-    const observationLimit = `观察窗口 ${input.short_term.observation_days} 天（不足 30 天），暂不给出短期趋势`;
-    if (!inferences.includes(observationLimit)) inferences.push(observationLimit);
-    if (!limitations.includes(observationLimit)) limitations.push(observationLimit);
+    const observationLimit = `观察窗口 ${Math.round(input.short_term.observation_days)} 天（不足 30 天），暂不给出短期趋势`;
+    // 模型可能写成“短期观察窗口…”或带句号，统一收回，只保留一条固定表述。
+    const isObservationLimit = (item: string): boolean =>
+      item.includes("不足 30 天") && item.includes("暂不给出短期趋势");
+    inferences = inferences.filter((item) => !isObservationLimit(item));
+    limitations = limitations.filter((item) => !isObservationLimit(item));
+    limitations.push(observationLimit);
   }
   if (!inferences.some((item) => WINDOW_WORDS.some((word) => item.includes(word)))) {
     inferences.push(`以上基于 ${input.window_days} 天观察窗，置信度：${CONFIDENCE_LABELS[confidence]}。`);
   }
+
+  // 模型偶尔会输出重复句子；同一批缓存里只保留一次。
+  inferences = [...new Set(inferences)];
+  limitations = [...new Set(limitations)];
 
   return {
     contract_version: CAREER_BRIEF_CONTRACT_VERSION,
@@ -902,17 +946,22 @@ export function composeCareerBrief(
     actions,
     evidence,
     limitations,
-    long_term: (input.long_term?.policies ?? []).map((policy) => ({
-      policy_title: policy.title,
-      target_chains: policy.target_chains,
-      relevant_job_count: policy.relevant_job_count,
-      company_count: policy.company_count,
-      observed_job_count: policy.observed_job_count,
-      previous_observed_job_count: policy.previous_observed_job_count,
-      observed_job_delta: policy.observed_job_delta,
-      new_job_count: policy.new_job_count,
-      representative_jobs: policy.representative_jobs,
-    })),
+    long_term: (input.long_term?.policies ?? []).map((policy, index) => {
+      const candidate = primaryChains[index];
+      const primaryChain = choosePrimaryChain(policy.title, policy.target_chains, candidate);
+      return {
+        policy_title: policy.title,
+        primary_chain: primaryChain,
+        target_chains: policy.target_chains,
+        relevant_job_count: policy.relevant_job_count,
+        company_count: policy.company_count,
+        observed_job_count: policy.observed_job_count,
+        previous_observed_job_count: policy.previous_observed_job_count,
+        observed_job_delta: policy.observed_job_delta,
+        new_job_count: policy.new_job_count,
+        representative_jobs: policy.representative_jobs,
+      };
+    }),
     confidence,
     observation_days: input.observation_days,
     prompt_version: options.prompt_version ?? CAREER_BRIEF_PROMPT_VERSION,
