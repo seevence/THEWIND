@@ -194,6 +194,28 @@ export interface CareerCatalogResponseV1 {
 }
 
 /**
+ * 长期方向（政策方向）字段化数据：页面按字段排版展示，模型正文不再重复罗列。
+ * 数字全部由后端聚合得到，与研判文字同批写入缓存。
+ */
+export type CareerBriefLongTermDirectionV1 = {
+  policy_title: string;
+  /** 具体产业链或目标行业（政策原文方向优先，如「半导体和集成电路」「现代农业」）。 */
+  target_chains: string[];
+  relevant_job_count: number;
+  company_count: number;
+  /** 近 window_days 天内有观测的关联岗位数。 */
+  observed_job_count: number;
+  /** 上一周期（再往前 window_days 天）有观测的关联岗位数；观测历史不足两个窗口时为 null。 */
+  previous_observed_job_count: number | null;
+  /** observed_job_count - previous_observed_job_count；不可比时为 null。 */
+  observed_job_delta: number | null;
+  /** 近 window_days 天内首次观测到的关联岗位数。 */
+  new_job_count: number;
+  /** 政策目标职业；不足时用已匹配岗位标题补齐。 */
+  representative_jobs: string[];
+};
+
+/**
  * 离线 LLM 研判缓存：学生访问直接读最近一次生成结果，无缓存时 API 返回 204。
  * 数字来自聚合指标，模型只产出文字；观测日不足 2 天时 confidence="low" 且不做走势断言。
  */
@@ -209,6 +231,8 @@ export interface CareerBriefV1 {
   evidence: Array<{ kind: "job" | "policy"; id: string; title: string }>;
   limitations: string[];
   confidence: "low" | "medium" | "high";
+  /** 长期方向字段化数据；旧缓存没有这一列时缺省为空数组。 */
+  long_term?: CareerBriefLongTermDirectionV1[];
 }
 
 /**

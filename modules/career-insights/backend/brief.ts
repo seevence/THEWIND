@@ -4,7 +4,7 @@
 // 落库前再做一次确定性中文化清洗，任何数字都仍然必须已在输入中出现。
 import type { Db } from "@aihot/backend/db";
 import { BEIJING_TIMEZONE } from "@aihot/contracts/time";
-import type { CareerBriefV1, CareerShortTermTrendV1 } from "../contracts/insights.ts";
+import type { CareerBriefLongTermDirectionV1, CareerBriefV1, CareerShortTermTrendV1 } from "../contracts/insights.ts";
 import type { PolicyExtractionV1 } from "../contracts/policy-extraction.ts";
 import { ROLE_FAMILY_LABELS, SKILL_LABELS } from "../data/dictionaries.ts";
 import { INDUSTRY_CHAINS } from "../data/industry-chains.ts";
@@ -13,7 +13,7 @@ import { loadCareerShortTermTrend } from "./career-trends.ts";
 import { listPolicyExtractions } from "./policy-extraction.ts";
 import { careerPolicyRelevanceSql } from "./policy-relevance.ts";
 
-export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/14";
+export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/16";
 export const CAREER_BRIEF_PURPOSE = "career-brief";
 export const CAREER_BRIEF_CONTRACT_VERSION = "0.1" as const;
 
@@ -54,7 +54,7 @@ const SYSTEM_PROMPT = [
   "只输出一个 JSON 对象，字段为 facts、inferences、actions、limitations、confidence、evidence，不要输出 JSON 之外的文字。",
   "正文（facts、inferences、actions、limitations 的文本）必须全部使用中文，不得出现任何内部 ID、英文标识或英文字段名（例如 role_family、skills、share、ai_application_development、data_analysis 都不得出现在正文里）；JSON 字段名（facts、inferences、actions、limitations、confidence、evidence）、枚举值（job/policy、low/medium/high）与证据编号（UUID）属于接口格式，不在此限。引用职族或技能必须使用输入里的中文名称；引用技能占比必须写成百分比并在同一处说明分母（例如「占 166 个有技能岗位的 43.4%」），不要单独写百分比、不要写小数或 share；facts、inferences、actions、limitations 都适用。日期只写中文年月日（如 2026年11月25日），不要写 ISO 时间戳、T、Z、毫秒或生成时间。",
   "facts：只陈述输入中已有的事实，每条只写一件事（不要在一句里罗列多个方向或技能），每条不超过 60 个字；inferences：趋势推断，必须写明观察窗或置信度措辞；actions：给学生可执行的准备建议；limitations：数据与方法的限制。",
-  "facts 和 inferences 都必须包含长期趋势：输入有政策长期方向时，facts 必须为每一个方向写两条——第一条写该方向最主要的产业链（或目标行业）与相关岗位数、公司数，产业链从输入的“目标产业链”中选择与本政策标题最相关的一项；优先选择带具体节点的产业链（如“人工智能（模型/算法）”），不要用“制造业”这种宽泛行业；政策标题明确指向农业、教育、医疗、旅游等行业时写该行业名称；不要把多个行业串成一句；多个方向尽量写不同的产业链，不要重复同一条产业链；优先选择与政策标题直接相关的特色产业方向（如农业政策写现代农业、残疾人政策写康复辅助器具产业、规划纲要写具身智能/生物医药/低空经济），避免三个方向都写人工智能；第二条写该方向的 2-3 个代表岗位，代表岗位只能原样引用输入的“代表岗位”。政策标题过长时用简称（如“十五五规划纲要”“就业优先战略”“农业农村现代化”），不要照抄全称；每条 facts 不超过 60 个字。输入有多个方向时全部覆盖，不要只写一个；相关岗位数为 0 时写明“该方向岗位暂无供给”。inferences 必须为每一个长期方向写一条，写清具体产业链（或目标行业）、相关岗位数、公司数，并列举 2-3 个代表岗位；可以并列多个方向。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
+  "长期趋势由页面按字段展示（政策方向、产业链、相关岗位数、公司数、近 30 天观测岗位数与变化、代表岗位），facts 与 inferences 都不要重复罗列这些字段：facts 不写长期方向条目；inferences 为每一个长期方向写一句判断，句中只出现一个产业链名称（该方向最主要的产业链），不写岗位数、公司数与代表岗位。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
   "短期趋势只依据输入的短期状态、原因和周度数据。短期观察窗口不足 30 天时，在 inferences 和 limitations 中写明“观察窗口 X 天（不足 30 天），暂不给出短期趋势”，不得输出需求上升或下降判断。",
   `只能使用输入中已经出现的数字，禁止编造或自行推算新数字（facts 每条${MAX_TOKENS_HINT}）。禁止任何算术运算（加、减、乘、除、求和、合并、平均、占比换算）；不要把一个以上输入数字组合成一个新数字，也不要写“合计/总共/累计”等汇总数；需要比较时分别引用两个原始数字。`,
   "引用技能必须使用输入「技能」中的具体技能名称（如 Python、英语、数据分析、单片机、PLC），不得用「自动化」「电子电路」「测试」等宽泛技术类别替代；输入没有具体技能时不要编造。",
@@ -166,6 +166,10 @@ export interface CareerBriefInputV1 {
       representative_jobs: string[];
       relevant_job_count: number;
       company_count: number;
+      observed_job_count: number;
+      previous_observed_job_count: number | null;
+      observed_job_delta: number | null;
+      new_job_count: number;
     }>;
   } | null;
   evidence_candidates: CareerBriefEvidenceV1[];
@@ -205,6 +209,10 @@ interface CareerBriefPromptInputV1 {
       政策标题: string;
       目标产业链: string[];
       代表岗位: string[];
+      近30天观测岗位数: number;
+      上一周期观测岗位数: number | null;
+      观测岗位数变化: number | null;
+      近30天新增岗位数: number;
       相关岗位数: number;
       相关公司数: number;
     }>;
@@ -296,6 +304,18 @@ interface PolicyJobTitleRow {
   score: number;
 }
 
+interface PolicyTrendRow {
+  policy_item_id: string;
+  observed_current: number;
+  observed_previous: number;
+  new_current: number;
+}
+
+interface ObservationSpanRow {
+  first_at: Date | null;
+  last_at: Date | null;
+}
+
 const CHAIN_BY_NODE: ReadonlyMap<string, string> = new Map(
   INDUSTRY_CHAINS.flatMap((chain) =>
     chain.nodes.map((node) => [node.name, chain.name] as const),
@@ -373,6 +393,8 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
     policyExtractions,
     policySupply,
     policyJobTitles,
+    policyTrends,
+    observationSpan,
   ] = await Promise.all([
     loadCareerCatalog(db, catalogOptions),
     db<ObservationDaysRow[]>`
@@ -411,10 +433,32 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
       JOIN career_jobs j ON j.id = l.job_id
       GROUP BY l.policy_item_id, j.title
       ORDER BY l.policy_item_id ASC, score DESC, j.title ASC`,
+    db<PolicyTrendRow[]>`
+      WITH anchor AS (SELECT MAX(observed_at) AS at FROM career_job_observations)
+      SELECT l.policy_item_id,
+             COUNT(DISTINCT o.job_id) FILTER (WHERE o.observed_at >= anchor.at - ${options.window_days}::int * interval '1 day')::int AS observed_current,
+             COUNT(DISTINCT o.job_id) FILTER (WHERE o.observed_at >= anchor.at - ${options.window_days}::int * interval '2 days' AND o.observed_at < anchor.at - ${options.window_days}::int * interval '1 day')::int AS observed_previous,
+             COUNT(DISTINCT j.id) FILTER (WHERE j.first_seen_at >= anchor.at - ${options.window_days}::int * interval '1 day')::int AS new_current
+      FROM career_policy_job_links l
+      JOIN career_jobs j ON j.id = l.job_id
+      CROSS JOIN anchor
+      LEFT JOIN career_job_observations o ON o.job_id = l.job_id
+      GROUP BY l.policy_item_id`,
+    db<ObservationSpanRow[]>`
+      SELECT MIN(observed_at) AS first_at, MAX(observed_at) AS last_at
+      FROM career_job_observations`,
   ]);
 
   const supplyByPolicy = new Map(policySupply.map((row) => [row.policy_item_id, row]));
   const linkedTitlesByPolicy = new Map<string, string[]>();
+  const trendByPolicy = new Map(policyTrends.map((row) => [row.policy_item_id, row]));
+  // 观测历史不足两个窗口时没有上一周期可比，变化量如实置空，不拿 0 充数。
+  const span = observationSpan[0];
+  const spanMs =
+    span === undefined || span.first_at === null || span.last_at === null
+      ? 0
+      : new Date(span.last_at).getTime() - new Date(span.first_at).getTime();
+  const changeComparable = spanMs >= options.window_days * 2 * 24 * 60 * 60 * 1000;
   for (const row of policyJobTitles) {
     const titles = linkedTitlesByPolicy.get(row.policy_item_id) ?? [];
     if (titles.length >= MAX_REPRESENTATIVE_JOBS) continue;
@@ -424,6 +468,7 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
   const policies = policyExtractions
     .map((extraction) => {
       const supply = supplyByPolicy.get(extraction.policy_item_id);
+      const trend = trendByPolicy.get(extraction.policy_item_id);
       // 代表岗位优先用政策抽取的目标职业；不足 3 个时用已匹配岗位标题补齐。
       const representativeJobs = [
         ...new Set(
@@ -443,6 +488,10 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
         target_chains: policyTargetLabels(extraction),
         representative_jobs: representativeJobs,
         relevant_job_count: supply?.relevant_job_count ?? 0,
+        observed_job_count: trend?.observed_current ?? 0,
+        previous_observed_job_count: changeComparable ? (trend?.observed_previous ?? 0) : null,
+        observed_job_delta: changeComparable ? (trend?.observed_current ?? 0) - (trend?.observed_previous ?? 0) : null,
+        new_job_count: trend?.new_current ?? 0,
         company_count: supply?.company_count ?? 0,
       };
     })
@@ -536,6 +585,10 @@ function buildCareerBriefPromptInput(input: CareerBriefInputV1): CareerBriefProm
         政策标题: policy.title,
         目标产业链: policy.target_chains,
         代表岗位: policy.representative_jobs,
+        近30天观测岗位数: policy.observed_job_count,
+        上一周期观测岗位数: policy.previous_observed_job_count,
+        观测岗位数变化: policy.observed_job_delta,
+        近30天新增岗位数: policy.new_job_count,
         相关岗位数: policy.relevant_job_count,
         相关公司数: policy.company_count,
       })),
@@ -849,6 +902,17 @@ export function composeCareerBrief(
     actions,
     evidence,
     limitations,
+    long_term: (input.long_term?.policies ?? []).map((policy) => ({
+      policy_title: policy.title,
+      target_chains: policy.target_chains,
+      relevant_job_count: policy.relevant_job_count,
+      company_count: policy.company_count,
+      observed_job_count: policy.observed_job_count,
+      previous_observed_job_count: policy.previous_observed_job_count,
+      observed_job_delta: policy.observed_job_delta,
+      new_job_count: policy.new_job_count,
+      representative_jobs: policy.representative_jobs,
+    })),
     confidence,
     observation_days: input.observation_days,
     prompt_version: options.prompt_version ?? CAREER_BRIEF_PROMPT_VERSION,
@@ -868,11 +932,12 @@ interface CareerBriefRow {
   actions: string[];
   evidence: CareerBriefEvidenceV1[];
   limitations: string[];
+  long_term: CareerBriefLongTermDirectionV1[] | null;
 }
 
 export async function loadCareerBrief(db: Db): Promise<CareerBriefV1 | null> {
   const rows = await db<CareerBriefRow[]>`
-    SELECT as_of, generated_at, sample_size, window_days, confidence, facts, inferences, actions, evidence, limitations
+    SELECT as_of, generated_at, sample_size, window_days, confidence, facts, inferences, actions, evidence, limitations, long_term
     FROM career_briefs
     ORDER BY generated_at DESC, as_of DESC, prompt_version DESC
     LIMIT 1`;
@@ -889,6 +954,7 @@ export async function loadCareerBrief(db: Db): Promise<CareerBriefV1 | null> {
     actions: row.actions,
     evidence: row.evidence,
     limitations: row.limitations,
+    long_term: row.long_term ?? [],
     confidence: row.confidence as CareerBriefV1["confidence"],
   };
 }
@@ -897,12 +963,12 @@ export async function saveCareerBrief(db: Db, record: CareerBriefRecordV1): Prom
   await db`
     INSERT INTO career_briefs (
       contract_version, as_of, generated_at, sample_size, window_days, observation_days, prompt_version,
-      confidence, facts, inferences, actions, evidence, limitations, receipt_id, model
+      confidence, facts, inferences, actions, evidence, limitations, long_term, receipt_id, model
     ) VALUES (
       ${record.contract_version}, ${record.as_of}, ${record.generated_at}, ${record.sample_size},
       ${record.window_days}, ${record.observation_days}, ${record.prompt_version}, ${record.confidence},
       ${db.json(record.facts)}::jsonb, ${db.json(record.inferences)}::jsonb, ${db.json(record.actions)}::jsonb,
-      ${db.json(record.evidence)}::jsonb, ${db.json(record.limitations)}::jsonb, ${record.receipt_id}, ${record.model}
+      ${db.json(record.evidence)}::jsonb, ${db.json(record.limitations)}::jsonb, ${db.json(record.long_term ?? [])}::jsonb, ${record.receipt_id}, ${record.model}
     )
     ON CONFLICT (as_of, prompt_version) DO UPDATE SET
       contract_version = EXCLUDED.contract_version,
@@ -916,6 +982,7 @@ export async function saveCareerBrief(db: Db, record: CareerBriefRecordV1): Prom
       actions = EXCLUDED.actions,
       evidence = EXCLUDED.evidence,
       limitations = EXCLUDED.limitations,
+      long_term = EXCLUDED.long_term,
       receipt_id = EXCLUDED.receipt_id,
       model = EXCLUDED.model,
       updated_at = now()`;

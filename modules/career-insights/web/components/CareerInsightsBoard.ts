@@ -3,7 +3,7 @@
 import { createElement as h, type ReactElement } from "react";
 import { Link } from "react-router";
 import type { JobFiltersV1, MetricResultV1, SummaryResponseV1 } from "@aihot/career-insights/contracts";
-import type { CareerBriefV1, CareerCatalogResponseV1, CareerSignalsResponseV1, CareerSkillComboV1 } from "../../contracts/index.ts";
+import type { CareerBriefLongTermDirectionV1, CareerBriefV1, CareerCatalogResponseV1, CareerSignalsResponseV1, CareerSkillComboV1 } from "../../contracts/index.ts";
 import { formatRatioPercent } from "../feeds.ts";
 import { JOB_PAGE_SIZES } from "../filters.ts";
 import { confidenceLabel, localizeDomainTerms, ROLE_FAMILY_LABELS, skillLabel } from "../labels.ts";
@@ -210,6 +210,71 @@ function briefMeta(brief: CareerBriefV1): ReactElement {
  * 研判段末尾的「给学生的建议」：可投方向 Top3 / 需补技能 / 一行岗位证据跳转。
  * 全部从 catalog 的当前窗口派生，不重复研判的行动建议；数据不可用时只降级这一子块。
  */
+function LongTermBlock({ brief }: { brief: CareerBriefV1 }): ReactElement | null {
+  const directions: CareerBriefLongTermDirectionV1[] = brief.long_term ?? [];
+  if (directions.length === 0) return null;
+  return h(
+    "div",
+    { "data-brief-long-term": "", className: "mt-4" },
+    h("h3", { className: SUBTITLE_CLASS }, "长期方向（政策方向）"),
+    mutedLine(
+      `按岗位供给列出前 ${directions.length} 个政策方向；产业链、岗位数与观测变化均由后端聚合，不表示因果关系。`,
+      "data-long-term-definition",
+    ),
+    h(
+      "ul",
+      { className: "mt-2 space-y-2" },
+      ...directions.map((direction, index) =>
+        h(
+          "li",
+          {
+            key: `${direction.policy_title}-${index}`,
+            "data-long-term-direction": String(index + 1),
+            className: "rounded-card border border-line bg-surface px-3 py-2.5",
+          },
+          h(
+            "div",
+            { className: "flex flex-wrap items-baseline justify-between gap-x-2" },
+            h(
+              "span",
+              { className: "text-[13px] font-medium text-ink break-words" },
+              `方向 ${index + 1}｜${direction.policy_title}`,
+            ),
+            h(
+              "span",
+              {
+                "data-long-term-supply": String(direction.relevant_job_count),
+                className: "num text-[12px] text-ink-3 whitespace-nowrap",
+              },
+              `相关岗位 ${direction.relevant_job_count} 个 · 公司 ${direction.company_count} 家`,
+            ),
+          ),
+          h(
+            "div",
+            { className: "mt-1.5 flex flex-wrap gap-1.5" },
+            ...direction.target_chains.map((chain) =>
+              h("span", { key: chain, "data-long-term-chain": chain, className: CHIP_CLASS }, chain),
+            ),
+          ),
+          h(
+            "p",
+            { "data-long-term-trend": "", className: `mt-1.5 ${MUTED_CLASS}` },
+            `近 ${brief.window_days} 天观测 ${direction.observed_job_count} 个岗位，${direction.observed_job_delta === null ? "暂无上一周期数据可比" : `较上一周期 ${direction.observed_job_delta >= 0 ? "+" : ""}${direction.observed_job_delta}`}；新增 ${direction.new_job_count} 个`,
+          ),
+          direction.representative_jobs.length > 0
+            ? h(
+                "p",
+                { "data-long-term-jobs": "", className: `mt-1 ${MUTED_CLASS}` },
+                "代表岗位：",
+                direction.representative_jobs.join("、"),
+              )
+            : null,
+        ),
+      ),
+    ),
+  );
+}
+
 function StudentAdviceBlock({ catalog }: { catalog: CareerCatalogResponseV1 | null }): ReactElement {
   const adviceTitle = h("h3", { className: ADVICE_TITLE_CLASS }, "给学生的建议");
   if (!catalog) {
@@ -281,6 +346,7 @@ function BriefSection({ brief, catalog }: { brief: CareerBriefV1 | null; catalog
 
   return section("career-brief", [
     briefMeta(brief),
+    LongTermBlock({ brief }),
     brief.facts.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "数据事实") : null,
     brief.facts.length > 0 ? localizedBullets(brief.facts, "data-brief-fact") : null,
     brief.inferences.length > 0 ? h("h3", { className: SUBTITLE_CLASS }, "长期趋势（政策方向）与短期趋势（岗位需求波动）") : null,

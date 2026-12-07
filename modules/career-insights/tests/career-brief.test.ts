@@ -353,11 +353,11 @@ test("the prompt input uses Chinese display names and percentages instead of int
   assert.ok(user.includes("可引用证据"));
 });
 
-test("the default prompt version is career-brief/14", () => {
+test("the default prompt version is career-brief/16", () => {
   const record = composeCareerBrief(input(), draft(), { generated_at: "2026-11-20T01:00:00.000Z" });
 
   assert.equal(record.prompt_version, CAREER_BRIEF_PROMPT_VERSION);
-  assert.equal(record.prompt_version, "career-brief/14");
+  assert.equal(record.prompt_version, "career-brief/16");
 });
 
 test("the system prompt keeps the Chinese-only, Chinese-name and percentage constraints", () => {
@@ -384,6 +384,10 @@ test("the prompt includes long-term policy supply and Chinese short-term weekly 
         representative_jobs: ["算法工程师", "数据工程师"],
         relevant_job_count: 8,
         company_count: 3,
+        observed_job_count: 210,
+        previous_observed_job_count: 175,
+        observed_job_delta: 35,
+        new_job_count: 40,
       }],
     },
     short_term: shortTerm(),
@@ -396,11 +400,13 @@ test("the prompt includes long-term policy supply and Chinese short-term weekly 
     assert.equal(user.includes(internal), false, internal);
   }
   assert.ok(system.includes("不得把政策写成岗位变化的原因，不作因果推断"));
-  assert.ok(system.includes("必须为每一个方向写两条"));
-  assert.ok(system.includes("inferences 必须为每一个长期方向写一条"));
-  assert.ok(system.includes("最主要的产业链"));
-  assert.ok(system.includes("不要用“制造业”这种宽泛行业"));
-  assert.ok(system.includes("该方向岗位暂无供给"));
+  assert.ok(system.includes("长期趋势由页面按字段展示"));
+  assert.ok(user.includes("近30天观测岗位数"));
+  assert.ok(user.includes("观测岗位数变化"));
+  assert.ok(user.includes("近30天新增岗位数"));
+  assert.ok(system.includes("facts 不写长期方向条目"));
+  assert.ok(system.includes("inferences 为每一个长期方向写一句判断"));
+  assert.ok(system.includes("不得把政策写成岗位变化的原因，不作因果推断"));
   assert.ok(system.includes("观察窗口 X 天（不足 30 天），暂不给出短期趋势"));
 });
 
@@ -745,4 +751,39 @@ test("the brief route rejects query parameters", async () => {
   const response = await app.inject({ method: "GET", url: "/api/site/career-insights/brief?window_days=7" });
   assert.equal(response.statusCode, 400);
   await app.close();
+});
+
+test("the composed brief carries field-level long-term directions for the page layout", () => {
+  const record = composeCareerBrief(
+    input({
+      long_term: {
+        policies: [{
+          policy_item_id: "policy-long-2",
+          title: "十五五规划纲要",
+          target_chains: ["半导体和集成电路", "人工智能（模型/算法）"],
+          representative_jobs: ["集成电路工程技术人员", "人工智能工程技术人员"],
+          relevant_job_count: 452,
+          company_count: 109,
+          observed_job_count: 210,
+          previous_observed_job_count: 175,
+          observed_job_delta: 35,
+          new_job_count: 40,
+        }],
+      },
+    }),
+    draft(),
+    { generated_at: "2026-11-20T01:00:00.000Z" },
+  );
+
+  assert.deepEqual(record.long_term, [{
+    policy_title: "十五五规划纲要",
+    target_chains: ["半导体和集成电路", "人工智能（模型/算法）"],
+    relevant_job_count: 452,
+    company_count: 109,
+    observed_job_count: 210,
+    previous_observed_job_count: 175,
+    observed_job_delta: 35,
+    new_job_count: 40,
+    representative_jobs: ["集成电路工程技术人员", "人工智能工程技术人员"],
+  }]);
 });
