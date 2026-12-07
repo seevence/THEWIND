@@ -151,8 +151,8 @@ test("the home renders three brief conclusions only, keeps the daily entry and r
             relevant_job_count: 452,
             company_count: 109,
             observed_job_count: 452,
-            previous_observed_job_count: null,
-            observed_job_delta: null,
+            previous_observed_job_count: 175,
+            observed_job_delta: 35,
             new_job_count: 452,
             representative_jobs: ["人工智能工程技术人员"],
           },
@@ -191,10 +191,10 @@ test("the home renders three brief conclusions only, keeps the daily entry and r
       assert.doesNotMatch(html, new RegExp(hidden), hidden);
     }
     assert.match(html, /中置信/, "the conclusion badge names the brief's confidence");
-    // 首页先给一句长期方向总结，链上岗位供给来自 brief.long_term，不依赖模型正文。
+    // 首页先给一句长期方向总结：岗位供给、变化及其计算依据都来自 brief.long_term，不依赖模型正文。
     assert.ok(
-      html.includes("长期看，岗位供给集中在「人工智能（应用/解决方案、算力/基础设施）」（452 个岗位）、「现代农业」（195 个岗位） 2 个政策方向。"),
-      "the home mentions the long-term policy directions with their job supply",
+      html.includes("长期看，岗位供给集中在「人工智能（应用/解决方案、算力/基础设施）」（452 个岗位，较上一周期增加 35 个）、「现代农业」（195 个岗位，历史不足待观察） 2 个政策方向。岗位数变化为本期与前一个 30 天窗口的观测数之差。"),
+      "the home mentions the long-term policy directions with their job supply and change basis",
     );
     // 首页也复用全站领域词中文化：内部 id 不得出现在用户可见文本里。
     assert.match(html, /数据分析/);

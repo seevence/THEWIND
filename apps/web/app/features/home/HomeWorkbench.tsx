@@ -100,7 +100,9 @@ function ConclusionList({ lines, limit }: { lines: readonly string[]; limit: num
 
 /** AI 就业研判：先给一句长期方向总结，再留短期趋势判断（带置信度）与可以做的事，各最多 3 条。 */
 function Brief({ brief }: { brief: HomeBriefState }) {
-  const longTermSummary = brief.status === "ok" ? homeLongTermSummary(brief.data.long_term ?? []) : null;
+  const longTermSummary = brief.status === "ok"
+    ? homeLongTermSummary(brief.data.long_term ?? [], brief.data.window_days)
+    : null;
   return (
     <section aria-labelledby="home-brief" className={SECTION_CLASS}>
       <SectionHeader id="home-brief" title="AI 就业研判" />

@@ -963,7 +963,8 @@ test("the brief section lays out long-term directions as fields with chain, supp
   assert.equal(block.find("[data-long-term-primary-chain]").length, 1);
   assert.equal(block.find("[data-long-term-chain]").length, 1);
   assert.match(block.text(), /还有 1 个相关方向/);
-  assert.match(block.text(), /近 30 天：有观测 210 个 · 其中首次观测 40 个 · 较上一周期增加 35 个/);
+  assert.match(block.text(), /近 30 天：有观测 210 个（上期 175 个） · 其中首次观测 40 个 · 较上一周期增加 35 个/);
+  assert.match(block.text(), /岗位数变化为本期与前一个 30 天窗口的观测数之差/);
   assert.match(block.text(), /怎么看：在 1 个方向中岗位最多，可先从代表岗位核对入行门槛/);
   assert.match(block.text(), /代表岗位：集成电路工程技术人员、人工智能工程技术人员/);
 });

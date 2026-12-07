@@ -214,12 +214,9 @@ function LongTermBlock({ brief }: { brief: CareerBriefV1 }): ReactElement | null
   const directions: CareerBriefLongTermDirectionV1[] = brief.long_term ?? [];
   if (directions.length === 0) return null;
 
-  const changeLabel = (direction: CareerBriefLongTermDirectionV1): string => {
-    if (direction.observed_job_delta === null) return "历史不足，升降待观察";
-    if (direction.observed_job_delta === 0) return "与上一周期持平";
-    return direction.observed_job_delta > 0
-      ? `较上一周期增加 ${direction.observed_job_delta} 个`
-      : `较上一周期减少 ${Math.abs(direction.observed_job_delta)} 个`;
+  const changeLabel = (delta: number): string => {
+    if (delta === 0) return "与上一周期持平";
+    return delta > 0 ? `较上一周期增加 ${delta} 个` : `较上一周期减少 ${Math.abs(delta)} 个`;
   };
 
   return h(
@@ -227,7 +224,7 @@ function LongTermBlock({ brief }: { brief: CareerBriefV1 }): ReactElement | null
     { "data-brief-long-term": "", className: "mt-4" },
     h("h3", { className: SUBTITLE_CLASS }, "长期方向（政策方向）"),
     mutedLine(
-      `按岗位供给列出前 ${directions.length} 个政策方向；数字由后端聚合，不表示因果关系。`,
+      `按岗位供给列出前 ${directions.length} 个政策方向；岗位数变化为本期与前一个 ${brief.window_days} 天窗口的观测数之差，数字由后端聚合，不表示因果关系。`,
       "data-long-term-definition",
     ),
     h(
@@ -236,11 +233,22 @@ function LongTermBlock({ brief }: { brief: CareerBriefV1 }): ReactElement | null
       ...directions.map((direction, index) => {
         const primary = direction.primary_chain || direction.target_chains[0] || "未匹配具体方向";
         const others = direction.target_chains.filter((chain) => chain !== primary);
-        const observedLine = direction.new_job_count === 0
-          ? `近 ${brief.window_days} 天：有观测 ${direction.observed_job_count} 个 · ${changeLabel(direction)}`
+        const previousText = direction.previous_observed_job_count === null
+          ? ""
+          : `（上期 ${direction.previous_observed_job_count} 个）`;
+        const firstText = direction.new_job_count === 0
+          ? null
           : direction.new_job_count === direction.observed_job_count
-            ? `近 ${brief.window_days} 天：有观测 ${direction.observed_job_count} 个，均为首次观测 · ${changeLabel(direction)}`
-            : `近 ${brief.window_days} 天：有观测 ${direction.observed_job_count} 个 · 其中首次观测 ${direction.new_job_count} 个 · ${changeLabel(direction)}`;
+            ? "均为首次观测"
+            : `其中首次观测 ${direction.new_job_count} 个`;
+        const changeText = direction.observed_job_delta === null
+          ? `观测历史不足两个 ${brief.window_days} 天窗口，升降待观察`
+          : changeLabel(direction.observed_job_delta);
+        const observedLine = [
+          `近 ${brief.window_days} 天：有观测 ${direction.observed_job_count} 个${previousText}`,
+          firstText,
+          changeText,
+        ].filter((part): part is string => part !== null).join(" · ");
         const takeaway = index === 0
           ? `怎么看：在 ${directions.length} 个方向中岗位最多，可先从代表岗位核对入行门槛。`
           : `怎么看：在 ${directions.length} 个方向中岗位${index === 1 ? "次之" : "较少"}，可作备选方向了解。`;
