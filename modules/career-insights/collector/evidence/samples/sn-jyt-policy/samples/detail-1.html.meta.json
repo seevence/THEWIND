@@ -1,0 +1,15 @@
+{
+  "sample_id": "d7735934b87232d4",
+  "request_key": "GET https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/202601/t20260104_3602129.html",
+  "request_url": "https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/202601/t20260104_3602129.html",
+  "final_url": "https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/202601/t20260104_3602129.html",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "d7735934b87232d4eb38a2de675a25a16fa02691469d46dc4c34b345a371a138",
+  "captured_at": "2026-12-07T01:28:29.028Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "sn-jyt-policy/samples/detail-1.html"
+}

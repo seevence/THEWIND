@@ -1,0 +1,14 @@
+{
+  "sample_id": "d03e90866ec14d1e",
+  "request_key": "GET https://jyt.henan.gov.cn/xxgk/wjtz/",
+  "request_url": "https://jyt.henan.gov.cn/xxgk/wjtz/",
+  "final_url": "https://jyt.henan.gov.cn/xxgk/wjtz/",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "d03e90866ec14d1e91b39d1215dcdaea25fa8d4c8b1dcf47d3e844087b11c3e3",
+  "captured_at": "2026-12-07T01:28:15.942Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "ha-jyt-policy/samples/list-1.html"
+}

@@ -21,6 +21,43 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
   employment_promotion: "就业促进",
 };
 
+/**
+ * 2026-12 新增的 30 个配置驱动政策源；sourceKey 与 label 必须与
+ * collector/adapters/policy-generic-specs.ts 逐条一致（web 不能直接 import 后端 collector）。
+ */
+const GENERIC_POLICY_LABELS: ReadonlyArray<{ value: string; label: string }> = [
+  { value: "mof-policy", label: "财政部政策发布" },
+  { value: "gd-hrss-policy", label: "广东省人力资源和社会保障厅规范性文件" },
+  { value: "sd-hrss-policy", label: "山东省人力资源和社会保障厅最新文件" },
+  { value: "bj-hrss-policy", label: "北京市人力资源和社会保障局政策文件" },
+  { value: "wh-hrss-policy", label: "武汉市人力资源和社会保障局政策法规" },
+  { value: "xa-hrss-policy", label: "西安市人力资源和社会保障局政策文件" },
+  { value: "zj-hrss-policy", label: "浙江省人力资源和社会保障厅政策法规" },
+  { value: "sc-hrss-policy", label: "四川省人力资源和社会保障厅政策法规" },
+  { value: "js-jyt-policy", label: "江苏省教育厅政策文件" },
+  { value: "fj-hrss-policy", label: "福建省人力资源和社会保障厅最新文件" },
+  { value: "sx-hrss-policy", label: "山西省人力资源和社会保障厅部门文件" },
+  { value: "hi-hrss-policy", label: "海南省人力资源和社会保障厅政策文件" },
+  { value: "cq-hrss-policy", label: "重庆市人力资源和社会保障局行政规范性文件" },
+  { value: "tj-hrss-policy", label: "天津市人力资源和社会保障局最新文件" },
+  { value: "gy-hrss-policy", label: "贵阳市人力资源和社会保障局部门文件" },
+  { value: "ln-jyt-policy", label: "辽宁省教育厅教育厅文件" },
+  { value: "fj-jyt-policy", label: "福建省教育厅重要文件" },
+  { value: "ha-jyt-policy", label: "河南省教育厅文件通知" },
+  { value: "hb-jyt-policy", label: "湖北省教育厅规范性文件" },
+  { value: "sc-jyt-policy", label: "四川省教育厅行政规范性文件" },
+  { value: "sn-jyt-policy", label: "陕西省教育厅行政规范性文件" },
+  { value: "hi-jyt-policy", label: "海南省教育厅政策文件" },
+  { value: "nc-hrss-policy", label: "南昌市人力资源和社会保障局政策法规" },
+  { value: "yc-hrss-policy", label: "银川市人力资源和社会保障局部门文件" },
+  { value: "sasac-policy", label: "国务院国资委政策" },
+  { value: "ty-hrss-policy", label: "太原市人力资源和社会保障局政策法规" },
+  { value: "xj-hrss-policy", label: "新疆维吾尔自治区人力资源和社会保障厅政策文件" },
+  { value: "gz-hrss-policy", label: "贵州省人力资源和社会保障厅政策文件" },
+  { value: "yt-hrss-policy", label: "烟台市人力资源和社会保障局政策文件" },
+  { value: "qz-hrss-policy", label: "泉州市人力资源和社会保障局政策法规" },
+];
+
 /** 政策来源与 collector/sources.ts 中 `enabled: true` 的政策源一致，顺序即注册表顺序。 */
 export const POLICY_SOURCE_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
   { value: "state-council-policy", label: "中国政府网政策文件库" },
@@ -29,6 +66,7 @@ export const POLICY_SOURCE_OPTIONS: ReadonlyArray<{ value: string; label: string
   { value: "mohrss-policy", label: "中国就业网（人力资源社会保障部）中央就业政策" },
   { value: "changsha-rsj-policy", label: "长沙市人力资源和社会保障局劳动就业公告" },
   { value: "hunan-jyt-policy", label: "湖南省教育厅通知公告" },
+  ...GENERIC_POLICY_LABELS,
   { value: "hunan-rsj-policy", label: "湖南省人力资源和社会保障厅通知公告" },
 ];
 
@@ -655,6 +693,7 @@ export const CAREER_SOURCE_LABELS: Readonly<Record<string, string>> = {
   "songmicshome-feishu-careers": "致欧家居官方招聘（飞书）",
   "i7drsi3tvf-feishu-careers": "库迪咖啡官方招聘（飞书）",
   "hunan-rsj-policy": "湖南省人力资源和社会保障厅通知公告",
+  ...Object.fromEntries(GENERIC_POLICY_LABELS.map((option) => [option.value, option.label])),
 };
 
 export function careerSourceLabel(sourceKey: string): string {

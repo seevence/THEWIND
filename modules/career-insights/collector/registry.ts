@@ -27,7 +27,11 @@ import {
   createFeishuOfficialCareersAdapter,
   FEISHU_SOURCE_SPECS,
 } from "./adapters/feishu-official-careers.ts";
+import { createGenericPolicyAdapter } from "./adapters/policy-generic.ts";
+import { GENERIC_POLICY_SPECS } from "./adapters/policy-generic-specs.ts";
 import { CAREER_SOURCE_DEFINITIONS } from "./sources.ts";
+
+const GENERIC_POLICY_BY_KEY = new Map(GENERIC_POLICY_SPECS.map((spec) => [spec.sourceKey, spec]));
 
 export interface CareerAdapterSet {
   readonly jobs: readonly CareerSourceAdapter[];
@@ -72,6 +76,11 @@ export function createCareerAdapters(transport: FetchTransport): CareerAdapterSe
           definition,
         }),
       );
+      continue;
+    }
+    const genericPolicySpec = GENERIC_POLICY_BY_KEY.get(definition.source_key);
+    if (genericPolicySpec !== undefined) {
+      policies.push(createGenericPolicyAdapter(transport, genericPolicySpec));
       continue;
     }
     switch (definition.source_key) {

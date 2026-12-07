@@ -1,0 +1,15 @@
+{
+  "sample_id": "c771eeb956268302",
+  "request_key": "GET http://xahrss.xa.gov.cn/xxgk/zcwj/hzgfxwj/2104478010160766977.html",
+  "request_url": "http://xahrss.xa.gov.cn/xxgk/zcwj/hzgfxwj/2104478010160766977.html",
+  "final_url": "http://xahrss.xa.gov.cn/xxgk/zcwj/hzgfxwj/2104478010160766977.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "c771eeb9562683028e725ba0a56ab1b3be9a0b8b38ca3215e8813fcfd1db81d8",
+  "captured_at": "2026-12-07T01:27:30.212Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "xa-hrss-policy/samples/detail-1.html"
+}

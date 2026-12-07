@@ -1,0 +1,15 @@
+{
+  "sample_id": "d5c0a4509c040a1c",
+  "request_key": "GET https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/202612/t20261201_91158827.html",
+  "request_url": "https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/202612/t20261201_91158827.html",
+  "final_url": "https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/202612/t20261201_91158827.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "d5c0a4509c040a1c9b4d25c9703fc1dcbd7ae0712bc2db9e15dd8877dfee8462",
+  "captured_at": "2026-12-07T01:29:04.354Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "gz-hrss-policy/samples/detail-2.html"
+}

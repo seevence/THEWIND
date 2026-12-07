@@ -1,0 +1,15 @@
+{
+  "sample_id": "d294082bd3b74ca2",
+  "request_key": "GET https://www.nxpta.com/gwyks/index.html",
+  "request_url": "https://www.nxpta.com/gwyks/index.html",
+  "final_url": "https://www.nxpta.com/gwyks/index.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "d294082bd3b74ca2043003fb50ddc2286961a88b6df498d12d88af33a23f0ea4",
+  "captured_at": "2026-12-07T01:28:41.720Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "yc-hrss-policy/samples/detail-1.html"
+}

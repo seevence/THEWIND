@@ -2,6 +2,18 @@ import type { CareerSourceDefinition } from "./index.ts";
 import { HUNAN_RSJ_SOURCE_DEFINITION } from "./adapters/hunan-rsj-policy.ts";
 import { ZHIYE_SOURCES } from "./adapters/zhiye-official-careers.ts";
 import { FEISHU_SOURCES } from "./adapters/feishu-official-careers.ts";
+import { GENERIC_POLICY_SPECS } from "./adapters/policy-generic-specs.ts";
+
+/** 配置驱动的政策源定义：标签、入口与说明全部取自 spec，避免两处漂移。 */
+export const GENERIC_POLICY_SOURCES: readonly CareerSourceDefinition[] = GENERIC_POLICY_SPECS.map((spec) => ({
+  source_key: spec.sourceKey,
+  label: spec.label,
+  kind: "government_policy",
+  entry_url: spec.listUrl,
+  access: "http",
+  enabled: true,
+  notes: spec.notes,
+}));
 
 export const CAREER_SOURCE_DEFINITIONS: readonly CareerSourceDefinition[] = [
   {
@@ -166,5 +178,6 @@ export const CAREER_SOURCE_DEFINITIONS: readonly CareerSourceDefinition[] = [
   },
   ...FEISHU_SOURCES,
   ...ZHIYE_SOURCES,
+  ...GENERIC_POLICY_SOURCES,
   HUNAN_RSJ_SOURCE_DEFINITION,
 ];

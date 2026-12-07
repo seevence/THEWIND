@@ -1,0 +1,15 @@
+{
+  "sample_id": "ecbdc29cc1990214",
+  "request_key": "GET https://rsj.yinchuan.gov.cn/xxgk/zdgk/bmwj/",
+  "request_url": "https://rsj.yinchuan.gov.cn/xxgk/zdgk/bmwj/",
+  "final_url": "https://rsj.yinchuan.gov.cn/xxgk/zdgk/bmwj/",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "ecbdc29cc199021484011cc25f17f989816cfabbacbf217737521bc62edc5b63",
+  "captured_at": "2026-12-07T01:28:39.691Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "yc-hrss-policy/samples/list-1.html"
+}

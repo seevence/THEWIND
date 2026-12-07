@@ -1,0 +1,15 @@
+{
+  "sample_id": "d1719bf3f971e187",
+  "request_key": "GET http://rsj.quanzhou.gov.cn/zwgk/zcfg/",
+  "request_url": "http://rsj.quanzhou.gov.cn/zwgk/zcfg/",
+  "final_url": "http://rsj.quanzhou.gov.cn/zwgk/zcfg/",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "d1719bf3f971e187ca5a1c26ccfd903bdca4d25356fdb254813167f4ea4af1a9",
+  "captured_at": "2026-12-07T01:29:10.194Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "qz-hrss-policy/samples/list-1.html"
+}

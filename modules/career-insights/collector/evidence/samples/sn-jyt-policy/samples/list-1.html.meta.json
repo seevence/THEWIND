@@ -1,0 +1,15 @@
+{
+  "sample_id": "ce448c9522437563",
+  "request_key": "GET https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/",
+  "request_url": "https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/",
+  "final_url": "https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "ce448c9522437563b7343850599d78a0c898b1f0fd8a52550a9fa84870ae674b",
+  "captured_at": "2026-12-07T01:28:27.969Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "sn-jyt-policy/samples/list-1.html"
+}

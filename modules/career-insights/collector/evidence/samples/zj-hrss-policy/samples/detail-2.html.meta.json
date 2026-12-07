@@ -1,0 +1,14 @@
+{
+  "sample_id": "d991e36a50f94e5b",
+  "request_key": "GET https://rlsbt.zj.gov.cn/art/2021/4/9/art_1229506669_2267395.html",
+  "request_url": "https://rlsbt.zj.gov.cn/art/2021/4/9/art_1229506669_2267395.html",
+  "final_url": "https://rlsbt.zj.gov.cn/art/2021/4/9/art_1229506669_2267395.html",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "d991e36a50f94e5b80a27cf051223787d0629434fcb4354bb25a610cc5b4d2aa",
+  "captured_at": "2026-12-07T01:27:34.860Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": true,
+  "body_file": "zj-hrss-policy/samples/detail-2.html"
+}

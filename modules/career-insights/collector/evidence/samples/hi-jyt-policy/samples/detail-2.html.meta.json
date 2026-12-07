@@ -1,0 +1,15 @@
+{
+  "sample_id": "c07af89f6d874005",
+  "request_key": "GET https://edu.hainan.gov.cn/edu/0503/202604/817c20a0f2fb4373be43684ff1ea67ea.shtml",
+  "request_url": "https://edu.hainan.gov.cn/edu/0503/202604/817c20a0f2fb4373be43684ff1ea67ea.shtml",
+  "final_url": "https://edu.hainan.gov.cn/edu/0503/202604/817c20a0f2fb4373be43684ff1ea67ea.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "c07af89f6d874005183d62708b1e36cbf61a5c3c81f6e275a8562b14290252a8",
+  "captured_at": "2026-12-07T01:28:33.957Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "hi-jyt-policy/samples/detail-2.html"
+}

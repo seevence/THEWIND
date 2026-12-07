@@ -1,0 +1,15 @@
+{
+  "sample_id": "0904bf95e0b3e8d0",
+  "request_key": "GET http://hrss.shandong.gov.cn/articles/ch08631/202612/431802dd-5768-48a5-8030-3637a79b459f.shtml",
+  "request_url": "http://hrss.shandong.gov.cn/articles/ch08631/202612/431802dd-5768-48a5-8030-3637a79b459f.shtml",
+  "final_url": "http://hrss.shandong.gov.cn/articles/ch08631/202612/431802dd-5768-48a5-8030-3637a79b459f.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "0904bf95e0b3e8d0b1c3cf77888592bb2a8929e2b3309a17b581000113669f78",
+  "captured_at": "2026-12-07T01:27:19.800Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "sd-hrss-policy/samples/detail-1.html"
+}

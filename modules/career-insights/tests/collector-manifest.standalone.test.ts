@@ -76,10 +76,10 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
     assert.ok(item.sample_count >= Math.min(5, Math.max(1, count)));
   }
 
-  assert.equal(manifest.sources.length, 600);
+  assert.equal(manifest.sources.length, 630);
   assert.equal(
     manifest.sources.reduce((sum, source) => sum + source.sample_count, 0),
-    2977,
+    3067,
   );
 
   const jobSources = manifest.sources.filter((source) => source.kind === "job");
@@ -100,7 +100,7 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
     ]),
   );
   const policySources = manifest.sources.filter((source) => source.kind === "policy");
-  assert.equal(policySources.length, 7);
+  assert.equal(policySources.length, 37);
 });
 
 test("manifest 中每份样本的正文存在且 sha256 一致", async () => {

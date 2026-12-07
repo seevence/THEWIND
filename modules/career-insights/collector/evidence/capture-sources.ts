@@ -8,6 +8,9 @@ import {
   HUNAN_RSJ_SOURCE_KEY,
   parseHunanRsjList,
 } from "../adapters/hunan-rsj-policy.ts";
+import { GENERIC_POLICY_USER_AGENT, parseGenericPolicyList } from "../adapters/policy-generic.ts";
+import { GENERIC_POLICY_SPECS } from "../adapters/policy-generic-specs.ts";
+import type { GenericPolicySpec } from "../adapters/policy-generic.ts";
 import {
   ZHIYE_COLLECTOR_VERSION,
   ZHIYE_LIST_PATH,
@@ -502,6 +505,60 @@ async function captureHunanRsjPolicy(
   return { source_key: HUNAN_RSJ_SOURCE_KEY, kind: "policy", sample_count: samples.length, samples };
 }
 
+/** 配置驱动政策源：1 份列表 + 最多 2 份详情，正文按 spec 的列表选择器解析。 */
+async function captureGenericPolicySource(
+  store: SampleStore,
+  transport: FetchTransport,
+  spec: GenericPolicySpec,
+  log: CaptureLog,
+  claimedByBody: Map<string, string>,
+): Promise<ManifestSource | null> {
+  await sleep(REQUEST_INTERVAL_MS);
+  const seenBodies = new Map<string, string>();
+  let list: CaptureResult | null;
+  try {
+    list = await capture(store, transport, {
+      url: spec.listUrl,
+      method: "GET",
+      headers: { accept: "text/html", "user-agent": GENERIC_POLICY_USER_AGENT },
+      sourceKey: spec.sourceKey,
+      extractionRef: "list-1",
+      bodyFile: `${spec.sourceKey}/samples/list-1.html`,
+      collectorVersion: "collector/0.1.0",
+    }, log, seenBodies, claimedByBody);
+  } catch (error) {
+    log.gaps.push(`${spec.sourceKey} ${spec.listUrl}: ${messageOf(error)}`);
+    return null;
+  }
+  if (list === null) {
+    log.gaps.push(`${spec.sourceKey}: 列表页正文与同源既有样本重复，证据缺口`);
+    return null;
+  }
+  const samples: ManifestSampleRef[] = [list.ref];
+  const items = parseGenericPolicyList(list.body.toString("utf8"), spec.listUrl, spec).slice(0, 2);
+  if (items.length < 2) {
+    log.gaps.push(`${spec.sourceKey}: 列表仅解析出 ${items.length}/2 条，证据缺口`);
+  }
+  for (const [index, item] of items.entries()) {
+    await sleep(REQUEST_INTERVAL_MS);
+    try {
+      const detail = await capture(store, transport, {
+        url: item.url,
+        method: "GET",
+        headers: { accept: "text/html", "user-agent": GENERIC_POLICY_USER_AGENT },
+        sourceKey: spec.sourceKey,
+        extractionRef: `detail-${index + 1}`,
+        bodyFile: `${spec.sourceKey}/samples/detail-${index + 1}.html`,
+        collectorVersion: "collector/0.1.0",
+      }, log, seenBodies, claimedByBody);
+      if (detail !== null) samples.push(detail.ref);
+    } catch (error) {
+      log.gaps.push(`${spec.sourceKey} ${item.url}: ${messageOf(error)}`);
+    }
+  }
+  return { source_key: spec.sourceKey, kind: "policy", sample_count: samples.length, samples };
+}
+
 function parseOnlyFilter(argv: readonly string[]): ReadonlySet<string> | null {
   const index = argv.indexOf("--only");
   if (index === -1) {
@@ -576,6 +633,16 @@ async function main(): Promise<void> {
     const hunanRsj = await captureHunanRsjPolicy(store, transport, log, claimedByBody);
     if (hunanRsj !== null) {
       captured.push(hunanRsj);
+    }
+  }
+
+  for (const spec of GENERIC_POLICY_SPECS) {
+    if (only !== null && !only.has(spec.sourceKey)) {
+      continue;
+    }
+    const source = await captureGenericPolicySource(store, transport, spec, log, claimedByBody);
+    if (source !== null) {
+      captured.push(source);
     }
   }
 

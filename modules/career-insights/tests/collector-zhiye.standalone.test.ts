@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   ZHIYE_COLLECTOR_VERSION,
+  ZHIYE_DISABLED_SOURCE_KEYS,
   ZHIYE_DISPLAY_FIELDS,
   ZHIYE_LIST_PATH,
   ZHIYE_SOURCE_SPECS,
@@ -114,7 +115,7 @@ test("ZHIYE_SOURCES 与 443 条规格一一对应，入口按租户生成", () =
     assert.ok(definition !== undefined, spec.sourceKey);
     assert.equal(definition.kind, "company_careers");
     assert.equal(definition.access, "http");
-    assert.equal(definition.enabled, true);
+    assert.equal(definition.enabled, !ZHIYE_DISABLED_SOURCE_KEYS.has(spec.sourceKey));
     assert.equal(definition.label, spec.label);
     assert.equal(definition.entry_url, zhiyeJobsPageUrl(spec.tenant));
   }

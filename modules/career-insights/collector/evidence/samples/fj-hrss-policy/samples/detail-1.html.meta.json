@@ -1,0 +1,15 @@
+{
+  "sample_id": "d3081689e3db7752",
+  "request_key": "GET http://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202612/t20261203_7258219.htm",
+  "request_url": "http://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202612/t20261203_7258219.htm",
+  "final_url": "http://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202612/t20261203_7258219.htm",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "d3081689e3db7752ee15b75def44860c56b800b64a4dafceb8ea13f39f933cb3",
+  "captured_at": "2026-12-07T01:27:45.114Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "fj-hrss-policy/samples/detail-1.html"
+}

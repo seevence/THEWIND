@@ -1,0 +1,14 @@
+{
+  "sample_id": "a2880b5b5e25ac00",
+  "request_key": "GET https://rshj.yantai.gov.cn/col/col23318/art/2026/art_fb97ad41fd744814b176c81fde3cd26c.html",
+  "request_url": "https://rshj.yantai.gov.cn/col/col23318/art/2026/art_fb97ad41fd744814b176c81fde3cd26c.html",
+  "final_url": "https://rshj.yantai.gov.cn/col/col23318/art/2026/art_fb97ad41fd744814b176c81fde3cd26c.html",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "a2880b5b5e25ac005b84aceb7f4cceb80ad4f1ef9bf6d0db6c13e414b27372f6",
+  "captured_at": "2026-12-07T01:29:07.256Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": true,
+  "body_file": "yt-hrss-policy/samples/detail-1.html"
+}

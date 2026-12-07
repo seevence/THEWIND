@@ -18,6 +18,7 @@ import {
   zhiyeJobsPageUrl,
 } from "../collector/adapters/zhiye-official-careers.ts";
 import { FEISHU_SOURCE_SPECS } from "../collector/adapters/feishu-official-careers.ts";
+import { GENERIC_POLICY_SPECS } from "../collector/adapters/policy-generic-specs.ts";
 import { createCareerAdapters } from "../collector/index.ts";
 import { CollectorError } from "../collector/fetch/errors.ts";
 import type { FetchTransport, PageRequest, TransportResponse } from "../collector/fetch/transport.ts";
@@ -85,9 +86,18 @@ test("注册表只构造已启用来源，job 与 policy 分离且不发起网�
   assert.equal(set.jobs.length, 592);
   assert.deepEqual(
     set.policies.map((adapter) => adapter.definition.source_key),
-    ["state-council-policy", "ndrc-policy", "moe-policy", "mohrss-policy", "changsha-rsj-policy", "hunan-jyt-policy", "hunan-rsj-policy"],
+    [
+      "state-council-policy",
+      "ndrc-policy",
+      "moe-policy",
+      "mohrss-policy",
+      "changsha-rsj-policy",
+      "hunan-jyt-policy",
+      ...GENERIC_POLICY_SPECS.map((spec) => spec.sourceKey),
+      "hunan-rsj-policy",
+    ],
   );
-  assert.equal(set.policies.length, 7);
+  assert.equal(set.policies.length, 37);
   assert.equal(calls.length, 0);
 });
 

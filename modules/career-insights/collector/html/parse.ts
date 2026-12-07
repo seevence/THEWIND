@@ -8,6 +8,8 @@ import * as cheerio from "cheerio";
 export interface HtmlEntry {
   /** 容器内首个链接的文本（折叠空白）。 */
   readonly text: string;
+  /** 容器内首个链接的 title 属性；贵州等站点把标题放在这里、链接文本为空。 */
+  readonly title: string | null;
   /** 容器内首个链接的绝对地址。 */
   readonly href: string;
   /** 容器整项文本（折叠空白），用于同项内的日期等附属信息。 */
@@ -25,6 +27,8 @@ export interface HtmlDocument {
   attr(selector: string, name: string): string | null;
   /** 选择器命中的链接，按 baseUrl 绝对化，仅保留 http(s)。 */
   hrefs(selector: string): string[];
+  /** 选择器命中的链接文本与绝对地址，用于识别「下一页」。 */
+  links(selector: string): { text: string; href: string }[];
   /** 选择器首个命中的内部 HTML（未改写原文）。 */
   html(selector: string): string | null;
   /** 列表容器逐项解析；无链接的项被跳过。 */
@@ -81,6 +85,21 @@ export function loadHtmlDocument(html: string, baseUrl: string): HtmlDocument {
       });
       return out;
     },
+    links(selector) {
+      const out: { text: string; href: string }[] = [];
+      $(selector).each((_index, node) => {
+        const href = $(node).attr("href");
+        if (typeof href !== "string" || href.length === 0) return;
+        try {
+          const absolute = new URL(href, baseUrl);
+          if (absolute.protocol !== "http:" && absolute.protocol !== "https:") return;
+          out.push({ text: collapseWhitespace($(node).text()), href: absolute.toString() });
+        } catch {
+          // 同 hrefs：无法绝对化就跳过
+        }
+      });
+      return out;
+    },
     html(selector) {
       const node = $(selector).first();
       return node.length === 0 ? null : (node.html() ?? "");
@@ -91,12 +110,15 @@ export function loadHtmlDocument(html: string, baseUrl: string): HtmlDocument {
         const link = $(node).find("a[href]").first();
         const text = collapseWhitespace(link.text());
         const href = link.attr("href");
-        if (text.length === 0 || typeof href !== "string" || href.length === 0) return;
+        const titleAttr = link.attr("title");
+        const title = typeof titleAttr === "string" && titleAttr.trim().length > 0 ? collapseWhitespace(titleAttr) : null;
+        if ((text.length === 0 && title === null) || typeof href !== "string" || href.length === 0) return;
         try {
           const absolute = new URL(href, baseUrl);
           if (absolute.protocol !== "http:" && absolute.protocol !== "https:") return;
           out.push({
             text,
+            title,
             href: absolute.toString(),
             fullText: collapseWhitespace($(node).text()),
           });

@@ -1,0 +1,15 @@
+{
+  "sample_id": "3e8ce1582f6a70b6",
+  "request_key": "GET https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/2026082815553135232/index.shtml",
+  "request_url": "https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/2026082815553135232/index.shtml",
+  "final_url": "https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/2026082815553135232/index.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "3e8ce1582f6a70b6feb11a821bcae6a47d6f6fae831ce589988ff2d49e846aa3",
+  "captured_at": "2026-12-07T01:28:09.448Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "ln-jyt-policy/samples/detail-1.html"
+}

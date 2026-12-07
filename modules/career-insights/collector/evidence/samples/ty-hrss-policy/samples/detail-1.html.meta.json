@@ -1,0 +1,15 @@
+{
+  "sample_id": "fb2de96b098fee9b",
+  "request_key": "GET https://rsj.taiyuan.gov.cn/gfxwj/20250528/30222113.html",
+  "request_url": "https://rsj.taiyuan.gov.cn/gfxwj/20250528/30222113.html",
+  "final_url": "https://rsj.taiyuan.gov.cn/gfxwj/20250528/30222113.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "fb2de96b098fee9b3867a97f55e3074cb403279c5ddf7d38ca3d71fe7dfd286a",
+  "captured_at": "2026-12-07T01:28:51.936Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "ty-hrss-policy/samples/detail-1.html"
+}

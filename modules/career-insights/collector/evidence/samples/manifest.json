@@ -1,11 +1,87 @@
 {
   "version": "1.0",
-  "generated_at": "2026-11-28T12:15:54.760Z",
+  "generated_at": "2026-12-07T01:29:12.745Z",
   "capture_notes": [
     "note: hwatsing/amphenol/sosen 在招各 1 条（Count=1），各落盘 1 份数据页正文；空页响应与其他源字节相同，受 sample_id 全局唯一约束已跨源去重，配额 required=min(5,1)=1，无缺口。",
     "note: 运行期采集记录（打码 note 与缺口 gap）以 run: 前缀追加到本字段，并同时写 stderr；--only 重抓只替换 run: 条目，规格性说明保留。",
     "note: 稀疏源配额按 min(5, max(1, Count)) 计算（risen 4→4、apsystems 1→1、benq 3→3），不再按 Count+1 计，避免把跨源去重后的空页算成缺份。",
-    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。"
+    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。",
+    "run: note: mof-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: mof-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: mof-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: gd-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: gd-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: gd-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: sd-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: sd-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: sd-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: bj-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: bj-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: bj-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: wh-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: wh-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: wh-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: xa-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: xa-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: xa-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: sc-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: sc-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: sc-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: js-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone）",
+    "run: note: fj-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: fj-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: fj-hrss-policy/samples/detail-2.html: sanitized=true（redacted:email=1）",
+    "run: note: sx-hrss-policy/samples/list-1.html: sanitized=false（false_positive:org_phone）",
+    "run: note: sx-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone）",
+    "run: note: sx-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone）",
+    "run: note: hi-hrss-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: hi-hrss-policy/samples/detail-1.html: sanitized=true（redacted:email=2）",
+    "run: note: hi-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: cq-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: cq-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: cq-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: tj-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: tj-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: tj-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: gy-hrss-policy/samples/list-1.html: sanitized=true（redacted:email=1）",
+    "run: note: gy-hrss-policy/samples/detail-2.html: sanitized=true（redacted:email=1）",
+    "run: note: ln-jyt-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: ln-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: ln-jyt-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: fj-jyt-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: fj-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: fj-jyt-policy/samples/detail-2.html: sanitized=true（redacted:email=1）",
+    "run: note: hb-jyt-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: hb-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: hb-jyt-policy/samples/detail-2.html: sanitized=true（redacted:phone=1,contact=1）",
+    "run: note: sc-jyt-policy/samples/list-1.html: sanitized=true（redacted:email=3）",
+    "run: note: sc-jyt-policy/samples/detail-1.html: sanitized=true（redacted:email=3）",
+    "run: note: sc-jyt-policy/samples/detail-2.html: sanitized=true（redacted:email=3）",
+    "run: note: sn-jyt-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: sn-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: sn-jyt-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: hi-jyt-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: hi-jyt-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: hi-jyt-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: nc-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: nc-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: nc-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: yc-hrss-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: yc-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: yc-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: sasac-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: ty-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: ty-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: ty-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: xj-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: xj-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: xj-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:icp_license）",
+    "run: note: gz-hrss-policy/samples/list-1.html: sanitized=false（false_positive:icp_license）",
+    "run: note: gz-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: gz-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: qz-hrss-policy/samples/list-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: qz-hrss-policy/samples/detail-1.html: sanitized=false（false_positive:org_phone,icp_license）",
+    "run: note: qz-hrss-policy/samples/detail-2.html: sanitized=false（false_positive:org_phone,icp_license）"
   ],
   "sources": [
     {
@@ -30998,6 +31074,1026 @@
           "extraction_ref": "list-5",
           "body_file": "i7drsi3tvf-feishu-careers/samples/list-5.json",
           "body_sha256": "5521f74be101518f10ced013c867b32e1b8ccaf22cf636cc4b047418ac6930e5"
+        }
+      ]
+    },
+    {
+      "source_key": "mof-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "95de7da2b96e32f0",
+          "request_key": "GET https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+          "request_url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+          "captured_at": "2026-12-07T01:27:10.549Z",
+          "extraction_ref": "list-1",
+          "body_file": "mof-policy/samples/list-1.html",
+          "body_sha256": "95de7da2b96e32f02aceb9a03e27111bd167075b303199d2e8c459c6c52ae3c1"
+        },
+        {
+          "sample_id": "2e3c7e8d9fa9afbb",
+          "request_key": "GET http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202611/t20261124_4005326.htm",
+          "request_url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202611/t20261124_4005326.htm",
+          "captured_at": "2026-12-07T01:27:11.941Z",
+          "extraction_ref": "detail-1",
+          "body_file": "mof-policy/samples/detail-1.html",
+          "body_sha256": "2e3c7e8d9fa9afbba18bbe4f19e9e3ccff332bb9377fa5890ee32b79c33e3658"
+        },
+        {
+          "sample_id": "f31197eb621f2d78",
+          "request_key": "GET https://tfs.mof.gov.cn/zhengcefabu/202611/t20261111_4004415.htm",
+          "request_url": "https://tfs.mof.gov.cn/zhengcefabu/202611/t20261111_4004415.htm",
+          "captured_at": "2026-12-07T01:27:13.528Z",
+          "extraction_ref": "detail-2",
+          "body_file": "mof-policy/samples/detail-2.html",
+          "body_sha256": "f31197eb621f2d7828eb60292bcf5c9ab5b1af670119ef5dfd479bdbec30c08d"
+        }
+      ]
+    },
+    {
+      "source_key": "gd-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "4c8c713da15f5ebf",
+          "request_key": "GET https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/index.html",
+          "request_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/index.html",
+          "captured_at": "2026-12-07T01:27:15.033Z",
+          "extraction_ref": "list-1",
+          "body_file": "gd-hrss-policy/samples/list-1.html",
+          "body_sha256": "4c8c713da15f5ebf97becaecdd0ae1a93b5092319154b2b7eaba5e966fa60426"
+        },
+        {
+          "sample_id": "d6edc48c47e6c9a2",
+          "request_key": "GET https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4980694.html",
+          "request_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4980694.html",
+          "captured_at": "2026-12-07T01:27:16.170Z",
+          "extraction_ref": "detail-1",
+          "body_file": "gd-hrss-policy/samples/detail-1.html",
+          "body_sha256": "d6edc48c47e6c9a2c0ce14e70763393d798f5304fb57056d67663cfab7aeecac"
+        },
+        {
+          "sample_id": "ce00f208239c0885",
+          "request_key": "GET https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4980684.html",
+          "request_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4980684.html",
+          "captured_at": "2026-12-07T01:27:17.249Z",
+          "extraction_ref": "detail-2",
+          "body_file": "gd-hrss-policy/samples/detail-2.html",
+          "body_sha256": "ce00f208239c0885a378e256f379e8b417c74af4ec0c20dc7df372ee3aef694b"
+        }
+      ]
+    },
+    {
+      "source_key": "sd-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "bd283fce6a196081",
+          "request_key": "GET http://hrss.shandong.gov.cn/channels/ch00342/",
+          "request_url": "http://hrss.shandong.gov.cn/channels/ch00342/",
+          "captured_at": "2026-12-07T01:27:18.572Z",
+          "extraction_ref": "list-1",
+          "body_file": "sd-hrss-policy/samples/list-1.html",
+          "body_sha256": "bd283fce6a19608110696aca9467bd7f91b8298406cd0960f658f2806867934a"
+        },
+        {
+          "sample_id": "0904bf95e0b3e8d0",
+          "request_key": "GET http://hrss.shandong.gov.cn/articles/ch08631/202612/431802dd-5768-48a5-8030-3637a79b459f.shtml",
+          "request_url": "http://hrss.shandong.gov.cn/articles/ch08631/202612/431802dd-5768-48a5-8030-3637a79b459f.shtml",
+          "captured_at": "2026-12-07T01:27:19.800Z",
+          "extraction_ref": "detail-1",
+          "body_file": "sd-hrss-policy/samples/detail-1.html",
+          "body_sha256": "0904bf95e0b3e8d0b1c3cf77888592bb2a8929e2b3309a17b581000113669f78"
+        },
+        {
+          "sample_id": "abb4e707255dba02",
+          "request_key": "GET http://hrss.shandong.gov.cn/articles/ch00330/202611/e7330bb2-a2c2-4808-a519-a37e3d1a10ae.shtml",
+          "request_url": "http://hrss.shandong.gov.cn/articles/ch00330/202611/e7330bb2-a2c2-4808-a519-a37e3d1a10ae.shtml",
+          "captured_at": "2026-12-07T01:27:20.984Z",
+          "extraction_ref": "detail-2",
+          "body_file": "sd-hrss-policy/samples/detail-2.html",
+          "body_sha256": "abb4e707255dba0279f228a1c563af95410e4478b5b529fd3e2888990cd59fa0"
+        }
+      ]
+    },
+    {
+      "source_key": "bj-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "200680dc3cb0f84b",
+          "request_key": "GET https://rsj.beijing.gov.cn/xxgk/2024zcwj/",
+          "request_url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/",
+          "captured_at": "2026-12-07T01:27:22.289Z",
+          "extraction_ref": "list-1",
+          "body_file": "bj-hrss-policy/samples/list-1.html",
+          "body_sha256": "200680dc3cb0f84b1c059206595adb6d44e862c58629caef6cbb35aebb037a21"
+        },
+        {
+          "sample_id": "341219c75e988322",
+          "request_key": "GET https://rsj.beijing.gov.cn/xxgk/2024zcwj/202612/t20261201_4961865.html",
+          "request_url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202612/t20261201_4961865.html",
+          "captured_at": "2026-12-07T01:27:23.477Z",
+          "extraction_ref": "detail-1",
+          "body_file": "bj-hrss-policy/samples/detail-1.html",
+          "body_sha256": "341219c75e9883225df56a401ee052c824fbdd886dd72deac47cc7edb09cfafb"
+        },
+        {
+          "sample_id": "65b90bdfd3251e11",
+          "request_key": "GET https://rsj.beijing.gov.cn/xxgk/2024zcwj/202611/t20261125_4957371.html",
+          "request_url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202611/t20261125_4957371.html",
+          "captured_at": "2026-12-07T01:27:24.604Z",
+          "extraction_ref": "detail-2",
+          "body_file": "bj-hrss-policy/samples/detail-2.html",
+          "body_sha256": "65b90bdfd3251e110d00aab35c4dbed48515c0a4fde953169047a5471141acfc"
+        }
+      ]
+    },
+    {
+      "source_key": "wh-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "e56413127934937a",
+          "request_key": "GET https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/",
+          "request_url": "https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/",
+          "captured_at": "2026-12-07T01:27:25.857Z",
+          "extraction_ref": "list-1",
+          "body_file": "wh-hrss-policy/samples/list-1.html",
+          "body_sha256": "e56413127934937aac32247fb698fad3b3ff30cdf47e7835d888391e89612ec0"
+        },
+        {
+          "sample_id": "5df9f808e2711fda",
+          "request_key": "GET https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/202512/t20251229_2703584.html",
+          "request_url": "https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/202512/t20251229_2703584.html",
+          "captured_at": "2026-12-07T01:27:26.929Z",
+          "extraction_ref": "detail-1",
+          "body_file": "wh-hrss-policy/samples/detail-1.html",
+          "body_sha256": "5df9f808e2711fda4a210c8838e5e4ecec2800022805e339ca4b973d06807eec"
+        },
+        {
+          "sample_id": "d5d3ab2697e63920",
+          "request_key": "GET https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/202512/t20251229_2703589.html",
+          "request_url": "https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/202512/t20251229_2703589.html",
+          "captured_at": "2026-12-07T01:27:28.025Z",
+          "extraction_ref": "detail-2",
+          "body_file": "wh-hrss-policy/samples/detail-2.html",
+          "body_sha256": "d5d3ab2697e6392007f7572d83bcb830db6a57904c4e27cef1155d0e286536ad"
+        }
+      ]
+    },
+    {
+      "source_key": "xa-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "21b02a37c648245c",
+          "request_key": "GET http://xahrss.xa.gov.cn/xxgk/zcwj/1.html",
+          "request_url": "http://xahrss.xa.gov.cn/xxgk/zcwj/1.html",
+          "captured_at": "2026-12-07T01:27:29.147Z",
+          "extraction_ref": "list-1",
+          "body_file": "xa-hrss-policy/samples/list-1.html",
+          "body_sha256": "21b02a37c648245cebdc1421d3e55353b74fc33bed7c0fe6fc09cbeace4b0fa2"
+        },
+        {
+          "sample_id": "c771eeb956268302",
+          "request_key": "GET http://xahrss.xa.gov.cn/xxgk/zcwj/hzgfxwj/2104478010160766977.html",
+          "request_url": "http://xahrss.xa.gov.cn/xxgk/zcwj/hzgfxwj/2104478010160766977.html",
+          "captured_at": "2026-12-07T01:27:30.212Z",
+          "extraction_ref": "detail-1",
+          "body_file": "xa-hrss-policy/samples/detail-1.html",
+          "body_sha256": "c771eeb9562683028e725ba0a56ab1b3be9a0b8b38ca3215e8813fcfd1db81d8"
+        },
+        {
+          "sample_id": "0e5f7f704130ce87",
+          "request_key": "GET http://xahrss.xa.gov.cn/xxgk/zcwj/hzgfxwj/2056190804799021058.html",
+          "request_url": "http://xahrss.xa.gov.cn/xxgk/zcwj/hzgfxwj/2056190804799021058.html",
+          "captured_at": "2026-12-07T01:27:31.280Z",
+          "extraction_ref": "detail-2",
+          "body_file": "xa-hrss-policy/samples/detail-2.html",
+          "body_sha256": "0e5f7f704130ce87ca8a3fa21b490ad406cb396f41f6397b12cf9fb10616af14"
+        }
+      ]
+    },
+    {
+      "source_key": "zj-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "e29e93ac95b33b5a",
+          "request_key": "GET https://rlsbt.zj.gov.cn/col/col1389535/index.html",
+          "request_url": "https://rlsbt.zj.gov.cn/col/col1389535/index.html",
+          "captured_at": "2026-12-07T01:27:32.577Z",
+          "extraction_ref": "list-1",
+          "body_file": "zj-hrss-policy/samples/list-1.html",
+          "body_sha256": "e29e93ac95b33b5a462c74d0ed27814da0f598d1b7144f81d1a44c64faa17ad8"
+        },
+        {
+          "sample_id": "b58f119a43eb0be9",
+          "request_key": "GET https://rlsbt.zj.gov.cn/col/col1229560309/art/2026/art_fac34e92be7144938e6820a547dad289.html",
+          "request_url": "https://rlsbt.zj.gov.cn/col/col1229560309/art/2026/art_fac34e92be7144938e6820a547dad289.html",
+          "captured_at": "2026-12-07T01:27:33.752Z",
+          "extraction_ref": "detail-1",
+          "body_file": "zj-hrss-policy/samples/detail-1.html",
+          "body_sha256": "b58f119a43eb0be99e47f6b35ce7ebfe45586a9dae3165179834b5d1df63fa13"
+        },
+        {
+          "sample_id": "d991e36a50f94e5b",
+          "request_key": "GET https://rlsbt.zj.gov.cn/art/2021/4/9/art_1229506669_2267395.html",
+          "request_url": "https://rlsbt.zj.gov.cn/art/2021/4/9/art_1229506669_2267395.html",
+          "captured_at": "2026-12-07T01:27:34.860Z",
+          "extraction_ref": "detail-2",
+          "body_file": "zj-hrss-policy/samples/detail-2.html",
+          "body_sha256": "d991e36a50f94e5b80a27cf051223787d0629434fcb4354bb25a610cc5b4d2aa"
+        }
+      ]
+    },
+    {
+      "source_key": "sc-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "8ea15d2299977c05",
+          "request_key": "GET http://rst.sc.gov.cn/rst/zcfagui/zcfagui2023.shtml",
+          "request_url": "http://rst.sc.gov.cn/rst/zcfagui/zcfagui2023.shtml",
+          "captured_at": "2026-12-07T01:27:36.289Z",
+          "extraction_ref": "list-1",
+          "body_file": "sc-hrss-policy/samples/list-1.html",
+          "body_sha256": "8ea15d2299977c05ba55d713f87f3c4d9f8886c59325f75853f470896acf57c3"
+        },
+        {
+          "sample_id": "faee13a198e97d7d",
+          "request_key": "GET http://rst.sc.gov.cn/rst/zcfaguifl/2024/9/27/513da2001c384766bc521c51125e85c8.shtml",
+          "request_url": "http://rst.sc.gov.cn/rst/zcfaguifl/2024/9/27/513da2001c384766bc521c51125e85c8.shtml",
+          "captured_at": "2026-12-07T01:27:37.518Z",
+          "extraction_ref": "detail-1",
+          "body_file": "sc-hrss-policy/samples/detail-1.html",
+          "body_sha256": "faee13a198e97d7d6bb3a58b9da7328c6e0fb37bd1af760f4ff57f6da94ed9f9"
+        },
+        {
+          "sample_id": "6c0a651abd45fe4c",
+          "request_key": "GET http://rst.sc.gov.cn/rst/zcfaguifl/2021/9/14/511ef49bf5814fe3a6e3845c96909a0b.shtml",
+          "request_url": "http://rst.sc.gov.cn/rst/zcfaguifl/2021/9/14/511ef49bf5814fe3a6e3845c96909a0b.shtml",
+          "captured_at": "2026-12-07T01:27:38.766Z",
+          "extraction_ref": "detail-2",
+          "body_file": "sc-hrss-policy/samples/detail-2.html",
+          "body_sha256": "6c0a651abd45fe4cbff4c45183bffcc0d34a8650ee35d5dc5dc9667445df9dbb"
+        }
+      ]
+    },
+    {
+      "source_key": "js-jyt-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "edf2b1cc2119b482",
+          "request_key": "GET http://jyt.jiangsu.gov.cn/col/col77615/index.html",
+          "request_url": "http://jyt.jiangsu.gov.cn/col/col77615/index.html",
+          "captured_at": "2026-12-07T01:27:39.934Z",
+          "extraction_ref": "list-1",
+          "body_file": "js-jyt-policy/samples/list-1.html",
+          "body_sha256": "edf2b1cc2119b482eecb2b5ed8efac050bcce83dff79c11b860effa3926bf373"
+        },
+        {
+          "sample_id": "c4e4e929cff61ebe",
+          "request_key": "GET http://jyt.jiangsu.gov.cn/art/2026/5/8/art_77616_11809395.html",
+          "request_url": "http://jyt.jiangsu.gov.cn/art/2026/5/8/art_77616_11809395.html",
+          "captured_at": "2026-12-07T01:27:41.008Z",
+          "extraction_ref": "detail-1",
+          "body_file": "js-jyt-policy/samples/detail-1.html",
+          "body_sha256": "c4e4e929cff61ebe64978480be9fe9a8fbc797cf3205b5a183e99c6bfcfcc5f1"
+        },
+        {
+          "sample_id": "6ef91d3fb40211a7",
+          "request_key": "GET http://jyt.jiangsu.gov.cn/art/2026/4/13/art_77616_11756804.html",
+          "request_url": "http://jyt.jiangsu.gov.cn/art/2026/4/13/art_77616_11756804.html",
+          "captured_at": "2026-12-07T01:27:42.287Z",
+          "extraction_ref": "detail-2",
+          "body_file": "js-jyt-policy/samples/detail-2.html",
+          "body_sha256": "6ef91d3fb40211a75556545ed6d99bd0439d9659f6c3c946b261d7ceec2bcd1e"
+        }
+      ]
+    },
+    {
+      "source_key": "fj-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "4bb9bc173b87b957",
+          "request_key": "GET http://rst.fujian.gov.cn/zw/zxwj/",
+          "request_url": "http://rst.fujian.gov.cn/zw/zxwj/",
+          "captured_at": "2026-12-07T01:27:43.906Z",
+          "extraction_ref": "list-1",
+          "body_file": "fj-hrss-policy/samples/list-1.html",
+          "body_sha256": "4bb9bc173b87b95740bc0e248cf9d0288289bfb49c78ae295ad1fca0a6b297b9"
+        },
+        {
+          "sample_id": "d3081689e3db7752",
+          "request_key": "GET http://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202612/t20261203_7258219.htm",
+          "request_url": "http://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202612/t20261203_7258219.htm",
+          "captured_at": "2026-12-07T01:27:45.114Z",
+          "extraction_ref": "detail-1",
+          "body_file": "fj-hrss-policy/samples/detail-1.html",
+          "body_sha256": "d3081689e3db7752ee15b75def44860c56b800b64a4dafceb8ea13f39f933cb3"
+        },
+        {
+          "sample_id": "8120069ad70bf7a1",
+          "request_key": "GET http://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202612/t20261202_7258096.htm",
+          "request_url": "http://rst.fujian.gov.cn/zw/zfxxgk/zfxxgkml/zyywgz/jycj/202612/t20261202_7258096.htm",
+          "captured_at": "2026-12-07T01:27:46.281Z",
+          "extraction_ref": "detail-2",
+          "body_file": "fj-hrss-policy/samples/detail-2.html",
+          "body_sha256": "8120069ad70bf7a1d04970d8fc03bf1e63ec28a68160e8d426996c30ffee55e9"
+        }
+      ]
+    },
+    {
+      "source_key": "sx-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "409f891993db908a",
+          "request_key": "GET https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/",
+          "request_url": "https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/",
+          "captured_at": "2026-12-07T01:27:48.181Z",
+          "extraction_ref": "list-1",
+          "body_file": "sx-hrss-policy/samples/list-1.html",
+          "body_sha256": "409f891993db908aeb18eb947ac8d9647896f7b640eb90e6ff19cc559e5ca7cf"
+        },
+        {
+          "sample_id": "3a032bdaeccfd1f1",
+          "request_key": "GET https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202604/t20260420_10107317.shtml",
+          "request_url": "https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202604/t20260420_10107317.shtml",
+          "captured_at": "2026-12-07T01:27:49.887Z",
+          "extraction_ref": "detail-1",
+          "body_file": "sx-hrss-policy/samples/detail-1.html",
+          "body_sha256": "3a032bdaeccfd1f1cde950fd027a6ce4f13552346cfc7115241c24310176a998"
+        },
+        {
+          "sample_id": "4c6045f860ccdc22",
+          "request_key": "GET https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202603/t20260317_10081450.shtml",
+          "request_url": "https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202603/t20260317_10081450.shtml",
+          "captured_at": "2026-12-07T01:27:51.076Z",
+          "extraction_ref": "detail-2",
+          "body_file": "sx-hrss-policy/samples/detail-2.html",
+          "body_sha256": "4c6045f860ccdc22e4b32f5915473543b2422563f114d2cb708f49e51d7bd80b"
+        }
+      ]
+    },
+    {
+      "source_key": "hi-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "1174bc939edae6c4",
+          "request_key": "GET http://hrss.hainan.gov.cn/hrss/0500/zcwj.shtml",
+          "request_url": "http://hrss.hainan.gov.cn/hrss/0500/zcwj.shtml",
+          "captured_at": "2026-12-07T01:27:52.304Z",
+          "extraction_ref": "list-1",
+          "body_file": "hi-hrss-policy/samples/list-1.html",
+          "body_sha256": "1174bc939edae6c498fbfbd458f0b406b205048826081dc5ca1c4c4b83073310"
+        },
+        {
+          "sample_id": "bf60c690905ee66e",
+          "request_key": "GET http://hrss.hainan.gov.cn/hrss/0503/202612/367a5cf53ca64dd48fc3fe9e87de05b4.shtml",
+          "request_url": "http://hrss.hainan.gov.cn/hrss/0503/202612/367a5cf53ca64dd48fc3fe9e87de05b4.shtml",
+          "captured_at": "2026-12-07T01:27:53.461Z",
+          "extraction_ref": "detail-1",
+          "body_file": "hi-hrss-policy/samples/detail-1.html",
+          "body_sha256": "bf60c690905ee66e2273ce7c80368515759b5776b485fdb0284ce7266e301491"
+        },
+        {
+          "sample_id": "973dcc3a90457630",
+          "request_key": "GET http://hrss.hainan.gov.cn/hrss/0503/202611/4d7a9e8ccc0344939e4a539f3c3c0050.shtml",
+          "request_url": "http://hrss.hainan.gov.cn/hrss/0503/202611/4d7a9e8ccc0344939e4a539f3c3c0050.shtml",
+          "captured_at": "2026-12-07T01:27:54.546Z",
+          "extraction_ref": "detail-2",
+          "body_file": "hi-hrss-policy/samples/detail-2.html",
+          "body_sha256": "973dcc3a90457630cc7f499fb5dc02fdc982dc9a28161be38c6df101dced215c"
+        }
+      ]
+    },
+    {
+      "source_key": "cq-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "9219fa8146c6d7a4",
+          "request_key": "GET https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/",
+          "request_url": "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/",
+          "captured_at": "2026-12-07T01:27:56.107Z",
+          "extraction_ref": "list-1",
+          "body_file": "cq-hrss-policy/samples/list-1.html",
+          "body_sha256": "9219fa8146c6d7a42f71d26cc3f075720d1d194b3020f3309433b24c8eac497f"
+        },
+        {
+          "sample_id": "951f384d9bd56689",
+          "request_key": "GET https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/202612/t20261201_16509979.html",
+          "request_url": "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/202612/t20261201_16509979.html",
+          "captured_at": "2026-12-07T01:27:57.303Z",
+          "extraction_ref": "detail-1",
+          "body_file": "cq-hrss-policy/samples/detail-1.html",
+          "body_sha256": "951f384d9bd56689eccfa0d1e6c368cbe655aec786d0394128c6e81b748378d1"
+        },
+        {
+          "sample_id": "54fed79fe04c8869",
+          "request_key": "GET https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/202611/t20261130_16502142.html",
+          "request_url": "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/202611/t20261130_16502142.html",
+          "captured_at": "2026-12-07T01:27:58.587Z",
+          "extraction_ref": "detail-2",
+          "body_file": "cq-hrss-policy/samples/detail-2.html",
+          "body_sha256": "54fed79fe04c88693f85e08e3e04fc18cf189c2f11ed4dee6c4306d814eecdb2"
+        }
+      ]
+    },
+    {
+      "source_key": "tj-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "a1170f649823c729",
+          "request_key": "GET https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/",
+          "request_url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/",
+          "captured_at": "2026-12-07T01:28:00.221Z",
+          "extraction_ref": "list-1",
+          "body_file": "tj-hrss-policy/samples/list-1.html",
+          "body_sha256": "a1170f649823c729feb7a7479ee5b9239d499424de80f37a8711c29ebdf127cb"
+        },
+        {
+          "sample_id": "358b952b8ff9b4c5",
+          "request_key": "GET https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202612/t20261201_7667265.html",
+          "request_url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202612/t20261201_7667265.html",
+          "captured_at": "2026-12-07T01:28:01.488Z",
+          "extraction_ref": "detail-1",
+          "body_file": "tj-hrss-policy/samples/detail-1.html",
+          "body_sha256": "358b952b8ff9b4c588112f8f6678afdae90cf65925257bace3f28bbf07f966f2"
+        },
+        {
+          "sample_id": "acaed90c4d65b687",
+          "request_key": "GET https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202611/t20261127_7665301.html",
+          "request_url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202611/t20261127_7665301.html",
+          "captured_at": "2026-12-07T01:28:02.748Z",
+          "extraction_ref": "detail-2",
+          "body_file": "tj-hrss-policy/samples/detail-2.html",
+          "body_sha256": "acaed90c4d65b68788cdf9072dedd03fa26194ba7bf8e7e7bb03dec348e4b2ff"
+        }
+      ]
+    },
+    {
+      "source_key": "gy-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "856f04c061af13bc",
+          "request_key": "GET https://rsj.guiyang.gov.cn/zfxxgk/fdzdgklm/zfxxgkfggw/fggwbmwj/",
+          "request_url": "https://rsj.guiyang.gov.cn/zfxxgk/fdzdgklm/zfxxgkfggw/fggwbmwj/",
+          "captured_at": "2026-12-07T01:28:03.971Z",
+          "extraction_ref": "list-1",
+          "body_file": "gy-hrss-policy/samples/list-1.html",
+          "body_sha256": "856f04c061af13bceb6bbed9e866865f0c14753862ad5d7b98ebd1498264f702"
+        },
+        {
+          "sample_id": "40cccd2929fde2f3",
+          "request_key": "GET https://zwfw.guizhou.gov.cn/bmqjd.do?ocode=009400449&areacode=520100",
+          "request_url": "https://zwfw.guizhou.gov.cn/bmqjd.do?ocode=009400449&areacode=520100",
+          "captured_at": "2026-12-07T01:28:05.683Z",
+          "extraction_ref": "detail-1",
+          "body_file": "gy-hrss-policy/samples/detail-1.html",
+          "body_sha256": "40cccd2929fde2f32ce548774977b1e4936043d8bbf60fe346f122daa1e15ec4"
+        },
+        {
+          "sample_id": "c23e22bfc948331b",
+          "request_key": "GET https://rsj.guiyang.gov.cn/zfxxgk/fdzdgklm/zfxxgkfggw/fggwbmwj/zh/202605/t20260522_90200062.html",
+          "request_url": "https://rsj.guiyang.gov.cn/zfxxgk/fdzdgklm/zfxxgkfggw/fggwbmwj/zh/202605/t20260522_90200062.html",
+          "captured_at": "2026-12-07T01:28:06.939Z",
+          "extraction_ref": "detail-2",
+          "body_file": "gy-hrss-policy/samples/detail-2.html",
+          "body_sha256": "c23e22bfc948331bd0a28f28e1c4880660e47ad78700b579ef801be4d3f844cd"
+        }
+      ]
+    },
+    {
+      "source_key": "ln-jyt-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "13f4764a07552e06",
+          "request_key": "GET https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/index.shtml",
+          "request_url": "https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/index.shtml",
+          "captured_at": "2026-12-07T01:28:08.252Z",
+          "extraction_ref": "list-1",
+          "body_file": "ln-jyt-policy/samples/list-1.html",
+          "body_sha256": "13f4764a07552e06a930cc8b225c2a6e5480c8f777b24b37cc42e48e598a7250"
+        },
+        {
+          "sample_id": "3e8ce1582f6a70b6",
+          "request_key": "GET https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/2026082815553135232/index.shtml",
+          "request_url": "https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/2026082815553135232/index.shtml",
+          "captured_at": "2026-12-07T01:28:09.448Z",
+          "extraction_ref": "detail-1",
+          "body_file": "ln-jyt-policy/samples/detail-1.html",
+          "body_sha256": "3e8ce1582f6a70b6feb11a821bcae6a47d6f6fae831ce589988ff2d49e846aa3"
+        },
+        {
+          "sample_id": "9212566e968659b9",
+          "request_key": "GET https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/2026042816595798860/index.shtml",
+          "request_url": "https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/2026042816595798860/index.shtml",
+          "captured_at": "2026-12-07T01:28:10.623Z",
+          "extraction_ref": "detail-2",
+          "body_file": "ln-jyt-policy/samples/detail-2.html",
+          "body_sha256": "9212566e968659b9f1d36320abad362464cbca7bdadbb924cb16cebde9a9af14"
+        }
+      ]
+    },
+    {
+      "source_key": "fj-jyt-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "e68b63ad47e17631",
+          "request_key": "GET https://jyt.fujian.gov.cn/xxgk/zywj/",
+          "request_url": "https://jyt.fujian.gov.cn/xxgk/zywj/",
+          "captured_at": "2026-12-07T01:28:11.970Z",
+          "extraction_ref": "list-1",
+          "body_file": "fj-jyt-policy/samples/list-1.html",
+          "body_sha256": "e68b63ad47e17631b166ca22244413b683b8ed59c8093d4f4e89613f088f4af6"
+        },
+        {
+          "sample_id": "666b72722cab91f7",
+          "request_key": "GET https://jyt.fujian.gov.cn/xxgk/zywj/202612/t20261201_7257064.htm",
+          "request_url": "https://jyt.fujian.gov.cn/xxgk/zywj/202612/t20261201_7257064.htm",
+          "captured_at": "2026-12-07T01:28:13.194Z",
+          "extraction_ref": "detail-1",
+          "body_file": "fj-jyt-policy/samples/detail-1.html",
+          "body_sha256": "666b72722cab91f74f641d0be3118ca774fd88100c1573d450bd86d03a4df31b"
+        },
+        {
+          "sample_id": "60bf7f4c55b36ac7",
+          "request_key": "GET https://jyt.fujian.gov.cn/xxgk/zywj/202611/t20261130_7256465.htm",
+          "request_url": "https://jyt.fujian.gov.cn/xxgk/zywj/202611/t20261130_7256465.htm",
+          "captured_at": "2026-12-07T01:28:14.634Z",
+          "extraction_ref": "detail-2",
+          "body_file": "fj-jyt-policy/samples/detail-2.html",
+          "body_sha256": "60bf7f4c55b36ac7a1d72481a0b2fab79ec23df3ee777d8b99c2382b25e1cfa7"
+        }
+      ]
+    },
+    {
+      "source_key": "ha-jyt-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "d03e90866ec14d1e",
+          "request_key": "GET https://jyt.henan.gov.cn/xxgk/wjtz/",
+          "request_url": "https://jyt.henan.gov.cn/xxgk/wjtz/",
+          "captured_at": "2026-12-07T01:28:15.942Z",
+          "extraction_ref": "list-1",
+          "body_file": "ha-jyt-policy/samples/list-1.html",
+          "body_sha256": "d03e90866ec14d1e91b39d1215dcdaea25fa8d4c8b1dcf47d3e844087b11c3e3"
+        },
+        {
+          "sample_id": "67209ca443e7fda2",
+          "request_key": "GET http://jyt.henan.gov.cn/2026/12-04/3454924.html",
+          "request_url": "http://jyt.henan.gov.cn/2026/12-04/3454924.html",
+          "captured_at": "2026-12-07T01:28:17.131Z",
+          "extraction_ref": "detail-1",
+          "body_file": "ha-jyt-policy/samples/detail-1.html",
+          "body_sha256": "67209ca443e7fda28ef5bc61313605b1caebcee906ba2fb886d029a924a2513c"
+        },
+        {
+          "sample_id": "1bb0ff5afa93d5f7",
+          "request_key": "GET http://jyt.henan.gov.cn/2026/12-02/3454116.html",
+          "request_url": "http://jyt.henan.gov.cn/2026/12-02/3454116.html",
+          "captured_at": "2026-12-07T01:28:18.592Z",
+          "extraction_ref": "detail-2",
+          "body_file": "ha-jyt-policy/samples/detail-2.html",
+          "body_sha256": "1bb0ff5afa93d5f781069a6e7bc54b228f4e52dbceaa5e5d50d33b6e1a7484e8"
+        }
+      ]
+    },
+    {
+      "source_key": "hb-jyt-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "f738948ad412283c",
+          "request_key": "GET http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/",
+          "request_url": "http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/",
+          "captured_at": "2026-12-07T01:28:20.341Z",
+          "extraction_ref": "list-1",
+          "body_file": "hb-jyt-policy/samples/list-1.html",
+          "body_sha256": "f738948ad412283cfb42e1a6e406cd0fb723ce065c0d2ccf4b1e2f40d7fc6689"
+        },
+        {
+          "sample_id": "295bc4c6b96e06d9",
+          "request_key": "GET http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/202601/t20260105_5848377.shtml",
+          "request_url": "http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/202601/t20260105_5848377.shtml",
+          "captured_at": "2026-12-07T01:28:21.756Z",
+          "extraction_ref": "detail-1",
+          "body_file": "hb-jyt-policy/samples/detail-1.html",
+          "body_sha256": "295bc4c6b96e06d9b82f57628da02cb8ed56686568bf27bce4c01dda98302730"
+        },
+        {
+          "sample_id": "77585f57bfa1885d",
+          "request_key": "GET http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/202601/t20260105_5848376.shtml",
+          "request_url": "http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/202601/t20260105_5848376.shtml",
+          "captured_at": "2026-12-07T01:28:22.986Z",
+          "extraction_ref": "detail-2",
+          "body_file": "hb-jyt-policy/samples/detail-2.html",
+          "body_sha256": "77585f57bfa1885db5f8c6254e074e7e7e40aa9ef7089e530e276a51d0e3defd"
+        }
+      ]
+    },
+    {
+      "source_key": "sc-jyt-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "ce538d24c4709882",
+          "request_key": "GET https://edu.sc.gov.cn/scedu/xzgfxwj/gfxwj_list.shtml",
+          "request_url": "https://edu.sc.gov.cn/scedu/xzgfxwj/gfxwj_list.shtml",
+          "captured_at": "2026-12-07T01:28:24.343Z",
+          "extraction_ref": "list-1",
+          "body_file": "sc-jyt-policy/samples/list-1.html",
+          "body_sha256": "ce538d24c4709882ec43ffc76d4e8e444d0ab99554f28e9f3f3497f79a43f72a"
+        },
+        {
+          "sample_id": "02ccd7a826d7b031",
+          "request_key": "GET https://edu.sc.gov.cn/scedu/cjfwjb/2026/9/30/da75e77ddb2f42efa92b5e73319115c8.shtml",
+          "request_url": "https://edu.sc.gov.cn/scedu/cjfwjb/2026/9/30/da75e77ddb2f42efa92b5e73319115c8.shtml",
+          "captured_at": "2026-12-07T01:28:25.517Z",
+          "extraction_ref": "detail-1",
+          "body_file": "sc-jyt-policy/samples/detail-1.html",
+          "body_sha256": "02ccd7a826d7b0314756d703732ab11e0254a54939264e21921c92df695cb0dc"
+        },
+        {
+          "sample_id": "85ec2fcf7bf8037b",
+          "request_key": "GET https://edu.sc.gov.cn/scedu/cjfwjb/2026/9/18/75702423d6684074b4c8684b7e5f2a3e.shtml",
+          "request_url": "https://edu.sc.gov.cn/scedu/cjfwjb/2026/9/18/75702423d6684074b4c8684b7e5f2a3e.shtml",
+          "captured_at": "2026-12-07T01:28:26.701Z",
+          "extraction_ref": "detail-2",
+          "body_file": "sc-jyt-policy/samples/detail-2.html",
+          "body_sha256": "85ec2fcf7bf8037b28fd87f8eb9111f10960c4f37140202fd4acf14449b3c7ca"
+        }
+      ]
+    },
+    {
+      "source_key": "sn-jyt-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "ce448c9522437563",
+          "request_key": "GET https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/",
+          "request_url": "https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/",
+          "captured_at": "2026-12-07T01:28:27.969Z",
+          "extraction_ref": "list-1",
+          "body_file": "sn-jyt-policy/samples/list-1.html",
+          "body_sha256": "ce448c9522437563b7343850599d78a0c898b1f0fd8a52550a9fa84870ae674b"
+        },
+        {
+          "sample_id": "d7735934b87232d4",
+          "request_key": "GET https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/202601/t20260104_3602129.html",
+          "request_url": "https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/202601/t20260104_3602129.html",
+          "captured_at": "2026-12-07T01:28:29.028Z",
+          "extraction_ref": "detail-1",
+          "body_file": "sn-jyt-policy/samples/detail-1.html",
+          "body_sha256": "d7735934b87232d4eb38a2de675a25a16fa02691469d46dc4c34b345a371a138"
+        },
+        {
+          "sample_id": "321477cc33a79c31",
+          "request_key": "GET https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/202510/t20251031_3580599.html",
+          "request_url": "https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/202510/t20251031_3580599.html",
+          "captured_at": "2026-12-07T01:28:30.099Z",
+          "extraction_ref": "detail-2",
+          "body_file": "sn-jyt-policy/samples/detail-2.html",
+          "body_sha256": "321477cc33a79c3108f94db01515017b171dc51e60146e12302d0c1c5ed012bb"
+        }
+      ]
+    },
+    {
+      "source_key": "hi-jyt-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "a153746b35692636",
+          "request_key": "GET https://edu.hainan.gov.cn/edu/0500/tylist.shtml?ddtab=true",
+          "request_url": "https://edu.hainan.gov.cn/edu/0500/tylist.shtml?ddtab=true",
+          "captured_at": "2026-12-07T01:28:31.589Z",
+          "extraction_ref": "list-1",
+          "body_file": "hi-jyt-policy/samples/list-1.html",
+          "body_sha256": "a153746b356926365b1a0344eb988ac22c7ecefea1674276fcec6994aa7fefc3"
+        },
+        {
+          "sample_id": "19718ac00a015dd2",
+          "request_key": "GET https://edu.hainan.gov.cn/edu/0503/202610/776263c3cbae4859a2c6a9acde93a8ab.shtml",
+          "request_url": "https://edu.hainan.gov.cn/edu/0503/202610/776263c3cbae4859a2c6a9acde93a8ab.shtml",
+          "captured_at": "2026-12-07T01:28:32.722Z",
+          "extraction_ref": "detail-1",
+          "body_file": "hi-jyt-policy/samples/detail-1.html",
+          "body_sha256": "19718ac00a015dd21a71c488f82c99cecc5f82d890ac7f0f68dba5f93cc4d14b"
+        },
+        {
+          "sample_id": "c07af89f6d874005",
+          "request_key": "GET https://edu.hainan.gov.cn/edu/0503/202604/817c20a0f2fb4373be43684ff1ea67ea.shtml",
+          "request_url": "https://edu.hainan.gov.cn/edu/0503/202604/817c20a0f2fb4373be43684ff1ea67ea.shtml",
+          "captured_at": "2026-12-07T01:28:33.957Z",
+          "extraction_ref": "detail-2",
+          "body_file": "hi-jyt-policy/samples/detail-2.html",
+          "body_sha256": "c07af89f6d874005183d62708b1e36cbf61a5c3c81f6e275a8562b14290252a8"
+        }
+      ]
+    },
+    {
+      "source_key": "nc-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "77a210c9a94483f4",
+          "request_key": "GET https://rsj.nc.gov.cn/ncsrsj/zcfg/nav_list.shtml",
+          "request_url": "https://rsj.nc.gov.cn/ncsrsj/zcfg/nav_list.shtml",
+          "captured_at": "2026-12-07T01:28:35.400Z",
+          "extraction_ref": "list-1",
+          "body_file": "nc-hrss-policy/samples/list-1.html",
+          "body_sha256": "77a210c9a94483f4fc239b69f40c65ded7f970ee3b4aa26107029bfe4b0b55dc"
+        },
+        {
+          "sample_id": "649e28d16b92fb0b",
+          "request_key": "GET https://rsj.nc.gov.cn/ncsrsj/tzgg/202608/c0fff75f8e3242a7ba91626d73be74ac.shtml",
+          "request_url": "https://rsj.nc.gov.cn/ncsrsj/tzgg/202608/c0fff75f8e3242a7ba91626d73be74ac.shtml",
+          "captured_at": "2026-12-07T01:28:36.470Z",
+          "extraction_ref": "detail-1",
+          "body_file": "nc-hrss-policy/samples/detail-1.html",
+          "body_sha256": "649e28d16b92fb0b462cb11ad730ac36d0e81365aad1bbc96f9e0a5454b95d48"
+        },
+        {
+          "sample_id": "d73a37c1d9c9675e",
+          "request_key": "GET https://rsj.nc.gov.cn/ncsrsj/sjwj/202605/46860f26fbe54cccbf99793395599cf0.shtml",
+          "request_url": "https://rsj.nc.gov.cn/ncsrsj/sjwj/202605/46860f26fbe54cccbf99793395599cf0.shtml",
+          "captured_at": "2026-12-07T01:28:37.732Z",
+          "extraction_ref": "detail-2",
+          "body_file": "nc-hrss-policy/samples/detail-2.html",
+          "body_sha256": "d73a37c1d9c9675e4bafa4cf0961abe28cc69ca8c6e1190c89346b93c7fd0b85"
+        }
+      ]
+    },
+    {
+      "source_key": "yc-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "ecbdc29cc1990214",
+          "request_key": "GET https://rsj.yinchuan.gov.cn/xxgk/zdgk/bmwj/",
+          "request_url": "https://rsj.yinchuan.gov.cn/xxgk/zdgk/bmwj/",
+          "captured_at": "2026-12-07T01:28:39.691Z",
+          "extraction_ref": "list-1",
+          "body_file": "yc-hrss-policy/samples/list-1.html",
+          "body_sha256": "ecbdc29cc199021484011cc25f17f989816cfabbacbf217737521bc62edc5b63"
+        },
+        {
+          "sample_id": "d294082bd3b74ca2",
+          "request_key": "GET https://www.nxpta.com/gwyks/index.html",
+          "request_url": "https://www.nxpta.com/gwyks/index.html",
+          "captured_at": "2026-12-07T01:28:41.720Z",
+          "extraction_ref": "detail-1",
+          "body_file": "yc-hrss-policy/samples/detail-1.html",
+          "body_sha256": "d294082bd3b74ca2043003fb50ddc2286961a88b6df498d12d88af33a23f0ea4"
+        },
+        {
+          "sample_id": "a52c29c36b565870",
+          "request_key": "GET https://www.yinchuan.gov.cn/xxgk/bmxxgkml/srsj_2124/xxgkml_2127/bmqtwj_2135/202609/t20260904_5333319.html",
+          "request_url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/srsj_2124/xxgkml_2127/bmqtwj_2135/202609/t20260904_5333319.html",
+          "captured_at": "2026-12-07T01:28:43.154Z",
+          "extraction_ref": "detail-2",
+          "body_file": "yc-hrss-policy/samples/detail-2.html",
+          "body_sha256": "a52c29c36b565870c3e5df72a3f82f17f297451a2a214ef51d283287a9b179ec"
+        }
+      ]
+    },
+    {
+      "source_key": "sasac-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "673165869d1ca4c6",
+          "request_key": "GET http://www.sasac.gov.cn/n2588035/n2588320/index.html",
+          "request_url": "http://www.sasac.gov.cn/n2588035/n2588320/index.html",
+          "captured_at": "2026-12-07T01:28:45.733Z",
+          "extraction_ref": "list-1",
+          "body_file": "sasac-policy/samples/list-1.html",
+          "body_sha256": "673165869d1ca4c623d9356bfa0afc7fc562d151e64c236129dfc2909b660548"
+        },
+        {
+          "sample_id": "6c0c1d10d25b57b4",
+          "request_key": "GET http://www.sasac.gov.cn/n2588035/n2588320/n2588335/c36072336/content.html",
+          "request_url": "http://www.sasac.gov.cn/n2588035/n2588320/n2588335/c36072336/content.html",
+          "captured_at": "2026-12-07T01:28:47.721Z",
+          "extraction_ref": "detail-1",
+          "body_file": "sasac-policy/samples/detail-1.html",
+          "body_sha256": "6c0c1d10d25b57b4cda4ef4254a5d93e6a013b70911e06fb66c902ffb285bbd6"
+        },
+        {
+          "sample_id": "221e6ca80aa06534",
+          "request_key": "GET http://www.sasac.gov.cn/n2588035/n2588320/n2588335/c35128064/content.html",
+          "request_url": "http://www.sasac.gov.cn/n2588035/n2588320/n2588335/c35128064/content.html",
+          "captured_at": "2026-12-07T01:28:49.616Z",
+          "extraction_ref": "detail-2",
+          "body_file": "sasac-policy/samples/detail-2.html",
+          "body_sha256": "221e6ca80aa06534c628d11dd41eb14a76112f2d6d3fdafad4ead178bf790c15"
+        }
+      ]
+    },
+    {
+      "source_key": "ty-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "5d2f01bd313c99bc",
+          "request_key": "GET https://rsj.taiyuan.gov.cn/fgwj.html",
+          "request_url": "https://rsj.taiyuan.gov.cn/fgwj.html",
+          "captured_at": "2026-12-07T01:28:50.875Z",
+          "extraction_ref": "list-1",
+          "body_file": "ty-hrss-policy/samples/list-1.html",
+          "body_sha256": "5d2f01bd313c99bcea3ff183f1243dbd4f70b80c41ec7e618b43765618d1fe4b"
+        },
+        {
+          "sample_id": "fb2de96b098fee9b",
+          "request_key": "GET https://rsj.taiyuan.gov.cn/gfxwj/20250528/30222113.html",
+          "request_url": "https://rsj.taiyuan.gov.cn/gfxwj/20250528/30222113.html",
+          "captured_at": "2026-12-07T01:28:51.936Z",
+          "extraction_ref": "detail-1",
+          "body_file": "ty-hrss-policy/samples/detail-1.html",
+          "body_sha256": "fb2de96b098fee9b3867a97f55e3074cb403279c5ddf7d38ca3d71fe7dfd286a"
+        },
+        {
+          "sample_id": "2105d540f8c0db43",
+          "request_key": "GET https://rsj.taiyuan.gov.cn/gfxwj/20250528/30222109.html",
+          "request_url": "https://rsj.taiyuan.gov.cn/gfxwj/20250528/30222109.html",
+          "captured_at": "2026-12-07T01:28:52.989Z",
+          "extraction_ref": "detail-2",
+          "body_file": "ty-hrss-policy/samples/detail-2.html",
+          "body_sha256": "2105d540f8c0db436adaed3cbc12deb7721b4a8f3ef37b0b700e072b50200eb8"
+        }
+      ]
+    },
+    {
+      "source_key": "xj-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "43e5735fd73b707c",
+          "request_key": "GET https://rst.xinjiang.gov.cn/xjrst/zcwj/zfxxgk_gknrz.shtml",
+          "request_url": "https://rst.xinjiang.gov.cn/xjrst/zcwj/zfxxgk_gknrz.shtml",
+          "captured_at": "2026-12-07T01:28:54.803Z",
+          "extraction_ref": "list-1",
+          "body_file": "xj-hrss-policy/samples/list-1.html",
+          "body_sha256": "43e5735fd73b707c7aa729b479a85c20dab999fca997d7404b9c7cb56de64f4a"
+        },
+        {
+          "sample_id": "c93ec4ef34007f34",
+          "request_key": "GET https://rst.xinjiang.gov.cn/xjrst/zcwj/202609/3f9c062e92574e6b9145de034b0d17e5.shtml",
+          "request_url": "https://rst.xinjiang.gov.cn/xjrst/zcwj/202609/3f9c062e92574e6b9145de034b0d17e5.shtml",
+          "captured_at": "2026-12-07T01:28:56.181Z",
+          "extraction_ref": "detail-1",
+          "body_file": "xj-hrss-policy/samples/detail-1.html",
+          "body_sha256": "c93ec4ef34007f343ddd721dae0f43b4819868eb07601b71338ff4a5ffb27dbd"
+        },
+        {
+          "sample_id": "e30391e7c1699991",
+          "request_key": "GET https://rst.xinjiang.gov.cn/xjrst/zcwj/202608/1e75f9f817b34b679f18b5168160c025.shtml",
+          "request_url": "https://rst.xinjiang.gov.cn/xjrst/zcwj/202608/1e75f9f817b34b679f18b5168160c025.shtml",
+          "captured_at": "2026-12-07T01:28:57.405Z",
+          "extraction_ref": "detail-2",
+          "body_file": "xj-hrss-policy/samples/detail-2.html",
+          "body_sha256": "e30391e7c1699991c71db0194fb32571d743e7e91f3bfb1e523ae2891426bd04"
+        }
+      ]
+    },
+    {
+      "source_key": "gz-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "4dd4078e35d6d898",
+          "request_key": "GET https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/",
+          "request_url": "https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/",
+          "captured_at": "2026-12-07T01:28:59.704Z",
+          "extraction_ref": "list-1",
+          "body_file": "gz-hrss-policy/samples/list-1.html",
+          "body_sha256": "4dd4078e35d6d89860e6d0e151c42c7f5da57327c95f7df78077682b44684365"
+        },
+        {
+          "sample_id": "ff0e77f1c4a661d5",
+          "request_key": "GET https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/202612/t20261203_91170283.html",
+          "request_url": "https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/202612/t20261203_91170283.html",
+          "captured_at": "2026-12-07T01:29:02.934Z",
+          "extraction_ref": "detail-1",
+          "body_file": "gz-hrss-policy/samples/detail-1.html",
+          "body_sha256": "ff0e77f1c4a661d54fa336bfe9908f11b9c55edebd2092e2a278705443391851"
+        },
+        {
+          "sample_id": "d5c0a4509c040a1c",
+          "request_key": "GET https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/202612/t20261201_91158827.html",
+          "request_url": "https://rst.guizhou.gov.cn/zwgk/jdhy/zcwj/202612/t20261201_91158827.html",
+          "captured_at": "2026-12-07T01:29:04.354Z",
+          "extraction_ref": "detail-2",
+          "body_file": "gz-hrss-policy/samples/detail-2.html",
+          "body_sha256": "d5c0a4509c040a1c9b4d25c9703fc1dcbd7ae0712bc2db9e15dd8877dfee8462"
+        }
+      ]
+    },
+    {
+      "source_key": "yt-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "18d328e450c6cf45",
+          "request_key": "GET https://rshj.yantai.gov.cn/col/col23255/index.html",
+          "request_url": "https://rshj.yantai.gov.cn/col/col23255/index.html",
+          "captured_at": "2026-12-07T01:29:06.074Z",
+          "extraction_ref": "list-1",
+          "body_file": "yt-hrss-policy/samples/list-1.html",
+          "body_sha256": "18d328e450c6cf45993bf59e94910682b69ad1a874a94dcc1c90abb53132462b"
+        },
+        {
+          "sample_id": "a2880b5b5e25ac00",
+          "request_key": "GET https://rshj.yantai.gov.cn/col/col23318/art/2026/art_fb97ad41fd744814b176c81fde3cd26c.html",
+          "request_url": "https://rshj.yantai.gov.cn/col/col23318/art/2026/art_fb97ad41fd744814b176c81fde3cd26c.html",
+          "captured_at": "2026-12-07T01:29:07.256Z",
+          "extraction_ref": "detail-1",
+          "body_file": "yt-hrss-policy/samples/detail-1.html",
+          "body_sha256": "a2880b5b5e25ac005b84aceb7f4cceb80ad4f1ef9bf6d0db6c13e414b27372f6"
+        },
+        {
+          "sample_id": "7450ef8b5fc5f933",
+          "request_key": "GET https://rshj.yantai.gov.cn/col/col23318/art/2026/art_0f566d91f8d646c1a679387707386bc3.html",
+          "request_url": "https://rshj.yantai.gov.cn/col/col23318/art/2026/art_0f566d91f8d646c1a679387707386bc3.html",
+          "captured_at": "2026-12-07T01:29:08.422Z",
+          "extraction_ref": "detail-2",
+          "body_file": "yt-hrss-policy/samples/detail-2.html",
+          "body_sha256": "7450ef8b5fc5f933b9ad358de5c330aef70337caa3d96545d98ec881632bc576"
+        }
+      ]
+    },
+    {
+      "source_key": "qz-hrss-policy",
+      "kind": "policy",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "d1719bf3f971e187",
+          "request_key": "GET http://rsj.quanzhou.gov.cn/zwgk/zcfg/",
+          "request_url": "http://rsj.quanzhou.gov.cn/zwgk/zcfg/",
+          "captured_at": "2026-12-07T01:29:10.194Z",
+          "extraction_ref": "list-1",
+          "body_file": "qz-hrss-policy/samples/list-1.html",
+          "body_sha256": "d1719bf3f971e187ca5a1c26ccfd903bdca4d25356fdb254813167f4ea4af1a9"
+        },
+        {
+          "sample_id": "be33136d85be451b",
+          "request_key": "GET http://rsj.quanzhou.gov.cn/zwgk/zfxxgkzl/zfxxgkml/202611/t20261117_3344392.htm",
+          "request_url": "http://rsj.quanzhou.gov.cn/zwgk/zfxxgkzl/zfxxgkml/202611/t20261117_3344392.htm",
+          "captured_at": "2026-12-07T01:29:11.431Z",
+          "extraction_ref": "detail-1",
+          "body_file": "qz-hrss-policy/samples/detail-1.html",
+          "body_sha256": "be33136d85be451be2e36e41531ce367a503c7417061f4112b0ae5c77f0f3cc3"
+        },
+        {
+          "sample_id": "f2ca6e51709b0904",
+          "request_key": "GET http://rsj.quanzhou.gov.cn/zwgk/zfxxgkzl/zfxxgkml/202610/t20261021_3337278.htm",
+          "request_url": "http://rsj.quanzhou.gov.cn/zwgk/zfxxgkzl/zfxxgkml/202610/t20261021_3337278.htm",
+          "captured_at": "2026-12-07T01:29:12.738Z",
+          "extraction_ref": "detail-2",
+          "body_file": "qz-hrss-policy/samples/detail-2.html",
+          "body_sha256": "f2ca6e51709b09046faadfc04e23693bd5734a25c23543d1c12ee7c228e230ac"
         }
       ]
     }
