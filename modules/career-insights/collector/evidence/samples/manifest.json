@@ -1,14 +1,11 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-07T02:54:27.113Z",
+  "generated_at": "2026-12-07T10:27:15.279Z",
   "capture_notes": [
     "note: hwatsing/amphenol/sosen 在招各 1 条（Count=1），各落盘 1 份数据页正文；空页响应与其他源字节相同，受 sample_id 全局唯一约束已跨源去重，配额 required=min(5,1)=1，无缺口。",
     "note: 运行期采集记录（打码 note 与缺口 gap）以 run: 前缀追加到本字段，并同时写 stderr；--only 重抓只替换 run: 条目，规格性说明保留。",
     "note: 稀疏源配额按 min(5, max(1, Count)) 计算（risen 4→4、apsystems 1→1、benq 3→3），不再按 Count+1 计，避免把跨源去重后的空页算成缺份。",
-    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。",
-    "run: note: national-fiveyear-plan-policy/samples/doc-1.html: sanitized=false（false_positive:icp_license）",
-    "run: note: national-fiveyear-plan-policy/samples/doc-2.html: sanitized=false（false_positive:icp_license）",
-    "run: note: national-fiveyear-plan-policy/samples/doc-3.html: sanitized=false（false_positive:icp_license）"
+    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。"
   ],
   "sources": [
     {
@@ -32191,6 +32188,494 @@
           "extraction_ref": "doc-3",
           "body_file": "national-fiveyear-plan-policy/samples/doc-3.html",
           "body_sha256": "ff5268936de407edd4498684c8d85228f8459ad2b4b433238f24a8a8a5aa7e8b"
+        }
+      ]
+    },
+    {
+      "source_key": "moonton-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "475707523ffa7b95",
+          "request_key": "POST https://moonton.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://moonton.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-07T10:25:45.650Z",
+          "extraction_ref": "csrf",
+          "body_file": "moonton-feishu-careers/samples/csrf.json",
+          "body_sha256": "475707523ffa7b95a25aa4fc91f8f3ea341bc33ca03a8eb6c75c0bbf0bad26d7"
+        },
+        {
+          "sample_id": "71c6e3729174f2f7",
+          "request_key": "POST https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#989f4edccf4f1e65",
+          "request_url": "https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:25:48.199Z",
+          "extraction_ref": "list-1",
+          "body_file": "moonton-feishu-careers/samples/list-1.json",
+          "body_sha256": "71c6e3729174f2f7fda2361cc1d9d50a2235d6f22b507c83f957c7a69e4cad35"
+        },
+        {
+          "sample_id": "fd78b929f20eb9d1",
+          "request_key": "POST https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#d78895c2a30d8146",
+          "request_url": "https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:25:49.964Z",
+          "extraction_ref": "list-2",
+          "body_file": "moonton-feishu-careers/samples/list-2.json",
+          "body_sha256": "fd78b929f20eb9d1ebe8ccbb163ae76968f20b69e2aaf82e9b7210ed0e8fe61d"
+        },
+        {
+          "sample_id": "8a5ed0016ddd30a1",
+          "request_key": "POST https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#c82bd62ac578afe6",
+          "request_url": "https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:25:51.928Z",
+          "extraction_ref": "list-3",
+          "body_file": "moonton-feishu-careers/samples/list-3.json",
+          "body_sha256": "8a5ed0016ddd30a1aec92fccdae0cc914b99051080a626ab14949d440f9d5d70"
+        },
+        {
+          "sample_id": "dc8b860135b99eca",
+          "request_key": "POST https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#eafac152a1469893",
+          "request_url": "https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:25:53.652Z",
+          "extraction_ref": "list-4",
+          "body_file": "moonton-feishu-careers/samples/list-4.json",
+          "body_sha256": "dc8b860135b99ecae62a294d73d4586d6452cc2914383a605eedf17f9d11e9b2"
+        },
+        {
+          "sample_id": "69691b3c6a04d528",
+          "request_key": "POST https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#853fef25251aa501",
+          "request_url": "https://moonton.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:25:55.277Z",
+          "extraction_ref": "list-5",
+          "body_file": "moonton-feishu-careers/samples/list-5.json",
+          "body_sha256": "69691b3c6a04d528884e140880650930ed7bff95778738248dd419fd84ee2d18"
+        }
+      ]
+    },
+    {
+      "source_key": "meta-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "789dfca7d595a6e3",
+          "request_key": "POST https://meta.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://meta.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-07T10:25:56.745Z",
+          "extraction_ref": "csrf",
+          "body_file": "meta-feishu-careers/samples/csrf.json",
+          "body_sha256": "789dfca7d595a6e385bb8f3e449c5e08e4885942d24534abd0e0bc376d9f9126"
+        },
+        {
+          "sample_id": "fef9d42235301611",
+          "request_key": "POST https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#bc90f6f6a891e325",
+          "request_url": "https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:25:58.798Z",
+          "extraction_ref": "list-1",
+          "body_file": "meta-feishu-careers/samples/list-1.json",
+          "body_sha256": "fef9d42235301611f854f5131aba43d318080cb093e0459ea2dfd4e67d253c41"
+        },
+        {
+          "sample_id": "1cc6b42c94a9f545",
+          "request_key": "POST https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#b3ec29efe3407ae7",
+          "request_url": "https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:00.480Z",
+          "extraction_ref": "list-2",
+          "body_file": "meta-feishu-careers/samples/list-2.json",
+          "body_sha256": "1cc6b42c94a9f54581d21108357eb11aa839dedc027501cbde106cb3f7b0d46a"
+        },
+        {
+          "sample_id": "deef92551cfe540c",
+          "request_key": "POST https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#08c3002ed652bde9",
+          "request_url": "https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:02.138Z",
+          "extraction_ref": "list-3",
+          "body_file": "meta-feishu-careers/samples/list-3.json",
+          "body_sha256": "deef92551cfe540ce9d3336bf34df69cee4d9447fb5a5b80e373b7205df5eee9"
+        },
+        {
+          "sample_id": "017d31e5228d9280",
+          "request_key": "POST https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#588df442a2d03be5",
+          "request_url": "https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:04.653Z",
+          "extraction_ref": "list-4",
+          "body_file": "meta-feishu-careers/samples/list-4.json",
+          "body_sha256": "017d31e5228d9280bf5d3d611c27c9e1a8412032f3c629ffa3d192d5dc6d4504"
+        },
+        {
+          "sample_id": "a9e35669fdce5233",
+          "request_key": "POST https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#5362da9397ef80db",
+          "request_url": "https://meta.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:06.686Z",
+          "extraction_ref": "list-5",
+          "body_file": "meta-feishu-careers/samples/list-5.json",
+          "body_sha256": "a9e35669fdce52339b887a652c63daeb2adfc4bc7140d74ae6511ed2d2f85bf0"
+        }
+      ]
+    },
+    {
+      "source_key": "otirprd79j-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "904ce9dbb8e07fbf",
+          "request_key": "POST https://otirprd79j.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://otirprd79j.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-07T10:26:08.412Z",
+          "extraction_ref": "csrf",
+          "body_file": "otirprd79j-feishu-careers/samples/csrf.json",
+          "body_sha256": "904ce9dbb8e07fbfd5419683c343b1942ccbbe59b67fddf35396c0f601acfaa9"
+        },
+        {
+          "sample_id": "8ce33309c53ab964",
+          "request_key": "POST https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e8157a931dcad345",
+          "request_url": "https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:11.750Z",
+          "extraction_ref": "list-1",
+          "body_file": "otirprd79j-feishu-careers/samples/list-1.json",
+          "body_sha256": "8ce33309c53ab96444b99f33ec6222358343f94fae016447f8015d395d762282"
+        },
+        {
+          "sample_id": "173a1699a99f1544",
+          "request_key": "POST https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#863914e08ec64215",
+          "request_url": "https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:13.434Z",
+          "extraction_ref": "list-2",
+          "body_file": "otirprd79j-feishu-careers/samples/list-2.json",
+          "body_sha256": "173a1699a99f1544cda88580e0f23a9fa9214565e313749b29a120316d6fc45a"
+        },
+        {
+          "sample_id": "b1c0a7b2dd25e7ae",
+          "request_key": "POST https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#0614c0673b82bc63",
+          "request_url": "https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:15.171Z",
+          "extraction_ref": "list-3",
+          "body_file": "otirprd79j-feishu-careers/samples/list-3.json",
+          "body_sha256": "b1c0a7b2dd25e7aeaaa1b95b69a9c8ce937d2168b2a3c87b45ec93590c5d69cd"
+        },
+        {
+          "sample_id": "3e3997a4ac1488e1",
+          "request_key": "POST https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#369f2147826fb9d5",
+          "request_url": "https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:16.810Z",
+          "extraction_ref": "list-4",
+          "body_file": "otirprd79j-feishu-careers/samples/list-4.json",
+          "body_sha256": "3e3997a4ac1488e1be2574b7e90d4c74c82a0b8878922c8d343bcdd108c155af"
+        },
+        {
+          "sample_id": "1a659db9cc6d4ff4",
+          "request_key": "POST https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e5612c15bc71d83d",
+          "request_url": "https://otirprd79j.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:18.373Z",
+          "extraction_ref": "list-5",
+          "body_file": "otirprd79j-feishu-careers/samples/list-5.json",
+          "body_sha256": "1a659db9cc6d4ff407e186b3b11d2523b4e134563a9fd00f8059124f80064c44"
+        }
+      ]
+    },
+    {
+      "source_key": "asiainfo-sec-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "7682fa6b84afad79",
+          "request_key": "POST https://asiainfo-sec.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://asiainfo-sec.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-07T10:26:19.722Z",
+          "extraction_ref": "csrf",
+          "body_file": "asiainfo-sec-feishu-careers/samples/csrf.json",
+          "body_sha256": "7682fa6b84afad79815dde46562b7d2ba0de68952e96afdf5ab3d500725f5af8"
+        },
+        {
+          "sample_id": "05ddd75c0f864f44",
+          "request_key": "POST https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#989f4edccf4f1e65",
+          "request_url": "https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:22.068Z",
+          "extraction_ref": "list-1",
+          "body_file": "asiainfo-sec-feishu-careers/samples/list-1.json",
+          "body_sha256": "05ddd75c0f864f446d26d031e5502d5e39fb2663ee0ec3e2ee47cc537739ba8a"
+        },
+        {
+          "sample_id": "ecdb473eb5ec902a",
+          "request_key": "POST https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#d78895c2a30d8146",
+          "request_url": "https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:23.685Z",
+          "extraction_ref": "list-2",
+          "body_file": "asiainfo-sec-feishu-careers/samples/list-2.json",
+          "body_sha256": "ecdb473eb5ec902accf8e3d730a6bc3c54433e992c8671487be0d987341950d7"
+        },
+        {
+          "sample_id": "9d31096db8313d52",
+          "request_key": "POST https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#c82bd62ac578afe6",
+          "request_url": "https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:25.514Z",
+          "extraction_ref": "list-3",
+          "body_file": "asiainfo-sec-feishu-careers/samples/list-3.json",
+          "body_sha256": "9d31096db8313d524cd9d2754d83a5f04299be0b794545fc8c1f5df885224397"
+        },
+        {
+          "sample_id": "32c30a5e08983808",
+          "request_key": "POST https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#eafac152a1469893",
+          "request_url": "https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:28.492Z",
+          "extraction_ref": "list-4",
+          "body_file": "asiainfo-sec-feishu-careers/samples/list-4.json",
+          "body_sha256": "32c30a5e0898380814e978d16b8cff747d0adc849f4a05255ab0ceaeeadaaeeb"
+        },
+        {
+          "sample_id": "20f71eee9beb4d1d",
+          "request_key": "POST https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#853fef25251aa501",
+          "request_url": "https://asiainfo-sec.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:30.684Z",
+          "extraction_ref": "list-5",
+          "body_file": "asiainfo-sec-feishu-careers/samples/list-5.json",
+          "body_sha256": "20f71eee9beb4d1d2e71c57f71fe3754473d9f905fd9672b17baf131f8c70973"
+        }
+      ]
+    },
+    {
+      "source_key": "h2t8ckbsk1-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "b6e0bfda7a2edcde",
+          "request_key": "POST https://h2t8ckbsk1.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://h2t8ckbsk1.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-07T10:26:32.113Z",
+          "extraction_ref": "csrf",
+          "body_file": "h2t8ckbsk1-feishu-careers/samples/csrf.json",
+          "body_sha256": "b6e0bfda7a2edcdeafc02c22df4d5cb5dbfd719e1668f7c593519eed3a67a665"
+        },
+        {
+          "sample_id": "b1ad73172a69a315",
+          "request_key": "POST https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e3f28a4a37a3b337",
+          "request_url": "https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:34.507Z",
+          "extraction_ref": "list-1",
+          "body_file": "h2t8ckbsk1-feishu-careers/samples/list-1.json",
+          "body_sha256": "b1ad73172a69a31524723301173951a3eed2d9f3b8c360a74156280be2e1528f"
+        },
+        {
+          "sample_id": "99b5b7de0b1eeab7",
+          "request_key": "POST https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#74182cc2bc93b994",
+          "request_url": "https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:36.193Z",
+          "extraction_ref": "list-2",
+          "body_file": "h2t8ckbsk1-feishu-careers/samples/list-2.json",
+          "body_sha256": "99b5b7de0b1eeab7a158108f0ba5fe093294e2810d07efdde8f55ea78e3a6df8"
+        },
+        {
+          "sample_id": "83bdc6b5154e4038",
+          "request_key": "POST https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#84cd2e8ca3a544d0",
+          "request_url": "https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:37.947Z",
+          "extraction_ref": "list-3",
+          "body_file": "h2t8ckbsk1-feishu-careers/samples/list-3.json",
+          "body_sha256": "83bdc6b5154e4038735a49a6d1a57f7ed01fabe4584e9b4e26b63d25cb5a50ba"
+        },
+        {
+          "sample_id": "5106e608f3138694",
+          "request_key": "POST https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#db0a71d9074af40b",
+          "request_url": "https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:39.486Z",
+          "extraction_ref": "list-4",
+          "body_file": "h2t8ckbsk1-feishu-careers/samples/list-4.json",
+          "body_sha256": "5106e608f31386940b95dabe8c83ecd91ecfabd912779bc9e8b382e02cb2c1c1"
+        },
+        {
+          "sample_id": "7d57582ef04614b3",
+          "request_key": "POST https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#7a7a36b08d907e90",
+          "request_url": "https://h2t8ckbsk1.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=3&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:40.992Z",
+          "extraction_ref": "list-5",
+          "body_file": "h2t8ckbsk1-feishu-careers/samples/list-5.json",
+          "body_sha256": "7d57582ef04614b3216703bbd22161ef1733f7a6a01f39038b511ad5863ddd77"
+        }
+      ]
+    },
+    {
+      "source_key": "geg7eg8cyc-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "ff3781772d765961",
+          "request_key": "POST https://geg7eg8cyc.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://geg7eg8cyc.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-07T10:26:42.420Z",
+          "extraction_ref": "csrf",
+          "body_file": "geg7eg8cyc-feishu-careers/samples/csrf.json",
+          "body_sha256": "ff3781772d7659618b11535e1f1c16be71277409ae95044ab522518ba366f054"
+        },
+        {
+          "sample_id": "20490d2804bb5c45",
+          "request_key": "POST https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#48764eeb53cb0871",
+          "request_url": "https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:44.690Z",
+          "extraction_ref": "list-1",
+          "body_file": "geg7eg8cyc-feishu-careers/samples/list-1.json",
+          "body_sha256": "20490d2804bb5c45df4e26f2b00a693a828d5a5dca2261b632f2c67b42e32fdd"
+        },
+        {
+          "sample_id": "07424d127106b03c",
+          "request_key": "POST https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#b2874f5c20b0286f",
+          "request_url": "https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:46.219Z",
+          "extraction_ref": "list-2",
+          "body_file": "geg7eg8cyc-feishu-careers/samples/list-2.json",
+          "body_sha256": "07424d127106b03cca68e3d1f078d5f20091288547859d0a2e135ddc39df802a"
+        },
+        {
+          "sample_id": "cda4d269bf150bcb",
+          "request_key": "POST https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#59f5a4507b568757",
+          "request_url": "https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:47.940Z",
+          "extraction_ref": "list-3",
+          "body_file": "geg7eg8cyc-feishu-careers/samples/list-3.json",
+          "body_sha256": "cda4d269bf150bcbaf5e0e92e7fe2989c9dc43238f528a023f2eb38df9949378"
+        },
+        {
+          "sample_id": "415cab57051bbe5b",
+          "request_key": "POST https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#61206f5ccfccb5fe",
+          "request_url": "https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:49.539Z",
+          "extraction_ref": "list-4",
+          "body_file": "geg7eg8cyc-feishu-careers/samples/list-4.json",
+          "body_sha256": "415cab57051bbe5b0c487f2dc89415f97c6bd04d4a06aefbcdeb31609f06250b"
+        },
+        {
+          "sample_id": "b387669a7a055a58",
+          "request_key": "POST https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#9bfe7fd23e753166",
+          "request_url": "https://geg7eg8cyc.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:51.387Z",
+          "extraction_ref": "list-5",
+          "body_file": "geg7eg8cyc-feishu-careers/samples/list-5.json",
+          "body_sha256": "b387669a7a055a588465cc18e8808ddff78defd4c3f3a510db70a6f4cc8bde99"
+        }
+      ]
+    },
+    {
+      "source_key": "global-intco-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "64e72b71a4a59190",
+          "request_key": "POST https://global-intco.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://global-intco.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-07T10:26:53.129Z",
+          "extraction_ref": "csrf",
+          "body_file": "global-intco-feishu-careers/samples/csrf.json",
+          "body_sha256": "64e72b71a4a5919056bf220ebc6fadf8dc0f760f6c8a363c2cfe6e59b713a241"
+        },
+        {
+          "sample_id": "ee00511183389bc8",
+          "request_key": "POST https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#989f4edccf4f1e65",
+          "request_url": "https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:56.412Z",
+          "extraction_ref": "list-1",
+          "body_file": "global-intco-feishu-careers/samples/list-1.json",
+          "body_sha256": "ee00511183389bc8371debe720ba36829daf35923c8882d34022f1ff34a77485"
+        },
+        {
+          "sample_id": "38ae6ba8a1c9b163",
+          "request_key": "POST https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#d78895c2a30d8146",
+          "request_url": "https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:58.121Z",
+          "extraction_ref": "list-2",
+          "body_file": "global-intco-feishu-careers/samples/list-2.json",
+          "body_sha256": "38ae6ba8a1c9b163a69db7b60f5e186c8eb8d96c0b0d8d08f5970ee64d57dfb5"
+        },
+        {
+          "sample_id": "522c04ea4f2dbd02",
+          "request_key": "POST https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#c82bd62ac578afe6",
+          "request_url": "https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:26:59.882Z",
+          "extraction_ref": "list-3",
+          "body_file": "global-intco-feishu-careers/samples/list-3.json",
+          "body_sha256": "522c04ea4f2dbd02015b59f0217082a7fb3b5387ee4cad2bfafd2c77680b386d"
+        },
+        {
+          "sample_id": "fe489b950cb7718b",
+          "request_key": "POST https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#eafac152a1469893",
+          "request_url": "https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:27:01.772Z",
+          "extraction_ref": "list-4",
+          "body_file": "global-intco-feishu-careers/samples/list-4.json",
+          "body_sha256": "fe489b950cb7718b6eaa3b3d52f0a97cf4c8f9556f674418395634f59e1d36ba"
+        },
+        {
+          "sample_id": "8c74d4a016ffa2a7",
+          "request_key": "POST https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#853fef25251aa501",
+          "request_url": "https://global-intco.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:27:03.570Z",
+          "extraction_ref": "list-5",
+          "body_file": "global-intco-feishu-careers/samples/list-5.json",
+          "body_sha256": "8c74d4a016ffa2a79e65adfe5b73a3a9dc9c64f1f5d0018edcb0725b5e38fd6e"
+        }
+      ]
+    },
+    {
+      "source_key": "ecoflow-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "0d9a6b9da87dcb4b",
+          "request_key": "POST https://ecoflow.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://ecoflow.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-07T10:27:04.991Z",
+          "extraction_ref": "csrf",
+          "body_file": "ecoflow-feishu-careers/samples/csrf.json",
+          "body_sha256": "0d9a6b9da87dcb4b0bd07641ef6437d24577e61f940c27bf09a46963cd7dc2ab"
+        },
+        {
+          "sample_id": "76ad394910d41581",
+          "request_key": "POST https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#989f4edccf4f1e65",
+          "request_url": "https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:27:07.993Z",
+          "extraction_ref": "list-1",
+          "body_file": "ecoflow-feishu-careers/samples/list-1.json",
+          "body_sha256": "76ad394910d41581f248fc10ed59c66aedcc2d6e6d063a12e0822df291cc98d8"
+        },
+        {
+          "sample_id": "4e891355bbe7c6bc",
+          "request_key": "POST https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#d78895c2a30d8146",
+          "request_url": "https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:27:09.798Z",
+          "extraction_ref": "list-2",
+          "body_file": "ecoflow-feishu-careers/samples/list-2.json",
+          "body_sha256": "4e891355bbe7c6bc3630358c2da9715e924a3a0f37ac42d35475621be12ef721"
+        },
+        {
+          "sample_id": "dfb57f7b27816e6e",
+          "request_key": "POST https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#c82bd62ac578afe6",
+          "request_url": "https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:27:11.456Z",
+          "extraction_ref": "list-3",
+          "body_file": "ecoflow-feishu-careers/samples/list-3.json",
+          "body_sha256": "dfb57f7b27816e6e380677aa7f995fb0e322772b3a344f63cd09ad1fd9da4acf"
+        },
+        {
+          "sample_id": "d11c0ebd9e996b26",
+          "request_key": "POST https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#eafac152a1469893",
+          "request_url": "https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:27:13.249Z",
+          "extraction_ref": "list-4",
+          "body_file": "ecoflow-feishu-careers/samples/list-4.json",
+          "body_sha256": "d11c0ebd9e996b26a17848127059e7e98bca8d4af943db069c3718cc7155e1b9"
+        },
+        {
+          "sample_id": "0bf7c647d8a07c89",
+          "request_key": "POST https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#853fef25251aa501",
+          "request_url": "https://ecoflow.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:27:15.274Z",
+          "extraction_ref": "list-5",
+          "body_file": "ecoflow-feishu-careers/samples/list-5.json",
+          "body_sha256": "0bf7c647d8a07c893fbc1bd7c2268f83d4d533f849f0a4c9cffe213a519f2890"
         }
       ]
     }

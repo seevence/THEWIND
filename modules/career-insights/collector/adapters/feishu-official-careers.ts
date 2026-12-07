@@ -927,6 +927,55 @@ export const FEISHU_SOURCE_SPECS: readonly FeishuSourceSpec[] = [
     label: "库迪咖啡官方招聘（飞书）",
     companyName: "库迪咖啡",
   },
+  // 2026-12-07 新增批次：均为公开门户，实测社招在招条数见 sparseJobCount/notes 口径。
+  {
+    tenant: "moonton",
+    sourceKey: "moonton-feishu-careers",
+    label: "沐瞳科技官方招聘（飞书）",
+    companyName: "沐瞳科技",
+  },
+  {
+    tenant: "meta",
+    sourceKey: "meta-feishu-careers",
+    label: "MetaApp官方招聘（飞书）",
+    companyName: "MetaApp",
+  },
+  {
+    tenant: "otirprd79j",
+    sourceKey: "otirprd79j-feishu-careers",
+    label: "华林证券官方招聘（飞书）",
+    companyName: "华林证券",
+  },
+  {
+    tenant: "asiainfo-sec",
+    sourceKey: "asiainfo-sec-feishu-careers",
+    label: "亚信安全官方招聘（飞书）",
+    companyName: "亚信安全",
+  },
+  {
+    tenant: "h2t8ckbsk1",
+    sourceKey: "h2t8ckbsk1-feishu-careers",
+    label: "普冉半导体官方招聘（飞书）",
+    companyName: "普冉半导体",
+  },
+  {
+    tenant: "geg7eg8cyc",
+    sourceKey: "geg7eg8cyc-feishu-careers",
+    label: "芯耀辉官方招聘（飞书）",
+    companyName: "芯耀辉",
+  },
+  {
+    tenant: "global-intco",
+    sourceKey: "global-intco-feishu-careers",
+    label: "英科再生官方招聘（飞书）",
+    companyName: "英科再生",
+  },
+  {
+    tenant: "ecoflow",
+    sourceKey: "ecoflow-feishu-careers",
+    label: "正浩创新官方招聘（飞书）",
+    companyName: "正浩创新",
+  },
 ];
 
 export const FEISHU_SOURCES: readonly CareerSourceDefinition[] = FEISHU_SOURCE_SPECS.map(
