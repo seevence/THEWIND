@@ -994,6 +994,12 @@ export const FEISHU_SOURCE_SPECS: readonly FeishuSourceSpec[] = [
     label: "Sharpa Robotics官方招聘（飞书）",
     companyName: "Sharpa Robotics",
   },
+  {
+    tenant: "wepie",
+    sourceKey: "wepie-feishu-careers",
+    label: "微派网络官方招聘（飞书）",
+    companyName: "微派网络",
+  },
 ];
 
 export const FEISHU_SOURCES: readonly CareerSourceDefinition[] = FEISHU_SOURCE_SPECS.map(

@@ -76,14 +76,14 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
     assert.ok(item.sample_count >= Math.min(5, Math.max(1, count)));
   }
 
-  assert.equal(manifest.sources.length, 650);
+  assert.equal(manifest.sources.length, 651);
   assert.equal(
     manifest.sources.reduce((sum, source) => sum + source.sample_count, 0),
-    3168,
+    3174,
   );
 
   const jobSources = manifest.sources.filter((source) => source.kind === "job");
-  assert.equal(jobSources.length, 608);
+  assert.equal(jobSources.length, 609);
   assert.deepEqual(
     new Set(jobSources.map((source) => source.source_key)),
     new Set([
