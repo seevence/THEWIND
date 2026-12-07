@@ -1,0 +1,15 @@
+{
+  "sample_id": "d8540771c597b2b5",
+  "request_key": "GET https://www.gov.cn/gongbao/2025/issue_12386/202511/content_7047415.html",
+  "request_url": "https://www.gov.cn/gongbao/2025/issue_12386/202511/content_7047415.html",
+  "final_url": "https://www.gov.cn/gongbao/2025/issue_12386/202511/content_7047415.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "d8540771c597b2b515a870c6695db42eb2f6433223bceb5ecf5a7099e7143554",
+  "captured_at": "2026-12-07T02:54:26.060Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "doc-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "national-fiveyear-plan-policy/samples/doc-2.html"
+}

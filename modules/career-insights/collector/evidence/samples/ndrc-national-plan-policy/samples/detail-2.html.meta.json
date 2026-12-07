@@ -1,0 +1,14 @@
+{
+  "sample_id": "a84c6d3178e6086b",
+  "request_key": "GET https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407872.html",
+  "request_url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407872.html",
+  "final_url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjjzxgh/202609/t20260928_1407872.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "a84c6d3178e6086b020c1930260fac454320ce85338dc207f050fbaae9718247",
+  "captured_at": "2026-12-07T02:52:20.192Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": true,
+  "body_file": "ndrc-national-plan-policy/samples/detail-2.html"
+}

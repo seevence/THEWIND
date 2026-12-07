@@ -335,6 +335,17 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
       "2026-12-07 实测：发改委规划司「重要工作」栏目，列表 ul.u-list li 含发布日期（含国家“十五五”规划公众建言等），详情正文 div.article；公开静态 HTML，用于补充规划类政策线索。",
   },
   {
+    sourceKey: "ndrc-national-plan-policy",
+    label: "国家发展改革委国家级专项规划",
+    issuer: "国家发展和改革委员会",
+    listUrl: "https://www.ndrc.gov.cn/fggz/fzzlgh/",
+    itemSelector: "ul.u-list li",
+    bodySelector: "div.article_con",
+    linkPattern: /\/gjjzxgh\/\d{6}\/t\d{8}_\d+\.html$/,
+    notes:
+      "2026-12-07 实测：发改委「发展战略和规划」国家级专项规划栏目，列表 ul.u-list li 首屏 25 条含发布日期，其中 13 条为规划全文（覆盖实施就业优先战略、教育发展、国民健康、中医药振兴发展等“十五五”规划），12 条为「一图读懂」图解；按 /gjjzxgh/ 路径只保留规划全文，详情正文 div.article_con（与 div.TRS_Editor 同源）；公开静态 HTML，无 Cookie/Token/签名/验证码。",
+  },
+  {
     sourceKey: "gd-gov-plan-policy",
     label: "广东省人民政府文件（粤府）",
     issuer: "广东省人民政府",

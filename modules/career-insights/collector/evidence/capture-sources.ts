@@ -11,6 +11,8 @@ import {
 import { GENERIC_POLICY_USER_AGENT, parseGenericPolicyList } from "../adapters/policy-generic.ts";
 import { GENERIC_POLICY_SPECS } from "../adapters/policy-generic-specs.ts";
 import type { GenericPolicySpec } from "../adapters/policy-generic.ts";
+import { FIXED_POLICY_SPECS } from "../adapters/policy-fixed-specs.ts";
+import type { FixedPolicySourceSpec } from "../adapters/policy-fixed-specs.ts";
 import {
   ZHIYE_COLLECTOR_VERSION,
   ZHIYE_LIST_PATH,
@@ -559,6 +561,45 @@ async function captureGenericPolicySource(
   return { source_key: spec.sourceKey, kind: "policy", sample_count: samples.length, samples };
 }
 
+/** 固定全文页政策源：逐篇登记原文，缺少任一篇都记为证据缺口。 */
+async function captureFixedPolicySource(
+  store: SampleStore,
+  transport: FetchTransport,
+  spec: FixedPolicySourceSpec,
+  log: CaptureLog,
+  claimedByBody: Map<string, string>,
+): Promise<ManifestSource | null> {
+  await sleep(REQUEST_INTERVAL_MS);
+  const seenBodies = new Map<string, string>();
+  const samples: ManifestSampleRef[] = [];
+  for (const [index, document] of spec.documents.entries()) {
+    await sleep(REQUEST_INTERVAL_MS);
+    try {
+      const sample = await capture(store, transport, {
+        url: document.url,
+        method: "GET",
+        headers: { accept: "text/html", "user-agent": GENERIC_POLICY_USER_AGENT },
+        sourceKey: spec.sourceKey,
+        extractionRef: `doc-${index + 1}`,
+        bodyFile: `${spec.sourceKey}/samples/doc-${index + 1}.html`,
+        collectorVersion: "collector/0.1.0",
+      }, log, seenBodies, claimedByBody);
+      if (sample !== null) samples.push(sample.ref);
+    } catch (error) {
+      log.gaps.push(`${spec.sourceKey} ${document.url}: ${messageOf(error)}`);
+    }
+  }
+  if (samples.length < spec.documents.length) {
+    log.gaps.push(
+      `${spec.sourceKey}: 仅取得 ${samples.length}/${spec.documents.length} 份全文样本，证据缺口`,
+    );
+  }
+  if (samples.length === 0) {
+    return null;
+  }
+  return { source_key: spec.sourceKey, kind: "policy", sample_count: samples.length, samples };
+}
+
 function parseOnlyFilter(argv: readonly string[]): ReadonlySet<string> | null {
   const index = argv.indexOf("--only");
   if (index === -1) {
@@ -641,6 +682,16 @@ async function main(): Promise<void> {
       continue;
     }
     const source = await captureGenericPolicySource(store, transport, spec, log, claimedByBody);
+    if (source !== null) {
+      captured.push(source);
+    }
+  }
+
+  for (const spec of FIXED_POLICY_SPECS) {
+    if (only !== null && !only.has(spec.sourceKey)) {
+      continue;
+    }
+    const source = await captureFixedPolicySource(store, transport, spec, log, claimedByBody);
     if (source !== null) {
       captured.push(source);
     }

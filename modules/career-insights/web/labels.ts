@@ -22,7 +22,7 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
 };
 
 /**
- * 2026-12 新增的 30 个配置驱动政策源；sourceKey 与 label 必须与
+ * 2026-12 新增的配置驱动政策源；sourceKey 与 label 必须与
  * collector/adapters/policy-generic-specs.ts 逐条一致（web 不能直接 import 后端 collector）。
  */
 const GENERIC_POLICY_LABELS: ReadonlyArray<{ value: string; label: string }> = [
@@ -57,8 +57,14 @@ const GENERIC_POLICY_LABELS: ReadonlyArray<{ value: string; label: string }> = [
   { value: "yt-hrss-policy", label: "烟台市人力资源和社会保障局政策文件" },
   { value: "qz-hrss-policy", label: "泉州市人力资源和社会保障局政策法规" },
   { value: "ndrc-ghs-policy", label: "国家发展改革委规划司重要工作" },
+  { value: "ndrc-national-plan-policy", label: "国家发展改革委国家级专项规划" },
   { value: "gd-gov-plan-policy", label: "广东省人民政府文件（粤府）" },
   { value: "bj-gov-plan-policy", label: "北京市人民政府文件" },
+];
+
+/** 固定全文页政策源；与 collector/adapters/policy-fixed-specs.ts 逐条一致。 */
+const FIXED_POLICY_LABELS: ReadonlyArray<{ value: string; label: string }> = [
+  { value: "national-fiveyear-plan-policy", label: "国家“十五五”规划纲要与中共中央建议" },
 ];
 
 /** 政策来源与 collector/sources.ts 中 `enabled: true` 的政策源一致，顺序即注册表顺序。 */
@@ -70,6 +76,7 @@ export const POLICY_SOURCE_OPTIONS: ReadonlyArray<{ value: string; label: string
   { value: "changsha-rsj-policy", label: "长沙市人力资源和社会保障局劳动就业公告" },
   { value: "hunan-jyt-policy", label: "湖南省教育厅通知公告" },
   ...GENERIC_POLICY_LABELS,
+  ...FIXED_POLICY_LABELS,
   { value: "hunan-rsj-policy", label: "湖南省人力资源和社会保障厅通知公告" },
 ];
 
@@ -697,6 +704,7 @@ export const CAREER_SOURCE_LABELS: Readonly<Record<string, string>> = {
   "i7drsi3tvf-feishu-careers": "库迪咖啡官方招聘（飞书）",
   "hunan-rsj-policy": "湖南省人力资源和社会保障厅通知公告",
   ...Object.fromEntries(GENERIC_POLICY_LABELS.map((option) => [option.value, option.label])),
+  ...Object.fromEntries(FIXED_POLICY_LABELS.map((option) => [option.value, option.label])),
 };
 
 export function careerSourceLabel(sourceKey: string): string {
