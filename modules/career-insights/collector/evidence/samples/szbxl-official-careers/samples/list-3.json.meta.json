@@ -1,0 +1,15 @@
+{
+  "sample_id": "c649e8ea52022581",
+  "request_key": "POST https://szbxl.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://szbxl.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://szbxl.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c649e8ea520225813366cf1714be1d2249f7d98480faee8ef96d933f756d0057",
+  "captured_at": "2026-12-07T12:21:32.077Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "szbxl-official-careers/samples/list-3.json"
+}

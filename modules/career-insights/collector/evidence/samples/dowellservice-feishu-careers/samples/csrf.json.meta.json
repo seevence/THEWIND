@@ -1,0 +1,14 @@
+{
+  "sample_id": "c4093a736a3f8e91",
+  "request_key": "POST https://dowellservice.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://dowellservice.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://dowellservice.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c4093a736a3f8e910d8229440db135b4a45700a6d3477cc6d9f612d1139a1d80",
+  "captured_at": "2026-12-07T12:23:20.516Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "dowellservice-feishu-careers/samples/csrf.json"
+}

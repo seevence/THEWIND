@@ -1,0 +1,14 @@
+{
+  "sample_id": "f2c3ff25f90c7f5a",
+  "request_key": "POST https://ehaitech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#b3ec29efe3407ae7",
+  "request_url": "https://ehaitech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://ehaitech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f2c3ff25f90c7f5a1297cd7a91a166ee845c1ab54b46abbcbbfa125ce789c134",
+  "captured_at": "2026-12-07T12:25:04.263Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "ehaitech-feishu-careers/samples/list-2.json"
+}

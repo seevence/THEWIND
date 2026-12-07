@@ -1,0 +1,15 @@
+{
+  "sample_id": "01a3876164b20dfc",
+  "request_key": "POST https://injet-instrument.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+  "request_url": "https://injet-instrument.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://injet-instrument.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "01a3876164b20dfc8bf9b81abc1bf4675b0cacedb78e73a2ace937bd916a0429",
+  "captured_at": "2026-12-07T12:09:38.258Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "injet-instrument-official-careers/samples/list-2.json"
+}

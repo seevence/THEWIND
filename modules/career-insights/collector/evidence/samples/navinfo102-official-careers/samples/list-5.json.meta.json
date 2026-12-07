@@ -1,0 +1,15 @@
+{
+  "sample_id": "ade832c5311c9a0a",
+  "request_key": "POST https://navinfo102.zhiye.com/api/Jobad/GetJobAdPageList#29ecc37376898db7",
+  "request_url": "https://navinfo102.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://navinfo102.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ade832c5311c9a0a8c60bd9ce22156f433679a400445c50e604dff6dd5697949",
+  "captured_at": "2026-12-07T12:11:36.201Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "navinfo102-official-careers/samples/list-5.json"
+}

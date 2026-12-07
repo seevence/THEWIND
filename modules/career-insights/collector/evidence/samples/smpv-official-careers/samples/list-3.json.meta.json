@@ -1,0 +1,15 @@
+{
+  "sample_id": "93660214ff742915",
+  "request_key": "POST https://smpv.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://smpv.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://smpv.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "93660214ff742915b9710988e514995d50520d15826181ae959eb1934968e030",
+  "captured_at": "2026-12-07T11:56:32.519Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "smpv-official-careers/samples/list-3.json"
+}

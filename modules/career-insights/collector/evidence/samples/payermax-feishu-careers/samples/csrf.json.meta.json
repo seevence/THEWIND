@@ -1,0 +1,14 @@
+{
+  "sample_id": "fa159f8701ace585",
+  "request_key": "POST https://payermax.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://payermax.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://payermax.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fa159f8701ace5856e341765b44e541994dd5beb9cc3fde585cf687290f665b3",
+  "captured_at": "2026-12-07T12:23:09.868Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "payermax-feishu-careers/samples/csrf.json"
+}

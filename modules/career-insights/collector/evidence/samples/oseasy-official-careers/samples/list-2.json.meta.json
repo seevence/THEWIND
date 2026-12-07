@@ -1,0 +1,15 @@
+{
+  "sample_id": "0caab589b5c2c69b",
+  "request_key": "POST https://oseasy.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://oseasy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://oseasy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0caab589b5c2c69b84c13db9ce1a34fa091462dc2cb01bfc483f41a12be9a68c",
+  "captured_at": "2026-12-07T12:16:12.805Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "oseasy-official-careers/samples/list-2.json"
+}

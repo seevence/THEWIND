@@ -1,0 +1,15 @@
+{
+  "sample_id": "ea20a34cafc71a54",
+  "request_key": "POST https://sibionics1.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://sibionics1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sibionics1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ea20a34cafc71a54347f5849e64b4d93799dc6e8cfa1b1e35acd5208b671e883",
+  "captured_at": "2026-12-07T12:18:18.943Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sibionics1-official-careers/samples/list-1.json"
+}

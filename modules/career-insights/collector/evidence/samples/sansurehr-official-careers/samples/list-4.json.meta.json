@@ -1,0 +1,15 @@
+{
+  "sample_id": "58ecd091a8006fd7",
+  "request_key": "POST https://sansurehr.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://sansurehr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sansurehr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "58ecd091a8006fd7f4a40a5dc0d25352acd5549b95e9513e60f0a731304e3e73",
+  "captured_at": "2026-12-07T12:08:36.781Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sansurehr-official-careers/samples/list-4.json"
+}

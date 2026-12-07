@@ -1,0 +1,14 @@
+{
+  "sample_id": "9faf1dd4b73d35b0",
+  "request_key": "POST https://all-in-one-gwm.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://all-in-one-gwm.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://all-in-one-gwm.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9faf1dd4b73d35b0b049fdc489b882d8a9852d0c6cb6d49396ccd1540180a781",
+  "captured_at": "2026-12-07T12:22:23.580Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "all-in-one-gwm-feishu-careers/samples/csrf.json"
+}

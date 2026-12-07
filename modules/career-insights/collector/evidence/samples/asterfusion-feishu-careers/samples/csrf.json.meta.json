@@ -1,0 +1,14 @@
+{
+  "sample_id": "62807404e0ed1822",
+  "request_key": "POST https://asterfusion.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://asterfusion.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://asterfusion.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "62807404e0ed182266852e26dde02452c1972e538c5de4dfbdb91ab067694246",
+  "captured_at": "2026-12-07T12:25:43.979Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "asterfusion-feishu-careers/samples/csrf.json"
+}

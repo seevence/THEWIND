@@ -1,0 +1,15 @@
+{
+  "sample_id": "a952148026f0c113",
+  "request_key": "POST https://ecmax.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://ecmax.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ecmax.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a952148026f0c113110fb863a13e86043389b1573c1c5696c5029c69acf2dc9d",
+  "captured_at": "2026-12-07T12:20:29.385Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ecmax-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "442ac239f6a0baea",
+  "request_key": "POST https://ptm-biolab.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://ptm-biolab.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ptm-biolab.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "442ac239f6a0baea46d2ac3f186a8fc41a71357a74c4a9765f29ae1e1ff46778",
+  "captured_at": "2026-12-07T12:07:16.202Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ptm-biolab-official-careers/samples/list-4.json"
+}

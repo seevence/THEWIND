@@ -1,0 +1,15 @@
+{
+  "sample_id": "48bfbd98c3dd2503",
+  "request_key": "POST https://jiayinfintech.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://jiayinfintech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jiayinfintech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "48bfbd98c3dd25034d196c4966ea37c2811b43e2e12dec579296b1fbb5bbbb5f",
+  "captured_at": "2026-12-07T12:14:01.816Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jiayinfintech-official-careers/samples/list-5.json"
+}

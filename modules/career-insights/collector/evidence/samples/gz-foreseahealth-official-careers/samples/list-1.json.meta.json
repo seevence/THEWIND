@@ -1,0 +1,15 @@
+{
+  "sample_id": "053d781b7d7ca1c7",
+  "request_key": "POST https://gz-foreseahealth.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://gz-foreseahealth.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gz-foreseahealth.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "053d781b7d7ca1c733ec6de9cd1bc75713ad8d0d085d76ce35321f1fb4142dca",
+  "captured_at": "2026-12-07T12:19:06.816Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gz-foreseahealth-official-careers/samples/list-1.json"
+}

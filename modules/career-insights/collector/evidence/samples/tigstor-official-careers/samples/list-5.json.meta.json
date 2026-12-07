@@ -1,0 +1,15 @@
+{
+  "sample_id": "f254c06284cc72f0",
+  "request_key": "POST https://tigstor.zhiye.com/api/Jobad/GetJobAdPageList#12909e1c78ebf994",
+  "request_url": "https://tigstor.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tigstor.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f254c06284cc72f08f6a8f1643f31bb896599fd6f0e73c46af9e50bfd4f8c038",
+  "captured_at": "2026-12-07T12:04:04.688Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tigstor-official-careers/samples/list-5.json"
+}

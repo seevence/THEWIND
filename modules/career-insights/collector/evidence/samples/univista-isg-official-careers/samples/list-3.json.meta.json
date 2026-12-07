@@ -1,0 +1,15 @@
+{
+  "sample_id": "5fefe9f9d987125b",
+  "request_key": "POST https://univista-isg.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://univista-isg.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://univista-isg.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5fefe9f9d987125b89c244e6e16be830adcedbfc0d166be8598576aa77c4c7b9",
+  "captured_at": "2026-12-07T12:20:44.558Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "univista-isg-official-careers/samples/list-3.json"
+}

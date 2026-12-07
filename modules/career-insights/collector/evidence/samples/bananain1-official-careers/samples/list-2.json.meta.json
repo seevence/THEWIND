@@ -1,0 +1,15 @@
+{
+  "sample_id": "a97e62faae4c8694",
+  "request_key": "POST https://bananain1.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://bananain1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bananain1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a97e62faae4c8694a8717e45c9394caa77bb44683158c6e257452e1a6850b4c9",
+  "captured_at": "2026-12-07T12:16:04.703Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bananain1-official-careers/samples/list-2.json"
+}

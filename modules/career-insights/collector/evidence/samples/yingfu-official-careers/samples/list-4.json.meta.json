@@ -1,0 +1,15 @@
+{
+  "sample_id": "f361d3d450e9ab66",
+  "request_key": "POST https://yingfu.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+  "request_url": "https://yingfu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yingfu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f361d3d450e9ab666ae5f502f092b46e47430a37f595ed4c8e06b8f48a0ca57d",
+  "captured_at": "2026-12-07T12:13:44.143Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yingfu-official-careers/samples/list-4.json"
+}

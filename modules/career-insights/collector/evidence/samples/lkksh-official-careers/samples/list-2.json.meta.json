@@ -1,0 +1,15 @@
+{
+  "sample_id": "8d1a48ae6d5f68da",
+  "request_key": "POST https://lkksh.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://lkksh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lkksh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8d1a48ae6d5f68dacee6b4382ff92717276b551448adff6402b980e76fadae53",
+  "captured_at": "2026-12-07T12:18:36.147Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lkksh-official-careers/samples/list-2.json"
+}

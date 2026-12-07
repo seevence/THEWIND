@@ -1,0 +1,15 @@
+{
+  "sample_id": "0fb9573f8bcefd9a",
+  "request_key": "POST https://zjadgroup.zhiye.com/api/Jobad/GetJobAdPageList#eb4175bdf3a11f7e",
+  "request_url": "https://zjadgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zjadgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0fb9573f8bcefd9a7cec9d7e392baa89ae26ecd90fb04e045e0975c00ec7d462",
+  "captured_at": "2026-12-07T12:04:47.481Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zjadgroup-official-careers/samples/list-4.json"
+}

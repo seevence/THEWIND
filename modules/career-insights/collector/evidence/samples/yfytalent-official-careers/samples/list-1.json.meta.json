@@ -1,0 +1,15 @@
+{
+  "sample_id": "e3ba568aab25e8c2",
+  "request_key": "POST https://yfytalent.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://yfytalent.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yfytalent.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e3ba568aab25e8c22e1a872a969545974ba7790377054edb0d616b4fed7b9280",
+  "captured_at": "2026-12-07T12:17:47.227Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yfytalent-official-careers/samples/list-1.json"
+}

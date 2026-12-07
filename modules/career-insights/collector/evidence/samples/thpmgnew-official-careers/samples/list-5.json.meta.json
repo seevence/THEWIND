@@ -1,0 +1,15 @@
+{
+  "sample_id": "5049a67c74174a67",
+  "request_key": "POST https://thpmgnew.zhiye.com/api/Jobad/GetJobAdPageList#5851a60b66f7ea4f",
+  "request_url": "https://thpmgnew.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://thpmgnew.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5049a67c74174a67842684559a742718b03e876f2eedbdad48973ea22cf61b8d",
+  "captured_at": "2026-12-07T12:01:49.236Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "thpmgnew-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "b4b533fce6b91779",
+  "request_key": "POST https://sinder.zhiye.com/api/Jobad/GetJobAdPageList#eb4175bdf3a11f7e",
+  "request_url": "https://sinder.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sinder.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b4b533fce6b917792dbd6a3bb00b55eaa285c530407fd7cce7800614b74a7f41",
+  "captured_at": "2026-12-07T12:04:17.926Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sinder-official-careers/samples/list-4.json"
+}

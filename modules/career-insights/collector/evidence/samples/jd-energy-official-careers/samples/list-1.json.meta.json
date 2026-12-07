@@ -1,0 +1,15 @@
+{
+  "sample_id": "e17417818e2e6b2a",
+  "request_key": "POST https://jd-energy.zhiye.com/api/Jobad/GetJobAdPageList#a410e33463645b58",
+  "request_url": "https://jd-energy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jd-energy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e17417818e2e6b2ab03702b37f80d5d200e695e7c73db3f8a99adb8fe3e7317d",
+  "captured_at": "2026-12-07T12:03:51.923Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jd-energy-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "9cbafe09c57f4999",
+  "request_key": "POST https://futurefoton.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://futurefoton.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://futurefoton.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9cbafe09c57f49994d7c0fbcfd26027d6840fe0de4c9797a12e01734d7034039",
+  "captured_at": "2026-12-07T11:57:43.475Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "futurefoton-official-careers/samples/list-4.json"
+}

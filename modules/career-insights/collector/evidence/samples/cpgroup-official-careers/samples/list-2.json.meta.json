@@ -1,0 +1,15 @@
+{
+  "sample_id": "ba2c4973ed803934",
+  "request_key": "POST https://cpgroup.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://cpgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cpgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ba2c4973ed8039340c1d4f4d2aea77903238db902d46f6df100235aeaa958b57",
+  "captured_at": "2026-12-07T11:56:54.552Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cpgroup-official-careers/samples/list-2.json"
+}

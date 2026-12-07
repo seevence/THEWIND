@@ -1,0 +1,15 @@
+{
+  "sample_id": "e78b9f57dcd036d3",
+  "request_key": "POST https://sznari.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://sznari.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sznari.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e78b9f57dcd036d385bec30a28f9d5ca54c0fcd616abf7c14c29b1a5adc23d26",
+  "captured_at": "2026-12-07T12:08:20.218Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sznari-official-careers/samples/list-3.json"
+}

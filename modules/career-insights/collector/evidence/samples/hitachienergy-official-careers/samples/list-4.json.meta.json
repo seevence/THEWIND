@@ -1,0 +1,15 @@
+{
+  "sample_id": "60d48a0c6543ad5e",
+  "request_key": "POST https://hitachienergy.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://hitachienergy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hitachienergy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "60d48a0c6543ad5eeddbf0855bbab5a09d82b4dfbab6ce993d9da1a84a0c872e",
+  "captured_at": "2026-12-07T11:57:51.270Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hitachienergy-official-careers/samples/list-4.json"
+}

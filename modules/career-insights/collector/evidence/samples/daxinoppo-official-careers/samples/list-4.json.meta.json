@@ -1,0 +1,15 @@
+{
+  "sample_id": "112e6f3f5b5e61e7",
+  "request_key": "POST https://daxinoppo.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+  "request_url": "https://daxinoppo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://daxinoppo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "112e6f3f5b5e61e7dc38f5b05b7c4b958acf5d5f13034fdffd2730408f984895",
+  "captured_at": "2026-12-07T12:14:47.793Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "daxinoppo-official-careers/samples/list-4.json"
+}

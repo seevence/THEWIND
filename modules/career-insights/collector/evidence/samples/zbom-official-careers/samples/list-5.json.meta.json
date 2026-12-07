@@ -1,0 +1,15 @@
+{
+  "sample_id": "d6f834639de36876",
+  "request_key": "POST https://zbom.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://zbom.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zbom.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d6f834639de368763079d2ea4a0b2619270bef545a8417027b95be2cdb578430",
+  "captured_at": "2026-12-07T12:21:50.417Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zbom-official-careers/samples/list-5.json"
+}

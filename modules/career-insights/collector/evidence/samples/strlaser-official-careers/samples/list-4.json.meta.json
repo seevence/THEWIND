@@ -1,0 +1,15 @@
+{
+  "sample_id": "45e15f32be65886d",
+  "request_key": "POST https://strlaser.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://strlaser.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://strlaser.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "45e15f32be65886dbaa16a9214a1322a657e832a697357f0dae2062102256a6f",
+  "captured_at": "2026-12-07T12:22:04.738Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "strlaser-official-careers/samples/list-4.json"
+}

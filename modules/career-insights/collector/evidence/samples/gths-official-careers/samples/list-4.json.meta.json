@@ -1,0 +1,15 @@
+{
+  "sample_id": "e47f61787eb3c53c",
+  "request_key": "POST https://gths.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+  "request_url": "https://gths.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gths.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e47f61787eb3c53c6090be29f24425f957b6f6dc37a6abf069c1634dbafea879",
+  "captured_at": "2026-12-07T12:11:25.974Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gths-official-careers/samples/list-4.json"
+}

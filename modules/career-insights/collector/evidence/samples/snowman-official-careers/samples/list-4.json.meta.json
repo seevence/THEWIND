@@ -1,0 +1,15 @@
+{
+  "sample_id": "4c195100e3ebaefc",
+  "request_key": "POST https://snowman.zhiye.com/api/Jobad/GetJobAdPageList#eb4175bdf3a11f7e",
+  "request_url": "https://snowman.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://snowman.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4c195100e3ebaefc5f54a79c78a9a3c81ba51f6ec9a80646382e470a53b69f8e",
+  "captured_at": "2026-12-07T12:04:40.159Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "snowman-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "89cb78f9d9ee49d9",
+  "request_key": "POST https://csic717.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://csic717.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://csic717.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "89cb78f9d9ee49d9c561365c8b0d8e9cdc30ed9df8883b00f66aa1b7dc609c27",
+  "captured_at": "2026-12-07T12:20:58.587Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "csic717-official-careers/samples/list-1.json"
+}

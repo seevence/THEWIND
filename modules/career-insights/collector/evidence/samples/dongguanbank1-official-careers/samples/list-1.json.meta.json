@@ -1,0 +1,15 @@
+{
+  "sample_id": "3614f8a404ac308a",
+  "request_key": "POST https://dongguanbank1.zhiye.com/api/Jobad/GetJobAdPageList#0bdf817751575fdc",
+  "request_url": "https://dongguanbank1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dongguanbank1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3614f8a404ac308aac77b57ecfb9ca29f66162c00fb5ba13c40b2e06e3d60c8e",
+  "captured_at": "2026-12-07T12:08:09.360Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dongguanbank1-official-careers/samples/list-1.json"
+}

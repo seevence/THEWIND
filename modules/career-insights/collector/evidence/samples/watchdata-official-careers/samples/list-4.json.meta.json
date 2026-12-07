@@ -1,0 +1,15 @@
+{
+  "sample_id": "ff441da29a60f6a9",
+  "request_key": "POST https://watchdata.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://watchdata.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://watchdata.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ff441da29a60f6a9bb8f709035cb0eade261239a793fe72bed62d49598e6a6fe",
+  "captured_at": "2026-12-07T12:21:56.479Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "watchdata-official-careers/samples/list-4.json"
+}

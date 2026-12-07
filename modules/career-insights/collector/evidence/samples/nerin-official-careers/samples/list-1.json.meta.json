@@ -1,0 +1,15 @@
+{
+  "sample_id": "b04094ecb7a9ddf9",
+  "request_key": "POST https://nerin.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://nerin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://nerin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b04094ecb7a9ddf9a0c204325da72e7c6bd5587b6ebda8a784c3191b2504624c",
+  "captured_at": "2026-12-07T12:12:27.489Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "nerin-official-careers/samples/list-1.json"
+}

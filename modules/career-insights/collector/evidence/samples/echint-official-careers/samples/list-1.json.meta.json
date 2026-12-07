@@ -1,0 +1,15 @@
+{
+  "sample_id": "ea355e26d9dbcfcb",
+  "request_key": "POST https://echint.zhiye.com/api/Jobad/GetJobAdPageList#6a312334c4af3ba0",
+  "request_url": "https://echint.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://echint.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ea355e26d9dbcfcb373942251831443667e1f1764031e3aaed3a4ee00ede90a7",
+  "captured_at": "2026-12-07T12:01:20.159Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "echint-official-careers/samples/list-1.json"
+}

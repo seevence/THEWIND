@@ -1,0 +1,15 @@
+{
+  "sample_id": "4c794b86f33854e4",
+  "request_key": "POST https://greenway-battery.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+  "request_url": "https://greenway-battery.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://greenway-battery.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4c794b86f33854e4df02548b3a7f50c5fe62dcaa3a46655cb0ec274dff53f873",
+  "captured_at": "2026-12-07T12:09:33.011Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "greenway-battery-official-careers/samples/list-4.json"
+}

@@ -105,11 +105,11 @@ function createTransport(
   };
 }
 
-test("ZHIYE_SOURCES 与 578 条规格一一对应，入口按租户生成", () => {
-  assert.equal(ZHIYE_SOURCES.length, 578);
-  assert.equal(ZHIYE_SOURCE_SPECS.length, 578);
-  assert.equal(new Set(ZHIYE_SOURCE_SPECS.map((spec) => spec.sourceKey)).size, 578);
-  assert.equal(new Set(ZHIYE_SOURCE_SPECS.map((spec) => spec.tenant)).size, 578);
+test("ZHIYE_SOURCES 与 775 条规格一一对应，入口按租户生成", () => {
+  assert.equal(ZHIYE_SOURCES.length, 775);
+  assert.equal(ZHIYE_SOURCE_SPECS.length, 775);
+  assert.equal(new Set(ZHIYE_SOURCE_SPECS.map((spec) => spec.sourceKey)).size, 775);
+  assert.equal(new Set(ZHIYE_SOURCE_SPECS.map((spec) => spec.tenant)).size, 775);
   for (const spec of ZHIYE_SOURCE_SPECS) {
     const definition = ZHIYE_SOURCES.find((entry) => entry.source_key === spec.sourceKey);
     assert.ok(definition !== undefined, spec.sourceKey);

@@ -1,0 +1,15 @@
+{
+  "sample_id": "5749d58967b47d7a",
+  "request_key": "POST https://gzmetro.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://gzmetro.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gzmetro.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5749d58967b47d7add84a429a831a0cf07a046ca954eb5e6454bf6508017a389",
+  "captured_at": "2026-12-07T12:15:50.577Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gzmetro-official-careers/samples/list-4.json"
+}

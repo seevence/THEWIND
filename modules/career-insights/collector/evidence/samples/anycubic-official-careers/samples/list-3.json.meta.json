@@ -1,0 +1,15 @@
+{
+  "sample_id": "e466412285dc73e5",
+  "request_key": "POST https://anycubic.zhiye.com/api/Jobad/GetJobAdPageList#14051421d212947d",
+  "request_url": "https://anycubic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://anycubic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e466412285dc73e581bafc68e56584f91667e044cb8d6f16b03edbf140725eb6",
+  "captured_at": "2026-12-07T12:06:02.983Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "anycubic-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "4fb44f72a43947ed",
+  "request_key": "POST https://eyuanmat.zhiye.com/api/Jobad/GetJobAdPageList#0722c642a91614a5",
+  "request_url": "https://eyuanmat.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://eyuanmat.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4fb44f72a43947edc80c6d9ebe2b4a323e7311861ef307ffa1d1b9d56c1638a6",
+  "captured_at": "2026-12-07T12:03:21.077Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "eyuanmat-official-careers/samples/list-3.json"
+}

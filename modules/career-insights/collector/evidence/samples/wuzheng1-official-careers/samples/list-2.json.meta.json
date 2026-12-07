@@ -1,0 +1,15 @@
+{
+  "sample_id": "480ee1d7cf764711",
+  "request_key": "POST https://wuzheng1.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+  "request_url": "https://wuzheng1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://wuzheng1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "480ee1d7cf764711746964f0ed362241e0b1cb5fb115e6128042779389113337",
+  "captured_at": "2026-12-07T12:11:06.941Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "wuzheng1-official-careers/samples/list-2.json"
+}

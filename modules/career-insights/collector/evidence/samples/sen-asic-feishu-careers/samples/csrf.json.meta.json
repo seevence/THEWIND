@@ -1,0 +1,14 @@
+{
+  "sample_id": "1890e159766a6f1a",
+  "request_key": "POST https://sen-asic.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://sen-asic.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://sen-asic.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1890e159766a6f1aa12d3ddf372126720f46cfe5a1ec7989321e0b95ae9ea46d",
+  "captured_at": "2026-12-07T12:24:18.065Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "sen-asic-feishu-careers/samples/csrf.json"
+}

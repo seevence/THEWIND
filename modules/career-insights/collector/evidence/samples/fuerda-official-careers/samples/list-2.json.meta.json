@@ -1,0 +1,15 @@
+{
+  "sample_id": "c1a715537d4cc6e2",
+  "request_key": "POST https://fuerda.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://fuerda.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://fuerda.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c1a715537d4cc6e289b3ac9b1b81dcba895a7805ec0c53e9c7ccf145aee44fd7",
+  "captured_at": "2026-12-07T12:17:31.946Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "fuerda-official-careers/samples/list-2.json"
+}

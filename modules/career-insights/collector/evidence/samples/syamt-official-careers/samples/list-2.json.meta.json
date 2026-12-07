@@ -1,0 +1,15 @@
+{
+  "sample_id": "a4e8f9da7515ee19",
+  "request_key": "POST https://syamt.zhiye.com/api/Jobad/GetJobAdPageList#e5c81b01bfdd4f20",
+  "request_url": "https://syamt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://syamt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a4e8f9da7515ee195433725e4a7c5a1f99f35f40d7b829f69e2fdb4fe003868d",
+  "captured_at": "2026-12-07T12:05:46.005Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "syamt-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "23cfbddf24b1d99b",
+  "request_key": "POST https://donson.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://donson.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://donson.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "23cfbddf24b1d99b9a7e19ceee2d4c449763368d3e7710ee475e4a5bfeb73c06",
+  "captured_at": "2026-12-07T12:06:44.161Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "donson-official-careers/samples/list-4.json"
+}

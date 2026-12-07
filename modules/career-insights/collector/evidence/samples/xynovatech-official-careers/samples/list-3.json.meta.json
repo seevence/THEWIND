@@ -1,0 +1,15 @@
+{
+  "sample_id": "76e6ad6e559f922a",
+  "request_key": "POST https://xynovatech.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://xynovatech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xynovatech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "76e6ad6e559f922a22c16cd65ec55451ba80c3ddfe12f429ff7074da67044549",
+  "captured_at": "2026-12-07T12:08:52.181Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xynovatech-official-careers/samples/list-3.json"
+}

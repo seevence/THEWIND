@@ -1,0 +1,15 @@
+{
+  "sample_id": "3468e387ca012e5d",
+  "request_key": "POST https://alandgroup.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://alandgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://alandgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3468e387ca012e5d4987bf120ac4796bdd2b0fef974e06670e7b553450cfdeb6",
+  "captured_at": "2026-12-07T12:21:24.085Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "alandgroup-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "828a51faa82113c2",
+  "request_key": "POST https://hillstonenet.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+  "request_url": "https://hillstonenet.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hillstonenet.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "828a51faa82113c27484e76de36a7ede8875b8c8d8662d98de73e0a7542c808b",
+  "captured_at": "2026-12-07T12:10:02.209Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hillstonenet-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "62738658808046c8",
+  "request_key": "POST https://ruyifilm.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+  "request_url": "https://ruyifilm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ruyifilm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "62738658808046c8fd1b4c3fc3260c449071d8f390aaaf8325592b406bd7884b",
+  "captured_at": "2026-12-07T12:12:39.199Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ruyifilm-official-careers/samples/list-4.json"
+}

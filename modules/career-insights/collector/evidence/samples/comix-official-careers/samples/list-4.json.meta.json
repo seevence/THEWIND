@@ -1,0 +1,15 @@
+{
+  "sample_id": "300a0407640c2ebd",
+  "request_key": "POST https://comix.zhiye.com/api/Jobad/GetJobAdPageList#f73eded52f92b0ae",
+  "request_url": "https://comix.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://comix.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "300a0407640c2ebd02e245390223192708ec7343f09668cb3272d8df486ea6b9",
+  "captured_at": "2026-12-07T12:01:07.597Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "comix-official-careers/samples/list-4.json"
+}

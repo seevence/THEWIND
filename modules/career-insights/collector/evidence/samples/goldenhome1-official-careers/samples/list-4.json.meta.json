@@ -1,0 +1,15 @@
+{
+  "sample_id": "141cad7e4359acda",
+  "request_key": "POST https://goldenhome1.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+  "request_url": "https://goldenhome1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://goldenhome1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "141cad7e4359acdabf050438b7ffd991c056864645a0a55171ea0a13a582ad63",
+  "captured_at": "2026-12-07T12:09:01.495Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "goldenhome1-official-careers/samples/list-4.json"
+}

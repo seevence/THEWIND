@@ -1,0 +1,15 @@
+{
+  "sample_id": "07afb56780495575",
+  "request_key": "POST https://chinastock.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+  "request_url": "https://chinastock.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chinastock.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "07afb5678049557511d020a954dc3fe99ad3e2039e5fa293fab12737dd1d6f6d",
+  "captured_at": "2026-12-07T12:09:45.739Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chinastock-official-careers/samples/list-2.json"
+}

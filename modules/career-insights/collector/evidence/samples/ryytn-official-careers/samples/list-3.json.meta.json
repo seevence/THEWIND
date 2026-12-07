@@ -1,0 +1,15 @@
+{
+  "sample_id": "5b0ec1bffd5f6345",
+  "request_key": "POST https://ryytn.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://ryytn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ryytn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5b0ec1bffd5f6345d81cd57458610a7fc07bf5540adc0d437523345d679c310a",
+  "captured_at": "2026-12-07T12:07:39.652Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ryytn-official-careers/samples/list-3.json"
+}

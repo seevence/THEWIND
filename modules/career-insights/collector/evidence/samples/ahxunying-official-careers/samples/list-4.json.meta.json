@@ -1,0 +1,15 @@
+{
+  "sample_id": "c67008bd3bcd58d0",
+  "request_key": "POST https://ahxunying.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://ahxunying.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ahxunying.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c67008bd3bcd58d06e9375cebb3521c5801dd9a0a7cc4a3668d76331fa006f91",
+  "captured_at": "2026-12-07T12:18:30.120Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ahxunying-official-careers/samples/list-4.json"
+}

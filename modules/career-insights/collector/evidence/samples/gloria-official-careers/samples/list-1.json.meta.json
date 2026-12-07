@@ -1,0 +1,15 @@
+{
+  "sample_id": "5c24fbb67cf6972b",
+  "request_key": "POST https://gloria.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://gloria.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gloria.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5c24fbb67cf6972ba181d9fe01d6d0812b0b703a2862193f0524f3becee0a486",
+  "captured_at": "2026-12-07T12:19:22.742Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gloria-official-careers/samples/list-1.json"
+}

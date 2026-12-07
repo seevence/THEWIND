@@ -1,0 +1,15 @@
+{
+  "sample_id": "88a4d9b68816e9c6",
+  "request_key": "POST https://kniulink.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://kniulink.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kniulink.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "88a4d9b68816e9c626e36a6772fe6d58e0ac77a88836e074745e26c114b4adcb",
+  "captured_at": "2026-12-07T12:17:11.051Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kniulink-official-careers/samples/list-5.json"
+}

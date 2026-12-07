@@ -1,0 +1,15 @@
+{
+  "sample_id": "519010986ccbb6cd",
+  "request_key": "POST https://sdqcpc.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://sdqcpc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sdqcpc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "519010986ccbb6cd3f9bd20d2c2f9e6bbbede2746d70a412958b8db2f0800e85",
+  "captured_at": "2026-12-07T12:14:04.796Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sdqcpc-official-careers/samples/list-1.json"
+}

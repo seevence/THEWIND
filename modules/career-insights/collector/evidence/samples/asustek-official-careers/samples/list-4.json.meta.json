@@ -1,0 +1,15 @@
+{
+  "sample_id": "bb183fd0967130bb",
+  "request_key": "POST https://asustek.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://asustek.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://asustek.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bb183fd0967130bbec08705f200c9c3ccfcf609924980243a87ec254a085bb24",
+  "captured_at": "2026-12-07T12:18:14.958Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "asustek-official-careers/samples/list-4.json"
+}

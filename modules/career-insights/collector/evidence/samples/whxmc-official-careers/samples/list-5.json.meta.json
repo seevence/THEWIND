@@ -1,0 +1,15 @@
+{
+  "sample_id": "25d50e9dba205de3",
+  "request_key": "POST https://whxmc.zhiye.com/api/Jobad/GetJobAdPageList#12909e1c78ebf994",
+  "request_url": "https://whxmc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://whxmc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "25d50e9dba205de3d17ea593f30e949f6c962c6b29d775517d0a68b95c290b16",
+  "captured_at": "2026-12-07T12:04:11.695Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "whxmc-official-careers/samples/list-5.json"
+}

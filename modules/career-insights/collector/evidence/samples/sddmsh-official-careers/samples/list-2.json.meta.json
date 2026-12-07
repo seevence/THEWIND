@@ -1,0 +1,15 @@
+{
+  "sample_id": "e5f6cf452901fb3b",
+  "request_key": "POST https://sddmsh.zhiye.com/api/Jobad/GetJobAdPageList#46a0cabfefc5a765",
+  "request_url": "https://sddmsh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sddmsh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e5f6cf452901fb3b89eac6b3e8369b710a5dd036a81a6e045db8ce92c8b9202a",
+  "captured_at": "2026-12-07T12:02:00.601Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sddmsh-official-careers/samples/list-2.json"
+}

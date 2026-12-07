@@ -1,0 +1,15 @@
+{
+  "sample_id": "9556bbc5603dea44",
+  "request_key": "POST https://mova.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://mova.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mova.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9556bbc5603dea4431c70a4e2887236b3dc9ddab17ea2a6fc69c87862893c6fb",
+  "captured_at": "2026-12-07T11:57:18.519Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mova-official-careers/samples/list-2.json"
+}

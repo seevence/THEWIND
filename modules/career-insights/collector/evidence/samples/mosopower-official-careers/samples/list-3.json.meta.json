@@ -1,0 +1,15 @@
+{
+  "sample_id": "eb95961d30097c72",
+  "request_key": "POST https://mosopower.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+  "request_url": "https://mosopower.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mosopower.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "eb95961d30097c72567f02df0068db7f1c895a1d3a6daaa2869a2557505cfb3d",
+  "captured_at": "2026-12-07T12:06:59.101Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mosopower-official-careers/samples/list-3.json"
+}

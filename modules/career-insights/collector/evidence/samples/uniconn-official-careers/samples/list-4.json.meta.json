@@ -1,0 +1,15 @@
+{
+  "sample_id": "c17694ff51034065",
+  "request_key": "POST https://uniconn.zhiye.com/api/Jobad/GetJobAdPageList#f35c656394940c82",
+  "request_url": "https://uniconn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://uniconn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c17694ff5103406548f5eb6d19a9f640e8d51de6f73d4e23e8a02efd21577680",
+  "captured_at": "2026-12-07T12:03:30.319Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "uniconn-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "cb15ec978fca0cb4",
+  "request_key": "POST https://sunshinepcb.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://sunshinepcb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sunshinepcb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cb15ec978fca0cb4d3eace254b145e7c6b900c7c36a5d2482a5bccab02959797",
+  "captured_at": "2026-12-07T11:57:27.358Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sunshinepcb-official-careers/samples/list-3.json"
+}

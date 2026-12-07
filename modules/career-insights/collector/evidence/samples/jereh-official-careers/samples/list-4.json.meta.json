@@ -1,0 +1,15 @@
+{
+  "sample_id": "96cb3f5d663e439f",
+  "request_key": "POST https://jereh.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://jereh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jereh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "96cb3f5d663e439f68e5c2b4ff4d1cf616119a54dc5bb982ef132145472dd5fd",
+  "captured_at": "2026-12-07T12:06:20.306Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jereh-official-careers/samples/list-4.json"
+}

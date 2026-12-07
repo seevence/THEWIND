@@ -1,0 +1,15 @@
+{
+  "sample_id": "c459bf1a8659a6c3",
+  "request_key": "POST https://onoff.zhiye.com/api/Jobad/GetJobAdPageList#3eafe60ba5825b52",
+  "request_url": "https://onoff.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://onoff.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c459bf1a8659a6c32b0554767998a7462608d254d1bbce5a5158c4ecd7bee065",
+  "captured_at": "2026-12-07T12:05:17.455Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "onoff-official-careers/samples/list-4.json"
+}

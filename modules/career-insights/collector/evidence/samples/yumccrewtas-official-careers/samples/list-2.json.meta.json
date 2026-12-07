@@ -1,0 +1,15 @@
+{
+  "sample_id": "3537c222f231fa5c",
+  "request_key": "POST https://yumccrewtas.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://yumccrewtas.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yumccrewtas.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3537c222f231fa5c30e064fc284df7d18afd4efa84192bab8f947a0905cadda3",
+  "captured_at": "2026-12-07T11:56:23.247Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yumccrewtas-official-careers/samples/list-2.json"
+}

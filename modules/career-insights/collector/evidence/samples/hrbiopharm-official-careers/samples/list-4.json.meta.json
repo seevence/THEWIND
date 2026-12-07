@@ -1,0 +1,15 @@
+{
+  "sample_id": "7b2c68649cf63293",
+  "request_key": "POST https://hrbiopharm.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://hrbiopharm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hrbiopharm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7b2c68649cf63293bf24853b6c466ed9c20cd94db2b38e0c9d8e168f0c126f28",
+  "captured_at": "2026-12-07T12:07:32.597Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hrbiopharm-official-careers/samples/list-4.json"
+}

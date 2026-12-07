@@ -1,0 +1,15 @@
+{
+  "sample_id": "ce7f0660b24129ff",
+  "request_key": "POST https://nawaa.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://nawaa.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://nawaa.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ce7f0660b24129ff3fe16d3ce6bd9be5247e08bcce2b5b57da0a8c8822b86cb7",
+  "captured_at": "2026-12-07T12:20:11.176Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "nawaa-official-careers/samples/list-2.json"
+}

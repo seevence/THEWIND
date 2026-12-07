@@ -1,0 +1,15 @@
+{
+  "sample_id": "33d6b5ade70dc6df",
+  "request_key": "POST https://farben.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://farben.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://farben.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "33d6b5ade70dc6df4558c15fdaba946fd3c7cfdb32c0890dc9ca6496f123c08d",
+  "captured_at": "2026-12-07T12:16:31.300Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "farben-official-careers/samples/list-4.json"
+}

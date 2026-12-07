@@ -1,0 +1,15 @@
+{
+  "sample_id": "bc503c21370be988",
+  "request_key": "POST https://zhaopinxiziec.zhiye.com/api/Jobad/GetJobAdPageList#6f45bd533c3501ec",
+  "request_url": "https://zhaopinxiziec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhaopinxiziec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bc503c21370be98891b8cdfd30b8f9087743fdcb8f9a6cbe2778bc1af280070b",
+  "captured_at": "2026-12-07T12:09:24.215Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhaopinxiziec-official-careers/samples/list-3.json"
+}

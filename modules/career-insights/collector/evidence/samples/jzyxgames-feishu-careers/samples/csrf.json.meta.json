@@ -1,0 +1,14 @@
+{
+  "sample_id": "1f055a81ab97b207",
+  "request_key": "POST https://jzyxgames.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://jzyxgames.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://jzyxgames.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1f055a81ab97b20726a295aa5d8f8735396c4820dbf77d6c31d5a1ef17012108",
+  "captured_at": "2026-12-07T12:25:11.006Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "jzyxgames-feishu-careers/samples/csrf.json"
+}

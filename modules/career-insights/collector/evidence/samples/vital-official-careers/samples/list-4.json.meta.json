@@ -1,0 +1,15 @@
+{
+  "sample_id": "c6e05ae52bd728b3",
+  "request_key": "POST https://vital.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://vital.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://vital.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c6e05ae52bd728b3e7580afeec5eb7a2f3709bdefd0d748c73cbede2337ee2ab",
+  "captured_at": "2026-12-07T11:57:05.899Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "vital-official-careers/samples/list-4.json"
+}

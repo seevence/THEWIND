@@ -1,0 +1,14 @@
+{
+  "sample_id": "75f21f4f74d78590",
+  "request_key": "POST https://banyangcap.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://banyangcap.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://banyangcap.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "75f21f4f74d78590313f57ea4c36620f08bbde7b21d6c023cada5e59f6c60560",
+  "captured_at": "2026-12-07T12:26:05.791Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "banyangcap-feishu-careers/samples/csrf.json"
+}

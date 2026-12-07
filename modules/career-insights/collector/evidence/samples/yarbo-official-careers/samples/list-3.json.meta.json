@@ -1,0 +1,15 @@
+{
+  "sample_id": "fca149e9130b8227",
+  "request_key": "POST https://yarbo.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://yarbo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yarbo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fca149e9130b822771b8e53e1b863d184389db9a1cdc00a3340cf4990f266033",
+  "captured_at": "2026-12-07T12:22:11.506Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yarbo-official-careers/samples/list-3.json"
+}

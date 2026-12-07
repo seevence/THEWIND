@@ -1,0 +1,15 @@
+{
+  "sample_id": "75f93608b67f2038",
+  "request_key": "POST https://dalipal.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://dalipal.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dalipal.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "75f93608b67f2038f109c87294928c206596ebf9d37dfbec06896de8abe3a2a1",
+  "captured_at": "2026-12-07T12:09:05.982Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dalipal-official-careers/samples/list-1.json"
+}
