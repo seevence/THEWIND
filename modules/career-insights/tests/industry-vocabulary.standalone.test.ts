@@ -46,8 +46,17 @@ test("包含匹配取最长词，具体行业优先于泛化行业", () => {
   assert.equal(resolveIndustryVocabulary("电力电子")?.industry_code, "IND_POWER_STORAGE");
 });
 
+test("政策常见具体产业方向保留为独立规范名", () => {
+  assert.equal(resolveIndustryVocabulary("高端装备制造")?.industry_name, "高端制造");
+  assert.equal(resolveIndustryVocabulary("生物医药")?.industry_name, "生物医药");
+  assert.equal(resolveIndustryVocabulary("具身智能")?.industry_name, "具身智能");
+  assert.equal(resolveIndustryVocabulary("低空经济")?.industry_name, "低空经济");
+  assert.equal(resolveIndustryVocabulary("商业航天")?.industry_name, "商业航天");
+  assert.equal(resolveIndustryVocabulary("量子计算")?.industry_name, "量子科技");
+});
+
 test("词表外行业返回 null，不猜测", () => {
-  assert.equal(resolveIndustryVocabulary("量子计算"), null);
+  assert.equal(resolveIndustryVocabulary("星际采矿"), null);
   assert.equal(resolveIndustryVocabulary(""), null);
   assert.equal(resolveIndustryVocabulary("   "), null);
 });

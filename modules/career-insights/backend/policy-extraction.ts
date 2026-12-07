@@ -274,7 +274,7 @@ export function buildPolicyExtractionPrompt(input: PolicyExtractionInputV1): {
     "只依据给定原文，不补充外部知识，不猜测，不评价政策好坏。",
     "每条判断必须附 evidence_quote，且必须是原文中逐字出现的一句话或短语；找不到原文依据就不要输出该条。",
     "industries 表示政策直接支持/规范的行业及其产业链环节；occupations 表示政策直接提及或明确指向的职业/岗位方向。",
-    "industry_name 必须优先使用下方受控行业词表的规范名，并填对应 industry_code；不在词表内时保留原文行业名、industry_code 填 null，禁止编造代码。",
+    "industry_name 优先保留政策原文中的具体产业方向（如高端制造、人工智能、生物医药、具身智能、低空经济、商业航天）；与下方受控行业词表同义时使用规范名并填 industry_code，不要把具体方向改写成“制造业”“卫生和社会工作”等宽泛门类；不在词表内时保留原文行业名、industry_code 填 null，禁止编造代码。",
     "occupation_name 必须优先使用下方受控职业词表；能匹配时填对应 occupation_code，不能匹配时 occupation_code 填 null。",
     "is_primary 表示该行业/职业是否为政策直接支持、规范或发展的对象；因技术融合、应用场景、金融支持、监管对象等顺带提及的填 false。",
     "受控行业词表（industry_code  规范名）：",

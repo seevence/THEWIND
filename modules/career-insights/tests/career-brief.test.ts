@@ -353,11 +353,11 @@ test("the prompt input uses Chinese display names and percentages instead of int
   assert.ok(user.includes("可引用证据"));
 });
 
-test("the default prompt version is career-brief/12", () => {
+test("the default prompt version is career-brief/14", () => {
   const record = composeCareerBrief(input(), draft(), { generated_at: "2026-11-20T01:00:00.000Z" });
 
   assert.equal(record.prompt_version, CAREER_BRIEF_PROMPT_VERSION);
-  assert.equal(record.prompt_version, "career-brief/12");
+  assert.equal(record.prompt_version, "career-brief/14");
 });
 
 test("the system prompt keeps the Chinese-only, Chinese-name and percentage constraints", () => {
@@ -397,6 +397,7 @@ test("the prompt includes long-term policy supply and Chinese short-term weekly 
   }
   assert.ok(system.includes("不得把政策写成岗位变化的原因，不作因果推断"));
   assert.ok(system.includes("必须为每一个方向写两条"));
+  assert.ok(system.includes("inferences 必须为每一个长期方向写一条"));
   assert.ok(system.includes("最主要的产业链"));
   assert.ok(system.includes("不要用“制造业”这种宽泛行业"));
   assert.ok(system.includes("该方向岗位暂无供给"));

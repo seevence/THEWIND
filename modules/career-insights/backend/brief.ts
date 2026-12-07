@@ -13,14 +13,14 @@ import { loadCareerShortTermTrend } from "./career-trends.ts";
 import { listPolicyExtractions } from "./policy-extraction.ts";
 import { careerPolicyRelevanceSql } from "./policy-relevance.ts";
 
-export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/12";
+export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/14";
 export const CAREER_BRIEF_PURPOSE = "career-brief";
 export const CAREER_BRIEF_CONTRACT_VERSION = "0.1" as const;
 
 const MAX_FACT_CHARS = 60;
 const JOB_EVIDENCE_LIMIT = 10;
 const POLICY_EVIDENCE_LIMIT = 5;
-const MAX_POLICY_TARGET_LABELS = 3;
+const MAX_POLICY_TARGET_LABELS = 6;
 const MAX_LONG_TERM_POLICIES = 3;
 const MAX_REPRESENTATIVE_JOBS = 3;
 const MIN_OBSERVATION_DAYS = 2;
@@ -54,7 +54,7 @@ const SYSTEM_PROMPT = [
   "只输出一个 JSON 对象，字段为 facts、inferences、actions、limitations、confidence、evidence，不要输出 JSON 之外的文字。",
   "正文（facts、inferences、actions、limitations 的文本）必须全部使用中文，不得出现任何内部 ID、英文标识或英文字段名（例如 role_family、skills、share、ai_application_development、data_analysis 都不得出现在正文里）；JSON 字段名（facts、inferences、actions、limitations、confidence、evidence）、枚举值（job/policy、low/medium/high）与证据编号（UUID）属于接口格式，不在此限。引用职族或技能必须使用输入里的中文名称；引用技能占比必须写成百分比并在同一处说明分母（例如「占 166 个有技能岗位的 43.4%」），不要单独写百分比、不要写小数或 share；facts、inferences、actions、limitations 都适用。日期只写中文年月日（如 2026年11月25日），不要写 ISO 时间戳、T、Z、毫秒或生成时间。",
   "facts：只陈述输入中已有的事实，每条只写一件事（不要在一句里罗列多个方向或技能），每条不超过 60 个字；inferences：趋势推断，必须写明观察窗或置信度措辞；actions：给学生可执行的准备建议；limitations：数据与方法的限制。",
-  "facts 和 inferences 都必须包含长期趋势：输入有政策长期方向时，facts 必须为每一个方向写两条——第一条写该方向最主要的产业链（或目标行业）与相关岗位数、公司数，产业链从输入的“目标产业链”中选择与本政策标题最相关的一项；优先选择带具体节点的产业链（如“人工智能（模型/算法）”），不要用“制造业”这种宽泛行业；政策标题明确指向农业、教育、医疗、旅游等行业时写该行业名称；不要把多个行业串成一句；多个方向尽量写不同的产业链，不要重复同一条产业链；第二条写该方向的 2-3 个代表岗位，代表岗位只能原样引用输入的“代表岗位”。政策标题过长时用简称（如“十五五规划纲要”“就业优先战略”“农业农村现代化”），不要照抄全称；每条 facts 不超过 60 个字。输入有多个方向时全部覆盖，不要只写一个；相关岗位数为 0 时写明“该方向岗位暂无供给”。inferences 至少一条写长期方向判断，可以并列多个方向。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
+  "facts 和 inferences 都必须包含长期趋势：输入有政策长期方向时，facts 必须为每一个方向写两条——第一条写该方向最主要的产业链（或目标行业）与相关岗位数、公司数，产业链从输入的“目标产业链”中选择与本政策标题最相关的一项；优先选择带具体节点的产业链（如“人工智能（模型/算法）”），不要用“制造业”这种宽泛行业；政策标题明确指向农业、教育、医疗、旅游等行业时写该行业名称；不要把多个行业串成一句；多个方向尽量写不同的产业链，不要重复同一条产业链；优先选择与政策标题直接相关的特色产业方向（如农业政策写现代农业、残疾人政策写康复辅助器具产业、规划纲要写具身智能/生物医药/低空经济），避免三个方向都写人工智能；第二条写该方向的 2-3 个代表岗位，代表岗位只能原样引用输入的“代表岗位”。政策标题过长时用简称（如“十五五规划纲要”“就业优先战略”“农业农村现代化”），不要照抄全称；每条 facts 不超过 60 个字。输入有多个方向时全部覆盖，不要只写一个；相关岗位数为 0 时写明“该方向岗位暂无供给”。inferences 必须为每一个长期方向写一条，写清具体产业链（或目标行业）、相关岗位数、公司数，并列举 2-3 个代表岗位；可以并列多个方向。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
   "短期趋势只依据输入的短期状态、原因和周度数据。短期观察窗口不足 30 天时，在 inferences 和 limitations 中写明“观察窗口 X 天（不足 30 天），暂不给出短期趋势”，不得输出需求上升或下降判断。",
   `只能使用输入中已经出现的数字，禁止编造或自行推算新数字（facts 每条${MAX_TOKENS_HINT}）。禁止任何算术运算（加、减、乘、除、求和、合并、平均、占比换算）；不要把一个以上输入数字组合成一个新数字，也不要写“合计/总共/累计”等汇总数；需要比较时分别引用两个原始数字。`,
   "引用技能必须使用输入「技能」中的具体技能名称（如 Python、英语、数据分析、单片机、PLC），不得用「自动化」「电子电路」「测试」等宽泛技术类别替代；输入没有具体技能时不要编造。",

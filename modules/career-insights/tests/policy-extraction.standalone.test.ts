@@ -106,7 +106,7 @@ test("词表外行业/职业保留原文，不编造代码", () => {
     industries: [
       {
         industry_code: null,
-        industry_name: "量子计算",
+        industry_name: "星际采矿",
         chain_node: null,
         confidence: 0.6,
         evidence_quote: "支持新型储能产业发展",
@@ -125,7 +125,7 @@ test("词表外行业/职业保留原文，不编造代码", () => {
   const result = parsePolicyExtraction(JSON.stringify(draft), INPUT);
 
   assert.equal(result.industries[0]?.industry_code, null);
-  assert.equal(result.industries[0]?.industry_name, "量子计算");
+  assert.equal(result.industries[0]?.industry_name, "星际采矿");
   assert.equal(result.occupations[0]?.occupation_code, null);
   assert.equal(result.occupations[0]?.occupation_name, "医疗器械工程师");
   assert.equal(result.occupations[0]?.role_family, null);
