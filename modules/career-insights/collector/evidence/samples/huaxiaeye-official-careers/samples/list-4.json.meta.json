@@ -1,0 +1,15 @@
+{
+  "sample_id": "ba52aa80190bcb08",
+  "request_key": "POST https://huaxiaeye.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://huaxiaeye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://huaxiaeye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ba52aa80190bcb083f9b545bd8c7b158fb46bd2696ec2ac478e421b0f97f4d69",
+  "captured_at": "2026-12-07T13:11:44.175Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "huaxiaeye-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "c31ed139772fbd84",
+  "request_key": "POST https://webeye.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=14&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#ddf50db853a52326",
+  "request_url": "https://webeye.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=14&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://webeye.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=14&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c31ed139772fbd8499becc41448e472a893951bebda21c43b9c7c8064f332b6a",
+  "captured_at": "2026-12-07T13:32:35.358Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "webeye-feishu-careers/samples/list-1.json"
+}

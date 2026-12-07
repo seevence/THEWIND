@@ -1,0 +1,15 @@
+{
+  "sample_id": "20eac54acddb53c5",
+  "request_key": "POST https://yat-pro.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://yat-pro.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yat-pro.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "20eac54acddb53c5ef3d7695c8328a6fad563223bef7826682e3562233318b62",
+  "captured_at": "2026-12-07T13:31:23.166Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yat-pro-official-careers/samples/list-1.json"
+}

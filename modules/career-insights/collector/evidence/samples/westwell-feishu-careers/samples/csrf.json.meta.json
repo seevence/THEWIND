@@ -1,0 +1,14 @@
+{
+  "sample_id": "cd110e06b37a2a9e",
+  "request_key": "POST https://westwell.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://westwell.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://westwell.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cd110e06b37a2a9e2029dcfeb0f92d3bbf6e50ae10d4da8bf59f81f2a7595120",
+  "captured_at": "2026-12-07T13:33:40.145Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "westwell-feishu-careers/samples/csrf.json"
+}

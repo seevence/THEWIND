@@ -1,0 +1,15 @@
+{
+  "sample_id": "98d099bf154b282a",
+  "request_key": "POST https://sklinter.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+  "request_url": "https://sklinter.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sklinter.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "98d099bf154b282a64d5676636e1baa21a9bf4465ddfa13ec4374bb4b730909a",
+  "captured_at": "2026-12-07T13:20:51.338Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sklinter-official-careers/samples/list-4.json"
+}

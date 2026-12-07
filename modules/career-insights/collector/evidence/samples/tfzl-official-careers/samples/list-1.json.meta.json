@@ -1,0 +1,15 @@
+{
+  "sample_id": "ca8f2b0f50f96d0f",
+  "request_key": "POST https://tfzl.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://tfzl.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tfzl.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ca8f2b0f50f96d0fe702b86607af8ffe056f72ebb3c4ed47e968bc875a1d7ba7",
+  "captured_at": "2026-12-07T13:18:01.762Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tfzl-official-careers/samples/list-1.json"
+}

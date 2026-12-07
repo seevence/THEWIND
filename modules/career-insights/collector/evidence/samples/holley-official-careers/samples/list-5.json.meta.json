@@ -1,0 +1,15 @@
+{
+  "sample_id": "fe107498a7522409",
+  "request_key": "POST https://holley.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://holley.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://holley.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fe107498a7522409ec55c51bc9d4b3f40106662a47faa8ab097a268b0f97aa33",
+  "captured_at": "2026-12-07T13:26:27.981Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "holley-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "21b2f553a143ae6a",
+  "request_key": "POST https://pmish-tech.zhiye.com/api/Jobad/GetJobAdPageList#d801a575f36b6fe2",
+  "request_url": "https://pmish-tech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://pmish-tech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "21b2f553a143ae6a171e73e34bac965d468c1ea2abd6079e27737b27d6ce2ada",
+  "captured_at": "2026-12-07T13:13:03.570Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "pmish-tech-official-careers/samples/list-4.json"
+}

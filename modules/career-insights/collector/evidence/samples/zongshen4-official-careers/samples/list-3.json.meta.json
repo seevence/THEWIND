@@ -1,0 +1,15 @@
+{
+  "sample_id": "8c9c9b57527fff40",
+  "request_key": "POST https://zongshen4.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://zongshen4.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zongshen4.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8c9c9b57527fff405f539da38312744b46835269f4ebaaab3f4b065ee3aa1475",
+  "captured_at": "2026-12-07T13:18:44.181Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zongshen4-official-careers/samples/list-3.json"
+}

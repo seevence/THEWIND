@@ -1,0 +1,15 @@
+{
+  "sample_id": "273e223c7362d008",
+  "request_key": "POST https://longcheerzp1.zhiye.com/api/Jobad/GetJobAdPageList#7f25ff3c4b555e2d",
+  "request_url": "https://longcheerzp1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://longcheerzp1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "273e223c7362d008e1054dfa6056fb22567950e64e0844b7a37130a2b75835da",
+  "captured_at": "2026-12-07T13:14:46.188Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "longcheerzp1-official-careers/samples/list-3.json"
+}

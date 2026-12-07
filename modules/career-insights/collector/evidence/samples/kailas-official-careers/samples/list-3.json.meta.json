@@ -1,0 +1,15 @@
+{
+  "sample_id": "e187221332f63539",
+  "request_key": "POST https://kailas.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://kailas.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kailas.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e187221332f635393ee8e9917f16d513b1f8d172392675af9b33b2a78860e2cd",
+  "captured_at": "2026-12-07T13:11:58.221Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kailas-official-careers/samples/list-3.json"
+}

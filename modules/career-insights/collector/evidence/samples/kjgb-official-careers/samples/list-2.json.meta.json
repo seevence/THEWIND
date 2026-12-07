@@ -1,0 +1,15 @@
+{
+  "sample_id": "6b9dfe3bc39718bf",
+  "request_key": "POST https://kjgb.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://kjgb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kjgb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6b9dfe3bc39718bf5a59ac9f07dd04ba4cc503d44ad20a7f0d7eff2cdeaf613c",
+  "captured_at": "2026-12-07T13:26:16.729Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kjgb-official-careers/samples/list-2.json"
+}

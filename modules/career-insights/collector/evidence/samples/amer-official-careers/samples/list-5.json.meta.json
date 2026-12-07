@@ -1,0 +1,15 @@
+{
+  "sample_id": "a7776442c4d9ca03",
+  "request_key": "POST https://amer.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+  "request_url": "https://amer.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://amer.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a7776442c4d9ca03eb22ba2a4382787c777d74aad1fca562595aca65446e392d",
+  "captured_at": "2026-12-07T13:12:33.064Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "amer-official-careers/samples/list-5.json"
+}

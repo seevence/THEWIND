@@ -1,0 +1,15 @@
+{
+  "sample_id": "f3daf7b8313c1b1f",
+  "request_key": "POST https://shenlan1.zhiye.com/api/Jobad/GetJobAdPageList#ade587f2ffea0bce",
+  "request_url": "https://shenlan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shenlan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f3daf7b8313c1b1ff7ee29e0c7eb52f3b630bfde3a6dc5af8cb6a85f2ec00dda",
+  "captured_at": "2026-12-07T13:13:18.066Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shenlan1-official-careers/samples/list-3.json"
+}

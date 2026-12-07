@@ -19,7 +19,7 @@ import { ZHIYE_SOURCES, ZHIYE_SOURCE_SPECS } from "../collector/adapters/zhiye-o
 import { FEISHU_SOURCE_SPECS } from "../collector/adapters/feishu-official-careers.ts";
 
 const SAMPLES = join(dirname(fileURLToPath(import.meta.url)), "../collector/evidence/samples");
-/** 775 个 zhiye 源：只用它们验收个人数据打码，不把既有 8 个岗位源算进来。 */
+/** 935 个 zhiye 源：只用它们验收个人数据打码，不把既有 8 个岗位源算进来。 */
 const ZHIYE_SOURCE_KEYS = new Set(ZHIYE_SOURCES.map((source) => source.source_key));
 /** 实测在招条数 < 5 的稀疏源；配额按 min(5, max(1, Count)) 收缩。 */
 const SPARSE_JOB_COUNTS: Readonly<Record<string, number>> = Object.fromEntries(
@@ -76,14 +76,14 @@ test("真实 manifest 通过结构校验，基线如实暴露缺口、稀疏源�
     assert.ok(item.sample_count >= Math.min(5, Math.max(1, count)));
   }
 
-  assert.equal(manifest.sources.length, 1020);
+  assert.equal(manifest.sources.length, 1209);
   assert.equal(
     manifest.sources.reduce((sum, source) => sum + source.sample_count, 0),
-    5060,
+    6034,
   );
 
   const jobSources = manifest.sources.filter((source) => source.kind === "job");
-  assert.equal(jobSources.length, 978);
+  assert.equal(jobSources.length, 1167);
   assert.deepEqual(
     new Set(jobSources.map((source) => source.source_key)),
     new Set([
@@ -136,7 +136,7 @@ test("manifest 内 sample_id 全局唯一，新增源样本正文不含真实个
   const zhiyeSources = manifest.sources.filter(
     (source) => source.kind === "job" && ZHIYE_SOURCE_KEYS.has(source.source_key),
   );
-  assert.equal(zhiyeSources.length, 775);
+  assert.equal(zhiyeSources.length, 935);
   for (const source of zhiyeSources) {
     for (const sample of source.samples) {
       const text = await readFile(join(SAMPLES, sample.body_file), "utf8");

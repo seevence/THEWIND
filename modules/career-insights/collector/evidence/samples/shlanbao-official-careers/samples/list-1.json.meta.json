@@ -1,0 +1,15 @@
+{
+  "sample_id": "119a29fd1df01852",
+  "request_key": "POST https://shlanbao.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://shlanbao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shlanbao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "119a29fd1df01852ed38af372a8bbb5c9ccf53852ec8e51d10fffd6c9593ab3e",
+  "captured_at": "2026-12-07T13:21:42.670Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shlanbao-official-careers/samples/list-1.json"
+}

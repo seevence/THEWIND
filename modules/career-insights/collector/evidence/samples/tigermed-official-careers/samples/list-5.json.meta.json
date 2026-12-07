@@ -1,0 +1,15 @@
+{
+  "sample_id": "4602dc4d5a39b98f",
+  "request_key": "POST https://tigermed.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+  "request_url": "https://tigermed.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tigermed.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4602dc4d5a39b98f7ae718ccf2d1d73998ecebcb665b0025a5bf5dd8de31c634",
+  "captured_at": "2026-12-07T13:10:50.528Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tigermed-official-careers/samples/list-5.json"
+}

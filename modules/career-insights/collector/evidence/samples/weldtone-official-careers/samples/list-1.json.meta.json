@@ -1,0 +1,15 @@
+{
+  "sample_id": "82c64d798dcb5be9",
+  "request_key": "POST https://weldtone.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://weldtone.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://weldtone.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "82c64d798dcb5be92cd8ee861673118c69cc85d87fd32c0097ab38ae8f1dc80f",
+  "captured_at": "2026-12-07T13:28:04.813Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "weldtone-official-careers/samples/list-1.json"
+}

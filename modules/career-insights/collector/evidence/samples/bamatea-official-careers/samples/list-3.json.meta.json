@@ -1,0 +1,15 @@
+{
+  "sample_id": "8aeafe623ff38dad",
+  "request_key": "POST https://bamatea.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+  "request_url": "https://bamatea.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bamatea.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8aeafe623ff38dada4173b1b81fdc1734166bfd79ba44488b92d7d84b72804cd",
+  "captured_at": "2026-12-07T13:25:54.047Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bamatea-official-careers/samples/list-3.json"
+}

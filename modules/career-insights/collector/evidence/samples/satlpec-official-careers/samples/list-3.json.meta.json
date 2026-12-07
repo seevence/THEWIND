@@ -1,0 +1,15 @@
+{
+  "sample_id": "b00e457751bcf825",
+  "request_key": "POST https://satlpec.zhiye.com/api/Jobad/GetJobAdPageList#7f25ff3c4b555e2d",
+  "request_url": "https://satlpec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://satlpec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b00e457751bcf8259f7774402873c7190cd9ed4eebda041cebb3c1628204ee4e",
+  "captured_at": "2026-12-07T13:15:02.884Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "satlpec-official-careers/samples/list-3.json"
+}

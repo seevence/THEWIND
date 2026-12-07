@@ -1,0 +1,15 @@
+{
+  "sample_id": "af19c49149f61c7c",
+  "request_key": "POST https://tsingmicro.zhiye.com/api/Jobad/GetJobAdPageList#f35c656394940c82",
+  "request_url": "https://tsingmicro.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tsingmicro.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "af19c49149f61c7c6cb27a8d6ea0012dd57d61300e9f6ed51c37d46bb4e20141",
+  "captured_at": "2026-12-07T13:15:11.680Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tsingmicro-official-careers/samples/list-4.json"
+}

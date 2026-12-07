@@ -1,0 +1,15 @@
+{
+  "sample_id": "4e819abb5b464b0b",
+  "request_key": "POST https://irayple.zhiye.com/api/Jobad/GetJobAdPageList#ebea0f1c548e1265",
+  "request_url": "https://irayple.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://irayple.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4e819abb5b464b0bf121b661b56be636753f177fd7a989970f26503eea635efe",
+  "captured_at": "2026-12-07T13:14:20.153Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "irayple-official-careers/samples/list-1.json"
+}

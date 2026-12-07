@@ -1,0 +1,15 @@
+{
+  "sample_id": "a80a27163ecf1657",
+  "request_key": "POST https://bdstar.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://bdstar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bdstar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a80a27163ecf1657823bcfe6840ccadaaf250cb9f3545d922e92b7bf0b72d54c",
+  "captured_at": "2026-12-07T13:21:19.221Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bdstar-official-careers/samples/list-1.json"
+}

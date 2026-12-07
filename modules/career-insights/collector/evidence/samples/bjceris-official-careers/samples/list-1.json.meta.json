@@ -1,0 +1,15 @@
+{
+  "sample_id": "d8977179801a66fe",
+  "request_key": "POST https://bjceris.zhiye.com/api/Jobad/GetJobAdPageList#08c2cdbab617235f",
+  "request_url": "https://bjceris.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bjceris.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d8977179801a66fe5f68fdde16901ca35fd7eb72940da2890f03668ce870c732",
+  "captured_at": "2026-12-07T13:13:40.164Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bjceris-official-careers/samples/list-1.json"
+}

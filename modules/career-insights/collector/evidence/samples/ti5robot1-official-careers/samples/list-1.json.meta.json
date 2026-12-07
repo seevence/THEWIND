@@ -1,0 +1,15 @@
+{
+  "sample_id": "11f0927298b94899",
+  "request_key": "POST https://ti5robot1.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://ti5robot1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ti5robot1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "11f0927298b94899b549bfe805b9b5bf5a612c3e8a4825c74fe90dd8857a4d7e",
+  "captured_at": "2026-12-07T13:24:20.056Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ti5robot1-official-careers/samples/list-1.json"
+}

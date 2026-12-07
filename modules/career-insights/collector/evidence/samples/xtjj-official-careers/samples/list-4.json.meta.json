@@ -1,0 +1,15 @@
+{
+  "sample_id": "e0a7e90e3e80339a",
+  "request_key": "POST https://xtjj.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://xtjj.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xtjj.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e0a7e90e3e80339a03588745e2ffd0e7372455fff7406edbab06ef57f65858ff",
+  "captured_at": "2026-12-07T13:26:42.985Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xtjj-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "64367386297a78ca",
+  "request_key": "POST https://hongyantruck1.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://hongyantruck1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hongyantruck1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "64367386297a78caceded421e6a1bdad178e2cf45916973e36c8c92ad758891e",
+  "captured_at": "2026-12-07T13:19:53.532Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hongyantruck1-official-careers/samples/list-1.json"
+}

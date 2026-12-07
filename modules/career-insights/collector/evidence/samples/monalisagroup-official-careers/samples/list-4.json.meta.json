@@ -1,0 +1,15 @@
+{
+  "sample_id": "7f65da33aa7c7c5c",
+  "request_key": "POST https://monalisagroup.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://monalisagroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://monalisagroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7f65da33aa7c7c5c08a2ba87f671bda5a4b8e522cc6e63c37155305e67e150d9",
+  "captured_at": "2026-12-07T13:29:02.543Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "monalisagroup-official-careers/samples/list-4.json"
+}

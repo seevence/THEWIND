@@ -1,0 +1,15 @@
+{
+  "sample_id": "a7730167d755d4e2",
+  "request_key": "POST https://unix-group.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+  "request_url": "https://unix-group.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://unix-group.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a7730167d755d4e2a00cbafe803765f4cec1a2b6b9340aceb29560b03dca3156",
+  "captured_at": "2026-12-07T13:19:30.446Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "unix-group-official-careers/samples/list-2.json"
+}

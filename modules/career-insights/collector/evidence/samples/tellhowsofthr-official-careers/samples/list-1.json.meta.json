@@ -1,0 +1,15 @@
+{
+  "sample_id": "df2ed963f20d09e0",
+  "request_key": "POST https://tellhowsofthr.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://tellhowsofthr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tellhowsofthr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "df2ed963f20d09e07953ca54f29ce32c497fdf8853b211e6a059817539b6619e",
+  "captured_at": "2026-12-07T13:17:53.877Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tellhowsofthr-official-careers/samples/list-1.json"
+}

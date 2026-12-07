@@ -1,0 +1,15 @@
+{
+  "sample_id": "b3653ae383ef0a20",
+  "request_key": "POST https://jinzaifood.zhiye.com/api/Jobad/GetJobAdPageList#cbe70e973b96c409",
+  "request_url": "https://jinzaifood.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jinzaifood.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b3653ae383ef0a20a25282475a31344f8a7f5fa11f2c5f2c69bc1f391002f525",
+  "captured_at": "2026-12-07T13:14:41.179Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jinzaifood-official-careers/samples/list-5.json"
+}

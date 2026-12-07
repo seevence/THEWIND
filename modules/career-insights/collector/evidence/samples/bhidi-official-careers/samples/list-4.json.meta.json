@@ -1,0 +1,15 @@
+{
+  "sample_id": "1196f62861f4b3f0",
+  "request_key": "POST https://bhidi.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://bhidi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bhidi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1196f62861f4b3f0b18f2db663c3a12b6bd9f145a36b9589fceae5b881ac84f9",
+  "captured_at": "2026-12-07T13:27:52.111Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bhidi-official-careers/samples/list-4.json"
+}

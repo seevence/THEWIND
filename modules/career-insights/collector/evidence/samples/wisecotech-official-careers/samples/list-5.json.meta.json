@@ -1,0 +1,15 @@
+{
+  "sample_id": "a2da550604173d25",
+  "request_key": "POST https://wisecotech.zhiye.com/api/Jobad/GetJobAdPageList#d0fb873fcbbd0be2",
+  "request_url": "https://wisecotech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://wisecotech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a2da550604173d25a8b570d0de22acbea6e8528e6c29cb5ad1685dae6e97c022",
+  "captured_at": "2026-12-07T13:20:13.444Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "wisecotech-official-careers/samples/list-5.json"
+}

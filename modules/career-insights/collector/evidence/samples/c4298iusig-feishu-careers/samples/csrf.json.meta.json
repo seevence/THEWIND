@@ -1,0 +1,14 @@
+{
+  "sample_id": "69d18d4ae97469fe",
+  "request_key": "POST https://c4298iusig.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://c4298iusig.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://c4298iusig.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "69d18d4ae97469fe9c7f973d3ab769668116ab636061d34374c2ddfe2ca2178d",
+  "captured_at": "2026-12-07T13:32:43.873Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "c4298iusig-feishu-careers/samples/csrf.json"
+}

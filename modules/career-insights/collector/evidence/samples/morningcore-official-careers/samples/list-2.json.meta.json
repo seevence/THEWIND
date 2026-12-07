@@ -1,0 +1,15 @@
+{
+  "sample_id": "c32d9b010ba5a53d",
+  "request_key": "POST https://morningcore.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://morningcore.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://morningcore.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c32d9b010ba5a53d24a2035f3420b3a2e73d991ee16639e6b285065c3312c037",
+  "captured_at": "2026-12-07T13:27:26.775Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "morningcore-official-careers/samples/list-2.json"
+}

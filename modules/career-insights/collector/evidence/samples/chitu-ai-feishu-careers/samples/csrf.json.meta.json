@@ -1,0 +1,14 @@
+{
+  "sample_id": "e2951aebee9b429c",
+  "request_key": "POST https://chitu-ai.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://chitu-ai.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://chitu-ai.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e2951aebee9b429c6737eca189c387de6952a72720f507df36ee5d16f91b5e69",
+  "captured_at": "2026-12-07T13:35:06.000Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "chitu-ai-feishu-careers/samples/csrf.json"
+}

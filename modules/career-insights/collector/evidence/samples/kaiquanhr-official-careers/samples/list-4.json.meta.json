@@ -1,0 +1,15 @@
+{
+  "sample_id": "7cdd0e7e0d12440d",
+  "request_key": "POST https://kaiquanhr.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+  "request_url": "https://kaiquanhr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kaiquanhr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7cdd0e7e0d12440d740630b70b2df82e268a9eaee5eeddeb5fed36890ae7c029",
+  "captured_at": "2026-12-07T13:19:24.797Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kaiquanhr-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "2333e623a41752db",
+  "request_key": "POST https://kingmed.zhiye.com/api/Jobad/GetJobAdPageList#0bdf817751575fdc",
+  "request_url": "https://kingmed.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kingmed.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2333e623a41752db4f01e4c65380249b96b7d53b638b2999ce36dd5bc779174c",
+  "captured_at": "2026-12-07T13:18:25.336Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kingmed-official-careers/samples/list-1.json"
+}

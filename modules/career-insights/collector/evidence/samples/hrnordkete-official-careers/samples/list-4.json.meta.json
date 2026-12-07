@@ -1,0 +1,15 @@
+{
+  "sample_id": "2726f6caaa7a481b",
+  "request_key": "POST https://hrnordkete.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://hrnordkete.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hrnordkete.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2726f6caaa7a481bc2a4fbc0f71c2afdafb0e12b6403c75477f7c06bab910816",
+  "captured_at": "2026-12-07T13:30:39.020Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hrnordkete-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "863db838e7936689",
+  "request_key": "POST https://baixiangfood.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://baixiangfood.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://baixiangfood.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "863db838e7936689dd973f92f19aebaa8e2fc067ed90385f87ca3dd09aeba44e",
+  "captured_at": "2026-12-07T13:11:35.523Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "baixiangfood-official-careers/samples/list-3.json"
+}

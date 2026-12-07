@@ -1,0 +1,15 @@
+{
+  "sample_id": "c8ecdbdfff8cb5d0",
+  "request_key": "POST https://ecdigit.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://ecdigit.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ecdigit.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c8ecdbdfff8cb5d05cc8113bf5633e4a02ed810c06723091f9461c0ccc27a132",
+  "captured_at": "2026-12-07T13:31:03.003Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ecdigit-official-careers/samples/list-4.json"
+}

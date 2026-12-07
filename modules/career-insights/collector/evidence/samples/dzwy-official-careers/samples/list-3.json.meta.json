@@ -1,0 +1,15 @@
+{
+  "sample_id": "281474eeb874c7fc",
+  "request_key": "POST https://dzwy.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://dzwy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dzwy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "281474eeb874c7fce562cd6ba9c145a10bb83e4904d9c878eb2c16e13e261243",
+  "captured_at": "2026-12-07T13:10:17.348Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dzwy-official-careers/samples/list-3.json"
+}

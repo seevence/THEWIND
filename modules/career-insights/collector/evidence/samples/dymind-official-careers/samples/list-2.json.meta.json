@@ -1,0 +1,15 @@
+{
+  "sample_id": "2323c06d966809f7",
+  "request_key": "POST https://dymind.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://dymind.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dymind.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2323c06d966809f7dd61003d814624e228d6ea62b25e27746cbe71eea5d9c7d3",
+  "captured_at": "2026-12-07T13:28:29.072Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dymind-official-careers/samples/list-2.json"
+}

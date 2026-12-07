@@ -1,0 +1,15 @@
+{
+  "sample_id": "c0cfe2388372d168",
+  "request_key": "POST https://tdhx.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://tdhx.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tdhx.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c0cfe2388372d168a7f7689d97c4f34bd7d4aa6e6c7b4678d071f60d6ea83cb0",
+  "captured_at": "2026-12-07T13:28:52.522Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tdhx-official-careers/samples/list-2.json"
+}

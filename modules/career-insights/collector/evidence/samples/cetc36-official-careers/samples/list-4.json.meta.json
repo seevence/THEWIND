@@ -1,0 +1,15 @@
+{
+  "sample_id": "26638faf23d857bb",
+  "request_key": "POST https://cetc36.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+  "request_url": "https://cetc36.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cetc36.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "26638faf23d857bbc64e7b135f1808aa462a008e1a58f95b76103741bad993bc",
+  "captured_at": "2026-12-07T13:23:19.560Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cetc36-official-careers/samples/list-4.json"
+}

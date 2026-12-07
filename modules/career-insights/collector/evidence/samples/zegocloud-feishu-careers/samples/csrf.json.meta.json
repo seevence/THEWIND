@@ -1,0 +1,14 @@
+{
+  "sample_id": "b9eba755da243638",
+  "request_key": "POST https://zegocloud.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://zegocloud.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://zegocloud.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b9eba755da2436385369b7948a3cd96b6d853c56b9312090403f25f2d824d9a5",
+  "captured_at": "2026-12-07T13:36:18.379Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "zegocloud-feishu-careers/samples/csrf.json"
+}

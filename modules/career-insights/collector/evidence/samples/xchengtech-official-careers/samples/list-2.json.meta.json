@@ -1,0 +1,15 @@
+{
+  "sample_id": "563b952666dd6846",
+  "request_key": "POST https://xchengtech.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://xchengtech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xchengtech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "563b952666dd68462cda11ec907f5bfd0599cceb113f8af36e53f050e3822b73",
+  "captured_at": "2026-12-07T13:27:19.536Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xchengtech-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "768c964ee598d4e6",
+  "request_key": "POST https://minospace.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://minospace.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://minospace.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "768c964ee598d4e6180f368a850cddfc607b0cc87cbb1ed554d1bd63c60aa1bb",
+  "captured_at": "2026-12-07T13:22:44.236Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "minospace-official-careers/samples/list-1.json"
+}

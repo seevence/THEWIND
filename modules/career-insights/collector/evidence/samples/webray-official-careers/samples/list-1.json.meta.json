@@ -1,0 +1,15 @@
+{
+  "sample_id": "86d020626d76b067",
+  "request_key": "POST https://webray.zhiye.com/api/Jobad/GetJobAdPageList#bf21d90c07269257",
+  "request_url": "https://webray.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://webray.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "86d020626d76b067cf9d79c17126d34f09f286b3d7f4586c360bbe879478dc92",
+  "captured_at": "2026-12-07T13:16:36.032Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "webray-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "06a30dbf9f439306",
+  "request_key": "POST https://wiskind.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://wiskind.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://wiskind.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "06a30dbf9f439306c34e5bf8b30765536cc7de6812f661076bb8a9675a5bc6be",
+  "captured_at": "2026-12-07T13:27:02.706Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "wiskind-official-careers/samples/list-1.json"
+}

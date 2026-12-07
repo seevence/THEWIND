@@ -1,0 +1,15 @@
+{
+  "sample_id": "200db59572d6dadb",
+  "request_key": "POST https://dikaxuan1.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://dikaxuan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dikaxuan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "200db59572d6dadb37904091dea5c204799553f6a3bb866afc023e39a114acbe",
+  "captured_at": "2026-12-07T13:30:20.603Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dikaxuan1-official-careers/samples/list-1.json"
+}

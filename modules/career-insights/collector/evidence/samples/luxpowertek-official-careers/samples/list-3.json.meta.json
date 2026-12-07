@@ -1,0 +1,15 @@
+{
+  "sample_id": "34b6b49bb1bf74b9",
+  "request_key": "POST https://luxpowertek.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://luxpowertek.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://luxpowertek.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "34b6b49bb1bf74b9267e06e4e2b995e09f2445792c58d80bd251188598efdc25",
+  "captured_at": "2026-12-07T13:30:45.684Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "luxpowertek-official-careers/samples/list-3.json"
+}

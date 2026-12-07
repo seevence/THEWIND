@@ -1,0 +1,15 @@
+{
+  "sample_id": "2097b15fa5ef194b",
+  "request_key": "POST https://lesoon.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://lesoon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lesoon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2097b15fa5ef194bddd6358c80a43cf30ece2708bedbb90c1ad75b30f1580ce2",
+  "captured_at": "2026-12-07T13:26:52.201Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lesoon-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "157f232b93b1f231",
+  "request_key": "POST https://mintai.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+  "request_url": "https://mintai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mintai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "157f232b93b1f231041e611ff88c31166d6c7109ea94244c70c46a427fb77ae7",
+  "captured_at": "2026-12-07T13:12:49.116Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=1",
+  "body_file": "mintai-official-careers/samples/list-5.json"
+}

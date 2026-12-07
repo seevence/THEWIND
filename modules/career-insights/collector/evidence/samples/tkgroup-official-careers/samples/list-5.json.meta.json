@@ -1,0 +1,15 @@
+{
+  "sample_id": "203f8358ccf2a30b",
+  "request_key": "POST https://tkgroup.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://tkgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tkgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "203f8358ccf2a30b4ae706b43a156dfc3c0b75a2d34c739960498ce012018976",
+  "captured_at": "2026-12-07T13:23:13.186Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tkgroup-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "66bdbbf4625fe2e4",
+  "request_key": "POST https://vivogx.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://vivogx.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://vivogx.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "66bdbbf4625fe2e4f7a3d424e213aa6dd6de3679d9be28bb6af2e24513b4d3bd",
+  "captured_at": "2026-12-07T13:28:12.435Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "vivogx-official-careers/samples/list-1.json"
+}

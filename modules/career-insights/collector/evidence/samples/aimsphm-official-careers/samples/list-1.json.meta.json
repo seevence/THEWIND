@@ -1,0 +1,15 @@
+{
+  "sample_id": "e7364f74ae9a4eac",
+  "request_key": "POST https://aimsphm.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://aimsphm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aimsphm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e7364f74ae9a4eac0cb291a789cf56bbe9b842eed4b681dba606f6cc836e11d3",
+  "captured_at": "2026-12-07T13:18:17.332Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aimsphm-official-careers/samples/list-1.json"
+}

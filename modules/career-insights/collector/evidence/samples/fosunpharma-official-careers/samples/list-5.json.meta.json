@@ -1,0 +1,15 @@
+{
+  "sample_id": "93e76f34683d06e5",
+  "request_key": "POST https://fosunpharma.zhiye.com/api/Jobad/GetJobAdPageList#3cb0d5776f097946",
+  "request_url": "https://fosunpharma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://fosunpharma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "93e76f34683d06e5ea8cd02270932c33084f9b29ed64da3faceb0256121ead6c",
+  "captured_at": "2026-12-07T13:12:57.095Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "fosunpharma-official-careers/samples/list-5.json"
+}

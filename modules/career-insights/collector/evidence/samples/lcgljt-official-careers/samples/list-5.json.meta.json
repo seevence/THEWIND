@@ -1,0 +1,15 @@
+{
+  "sample_id": "eef86a65bb4b80c5",
+  "request_key": "POST https://lcgljt.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://lcgljt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lcgljt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "eef86a65bb4b80c575951412897e62f017d026fa2452967461c66d9d18df4234",
+  "captured_at": "2026-12-07T13:24:50.589Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lcgljt-official-careers/samples/list-5.json"
+}

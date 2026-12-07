@@ -1,0 +1,14 @@
+{
+  "sample_id": "f2e5c987882c4e5c",
+  "request_key": "POST https://sofunny.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://sofunny.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://sofunny.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f2e5c987882c4e5c04794c2d202a829b69b26c6ed786b7ad0c1ab1439272bd4b",
+  "captured_at": "2026-12-07T13:36:07.934Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "sofunny-feishu-careers/samples/csrf.json"
+}

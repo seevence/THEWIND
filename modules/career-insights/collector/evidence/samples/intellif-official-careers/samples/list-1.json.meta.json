@@ -1,0 +1,15 @@
+{
+  "sample_id": "bfae2951b35a0950",
+  "request_key": "POST https://intellif.zhiye.com/api/Jobad/GetJobAdPageList#a410e33463645b58",
+  "request_url": "https://intellif.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://intellif.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bfae2951b35a095058e4d8a9d91b4c1ac31500af0ab9f89d86bb73a22cab60c4",
+  "captured_at": "2026-12-07T13:16:03.489Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "intellif-official-careers/samples/list-1.json"
+}

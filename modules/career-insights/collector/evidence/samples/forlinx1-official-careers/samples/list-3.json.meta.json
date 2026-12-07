@@ -1,0 +1,15 @@
+{
+  "sample_id": "eead5cca96412a0c",
+  "request_key": "POST https://forlinx1.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+  "request_url": "https://forlinx1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://forlinx1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "eead5cca96412a0c04e7202ae26e24a0b281ab9ab33c2c67991e29afbf8f3064",
+  "captured_at": "2026-12-07T13:26:10.114Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "forlinx1-official-careers/samples/list-3.json"
+}

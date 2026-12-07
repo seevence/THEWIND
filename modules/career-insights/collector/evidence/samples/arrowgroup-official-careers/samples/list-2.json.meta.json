@@ -1,0 +1,15 @@
+{
+  "sample_id": "7689a5410beb9c2d",
+  "request_key": "POST https://arrowgroup.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://arrowgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://arrowgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7689a5410beb9c2d258206d85967d7ea6adeb0219eab93c768fbd0ed0b923ca1",
+  "captured_at": "2026-12-07T13:10:31.901Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "arrowgroup-official-careers/samples/list-2.json"
+}

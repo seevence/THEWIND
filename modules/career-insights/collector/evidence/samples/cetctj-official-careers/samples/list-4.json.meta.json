@@ -1,0 +1,15 @@
+{
+  "sample_id": "3d849575b45d226c",
+  "request_key": "POST https://cetctj.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://cetctj.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cetctj.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3d849575b45d226c6bcbb0bde1da4749522874ce37cfaf638ced82c700fc973c",
+  "captured_at": "2026-12-07T13:19:16.941Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cetctj-official-careers/samples/list-4.json"
+}

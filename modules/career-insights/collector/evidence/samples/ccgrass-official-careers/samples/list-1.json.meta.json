@@ -1,0 +1,15 @@
+{
+  "sample_id": "09606ad650121b29",
+  "request_key": "POST https://ccgrass.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://ccgrass.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ccgrass.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "09606ad650121b29416752831517b50f242a61ff6cd1b10e96a2bf0a30e8ab0f",
+  "captured_at": "2026-12-07T13:27:10.853Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ccgrass-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "2a880bda1182d88c",
+  "request_key": "POST https://maiheinfo1.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+  "request_url": "https://maiheinfo1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://maiheinfo1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2a880bda1182d88c30599da89463335201f9178c563a28b93f21fd7f4b376870",
+  "captured_at": "2026-12-07T13:21:30.962Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "maiheinfo1-official-careers/samples/list-4.json"
+}

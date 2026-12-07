@@ -1,0 +1,15 @@
+{
+  "sample_id": "866611e91c11c34a",
+  "request_key": "POST https://novogene.zhiye.com/api/Jobad/GetJobAdPageList#bf21d90c07269257",
+  "request_url": "https://novogene.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://novogene.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "866611e91c11c34a7c0ae19f41d23ed9fc068d9638150bc542cd1ad2ff867881",
+  "captured_at": "2026-12-07T13:16:51.950Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "novogene-official-careers/samples/list-1.json"
+}
