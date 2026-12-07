@@ -1,21 +1,11 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-07T10:52:27.798Z",
+  "generated_at": "2026-12-07T10:56:05.629Z",
   "capture_notes": [
     "note: hwatsing/amphenol/sosen 在招各 1 条（Count=1），各落盘 1 份数据页正文；空页响应与其他源字节相同，受 sample_id 全局唯一约束已跨源去重，配额 required=min(5,1)=1，无缺口。",
     "note: 运行期采集记录（打码 note 与缺口 gap）以 run: 前缀追加到本字段，并同时写 stderr；--only 重抓只替换 run: 条目，规格性说明保留。",
     "note: 稀疏源配额按 min(5, max(1, Count)) 计算（risen 4→4、apsystems 1→1、benq 3→3），不再按 Count+1 计，避免把跨源去重后的空页算成缺份。",
-    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。",
-    "run: note: sokon-official-careers/samples/list-1.json: sanitized=false（false_positive:post_date_int_timestamp）",
-    "run: note: sokon-official-careers/samples/list-2.json: sanitized=false（false_positive:post_date_int_timestamp）",
-    "run: note: sokon-official-careers/samples/list-3.json: sanitized=false（false_positive:post_date_int_timestamp）",
-    "run: note: sokon-official-careers/samples/list-4.json: sanitized=false（false_positive:post_date_int_timestamp）",
-    "run: note: sokon-official-careers/samples/list-5.json: sanitized=false（false_positive:post_date_int_timestamp）",
-    "run: note: cheryholding-official-careers/samples/list-1.json: sanitized=false（false_positive:post_date_int_timestamp）",
-    "run: note: cheryholding-official-careers/samples/list-2.json: sanitized=false（false_positive:post_date_int_timestamp）",
-    "run: note: cheryholding-official-careers/samples/list-3.json: sanitized=false（false_positive:post_date_int_timestamp）",
-    "run: note: cheryholding-official-careers/samples/list-4.json: sanitized=false（false_positive:post_date_int_timestamp）",
-    "run: note: cheryholding-official-careers/samples/list-5.json: sanitized=false（false_positive:post_date_int_timestamp）"
+    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。"
   ],
   "sources": [
     {
@@ -33025,6 +33015,58 @@
           "extraction_ref": "list-5",
           "body_file": "fcn5hvc5qbfs-feishu-careers/samples/list-5.json",
           "body_sha256": "115a0a58652bd4e3f09f9edfe77047e39d066ee4bb713e6df84d21f42b802ec7"
+        }
+      ]
+    },
+    {
+      "source_key": "metapwr-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "f491f05911bb8594",
+          "request_key": "POST https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+          "request_url": "https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:55:46.682Z",
+          "extraction_ref": "list-1",
+          "body_file": "metapwr-official-careers/samples/list-1.json",
+          "body_sha256": "f491f05911bb85949685a3997304a055b5aeb17d5ae309ee05878ff092bbfd97"
+        },
+        {
+          "sample_id": "882fe517cf4d0f59",
+          "request_key": "POST https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+          "request_url": "https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:55:47.847Z",
+          "extraction_ref": "list-2",
+          "body_file": "metapwr-official-careers/samples/list-2.json",
+          "body_sha256": "882fe517cf4d0f596b08eb6f6be0f2c2c869b6da5732ebe5cff7bbee43cacc81"
+        },
+        {
+          "sample_id": "c5f300e53a554015",
+          "request_key": "POST https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList#6f45bd533c3501ec",
+          "request_url": "https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:55:48.984Z",
+          "extraction_ref": "list-3",
+          "body_file": "metapwr-official-careers/samples/list-3.json",
+          "body_sha256": "c5f300e53a554015df8d097fb030b5a70f8feac9e5884d3a1a6e85ed516b7fd3"
+        },
+        {
+          "sample_id": "825df1bb7b101cbe",
+          "request_key": "POST https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+          "request_url": "https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:55:50.124Z",
+          "extraction_ref": "list-4",
+          "body_file": "metapwr-official-careers/samples/list-4.json",
+          "body_sha256": "825df1bb7b101cbe1206e5ec530fd72c69e5e4db5a74538a5f0b412cd2f8eca8"
+        },
+        {
+          "sample_id": "4e0e03f8c5b1b748",
+          "request_key": "POST https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList#d0fb873fcbbd0be2",
+          "request_url": "https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:55:51.272Z",
+          "extraction_ref": "list-5",
+          "body_file": "metapwr-official-careers/samples/list-5.json",
+          "body_sha256": "4e0e03f8c5b1b74867542afa66e81fb1da45df5548091aa4adcbc68cc605bdec"
         }
       ]
     }

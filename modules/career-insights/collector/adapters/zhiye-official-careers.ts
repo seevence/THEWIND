@@ -2814,6 +2814,12 @@ export const ZHIYE_SOURCE_SPECS: readonly ZhiyeSourceSpec[] = [
     label: "奇瑞控股官方招聘",
     companyName: "奇瑞控股",
   },
+  {
+    tenant: "metapwr",
+    sourceKey: "metapwr-official-careers",
+    label: "沛塬电子官方招聘",
+    companyName: "沛塬电子",
+  },
 ];
 
 /**
