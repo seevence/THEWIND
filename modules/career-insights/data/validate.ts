@@ -24,6 +24,9 @@ const ROLE_FAMILIES: readonly RoleFamily[] = [
   "manufacturing_quality",
   "sales_business",
   "corporate_functions",
+  "design_creative",
+  "healthcare",
+  "education_training",
   "unknown",
 ];
 const EMPLOYMENT_TYPES: readonly EmploymentType[] = [

@@ -328,7 +328,7 @@ test("checked-in 腾讯列表样本（示例数据）10 行标题按规则映射
       title: "《三角洲行动》3D动作设计师-演绎方向",
       experienceRaw: "三年以上工作经验",
       minYears: 3,
-      roleFamily: "unknown",
+      roleFamily: "design_creative",
       studentFriendly: "no",
     },
     {
@@ -485,8 +485,9 @@ test(`真实 DB 30 行 cutoff 快照（${DB_SNAPSHOT_CUTOFF}）复现报告数�
     ai_product_operations: 7,
     manufacturing_quality: 1,
     sales_business: 5,
-    corporate_functions: 1,
-    unknown: 7,
+    design_creative: 1,
+    education_training: 1,
+    unknown: 6,
   });
   assert.equal(friendlyCounts.get("no"), 21);
   assert.equal(friendlyCounts.get("unknown"), 9);
@@ -519,7 +520,7 @@ test(`真实 DB 30 行 cutoff 快照（${DB_SNAPSHOT_CUTOFF}）复现报告数�
   }
   const unknownBySource = (source: string) =>
     bySource(source).filter((row) => resolveRoleFamily("unknown", row.title) === "unknown").length;
-  assert.equal(unknownBySource("tencent-official-careers"), 3);
+  assert.equal(unknownBySource("tencent-official-careers"), 2);
   assert.equal(unknownBySource("meituan-official-careers"), 1);
   assert.equal(unknownBySource("baidu-official-careers"), 3);
 
