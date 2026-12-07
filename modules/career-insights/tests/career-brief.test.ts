@@ -353,11 +353,11 @@ test("the prompt input uses Chinese display names and percentages instead of int
   assert.ok(user.includes("可引用证据"));
 });
 
-test("the default prompt version is career-brief/7", () => {
+test("the default prompt version is career-brief/12", () => {
   const record = composeCareerBrief(input(), draft(), { generated_at: "2026-11-20T01:00:00.000Z" });
 
   assert.equal(record.prompt_version, CAREER_BRIEF_PROMPT_VERSION);
-  assert.equal(record.prompt_version, "career-brief/7");
+  assert.equal(record.prompt_version, "career-brief/12");
 });
 
 test("the system prompt keeps the Chinese-only, Chinese-name and percentage constraints", () => {
@@ -380,7 +380,8 @@ test("the prompt includes long-term policy supply and Chinese short-term weekly 
       policies: [{
         policy_item_id: "policy-long-1",
         title: "人工智能人才政策",
-        target_chains: ["大模型"],
+        target_chains: ["人工智能（模型/算法）"],
+        representative_jobs: ["算法工程师", "数据工程师"],
         relevant_job_count: 8,
         company_count: 3,
       }],
@@ -388,14 +389,16 @@ test("the prompt includes long-term policy supply and Chinese short-term weekly 
     short_term: shortTerm(),
   }));
 
-  for (const text of ["长期趋势", "政策方向", "目标产业链节点", "相关岗位数", "短期趋势", "仅批次变动", "真实新发布岗位数", "50.0%"]) {
+  for (const text of ["长期趋势", "政策方向", "目标产业链", "代表岗位", "算法工程师", "相关岗位数", "短期趋势", "仅批次变动", "真实新发布岗位数", "50.0%"]) {
     assert.ok(user.includes(text), text);
   }
   for (const internal of ["policy_item_id", "short_term", "long_term", "real_new", "evidence_job_ids"]) {
     assert.equal(user.includes(internal), false, internal);
   }
   assert.ok(system.includes("不得把政策写成岗位变化的原因，不作因果推断"));
-  assert.ok(system.includes("至少覆盖 2 个不同方向"));
+  assert.ok(system.includes("必须为每一个方向写两条"));
+  assert.ok(system.includes("最主要的产业链"));
+  assert.ok(system.includes("不要用“制造业”这种宽泛行业"));
   assert.ok(system.includes("该方向岗位暂无供给"));
   assert.ok(system.includes("观察窗口 X 天（不足 30 天），暂不给出短期趋势"));
 });
@@ -455,7 +458,7 @@ test("policy target labels fall back to primary industry names when no chain nod
       },
     ],
   };
-  assert.deepEqual(policyTargetLabels(chained), ["电芯/电池"]);
+  assert.deepEqual(policyTargetLabels(chained), ["电力电子/新型储能（电芯/电池）"]);
 });
 
 test("a short observation window removes contradictory claims and adds the same fixed limit", () => {
