@@ -1,0 +1,15 @@
+{
+  "sample_id": "86da46cbbfece987",
+  "request_key": "POST https://saicmaxus.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://saicmaxus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://saicmaxus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "86da46cbbfece987d77ddf1faf9357812ea29f59b76363216df0a021704ed773",
+  "captured_at": "2026-12-07T11:20:51.398Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "saicmaxus-official-careers/samples/list-3.json"
+}

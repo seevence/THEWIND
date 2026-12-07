@@ -1,0 +1,15 @@
+{
+  "sample_id": "7c68ca2bfd501614",
+  "request_key": "POST https://zjtlcb.zhiye.com/api/Jobad/GetJobAdPageList#55c32db057a9c033",
+  "request_url": "https://zjtlcb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zjtlcb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7c68ca2bfd5016140d66bd6aeb1ecaaefa87f017de72cf6428521bf9bada6c7e",
+  "captured_at": "2026-12-07T11:17:30.740Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zjtlcb-official-careers/samples/list-3.json"
+}

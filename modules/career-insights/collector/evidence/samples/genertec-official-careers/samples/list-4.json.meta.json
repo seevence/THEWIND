@@ -1,0 +1,15 @@
+{
+  "sample_id": "fad4fd959f45f126",
+  "request_key": "POST https://genertec.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://genertec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://genertec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fad4fd959f45f1268a76ff581d5d9ee94af47b2af6f86c3df997a130103f9b7f",
+  "captured_at": "2026-12-07T11:15:51.954Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "genertec-official-careers/samples/list-4.json"
+}

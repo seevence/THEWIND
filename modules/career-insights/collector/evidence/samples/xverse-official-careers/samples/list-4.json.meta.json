@@ -1,0 +1,15 @@
+{
+  "sample_id": "8495ad393a38ef74",
+  "request_key": "POST https://xverse.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://xverse.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xverse.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8495ad393a38ef7434c17f7f24f00b28f2219aa9c4391b726e58509ce3191874",
+  "captured_at": "2026-12-07T11:23:33.504Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xverse-official-careers/samples/list-4.json"
+}

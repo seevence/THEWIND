@@ -1,0 +1,14 @@
+{
+  "sample_id": "ab8b9c2abb8951b2",
+  "request_key": "POST https://meiyijia.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://meiyijia.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://meiyijia.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ab8b9c2abb8951b2ff99802278983e3aed666478caa9d7790990d8d190d3f8c6",
+  "captured_at": "2026-12-07T11:25:20.204Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "meiyijia-feishu-careers/samples/csrf.json"
+}

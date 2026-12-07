@@ -1,0 +1,15 @@
+{
+  "sample_id": "1e4e4a02130612a8",
+  "request_key": "POST https://healthai.zhiye.com/api/Jobad/GetJobAdPageList#d0fb873fcbbd0be2",
+  "request_url": "https://healthai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://healthai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1e4e4a02130612a82777efb85898c6b6e039e3f5bae78bdf574f4fd78498226f",
+  "captured_at": "2026-12-07T11:21:25.405Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "healthai-official-careers/samples/list-5.json"
+}

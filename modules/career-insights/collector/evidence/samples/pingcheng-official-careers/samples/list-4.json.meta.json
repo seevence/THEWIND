@@ -1,0 +1,15 @@
+{
+  "sample_id": "53fbf121968a3205",
+  "request_key": "POST https://pingcheng.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://pingcheng.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://pingcheng.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "53fbf121968a3205e4b70c8b69fb78d4836907545eb451fe009c4c26d5b1706c",
+  "captured_at": "2026-12-07T11:19:23.642Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "pingcheng-official-careers/samples/list-4.json"
+}

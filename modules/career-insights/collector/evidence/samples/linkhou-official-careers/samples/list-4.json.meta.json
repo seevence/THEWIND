@@ -1,0 +1,15 @@
+{
+  "sample_id": "00459a830d9e601b",
+  "request_key": "POST https://linkhou.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://linkhou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://linkhou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "00459a830d9e601b7b9eb98a057c3ac3c56b268b1b336810c08ae5793c0ebb53",
+  "captured_at": "2026-12-07T11:20:28.169Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "linkhou-official-careers/samples/list-4.json"
+}

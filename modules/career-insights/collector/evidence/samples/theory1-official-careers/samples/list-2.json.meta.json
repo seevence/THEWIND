@@ -1,0 +1,15 @@
+{
+  "sample_id": "00f53bfb0f79280e",
+  "request_key": "POST https://theory1.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://theory1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://theory1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "00f53bfb0f79280ee561ca53ecb09fa8f7694f5443b9d11cef3b23523b6a52bb",
+  "captured_at": "2026-12-07T11:23:54.605Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "theory1-official-careers/samples/list-2.json"
+}

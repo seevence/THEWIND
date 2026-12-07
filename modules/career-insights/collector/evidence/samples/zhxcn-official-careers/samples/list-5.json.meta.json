@@ -1,0 +1,15 @@
+{
+  "sample_id": "58990c66aaafeec8",
+  "request_key": "POST https://zhxcn.zhiye.com/api/Jobad/GetJobAdPageList#f4852e0642a7caaf",
+  "request_url": "https://zhxcn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhxcn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "58990c66aaafeec80154aab7c879fc8e29a62f2f97809ca6c36e36c0318aa0e1",
+  "captured_at": "2026-12-07T11:17:41.274Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhxcn-official-careers/samples/list-5.json"
+}

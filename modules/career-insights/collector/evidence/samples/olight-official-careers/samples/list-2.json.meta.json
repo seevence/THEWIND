@@ -1,0 +1,15 @@
+{
+  "sample_id": "12834be47dffae8c",
+  "request_key": "POST https://olight.zhiye.com/api/Jobad/GetJobAdPageList#e5c81b01bfdd4f20",
+  "request_url": "https://olight.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://olight.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "12834be47dffae8c7c78ef2ecc37d2617bcdfea47366ec917251e450c34fc621",
+  "captured_at": "2026-12-07T11:19:05.816Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "olight-official-careers/samples/list-2.json"
+}

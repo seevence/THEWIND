@@ -1,0 +1,15 @@
+{
+  "sample_id": "2c1c750d7a67b6ae",
+  "request_key": "POST https://nesc.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://nesc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://nesc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2c1c750d7a67b6ae713cfd34c79c6e2c1ad784d3eddf1a2af003b94279035081",
+  "captured_at": "2026-12-07T11:15:58.133Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "nesc-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "a1dacd653837ca5b",
+  "request_key": "POST https://twsz.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://twsz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://twsz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a1dacd653837ca5bff4d945f5f5a3522a9b4854f07dbcd3974f649131a88e3d4",
+  "captured_at": "2026-12-07T11:17:09.220Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "twsz-official-careers/samples/list-4.json"
+}

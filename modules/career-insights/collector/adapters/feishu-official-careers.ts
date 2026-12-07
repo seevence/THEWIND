@@ -1000,6 +1000,42 @@ export const FEISHU_SOURCE_SPECS: readonly FeishuSourceSpec[] = [
     label: "微派网络官方招聘（飞书）",
     companyName: "微派网络",
   },
+  {
+    tenant: "mammotion",
+    sourceKey: "mammotion-feishu-careers",
+    label: "深圳库犸科技有限公司官方招聘（飞书）",
+    companyName: "深圳库犸科技有限公司",
+  },
+  {
+    tenant: "ealklohoih0",
+    sourceKey: "ealklohoih0-feishu-careers",
+    label: "湖北三宁化工股份有限公司官方招聘（飞书）",
+    companyName: "湖北三宁化工股份有限公司",
+  },
+  {
+    tenant: "k32rofd4qx",
+    sourceKey: "k32rofd4qx-feishu-careers",
+    label: "斯坦德机器人官方招聘（飞书）",
+    companyName: "斯坦德机器人",
+  },
+  {
+    tenant: "qcraft",
+    sourceKey: "qcraft-feishu-careers",
+    label: "轻舟智航QCraft官方招聘（飞书）",
+    companyName: "轻舟智航QCraft",
+  },
+  {
+    tenant: "ulanzichina",
+    sourceKey: "ulanzichina-feishu-careers",
+    label: "深圳市唯迹科技有限公司官方招聘（飞书）",
+    companyName: "深圳市唯迹科技有限公司",
+  },
+  {
+    tenant: "meiyijia",
+    sourceKey: "meiyijia-feishu-careers",
+    label: "美宜佳控股有限公司官方招聘（飞书）",
+    companyName: "美宜佳控股有限公司",
+  },
 ];
 
 export const FEISHU_SOURCES: readonly CareerSourceDefinition[] = FEISHU_SOURCE_SPECS.map(

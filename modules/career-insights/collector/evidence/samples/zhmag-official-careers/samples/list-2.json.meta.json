@@ -1,0 +1,15 @@
+{
+  "sample_id": "a2cb036da3db0c3f",
+  "request_key": "POST https://zhmag.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://zhmag.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhmag.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a2cb036da3db0c3f9f55cb5844bfad36759417876a960a9ab742a84c8c497711",
+  "captured_at": "2026-12-07T11:22:09.343Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhmag-official-careers/samples/list-2.json"
+}

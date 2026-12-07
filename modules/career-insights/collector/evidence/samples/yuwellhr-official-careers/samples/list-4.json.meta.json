@@ -1,0 +1,15 @@
+{
+  "sample_id": "242006e0dfa3ebc2",
+  "request_key": "POST https://yuwellhr.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://yuwellhr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yuwellhr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "242006e0dfa3ebc2da460cc5a579fd7a964af50203f2d5764d29f8aa51d38acd",
+  "captured_at": "2026-12-07T11:20:03.491Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yuwellhr-official-careers/samples/list-4.json"
+}

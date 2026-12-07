@@ -1,0 +1,15 @@
+{
+  "sample_id": "868583e6571db53d",
+  "request_key": "POST https://esrtech.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://esrtech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://esrtech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "868583e6571db53db2e7f7e29732d65bbc1fab8f4b855e5c3759584afbf8ff8e",
+  "captured_at": "2026-12-07T11:21:36.985Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "esrtech-official-careers/samples/list-1.json"
+}

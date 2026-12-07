@@ -1,0 +1,15 @@
+{
+  "sample_id": "fdea704cc1162a6a",
+  "request_key": "POST https://weichai.zhiye.com/api/Jobad/GetJobAdPageList#4d51bc56e71a03a6",
+  "request_url": "https://weichai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://weichai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fdea704cc1162a6ac42e4cd2c8934607c90f61e416ede0e840a1e3a712273cef",
+  "captured_at": "2026-12-07T11:16:27.105Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "weichai-official-careers/samples/list-1.json"
+}

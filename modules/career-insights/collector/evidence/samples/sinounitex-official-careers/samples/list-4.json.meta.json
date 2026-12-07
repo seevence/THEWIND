@@ -1,0 +1,15 @@
+{
+  "sample_id": "a0e0d590dea1a5e3",
+  "request_key": "POST https://sinounitex.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://sinounitex.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sinounitex.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a0e0d590dea1a5e3b4d7fa215e0a99c40018dcbc1d466e5c82d9c5acb8f7433c",
+  "captured_at": "2026-12-07T11:22:28.476Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sinounitex-official-careers/samples/list-4.json"
+}

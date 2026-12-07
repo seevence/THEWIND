@@ -1,0 +1,15 @@
+{
+  "sample_id": "76b25d687f237102",
+  "request_key": "POST https://polyharmony.zhiye.com/api/Jobad/GetJobAdPageList#742117cf0ded6dd4",
+  "request_url": "https://polyharmony.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://polyharmony.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "76b25d687f2371026e052eb1dfa004b20c2b766df98adc30766d13b027e68252",
+  "captured_at": "2026-12-07T11:19:45.524Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "polyharmony-official-careers/samples/list-2.json"
+}

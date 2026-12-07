@@ -1,0 +1,15 @@
+{
+  "sample_id": "d883cf4dfdb4ae45",
+  "request_key": "POST https://gravityxr.zhiye.com/api/Jobad/GetJobAdPageList#f35c656394940c82",
+  "request_url": "https://gravityxr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gravityxr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d883cf4dfdb4ae458f91d67c4b77870ec3c87e063b32442a2b9c8415a7970e76",
+  "captured_at": "2026-12-07T11:18:04.171Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gravityxr-official-careers/samples/list-4.json"
+}

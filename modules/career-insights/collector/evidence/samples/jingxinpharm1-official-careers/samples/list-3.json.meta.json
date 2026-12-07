@@ -1,0 +1,15 @@
+{
+  "sample_id": "f3767a113fe075f7",
+  "request_key": "POST https://jingxinpharm1.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://jingxinpharm1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jingxinpharm1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f3767a113fe075f7a2504db46b3fb7d071938aff3661f3f3fc2e95a5077c9b10",
+  "captured_at": "2026-12-07T11:20:10.421Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jingxinpharm1-official-careers/samples/list-3.json"
+}

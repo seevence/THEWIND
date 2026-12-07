@@ -1,0 +1,15 @@
+{
+  "sample_id": "5f222638160f82eb",
+  "request_key": "POST https://haid1.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://haid1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://haid1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5f222638160f82ebdff1bda01658e87adb0205966fbfd034b0c8d7ab4dabf82a",
+  "captured_at": "2026-12-07T11:15:44.010Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "haid1-official-careers/samples/list-4.json"
+}

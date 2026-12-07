@@ -1,0 +1,15 @@
+{
+  "sample_id": "c89222cabc657de2",
+  "request_key": "POST https://ebscn.zhiye.com/api/Jobad/GetJobAdPageList#ade587f2ffea0bce",
+  "request_url": "https://ebscn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ebscn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c89222cabc657de27e8e67c2f9f3c1c151691841b4dc2e71e95a58cb26ba7e82",
+  "captured_at": "2026-12-07T11:17:23.046Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ebscn-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "aebb474ab6c5f21b",
+  "request_key": "POST https://qcraft.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://qcraft.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://qcraft.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "aebb474ab6c5f21ba7128af0245a2a6030d1ce82f5470cc84fa5fdafcdfe6196",
+  "captured_at": "2026-12-07T11:24:57.949Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "qcraft-feishu-careers/samples/csrf.json"
+}

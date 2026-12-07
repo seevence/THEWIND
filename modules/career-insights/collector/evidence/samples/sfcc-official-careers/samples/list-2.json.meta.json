@@ -1,0 +1,15 @@
+{
+  "sample_id": "0018f17460be318b",
+  "request_key": "POST https://sfcc.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://sfcc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sfcc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0018f17460be318be4999996582e8905fa36893a78e3087fd9d6b867ad5572c6",
+  "captured_at": "2026-12-07T11:22:59.708Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sfcc-official-careers/samples/list-2.json"
+}

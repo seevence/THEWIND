@@ -1,0 +1,15 @@
+{
+  "sample_id": "d82a050852434466",
+  "request_key": "POST https://kunlunxin1.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://kunlunxin1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kunlunxin1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d82a0508524344669f39471e567f3ee92d3c7e36e068111a3ac71bf33caed470",
+  "captured_at": "2026-12-07T11:19:28.055Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kunlunxin1-official-careers/samples/list-1.json"
+}

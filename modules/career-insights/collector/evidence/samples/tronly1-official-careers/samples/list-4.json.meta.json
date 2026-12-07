@@ -1,0 +1,15 @@
+{
+  "sample_id": "e8d20635a4889233",
+  "request_key": "POST https://tronly1.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://tronly1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tronly1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e8d20635a48892334b5915f3856a5af90e6a1e3e1bdfa9da0d5d12716a4c05d1",
+  "captured_at": "2026-12-07T11:22:37.589Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tronly1-official-careers/samples/list-4.json"
+}

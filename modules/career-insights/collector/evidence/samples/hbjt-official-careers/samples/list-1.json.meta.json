@@ -1,0 +1,15 @@
+{
+  "sample_id": "bb1bf04f1efa7e67",
+  "request_key": "POST https://hbjt.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://hbjt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hbjt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bb1bf04f1efa7e67addaf5a1fa603957142e32c61b571d44002fbd645aae4e1f",
+  "captured_at": "2026-12-07T11:24:09.245Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hbjt-official-careers/samples/list-1.json"
+}

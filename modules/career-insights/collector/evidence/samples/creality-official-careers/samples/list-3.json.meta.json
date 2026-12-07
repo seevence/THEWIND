@@ -1,0 +1,15 @@
+{
+  "sample_id": "676f00c55befd709",
+  "request_key": "POST https://creality.zhiye.com/api/Jobad/GetJobAdPageList#80c4bdd9608d4575",
+  "request_url": "https://creality.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://creality.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "676f00c55befd7096535779e7eb0b7244b9d52f10e1f0543c8f47d6a3d681b07",
+  "captured_at": "2026-12-07T11:18:27.351Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "creality-official-careers/samples/list-3.json"
+}

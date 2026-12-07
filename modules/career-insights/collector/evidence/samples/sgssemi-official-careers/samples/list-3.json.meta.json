@@ -1,0 +1,15 @@
+{
+  "sample_id": "47ca761e382644f3",
+  "request_key": "POST https://sgssemi.zhiye.com/api/Jobad/GetJobAdPageList#80c4bdd9608d4575",
+  "request_url": "https://sgssemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sgssemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "47ca761e382644f32f9fdd0b683711637b62a38ab751d2e3c5e1b44aad8ff1ae",
+  "captured_at": "2026-12-07T11:18:19.333Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sgssemi-official-careers/samples/list-3.json"
+}

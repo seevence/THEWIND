@@ -1,0 +1,15 @@
+{
+  "sample_id": "96037413592699c0",
+  "request_key": "POST https://sanycampus.zhiye.com/api/Jobad/GetJobAdPageList#0bdf817751575fdc",
+  "request_url": "https://sanycampus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sanycampus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "96037413592699c03a3dc5e25fd7c63ddc99d286c6ff1ee542f8b79dd656a7cb",
+  "captured_at": "2026-12-07T11:20:16.288Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sanycampus-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "36e6a028184e7659",
+  "request_key": "POST https://kylinos.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://kylinos.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kylinos.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "36e6a028184e76598162125a62a7be666269c9f65d94aff545f10af25f91f7a3",
+  "captured_at": "2026-12-07T11:19:15.757Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kylinos-official-careers/samples/list-4.json"
+}

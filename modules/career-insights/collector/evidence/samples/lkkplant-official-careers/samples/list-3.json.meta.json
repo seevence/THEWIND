@@ -1,0 +1,15 @@
+{
+  "sample_id": "16dc27602a83cd4f",
+  "request_key": "POST https://lkkplant.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://lkkplant.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lkkplant.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "16dc27602a83cd4f136c8bc1b1299686f9d62cff21024bbb7248b957e0c52c38",
+  "captured_at": "2026-12-07T11:23:08.677Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lkkplant-official-careers/samples/list-3.json"
+}

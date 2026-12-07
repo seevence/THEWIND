@@ -1,0 +1,14 @@
+{
+  "sample_id": "57f3ac36bc2323cf",
+  "request_key": "POST https://mammotion.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://mammotion.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://mammotion.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "57f3ac36bc2323cf74fc4807cb34c238b514ae06a40b7e7491fe3eef5ce705f7",
+  "captured_at": "2026-12-07T11:24:23.721Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "mammotion-feishu-careers/samples/csrf.json"
+}

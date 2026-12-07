@@ -1,0 +1,15 @@
+{
+  "sample_id": "5c1491e632fe9634",
+  "request_key": "POST https://chinacamel1.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://chinacamel1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chinacamel1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5c1491e632fe9634077ebdb072cf68834aae54feaa3488c56f3909ba6d8f608f",
+  "captured_at": "2026-12-07T11:21:53.914Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chinacamel1-official-careers/samples/list-2.json"
+}

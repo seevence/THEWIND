@@ -1,0 +1,15 @@
+{
+  "sample_id": "0c2e30569f948c64",
+  "request_key": "POST https://jwkaiwu2.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://jwkaiwu2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jwkaiwu2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0c2e30569f948c6450d3f8c7ea01260227bfacc1e5b6ab3d7ccab87b5889b480",
+  "captured_at": "2026-12-07T11:24:03.710Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jwkaiwu2-official-careers/samples/list-3.json"
+}
