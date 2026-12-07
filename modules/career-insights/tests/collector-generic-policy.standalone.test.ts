@@ -4,6 +4,7 @@ import { test } from "node:test";
 import {
   cleanPolicyTitle,
   createGenericPolicyAdapter,
+  genericPolicyItemId,
   parseGenericPolicyDetail,
   parseGenericPolicyList,
 } from "../collector/adapters/policy-generic.ts";
@@ -52,6 +53,18 @@ test("列表解析：标题回退 title 属性、条目带日期、过滤导航�
 
   const sameHost = parseGenericPolicyList(LIST_HTML, spec.listUrl, { ...spec, sameHostOnly: true });
   assert.deepEqual(sameHost.map((item) => item.title), ["政策一全文", "政策二全文"]);
+});
+
+test("通用政策 ID：content.html / index.shtml 这类同名详情用父目录区分，避免整源撞成一个 ID", () => {
+  assert.equal(genericPolicyItemId("http://www.sasac.gov.cn/n2588035/c36072336/content.html"), "c36072336-content");
+  assert.equal(
+    genericPolicyItemId("https://jyt.ln.gov.cn/jyt/gk/jywj/jytwj/2026082815553135232/index.shtml"),
+    "2026082815553135232-index",
+  );
+  assert.equal(
+    genericPolicyItemId("https://jyt.shaanxi.gov.cn/gk/zc/gfxwj/202601/t20260104_3602129.html"),
+    "t20260104_3602129",
+  );
 });
 
 test("标题清洗：去掉末尾日期与列表序号，不误伤标题里的年度", () => {

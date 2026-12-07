@@ -10,7 +10,6 @@ import { ConfigError, EmptyResultError, ParseFailedError, SchemaChangedError } f
 import type { FetchTransport, PageRequest } from "../fetch/transport.ts";
 import { loadHtmlDocument } from "../html/parse.ts";
 import { detectPolicyThemes } from "../../data/policy-themes.ts";
-import { policyItemIdFromUrl } from "./policy-id.ts";
 import type { PolicySourceAdapter } from "./policy-sources.ts";
 
 const PAGE_TIMEOUT_MS = 25_000;
@@ -114,15 +113,26 @@ export function parseGenericPolicyList(
   spec: Pick<GenericPolicySpec, "itemSelector" | "sameHostOnly" | "linkPattern">,
 ): GenericPolicyListItem[] {
   const doc = loadHtmlDocument(stripScripts(html), listUrl);
-  const baseHost = new URL(listUrl).hostname;
+  const base = new URL(listUrl);
+  const baseHost = base.hostname;
   const seen = new Set<string>();
   const items: GenericPolicyListItem[] = [];
   for (const entry of doc.entries(spec.itemSelector)) {
     const title = cleanPolicyTitle(entry.text.length > 0 ? entry.text : (entry.title ?? ""));
-    if (title.length < 4 || seen.has(entry.href) || entry.href === listUrl || !ARTICLE_HREF.test(entry.href)) continue;
-    if (spec.sameHostOnly === true && new URL(entry.href).hostname !== baseHost) continue;
-    if (spec.linkPattern !== undefined && !spec.linkPattern.test(entry.href)) continue;
-    seen.add(entry.href);
+    if (title.length < 4 || entry.href === listUrl || !ARTICLE_HREF.test(entry.href)) continue;
+    // 列表页已走 https 时，把同域但写成绝对 http 的详情链接升级到 https，避免政策入库时因明文地址被拒。
+    let href = entry.href;
+    if (base.protocol === "https:" && href.startsWith("http://")) {
+      const target = new URL(href);
+      if (target.hostname === baseHost) {
+        target.protocol = "https:";
+        href = target.toString();
+      }
+    }
+    if (seen.has(href)) continue;
+    if (spec.sameHostOnly === true && new URL(href).hostname !== baseHost) continue;
+    if (spec.linkPattern !== undefined && !spec.linkPattern.test(href)) continue;
+    seen.add(href);
     items.push({ title, url: entry.href, publishedAt: lastPolicyDate(entry.fullText) });
   }
   return items;
@@ -195,13 +205,27 @@ function buildRequest(spec: GenericPolicySpec, url: string, signal: AbortSignal 
   };
 }
 
+const GENERIC_DETAIL_FILENAMES = new Set(["index", "content", "default", "main", "article", "detail"]);
+
+/**
+ * 通用源的政策 ID：默认取 URL 末段；国资委（content.html）、辽宁教育厅（index.shtml）这类
+ * 所有详情共用同一文件名的站点会全部撞成一个 ID，此时拼上父目录保证唯一。
+ */
+export function genericPolicyItemId(url: string): string {
+  const parts = new URL(url).pathname.split("/").filter((part) => part.length > 0);
+  const last = (parts.at(-1) ?? url).replace(/\.(s?html?|jhtml|shtml|jsp|do|aspx)$/i, "");
+  if (!GENERIC_DETAIL_FILENAMES.has(last.toLowerCase())) return last;
+  const parent = parts.at(-2);
+  return parent === undefined ? last : `${parent}-${last}`;
+}
+
 function toPolicyRef(spec: GenericPolicySpec, item: GenericPolicyListItem, detail: GenericPolicyDetail): PolicyEvidenceRefV1 {
   if (detail.publishedAt === null) {
     throw new ParseFailedError(`政策 ${item.url} 缺少可解析的发布时间`, spec.sourceKey);
   }
   const body = redactPersonalData(detail.bodyRaw);
   return {
-    policy_item_id: policyItemIdFromUrl(item.url),
+    policy_item_id: genericPolicyItemId(item.url),
     title: item.title,
     issuer: spec.issuer,
     published_at: detail.publishedAt,

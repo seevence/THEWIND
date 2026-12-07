@@ -32,7 +32,7 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
     sourceKey: "sd-hrss-policy",
     label: "山东省人力资源和社会保障厅最新文件",
     issuer: "山东省人力资源和社会保障厅",
-    listUrl: "http://hrss.shandong.gov.cn/channels/ch00342/",
+    listUrl: "https://hrss.shandong.gov.cn/channels/ch00342/",
     itemSelector: "ul.news-list > li",
     bodySelector: "div.show",
     notes:
@@ -63,7 +63,7 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
     sourceKey: "xa-hrss-policy",
     label: "西安市人力资源和社会保障局政策文件",
     issuer: "西安市人力资源和社会保障局",
-    listUrl: "http://xahrss.xa.gov.cn/xxgk/zcwj/1.html",
+    listUrl: "https://xahrss.xa.gov.cn/xxgk/zcwj/1.html",
     itemSelector: "div.u-1.u-md-4-5 li",
     bodySelector: "#article",
     notes:
@@ -83,7 +83,7 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
     sourceKey: "sc-hrss-policy",
     label: "四川省人力资源和社会保障厅政策法规",
     issuer: "四川省人力资源和社会保障厅",
-    listUrl: "http://rst.sc.gov.cn/rst/zcfagui/zcfagui2023.shtml",
+    listUrl: "https://rst.sc.gov.cn/rst/zcfagui/zcfagui2023.shtml",
     itemSelector: "div.zfxxgk_container dd",
     bodySelector: "div.mainBody",
     sameHostOnly: true,
@@ -94,7 +94,7 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
     sourceKey: "js-jyt-policy",
     label: "江苏省教育厅政策文件",
     issuer: "江苏省教育厅",
-    listUrl: "http://jyt.jiangsu.gov.cn/col/col77615/index.html",
+    listUrl: "https://jyt.jiangsu.gov.cn/col/col77615/index.html",
     itemSelector: "div.main-content-right.fdzdgknr-content li",
     bodySelector: "#zoom",
     notes:
@@ -104,7 +104,7 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
     sourceKey: "fj-hrss-policy",
     label: "福建省人力资源和社会保障厅最新文件",
     issuer: "福建省人力资源和社会保障厅",
-    listUrl: "http://rst.fujian.gov.cn/zw/zxwj/",
+    listUrl: "https://rst.fujian.gov.cn/zw/zxwj/",
     itemSelector: "div.w_1300_2021 li",
     bodySelector: "div.content",
     notes:
@@ -124,7 +124,7 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
     sourceKey: "hi-hrss-policy",
     label: "海南省人力资源和社会保障厅政策文件",
     issuer: "海南省人力资源和社会保障厅",
-    listUrl: "http://hrss.hainan.gov.cn/hrss/0500/zcwj.shtml",
+    listUrl: "https://hrss.hainan.gov.cn/hrss/0500/zcwj.shtml",
     itemSelector: "ul.nzclis > li",
     bodySelector: "div.hcontent",
     notes:
@@ -203,7 +203,7 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
     sourceKey: "hb-jyt-policy",
     label: "湖北省教育厅规范性文件",
     issuer: "湖北省教育厅",
-    listUrl: "http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/",
+    listUrl: "https://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/",
     itemSelector: "ul.info-list > li",
     bodySelector: "div.content",
     notes:
@@ -317,10 +317,10 @@ export const GENERIC_POLICY_SPECS: readonly GenericPolicySpec[] = [
     sourceKey: "qz-hrss-policy",
     label: "泉州市人力资源和社会保障局政策法规",
     issuer: "泉州市人力资源和社会保障局",
-    listUrl: "http://rsj.quanzhou.gov.cn/zwgk/zcfg/",
+    listUrl: "https://rsj.quanzhou.gov.cn/zwgk/zcfg/",
     itemSelector: "div.warp li",
     bodySelector: "div.word_con",
-    pageUrl: (page) => indexedPage("http://rsj.quanzhou.gov.cn/zwgk/zcfg/", ".htm", page),
+    pageUrl: (page) => indexedPage("https://rsj.quanzhou.gov.cn/zwgk/zcfg/", ".htm", page),
     notes:
       "2026-12-07 实测：泉州市人社局政策法规，列表 div.warp li 含发布日期，详情正文 div.word_con；index_1.htm 起可翻页。",
   },
