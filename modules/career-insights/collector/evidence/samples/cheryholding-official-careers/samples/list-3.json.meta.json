@@ -1,0 +1,15 @@
+{
+  "sample_id": "b0b1e2f0530b13f5",
+  "request_key": "POST https://cheryholding.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://cheryholding.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cheryholding.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b0b1e2f0530b13f5cc6be8c7dce2c666832528ce8e786ec008b0043720389c32",
+  "captured_at": "2026-12-07T10:52:03.274Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cheryholding-official-careers/samples/list-3.json"
+}

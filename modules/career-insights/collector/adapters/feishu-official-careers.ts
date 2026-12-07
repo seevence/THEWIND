@@ -982,6 +982,18 @@ export const FEISHU_SOURCE_SPECS: readonly FeishuSourceSpec[] = [
     label: "科捷智能官方招聘（飞书）",
     companyName: "科捷智能",
   },
+  {
+    tenant: "cpgkpm53xz",
+    sourceKey: "cpgkpm53xz-feishu-careers",
+    label: "图灵量子官方招聘（飞书）",
+    companyName: "图灵量子",
+  },
+  {
+    tenant: "fcn5hvc5qbfs",
+    sourceKey: "fcn5hvc5qbfs-feishu-careers",
+    label: "Sharpa Robotics官方招聘（飞书）",
+    companyName: "Sharpa Robotics",
+  },
 ];
 
 export const FEISHU_SOURCES: readonly CareerSourceDefinition[] = FEISHU_SOURCE_SPECS.map(

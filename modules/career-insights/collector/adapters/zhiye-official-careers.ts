@@ -2802,6 +2802,18 @@ export const ZHIYE_SOURCE_SPECS: readonly ZhiyeSourceSpec[] = [
     label: "孚能科技官方招聘",
     companyName: "孚能科技",
   },
+  {
+    tenant: "sokon",
+    sourceKey: "sokon-official-careers",
+    label: "赛力斯集团官方招聘",
+    companyName: "赛力斯集团",
+  },
+  {
+    tenant: "cheryholding",
+    sourceKey: "cheryholding-official-careers",
+    label: "奇瑞控股官方招聘",
+    companyName: "奇瑞控股",
+  },
 ];
 
 /**
