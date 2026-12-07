@@ -15,6 +15,7 @@ import {
   composeCareerBrief,
   generateCareerBrief,
   loadCareerBrief,
+  policyTargetLabels,
   type CareerBriefInputV1,
   type CareerBriefLlmCaller,
 } from "../backend/brief.ts";
@@ -352,11 +353,11 @@ test("the prompt input uses Chinese display names and percentages instead of int
   assert.ok(user.includes("可引用证据"));
 });
 
-test("the default prompt version is career-brief/6", () => {
+test("the default prompt version is career-brief/7", () => {
   const record = composeCareerBrief(input(), draft(), { generated_at: "2026-11-20T01:00:00.000Z" });
 
   assert.equal(record.prompt_version, CAREER_BRIEF_PROMPT_VERSION);
-  assert.equal(record.prompt_version, "career-brief/6");
+  assert.equal(record.prompt_version, "career-brief/7");
 });
 
 test("the system prompt keeps the Chinese-only, Chinese-name and percentage constraints", () => {
@@ -394,7 +395,67 @@ test("the prompt includes long-term policy supply and Chinese short-term weekly 
     assert.equal(user.includes(internal), false, internal);
   }
   assert.ok(system.includes("不得把政策写成岗位变化的原因，不作因果推断"));
+  assert.ok(system.includes("至少覆盖 2 个不同方向"));
+  assert.ok(system.includes("该方向岗位暂无供给"));
   assert.ok(system.includes("观察窗口 X 天（不足 30 天），暂不给出短期趋势"));
+});
+
+test("policy target labels fall back to primary industry names when no chain node is matched", () => {
+  const extraction = {
+    schema_version: "1.0" as const,
+    policy_item_id: "policy-targets-1",
+    policy_title: "关于促进中医药与养老服务发展的意见",
+    model_version: "test-model",
+    prompt_version: "policy-extraction/3",
+    extracted_at: "2026-12-07T00:00:00.000Z",
+    industries: [
+      {
+        industry_name: "中医药",
+        industry_code: null,
+        chain_node: null,
+        confidence: 0.9,
+        is_primary: true,
+        evidence_quote: "促进中医药传承创新",
+      },
+      {
+        industry_name: "养老服务",
+        industry_code: null,
+        chain_node: null,
+        confidence: 0.8,
+        is_primary: true,
+        evidence_quote: "扩大养老服务供给",
+      },
+      {
+        industry_name: "顺带提及的行业",
+        industry_code: null,
+        chain_node: null,
+        confidence: 0.4,
+        is_primary: false,
+        evidence_quote: "带动相关行业发展",
+      },
+    ],
+    occupations: [],
+    instruments: [],
+    overall_confidence: 0.8,
+    limitations: [],
+  };
+
+  assert.deepEqual(policyTargetLabels(extraction), ["中医药", "养老服务"]);
+
+  const chained = {
+    ...extraction,
+    industries: [
+      {
+        industry_name: "新型储能",
+        industry_code: "IND_POWER_STORAGE",
+        chain_node: "电芯/电池",
+        confidence: 0.9,
+        is_primary: true,
+        evidence_quote: "发展新型储能",
+      },
+    ],
+  };
+  assert.deepEqual(policyTargetLabels(chained), ["电芯/电池"]);
 });
 
 test("a short observation window removes contradictory claims and adds the same fixed limit", () => {

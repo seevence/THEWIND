@@ -5,19 +5,21 @@
 import type { Db } from "@aihot/backend/db";
 import { BEIJING_TIMEZONE } from "@aihot/contracts/time";
 import type { CareerBriefV1, CareerShortTermTrendV1 } from "../contracts/insights.ts";
+import type { PolicyExtractionV1 } from "../contracts/policy-extraction.ts";
 import { ROLE_FAMILY_LABELS, SKILL_LABELS } from "../data/dictionaries.ts";
 import { loadCareerCatalog, type CareerCatalogOptions } from "./career-catalog.ts";
 import { loadCareerShortTermTrend } from "./career-trends.ts";
 import { listPolicyExtractions } from "./policy-extraction.ts";
 import { careerPolicyRelevanceSql } from "./policy-relevance.ts";
 
-export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/6";
+export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/7";
 export const CAREER_BRIEF_PURPOSE = "career-brief";
 export const CAREER_BRIEF_CONTRACT_VERSION = "0.1" as const;
 
 const MAX_FACT_CHARS = 60;
 const JOB_EVIDENCE_LIMIT = 10;
 const POLICY_EVIDENCE_LIMIT = 5;
+const MAX_POLICY_TARGET_LABELS = 3;
 const MIN_OBSERVATION_DAYS = 2;
 const SHORT_TERM_MIN_OBSERVATION_DAYS = 30;
 const MAX_TOKENS_HINT = "不超过 60 个字";
@@ -49,7 +51,7 @@ const SYSTEM_PROMPT = [
   "只输出一个 JSON 对象，字段为 facts、inferences、actions、limitations、confidence、evidence，不要输出 JSON 之外的文字。",
   "正文（facts、inferences、actions、limitations 的文本）必须全部使用中文，不得出现任何内部 ID、英文标识或英文字段名（例如 role_family、skills、share、ai_application_development、data_analysis 都不得出现在正文里）；JSON 字段名（facts、inferences、actions、limitations、confidence、evidence）、枚举值（job/policy、low/medium/high）与证据编号（UUID）属于接口格式，不在此限。引用职族或技能必须使用输入里的中文名称；引用技能占比必须写成百分比并在同一处说明分母（例如「占 166 个有技能岗位的 43.4%」），不要单独写百分比、不要写小数或 share；facts、inferences、actions、limitations 都适用。日期只写中文年月日（如 2026年11月25日），不要写 ISO 时间戳、T、Z、毫秒或生成时间。",
   "facts：只陈述输入中已有的事实，每条只写一件事（不要在一句里罗列多个方向或技能），每条不超过 60 个字；inferences：趋势推断，必须写明观察窗或置信度措辞；actions：给学生可执行的准备建议；limitations：数据与方法的限制。",
-  "facts 和 inferences 都必须包含长期趋势：输入有政策长期方向时，facts 至少一条写政策目标产业方向与相关岗位数、公司数；inferences 至少一条写长期方向判断。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
+  "facts 和 inferences 都必须包含长期趋势：输入有政策长期方向时，facts 至少两条写政策目标方向与相关岗位数、公司数；输入有 2 个以上政策方向时，至少覆盖 2 个不同方向，优先写相关岗位数最多的方向，每条只写一个方向；相关岗位数为 0 时写明“该方向岗位暂无供给”。inferences 至少一条写长期方向判断，可以并列 2-3 个方向。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
   "短期趋势只依据输入的短期状态、原因和周度数据。短期观察窗口不足 30 天时，在 inferences 和 limitations 中写明“观察窗口 X 天（不足 30 天），暂不给出短期趋势”，不得输出需求上升或下降判断。",
   `只能使用输入中已经出现的数字，禁止编造或自行推算新数字（facts 每条${MAX_TOKENS_HINT}）。禁止任何算术运算（加、减、乘、除、求和、合并、平均、占比换算）；不要把一个以上输入数字组合成一个新数字，也不要写“合计/总共/累计”等汇总数；需要比较时分别引用两个原始数字。`,
   "引用技能必须使用输入「技能」中的具体技能名称（如 Python、英语、数据分析、单片机、PLC），不得用「自动化」「电子电路」「测试」等宽泛技术类别替代；输入没有具体技能时不要编造。",
@@ -283,6 +285,25 @@ interface PolicySupplyRow {
   company_count: number;
 }
 
+/**
+ * 政策目标方向：优先产业链节点；政策行业没有匹配到 8 条产业链时退回主行业名称。
+ * 不能只保留 chain_node，否则养老、教育、中医药等未进产业链词典的政策会在长期趋势里消失，
+ * 只剩「新型储能」这类恰好命中产业链的政策。
+ */
+export function policyTargetLabels(extraction: PolicyExtractionV1): string[] {
+  const primary = extraction.industries.filter((industry) => industry.is_primary !== false);
+  const chainNodes = primary
+    .map((industry) => industry.chain_node?.trim() ?? "")
+    .filter((label) => label.length > 0);
+  const labels =
+    chainNodes.length > 0
+      ? chainNodes
+      : primary
+          .map((industry) => industry.industry_name.trim())
+          .filter((label) => label.length > 0);
+  return [...new Set(labels)].slice(0, MAX_POLICY_TARGET_LABELS);
+}
+
 export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOptions): Promise<CareerBriefInputV1> {
   const catalogOptions: CareerCatalogOptions = { limit: options.limit, window_days: options.window_days };
   const shortTerm = await loadCareerShortTermTrend(db, { window_days: options.window_days });
@@ -332,14 +353,10 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
   const supplyByPolicy = new Map(policySupply.map((row) => [row.policy_item_id, row]));
   const policies = policyExtractions.map((extraction) => {
     const supply = supplyByPolicy.get(extraction.policy_item_id);
-    const targetChains = (extraction.industries ?? [])
-      .filter((industry) => industry.is_primary !== false)
-      .map((industry) => industry.chain_node?.trim() ?? "")
-      .filter((node) => node !== "");
     return {
       policy_item_id: extraction.policy_item_id,
       title: extraction.policy_title,
-      target_chains: [...new Set(targetChains)],
+      target_chains: policyTargetLabels(extraction),
       relevant_job_count: supply?.relevant_job_count ?? 0,
       company_count: supply?.company_count ?? 0,
     };
