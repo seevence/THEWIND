@@ -2798,14 +2798,24 @@ export const ZHIYE_SOURCE_SPECS: readonly ZhiyeSourceSpec[] = [
   },
 ];
 
+/**
+ * 上游招聘门户已整体下线、客户端无法修复的来源。保留定义与历史数据，但不再参与采集，
+ * 避免每天的 failedSources 告警被这些源长期占满。
+ * ghny（辽宁光辉农韵）：2026-12-02 起首页与 API 全部 302 到「参数错误」页。
+ */
+export const ZHIYE_DISABLED_SOURCE_KEYS: ReadonlySet<string> = new Set(["ghny-official-careers"]);
+
 export const ZHIYE_SOURCES: readonly CareerSourceDefinition[] = ZHIYE_SOURCE_SPECS.map((spec) => ({
   source_key: spec.sourceKey,
   label: spec.label,
   kind: "company_careers",
   entry_url: zhiyeJobsPageUrl(spec.tenant),
   access: "http",
-  enabled: true,
-  notes: zhiyeSourceNotes(spec),
+  enabled: !ZHIYE_DISABLED_SOURCE_KEYS.has(spec.sourceKey),
+  notes:
+    spec.sourceKey === "ghny-official-careers"
+      ? `${zhiyeSourceNotes(spec)} 2026-12-07 复验：租户门户首页与 API 均 302 到 /info「参数错误」，上游已下线，停用等待恢复。`
+      : zhiyeSourceNotes(spec),
 }));
 
 export function zhiyeSiteUrl(tenant: string): string {

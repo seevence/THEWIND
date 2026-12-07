@@ -12,6 +12,7 @@ import {
   toTencentRawJob,
 } from "../collector/adapters/tencent-official-careers.ts";
 import {
+  ZHIYE_DISABLED_SOURCE_KEYS,
   ZHIYE_SOURCES,
   ZHIYE_SOURCE_SPECS,
   zhiyeJobsPageUrl,
@@ -78,10 +79,10 @@ test("注册表只构造已启用来源，job 与 policy 分离且不发起网�
       "honor-official-careers",
       "cscec-official-careers",
       ...FEISHU_SOURCE_SPECS.map((spec) => spec.sourceKey),
-      ...ZHIYE_SOURCE_SPECS.map((spec) => spec.sourceKey),
+      ...ZHIYE_SOURCE_SPECS.filter((spec) => !ZHIYE_DISABLED_SOURCE_KEYS.has(spec.sourceKey)).map((spec) => spec.sourceKey),
     ],
   );
-  assert.equal(set.jobs.length, 593);
+  assert.equal(set.jobs.length, 592);
   assert.deepEqual(
     set.policies.map((adapter) => adapter.definition.source_key),
     ["state-council-policy", "ndrc-policy", "moe-policy", "mohrss-policy", "changsha-rsj-policy", "hunan-jyt-policy", "hunan-rsj-policy"],
@@ -96,12 +97,16 @@ test("zhiye 源的入口与展示名均取自 ZHIYE_SOURCE_SPECS", () => {
 
   assert.equal(ZHIYE_SOURCE_SPECS.length, 443);
   for (const spec of ZHIYE_SOURCE_SPECS) {
+    const reference = ZHIYE_SOURCES.find((item) => item.source_key === spec.sourceKey);
+    assert.ok(reference, `ZHIYE_SOURCES 缺少 ${spec.sourceKey}`);
+    if (ZHIYE_DISABLED_SOURCE_KEYS.has(spec.sourceKey)) {
+      assert.equal(reference.enabled, false, "上游下线的 source 只保留定义，不参与采集");
+      assert.equal(byKey.has(spec.sourceKey), false, "停用源不应构造适配器");
+      continue;
+    }
     const definition = byKey.get(spec.sourceKey);
     assert.ok(definition, `注册表缺少 zhiye 源 ${spec.sourceKey}`);
     assert.equal(definition.entry_url, zhiyeJobsPageUrl(spec.tenant));
-
-    const reference = ZHIYE_SOURCES.find((item) => item.source_key === spec.sourceKey);
-    assert.ok(reference, `ZHIYE_SOURCES 缺少 ${spec.sourceKey}`);
     assert.equal(definition.label, reference.label);
   }
 });

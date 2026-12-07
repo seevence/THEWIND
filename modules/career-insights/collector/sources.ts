@@ -152,7 +152,7 @@ export const CAREER_SOURCE_DEFINITIONS: readonly CareerSourceDefinition[] = [
     access: "http",
     enabled: true,
     notes:
-      "2026-11-21 实测：湖南省教育厅通知公告 TRS 静态 HTML，HTTPS 200、无 Cookie/Token/签名/验证码；列表 index_N.html，详情 .main_content h2/.main_con_zw；已存 2 列表 + 3 详情真实样本。",
+      "2026-11-21 实测：湖南省教育厅通知公告 TRS 静态 HTML，无 Cookie/Token/签名/验证码；列表 index_N.html，详情 .main_content h2/.main_con_zw；已存 2 列表 + 3 详情真实样本。2026-12-07 复验：默认 ECDHE 组触发 ERR_SSL_BAD_ECPOINT，显式指定 X25519 曲线后 HTTPS 200，不降级 HTTP。",
   },
   {
     source_key: "cscec-official-careers",

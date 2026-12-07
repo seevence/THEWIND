@@ -20,6 +20,9 @@ import type { PolicySourceAdapter } from "./policy-sources.ts";
  *
  * 2026-11-21 试抓时 https://jyt.hunan.gov.cn/robots.txt 返回站点 404 页面（无 robots 规则），
  * 首页与列表/详情均为 200 静态页；未见 403/405/验证码。
+ *
+ * 2026-12-07 复验：容器内 Node/OpenSSL 与站点默认 ECDHE 组协商失败（ERR_SSL_BAD_ECPOINT），
+ * 强制 X25519 曲线后列表/详情均 200；仍走 HTTPS，不降级 HTTP。
  */
 export const HUNAN_JYT_COLLECTOR_VERSION = "collector/0.1.0";
 export const HUNAN_JYT_SOURCE_KEY = "hunan-jyt-policy";
@@ -47,7 +50,7 @@ export const HUNAN_JYT_SOURCE_DEFINITION: CareerSourceDefinition = {
   access: "http",
   enabled: false,
   notes:
-    "2026-11-21 真实试抓：TRS 静态 HTML——列表 /jyt/sjyt/xxgk/tzgg/index.html（第 N 页 index_{N}.html，N=2..3），详情 /jyt/sjyt/xxgk/tzgg/YYYYMM/t<id>_<n>.html；标题 .main_content h2、来源与发布时间 .sp_time、正文 .main_con_zw（#j-show-body）。HTTPS 直连 200、无 Cookie/Token/签名/验证码、robots.txt 无规则。已存 2 列表 + 3 详情真实样本与离线回放用例；接线时由 lead 把 enabled 改为 true。",
+    "2026-11-21 真实试抓：TRS 静态 HTML——列表 /jyt/sjyt/xxgk/tzgg/index.html（第 N 页 index_{N}.html，N=2..3），详情 /jyt/sjyt/xxgk/tzgg/YYYYMM/t<id>_<n>.html；标题 .main_content h2、来源与发布时间 .sp_time、正文 .main_con_zw（#j-show-body）。无 Cookie/Token/签名/验证码、robots.txt 无规则。2026-12-07 复验：默认 ECDHE 协商触发 ERR_SSL_BAD_ECPOINT，显式指定 X25519 曲线后 HTTPS 200，仍不降级 HTTP。已存 2 列表 + 3 详情真实样本与离线回放用例。",
 };
 
 export interface HunanJytPolicyListItem {
@@ -247,6 +250,9 @@ function buildRequest(url: string, signal: AbortSignal | undefined): PageRequest
     headers: { accept: "text/html" },
     pageTimeoutMs: PAGE_TIMEOUT_MS,
     sourceKey: HUNAN_JYT_SOURCE_KEY,
+    // 2026-12-07：容器内 OpenSSL 与站点默认 ECDHE 组不兼容（ERR_SSL_BAD_ECPOINT），
+    // 显式使用 X25519 后 HTTPS 正常 200；不改走 HTTP。
+    tlsCurve: "X25519",
     ...(signal === undefined ? {} : { signal }),
   };
 }

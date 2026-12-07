@@ -12,6 +12,11 @@ export interface PageRequest {
   readonly pageTimeoutMs: number;
   readonly sourceKey: string;
   readonly signal?: AbortSignal;
+  /**
+   * 仅个别站点需要：强制 TLS ECDHE 曲线。少数政府站点默认协商出的 ECPoint 不被
+   * OpenSSL 接受（ERR_SSL_BAD_ECPOINT），显式指定曲线后可正常握手。
+   */
+  readonly tlsCurve?: string;
 }
 
 export interface TransportResponse {
@@ -42,6 +47,7 @@ export function createPageRequest(input: {
   headers?: Readonly<Record<string, string>>;
   body?: string;
   signal?: AbortSignal;
+  tlsCurve?: string;
 }): PageRequest {
   return {
     url: input.url,
@@ -51,5 +57,6 @@ export function createPageRequest(input: {
     pageTimeoutMs: Math.min(input.pageTimeoutMs, 30_000),
     sourceKey: input.sourceKey,
     ...(input.signal === undefined ? {} : { signal: input.signal }),
+    ...(input.tlsCurve === undefined ? {} : { tlsCurve: input.tlsCurve }),
   };
 }
