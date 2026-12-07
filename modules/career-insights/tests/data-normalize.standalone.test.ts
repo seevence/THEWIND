@@ -188,8 +188,8 @@ test("明确的 AI 产品/工程标题仍然被识别，不受负例收窄影响
   assert.equal(resolveRoleFamily("data", "AI后端开发工程师"), "data", "已知提示仍然优先于标题");
 });
 
-test("归一化版本随职族词典扩充 bump 到 normalizer/0.3.7", () => {
-  assert.equal(NORMALIZER_VERSION, "normalizer/0.3.7");
+test("归一化版本随职族词典扩充 bump 到 normalizer/0.3.10", () => {
+  assert.equal(NORMALIZER_VERSION, "normalizer/0.3.10");
 });
 
 test("判定当前归一化版本：0.3.0 与 LLM 兜底版本有效，其余无效", () => {
