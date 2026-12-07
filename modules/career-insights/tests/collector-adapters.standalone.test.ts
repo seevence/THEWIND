@@ -84,7 +84,7 @@ test("注册表只构造已启用来源，job 与 policy 分离且不发起网�
       ...ZHIYE_SOURCE_SPECS.filter((spec) => !ZHIYE_DISABLED_SOURCE_KEYS.has(spec.sourceKey)).map((spec) => spec.sourceKey),
     ],
   );
-  assert.equal(set.jobs.length, 600);
+  assert.equal(set.jobs.length, 602);
   assert.deepEqual(
     set.policies.map((adapter) => adapter.definition.source_key),
     [
@@ -107,7 +107,7 @@ test("zhiye 源的入口与展示名均取自 ZHIYE_SOURCE_SPECS", () => {
   const set = createCareerAdapters(fakeTransport([]));
   const byKey = new Map(set.jobs.map((adapter) => [adapter.definition.source_key, adapter.definition]));
 
-  assert.equal(ZHIYE_SOURCE_SPECS.length, 443);
+  assert.equal(ZHIYE_SOURCE_SPECS.length, 444);
   for (const spec of ZHIYE_SOURCE_SPECS) {
     const reference = ZHIYE_SOURCES.find((item) => item.source_key === spec.sourceKey);
     assert.ok(reference, `ZHIYE_SOURCES 缺少 ${spec.sourceKey}`);

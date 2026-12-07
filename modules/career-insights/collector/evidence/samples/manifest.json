@@ -1,11 +1,16 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-07T10:27:15.279Z",
+  "generated_at": "2026-12-07T10:47:39.274Z",
   "capture_notes": [
     "note: hwatsing/amphenol/sosen 在招各 1 条（Count=1），各落盘 1 份数据页正文；空页响应与其他源字节相同，受 sample_id 全局唯一约束已跨源去重，配额 required=min(5,1)=1，无缺口。",
     "note: 运行期采集记录（打码 note 与缺口 gap）以 run: 前缀追加到本字段，并同时写 stderr；--only 重抓只替换 run: 条目，规格性说明保留。",
     "note: 稀疏源配额按 min(5, max(1, Count)) 计算（risen 4→4、apsystems 1→1、benq 3→3），不再按 Count+1 计，避免把跨源去重后的空页算成缺份。",
-    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。"
+    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。",
+    "run: note: farasisenergy-official-careers/samples/list-1.json: sanitized=false（false_positive:post_date_int_timestamp）",
+    "run: note: farasisenergy-official-careers/samples/list-2.json: sanitized=false（false_positive:post_date_int_timestamp）",
+    "run: note: farasisenergy-official-careers/samples/list-3.json: sanitized=false（false_positive:post_date_int_timestamp）",
+    "run: note: farasisenergy-official-careers/samples/list-4.json: sanitized=false（false_positive:post_date_int_timestamp）",
+    "run: note: farasisenergy-official-careers/samples/list-5.json: sanitized=false（false_positive:post_date_int_timestamp）"
   ],
   "sources": [
     {
@@ -32676,6 +32681,119 @@
           "extraction_ref": "list-5",
           "body_file": "ecoflow-feishu-careers/samples/list-5.json",
           "body_sha256": "0bf7c647d8a07c893fbc1bd7c2268f83d4d533f849f0a4c9cffe213a519f2890"
+        }
+      ]
+    },
+    {
+      "source_key": "farasisenergy-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "3bb416ecdef4bcd9",
+          "request_key": "POST https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList#bf21d90c07269257",
+          "request_url": "https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:47:23.872Z",
+          "extraction_ref": "list-1",
+          "body_file": "farasisenergy-official-careers/samples/list-1.json",
+          "body_sha256": "3bb416ecdef4bcd982f5f4f491a1efc85ef3bec23202f943dac5de67935bdefb"
+        },
+        {
+          "sample_id": "8234841a0cf008cc",
+          "request_key": "POST https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList#db7ae8b67ac4a002",
+          "request_url": "https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:47:25.084Z",
+          "extraction_ref": "list-2",
+          "body_file": "farasisenergy-official-careers/samples/list-2.json",
+          "body_sha256": "8234841a0cf008cc1aa7670f9c76067a5d34cd3ef56a65dbcd63995715da591e"
+        },
+        {
+          "sample_id": "f5def6065e16f6fa",
+          "request_key": "POST https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList#d3aafa167dd43e8f",
+          "request_url": "https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:47:26.370Z",
+          "extraction_ref": "list-3",
+          "body_file": "farasisenergy-official-careers/samples/list-3.json",
+          "body_sha256": "f5def6065e16f6fadfd360b1df44a154e1b62c0d5778b1da39ba1714fe807c3f"
+        },
+        {
+          "sample_id": "9fb022625a6a2820",
+          "request_key": "POST https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList#3eafe60ba5825b52",
+          "request_url": "https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:47:27.559Z",
+          "extraction_ref": "list-4",
+          "body_file": "farasisenergy-official-careers/samples/list-4.json",
+          "body_sha256": "9fb022625a6a2820cb6cfac0ef9d98da89b1423b35e0443b8e8a7ada16c783d1"
+        },
+        {
+          "sample_id": "d3cea563280f1fb4",
+          "request_key": "POST https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList#6abe912da4c56564",
+          "request_url": "https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-07T10:47:28.755Z",
+          "extraction_ref": "list-5",
+          "body_file": "farasisenergy-official-careers/samples/list-5.json",
+          "body_sha256": "d3cea563280f1fb44dc7515058fd0194ea7fe402d7112b798d79162812692960"
+        }
+      ]
+    },
+    {
+      "source_key": "kengic-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "1622b53370195ddc",
+          "request_key": "POST https://kengic.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://kengic.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-07T10:47:30.344Z",
+          "extraction_ref": "csrf",
+          "body_file": "kengic-feishu-careers/samples/csrf.json",
+          "body_sha256": "1622b53370195ddcf6334da8784744ed29a02b49775532e4de9ca683070f27fa"
+        },
+        {
+          "sample_id": "af9189bef1b31932",
+          "request_key": "POST https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e8157a931dcad345",
+          "request_url": "https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:47:32.890Z",
+          "extraction_ref": "list-1",
+          "body_file": "kengic-feishu-careers/samples/list-1.json",
+          "body_sha256": "af9189bef1b319327d471d16a3f6dd7aa2081a0d3187790f35acd13aae6cd6cf"
+        },
+        {
+          "sample_id": "0cd2a07e9dd8fd1f",
+          "request_key": "POST https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#863914e08ec64215",
+          "request_url": "https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:47:34.494Z",
+          "extraction_ref": "list-2",
+          "body_file": "kengic-feishu-careers/samples/list-2.json",
+          "body_sha256": "0cd2a07e9dd8fd1fa09c68d935c804f0a32bf76917fc6b5a0ead6babcbca1a41"
+        },
+        {
+          "sample_id": "273035a2b95dfdaf",
+          "request_key": "POST https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#0614c0673b82bc63",
+          "request_url": "https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:47:36.140Z",
+          "extraction_ref": "list-3",
+          "body_file": "kengic-feishu-careers/samples/list-3.json",
+          "body_sha256": "273035a2b95dfdaf9a3a577229d98c543f14232fa49a584bc2d6cc76e40c9167"
+        },
+        {
+          "sample_id": "3868d99a662d5b6e",
+          "request_key": "POST https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#369f2147826fb9d5",
+          "request_url": "https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:47:37.661Z",
+          "extraction_ref": "list-4",
+          "body_file": "kengic-feishu-careers/samples/list-4.json",
+          "body_sha256": "3868d99a662d5b6eb0fa35ef36b42f4a4d69fb5150f1f7a5df358eb107d6e281"
+        },
+        {
+          "sample_id": "a884abc023216016",
+          "request_key": "POST https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e5612c15bc71d83d",
+          "request_url": "https://kengic.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-07T10:47:39.269Z",
+          "extraction_ref": "list-5",
+          "body_file": "kengic-feishu-careers/samples/list-5.json",
+          "body_sha256": "a884abc0232160166cd185ee14b9fa24102d1587f6454fcda64af6de9206bdda"
         }
       ]
     }

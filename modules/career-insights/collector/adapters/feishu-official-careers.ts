@@ -976,6 +976,12 @@ export const FEISHU_SOURCE_SPECS: readonly FeishuSourceSpec[] = [
     label: "正浩创新官方招聘（飞书）",
     companyName: "正浩创新",
   },
+  {
+    tenant: "kengic",
+    sourceKey: "kengic-feishu-careers",
+    label: "科捷智能官方招聘（飞书）",
+    companyName: "科捷智能",
+  },
 ];
 
 export const FEISHU_SOURCES: readonly CareerSourceDefinition[] = FEISHU_SOURCE_SPECS.map(

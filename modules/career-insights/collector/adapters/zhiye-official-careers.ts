@@ -2796,6 +2796,12 @@ export const ZHIYE_SOURCE_SPECS: readonly ZhiyeSourceSpec[] = [
     companyName: "常州承芯半导体有限公司",
     sparseJobCount: 4,
   },
+  {
+    tenant: "farasisenergy",
+    sourceKey: "farasisenergy-official-careers",
+    label: "孚能科技官方招聘",
+    companyName: "孚能科技",
+  },
 ];
 
 /**
