@@ -1,4 +1,4 @@
-import { Agent } from "undici";
+import { Agent, fetch as undiciFetch } from "undici";
 import { detectBlock } from "./block-detector.ts";
 import { AccessBlockedError, ConfigError, RequestTimeoutError, SchemeDowngradeError } from "./errors.ts";
 import { networkCallCounter } from "./transport.ts";
@@ -125,14 +125,22 @@ async function followRedirects(
   let currentUrl = request.url;
   assertSupportedScheme(currentUrl, request.sourceKey, "请求");
   for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
-    const response = await fetchImpl(currentUrl, {
+    const init: RequestInit = {
       method: request.method,
       headers: request.headers,
       redirect: "manual",
       signal,
       ...(request.body === undefined ? {} : { body: request.body }),
-      ...(request.tlsCurve === undefined ? {} : { dispatcher: tlsDispatcher(request.tlsCurve) }),
-    } as RequestInit & { dispatcher?: Agent });
+    };
+    // 全局 fetch 用的是 Node 内置 undici；把用户态 undici 的 Agent 传给它会因 Dispatcher 接口版本
+    // 不同报 invalid onRequestStart。指定曲线时改用同一个 undici 包的 fetch 与 Agent。
+    const response =
+      request.tlsCurve === undefined
+        ? await fetchImpl(currentUrl, init)
+        : ((await undiciFetch(currentUrl, {
+            ...init,
+            dispatcher: tlsDispatcher(request.tlsCurve),
+          } as unknown as Parameters<typeof undiciFetch>[1])) as unknown as Response);
     if (response.status >= 300 && response.status < 400) {
       if (request.method === "POST") {
         throw new ConfigError(
