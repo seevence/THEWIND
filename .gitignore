@@ -19,3 +19,9 @@ fontsource-noto-sans-sc-*.tgz
 *.mts
 *.tmp
 *.log
+
+# Local agent/security tooling output (machine-specific, not part of the product)
+.arts/
+.security/
+.workbuddy/
+report/SecurityReviewer.json
