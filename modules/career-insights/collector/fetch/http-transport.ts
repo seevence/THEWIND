@@ -1,3 +1,4 @@
+import { Agent, fetch as undiciFetch } from "undici";
 import { detectBlock } from "./block-detector.ts";
 import { AccessBlockedError, ConfigError, RequestTimeoutError, SchemeDowngradeError } from "./errors.ts";
 import { networkCallCounter } from "./transport.ts";
@@ -97,6 +98,22 @@ interface FollowResult {
 }
 
 /**
+ * 个别站点的默认 ECDHE 协商会给出 OpenSSL 拒绝的 ECPoint（ERR_SSL_BAD_ECPOINT）。
+ * 按曲线缓存一个 undici Agent，只在来源显式要求时使用，其他来源仍走全局 fetch。
+ */
+const tlsAgents = new Map<string, Agent>();
+
+function tlsDispatcher(curve: string): Agent {
+  const cached = tlsAgents.get(curve);
+  if (cached !== undefined) {
+    return cached;
+  }
+  const agent = new Agent({ connect: { ecdhCurve: curve } });
+  tlsAgents.set(curve, agent);
+  return agent;
+}
+
+/**
  * 手动跟随重定向，逐跳校验协议。
  * 使用 redirect:"manual" 是因为 fetch 只暴露最终 URL，链式 https→http→https 在 follow 模式下不可见。
  */
@@ -108,13 +125,22 @@ async function followRedirects(
   let currentUrl = request.url;
   assertSupportedScheme(currentUrl, request.sourceKey, "请求");
   for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
-    const response = await fetchImpl(currentUrl, {
+    const init: RequestInit = {
       method: request.method,
       headers: request.headers,
       redirect: "manual",
       signal,
       ...(request.body === undefined ? {} : { body: request.body }),
-    });
+    };
+    // 全局 fetch 用的是 Node 内置 undici；把用户态 undici 的 Agent 传给它会因 Dispatcher 接口版本
+    // 不同报 invalid onRequestStart。指定曲线时改用同一个 undici 包的 fetch 与 Agent。
+    const response =
+      request.tlsCurve === undefined
+        ? await fetchImpl(currentUrl, init)
+        : ((await undiciFetch(currentUrl, {
+            ...init,
+            dispatcher: tlsDispatcher(request.tlsCurve),
+          } as unknown as Parameters<typeof undiciFetch>[1])) as unknown as Response);
     if (response.status >= 300 && response.status < 400) {
       if (request.method === "POST") {
         throw new ConfigError(

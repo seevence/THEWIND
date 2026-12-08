@@ -1,0 +1,15 @@
+{
+  "sample_id": "f31197eb621f2d78",
+  "request_key": "GET https://tfs.mof.gov.cn/zhengcefabu/202611/t20261111_4004415.htm",
+  "request_url": "https://tfs.mof.gov.cn/zhengcefabu/202611/t20261111_4004415.htm",
+  "final_url": "https://tfs.mof.gov.cn/zhengcefabu/202611/t20261111_4004415.htm",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "f31197eb621f2d7828eb60292bcf5c9ab5b1af670119ef5dfd479bdbec30c08d",
+  "captured_at": "2026-12-07T01:27:13.528Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "mof-policy/samples/detail-2.html"
+}

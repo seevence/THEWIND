@@ -1,0 +1,15 @@
+{
+  "sample_id": "973dcc3a90457630",
+  "request_key": "GET http://hrss.hainan.gov.cn/hrss/0503/202611/4d7a9e8ccc0344939e4a539f3c3c0050.shtml",
+  "request_url": "http://hrss.hainan.gov.cn/hrss/0503/202611/4d7a9e8ccc0344939e4a539f3c3c0050.shtml",
+  "final_url": "http://hrss.hainan.gov.cn/hrss/0503/202611/4d7a9e8ccc0344939e4a539f3c3c0050.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "973dcc3a90457630cc7f499fb5dc02fdc982dc9a28161be38c6df101dced215c",
+  "captured_at": "2026-12-07T01:27:54.546Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "hi-hrss-policy/samples/detail-2.html"
+}

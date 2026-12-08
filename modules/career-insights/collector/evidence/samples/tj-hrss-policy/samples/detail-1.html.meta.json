@@ -1,0 +1,15 @@
+{
+  "sample_id": "358b952b8ff9b4c5",
+  "request_key": "GET https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202612/t20261201_7667265.html",
+  "request_url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202612/t20261201_7667265.html",
+  "final_url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/202612/t20261201_7667265.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "358b952b8ff9b4c588112f8f6678afdae90cf65925257bace3f28bbf07f966f2",
+  "captured_at": "2026-12-07T01:28:01.488Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "tj-hrss-policy/samples/detail-1.html"
+}

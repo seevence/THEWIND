@@ -29,7 +29,7 @@ background and cached, so pages never call a model.
 
 ## Data sources & license
 
-- Jobs (593 sources): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
+- Jobs (592 enabled sources; one upstream portal is offline): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
   Construction, plus iFLYTEK, Dahua, Inovance, Sunwoda, BOE, Sugon, H3C, Mindray, United Imaging, INVT, SANY,
   Venustech, Xinje, Roborock, Dreame, AAC Technologies, Piotech, SIASUN, EFORT, Hopewind, SofarSolar, Deye,
   Chipone, Mornsun and Unitree, and 27 new companies (public pages, linked back):
@@ -68,9 +68,12 @@ background and cached, so pages never call a model.
   no CAPTCHA, no reverse engineering. Companies include NIO, Li Auto, XPENG, J&T Express, Haidilao, Poizon, Dongchedi,
   Qunar, Bambu Lab, AGIBOT, ModelBest, Shengshu, AsiaInfo Security, Nations Technologies, AlphaESS and 36 more
   (full list in `FEISHU_SOURCE_SPECS`);
-- Policies (7 sources): public documents from the Chinese government portal, NDRC, Ministry of Education, the MOHRSS
-  "China Employment Network", Changsha Human Resources and Social Security Bureau, Hunan Provincial Department of
-  Education, and the Hunan Provincial Human Resources and Social Security Department notices;
+- Policies (42 sources): public documents from the Chinese government portal, NDRC (including its Planning Department
+  and national special-plan catalogue), Ministry of Education, the MOHRSS "China Employment Network", Ministry of
+  Finance, SASAC, Beijing and Guangdong government portals, and provincial/municipal human-resources, social-security
+  and education departments (Guangdong, Shandong, Beijing, Wuhan, Xi'an, Zhejiang, Sichuan, Fujian, Shanxi, Hainan,
+  Chongqing, Tianjin, Guiyang, Taiyuan, Xinjiang, Guizhou, Yantai, Quanzhou, Jiangsu, Henan, Hubei, Shaanxi, Liaoning),
+  including the full text of the 15th Five-Year Plan outline and the CPC Central Committee's recommendations;
 - The 439 zhiye-hosted sources (iFLYTEK, Dahua, Inovance, Sunwoda, BOE, Sugon, H3C, Mindray, United Imaging, INVT,
   SANY, Venustech, Xinje, Roborock, Dreame, AAC Technologies, Piotech, SIASUN, EFORT, Hopewind, SofarSolar, Deye,
   Chipone, Mornsun, Unitree, Maxscend, Chipsea, Delixi, Tengen, Goldwind, Wetown, CICC, Guosen Securities,

@@ -1,5 +1,5 @@
 // 政策结构化抽取回填：读取 career_policies.body_text → 模型抽取 → 证据句逐字校验 → 写 career_policy_extractions。
-// node scripts/backfill-policy-extractions.ts [--limit N] [--dry-run] [--json]
+// node scripts/backfill-policy-extractions.ts [--limit N] [--policy-id ID ...] [--dry-run] [--json]
 // 需要 MODEL_CALLS_ENABLED=true 与 LLM_* 配置；政策正文为空的历史行会被跳过，需先重新采集/导入。
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -12,6 +12,7 @@ import {
   POLICY_EXTRACTION_PURPOSE,
   extractPolicyStructure,
   listPoliciesForExtraction,
+  listPoliciesForExtractionByIds,
   savePolicyExtraction,
 } from "../modules/career-insights/backend/policy-extraction.ts";
 import { careerStepModel } from "../modules/career-insights/backend/models.ts";
@@ -56,6 +57,17 @@ function describeError(error: unknown): string {
   return error instanceof Error ? `${error.name}: ${error.message}` : String(error);
 }
 
+/** 可重复的 --policy-id：只回填指定政策，避免按 published_at 顺序先抽到大量低价值条目。 */
+function repeatedArg(name: string): string[] {
+  const values: string[] = [];
+  for (let index = 0; index < process.argv.length; index += 1) {
+    if (process.argv[index] !== name) continue;
+    const value = process.argv[index + 1];
+    if (value !== undefined && !value.startsWith("--")) values.push(value);
+  }
+  return values;
+}
+
 interface Summary {
   ok: boolean;
   dry_run: boolean;
@@ -83,6 +95,7 @@ async function run(): Promise<void> {
   const jsonMode = process.argv.includes("--json");
   const dryRun = process.argv.includes("--dry-run");
   const limit = positiveIntArg("--limit", DEFAULT_LIMIT, MAX_LIMIT);
+  const policyIds = repeatedArg("--policy-id");
 
   loadDotEnvIfPresent();
   const { config } = await import("../packages/backend/src/config.ts");
@@ -104,7 +117,10 @@ async function run(): Promise<void> {
       SELECT count(*)::text AS count FROM career_policies WHERE body_text = ''`;
     const skippedEmptyBody = Number.parseInt(countRows[0]?.count ?? "0", 10);
 
-    const policies = await listPoliciesForExtraction(sql, limit);
+    const policies =
+      policyIds.length > 0
+        ? await listPoliciesForExtractionByIds(sql, policyIds)
+        : await listPoliciesForExtraction(sql, limit);
     let extracted = 0;
     let failed = 0;
     let retried = 0;

@@ -1,0 +1,14 @@
+{
+  "sample_id": "edf2b1cc2119b482",
+  "request_key": "GET http://jyt.jiangsu.gov.cn/col/col77615/index.html",
+  "request_url": "http://jyt.jiangsu.gov.cn/col/col77615/index.html",
+  "final_url": "http://jyt.jiangsu.gov.cn/col/col77615/index.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "edf2b1cc2119b482eecb2b5ed8efac050bcce83dff79c11b860effa3926bf373",
+  "captured_at": "2026-12-07T01:27:39.934Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "js-jyt-policy/samples/list-1.html"
+}

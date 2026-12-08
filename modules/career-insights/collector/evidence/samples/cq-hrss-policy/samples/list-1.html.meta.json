@@ -1,0 +1,15 @@
+{
+  "sample_id": "9219fa8146c6d7a4",
+  "request_key": "GET https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/",
+  "request_url": "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/",
+  "final_url": "https://rlsbj.cq.gov.cn/zwgk_182/zfxxgkml/zcwj_145360/jfxzgfxwj/",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "9219fa8146c6d7a42f71d26cc3f075720d1d194b3020f3309433b24c8eac497f",
+  "captured_at": "2026-12-07T01:27:56.107Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "cq-hrss-policy/samples/list-1.html"
+}

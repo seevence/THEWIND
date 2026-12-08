@@ -1,0 +1,15 @@
+{
+  "sample_id": "2e3c7e8d9fa9afbb",
+  "request_key": "GET http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202611/t20261124_4005326.htm",
+  "request_url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202611/t20261124_4005326.htm",
+  "final_url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202611/t20261124_4005326.htm",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "2e3c7e8d9fa9afbba18bbe4f19e9e3ccff332bb9377fa5890ee32b79c33e3658",
+  "captured_at": "2026-12-07T01:27:11.941Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "mof-policy/samples/detail-1.html"
+}

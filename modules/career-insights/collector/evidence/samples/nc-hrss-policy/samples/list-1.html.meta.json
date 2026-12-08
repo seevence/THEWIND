@@ -1,0 +1,15 @@
+{
+  "sample_id": "77a210c9a94483f4",
+  "request_key": "GET https://rsj.nc.gov.cn/ncsrsj/zcfg/nav_list.shtml",
+  "request_url": "https://rsj.nc.gov.cn/ncsrsj/zcfg/nav_list.shtml",
+  "final_url": "https://rsj.nc.gov.cn/ncsrsj/zcfg/nav_list.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "77a210c9a94483f4fc239b69f40c65ded7f970ee3b4aa26107029bfe4b0b55dc",
+  "captured_at": "2026-12-07T01:28:35.400Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "nc-hrss-policy/samples/list-1.html"
+}

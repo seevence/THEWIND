@@ -15,6 +15,7 @@ import {
   composeCareerBrief,
   generateCareerBrief,
   loadCareerBrief,
+  policyTargetLabels,
   type CareerBriefInputV1,
   type CareerBriefLlmCaller,
 } from "../backend/brief.ts";
@@ -352,11 +353,11 @@ test("the prompt input uses Chinese display names and percentages instead of int
   assert.ok(user.includes("可引用证据"));
 });
 
-test("the default prompt version is career-brief/6", () => {
+test("the default prompt version is career-brief/18", () => {
   const record = composeCareerBrief(input(), draft(), { generated_at: "2026-11-20T01:00:00.000Z" });
 
   assert.equal(record.prompt_version, CAREER_BRIEF_PROMPT_VERSION);
-  assert.equal(record.prompt_version, "career-brief/6");
+  assert.equal(record.prompt_version, "career-brief/18");
 });
 
 test("the system prompt keeps the Chinese-only, Chinese-name and percentage constraints", () => {
@@ -379,22 +380,94 @@ test("the prompt includes long-term policy supply and Chinese short-term weekly 
       policies: [{
         policy_item_id: "policy-long-1",
         title: "人工智能人才政策",
-        target_chains: ["大模型"],
+        target_chains: ["人工智能（模型/算法）"],
+        representative_jobs: ["算法工程师", "数据工程师"],
         relevant_job_count: 8,
         company_count: 3,
+        observed_job_count: 210,
+        previous_observed_job_count: 175,
+        observed_job_delta: 35,
+        new_job_count: 40,
       }],
     },
     short_term: shortTerm(),
   }));
 
-  for (const text of ["长期趋势", "政策方向", "目标产业链节点", "相关岗位数", "短期趋势", "仅批次变动", "真实新发布岗位数", "50.0%"]) {
+  for (const text of ["长期趋势", "政策方向", "目标产业链", "代表岗位", "算法工程师", "相关岗位数", "短期趋势", "仅批次变动", "真实新发布岗位数", "50.0%"]) {
     assert.ok(user.includes(text), text);
   }
   for (const internal of ["policy_item_id", "short_term", "long_term", "real_new", "evidence_job_ids"]) {
     assert.equal(user.includes(internal), false, internal);
   }
   assert.ok(system.includes("不得把政策写成岗位变化的原因，不作因果推断"));
+  assert.ok(system.includes("长期趋势由页面按字段展示"));
+  assert.ok(system.includes("primary_chains"));
+  assert.ok(system.includes("必须原样取自该方向的「目标产业链」"));
+  assert.ok(user.includes("近30天观测岗位数"));
+  assert.ok(user.includes("观测岗位数变化"));
+  assert.ok(user.includes("近30天新增岗位数"));
+  assert.ok(system.includes("facts 与 inferences 都不要写长期方向条目"));
+  assert.ok(system.includes("inferences 只写短期趋势、技能信号和总体判断"));
+  assert.ok(system.includes("只在 limitations 中写明"));
   assert.ok(system.includes("观察窗口 X 天（不足 30 天），暂不给出短期趋势"));
+});
+
+test("policy target labels fall back to primary industry names when no chain node is matched", () => {
+  const extraction = {
+    schema_version: "1.0" as const,
+    policy_item_id: "policy-targets-1",
+    policy_title: "关于促进中医药与养老服务发展的意见",
+    model_version: "test-model",
+    prompt_version: "policy-extraction/3",
+    extracted_at: "2026-12-07T00:00:00.000Z",
+    industries: [
+      {
+        industry_name: "中医药",
+        industry_code: null,
+        chain_node: null,
+        confidence: 0.9,
+        is_primary: true,
+        evidence_quote: "促进中医药传承创新",
+      },
+      {
+        industry_name: "养老服务",
+        industry_code: null,
+        chain_node: null,
+        confidence: 0.8,
+        is_primary: true,
+        evidence_quote: "扩大养老服务供给",
+      },
+      {
+        industry_name: "顺带提及的行业",
+        industry_code: null,
+        chain_node: null,
+        confidence: 0.4,
+        is_primary: false,
+        evidence_quote: "带动相关行业发展",
+      },
+    ],
+    occupations: [],
+    instruments: [],
+    overall_confidence: 0.8,
+    limitations: [],
+  };
+
+  assert.deepEqual(policyTargetLabels(extraction), ["中医药", "养老服务"]);
+
+  const chained = {
+    ...extraction,
+    industries: [
+      {
+        industry_name: "新型储能",
+        industry_code: "IND_POWER_STORAGE",
+        chain_node: "电芯/电池",
+        confidence: 0.9,
+        is_primary: true,
+        evidence_quote: "发展新型储能",
+      },
+    ],
+  };
+  assert.deepEqual(policyTargetLabels(chained), ["电力电子/新型储能（电芯/电池）"]);
 });
 
 test("a short observation window removes contradictory claims and adds the same fixed limit", () => {
@@ -406,7 +479,7 @@ test("a short observation window removes contradictory claims and adds the same 
   const expected = "观察窗口 12 天（不足 30 天），暂不给出短期趋势";
 
   assert.equal(record.inferences.some((line) => line.includes("增长")), false);
-  assert.ok(record.inferences.includes(expected));
+  assert.equal(record.inferences.includes(expected), false);
   assert.ok(record.limitations.includes(expected));
 });
 
@@ -680,4 +753,64 @@ test("the brief route rejects query parameters", async () => {
   const response = await app.inject({ method: "GET", url: "/api/site/career-insights/brief?window_days=7" });
   assert.equal(response.statusCode, 400);
   await app.close();
+});
+
+test("the composed brief carries field-level long-term directions for the page layout", () => {
+  const record = composeCareerBrief(
+    input({
+      long_term: {
+        policies: [{
+          policy_item_id: "policy-long-2",
+          title: "十五五规划纲要",
+          target_chains: ["半导体和集成电路", "人工智能（模型/算法）"],
+          representative_jobs: ["集成电路工程技术人员", "人工智能工程技术人员"],
+          relevant_job_count: 452,
+          company_count: 109,
+          observed_job_count: 210,
+          previous_observed_job_count: 175,
+          observed_job_delta: 35,
+          new_job_count: 40,
+        }],
+      },
+    }),
+    draft({ primary_chains: ["人工智能（模型/算法）"] }),
+    { generated_at: "2026-11-20T01:00:00.000Z" },
+  );
+
+  assert.deepEqual(record.long_term, [{
+    policy_title: "十五五规划纲要",
+    primary_chain: "人工智能（模型/算法）",
+    target_chains: ["半导体和集成电路", "人工智能（模型/算法）"],
+    relevant_job_count: 452,
+    company_count: 109,
+    observed_job_count: 210,
+    previous_observed_job_count: 175,
+    observed_job_delta: 35,
+    new_job_count: 40,
+    representative_jobs: ["集成电路工程技术人员", "人工智能工程技术人员"],
+  }]);
+});
+test("an unknown primary chain falls back to the first target chain", () => {
+  const record = composeCareerBrief(
+    input({
+      long_term: {
+        policies: [{
+          policy_item_id: "policy-long-3",
+          title: "十五五规划纲要",
+          target_chains: ["半导体和集成电路", "人工智能（模型/算法）"],
+          representative_jobs: ["集成电路工程技术人员"],
+          relevant_job_count: 10,
+          company_count: 3,
+          observed_job_count: 8,
+          previous_observed_job_count: 5,
+          observed_job_delta: 3,
+          new_job_count: 2,
+        }],
+      },
+    }),
+    draft({ primary_chains: ["不存在的产业链"] }),
+    { generated_at: "2026-11-20T01:00:00.000Z" },
+  );
+
+  assert.equal(record.long_term?.[0]?.primary_chain, "半导体和集成电路");
 });

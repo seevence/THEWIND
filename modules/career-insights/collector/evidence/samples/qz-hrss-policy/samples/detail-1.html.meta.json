@@ -1,0 +1,15 @@
+{
+  "sample_id": "be33136d85be451b",
+  "request_key": "GET http://rsj.quanzhou.gov.cn/zwgk/zfxxgkzl/zfxxgkml/202611/t20261117_3344392.htm",
+  "request_url": "http://rsj.quanzhou.gov.cn/zwgk/zfxxgkzl/zfxxgkml/202611/t20261117_3344392.htm",
+  "final_url": "http://rsj.quanzhou.gov.cn/zwgk/zfxxgkzl/zfxxgkml/202611/t20261117_3344392.htm",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "be33136d85be451be2e36e41531ce367a503c7417061f4112b0ae5c77f0f3cc3",
+  "captured_at": "2026-12-07T01:29:11.431Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "qz-hrss-policy/samples/detail-1.html"
+}

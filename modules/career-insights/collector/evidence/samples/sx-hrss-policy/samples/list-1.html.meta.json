@@ -1,0 +1,15 @@
+{
+  "sample_id": "409f891993db908a",
+  "request_key": "GET https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/",
+  "request_url": "https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/",
+  "final_url": "https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "409f891993db908aeb18eb947ac8d9647896f7b640eb90e6ff19cc559e5ca7cf",
+  "captured_at": "2026-12-07T01:27:48.181Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone",
+  "body_file": "sx-hrss-policy/samples/list-1.html"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "4c8c713da15f5ebf",
+  "request_key": "GET https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/index.html",
+  "request_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/index.html",
+  "final_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/index.html",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "4c8c713da15f5ebf97becaecdd0ae1a93b5092319154b2b7eaba5e966fa60426",
+  "captured_at": "2026-12-07T01:27:15.033Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "gd-hrss-policy/samples/list-1.html"
+}

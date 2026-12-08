@@ -12,7 +12,7 @@ export const HOME_BRIEF_LIMIT = 3;
  */
 export type HomeBriefViewV1 = Pick<
   CareerBriefV1,
-  "generated_at" | "sample_size" | "confidence" | "inferences" | "actions"
+  "generated_at" | "sample_size" | "window_days" | "confidence" | "inferences" | "actions" | "long_term"
 >;
 
 /**

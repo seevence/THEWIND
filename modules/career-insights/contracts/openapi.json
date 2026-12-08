@@ -2775,6 +2775,36 @@
               "medium",
               "high"
             ]
+          },
+          "long_term": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "policy_title",
+                "primary_chain",
+                "target_chains",
+                "relevant_job_count",
+                "company_count",
+                "observed_job_count",
+                "previous_observed_job_count",
+                "observed_job_delta",
+                "new_job_count",
+                "representative_jobs"
+              ],
+              "properties": {
+                "policy_title": { "type": "string" },
+                "primary_chain": { "type": "string" },
+                "target_chains": { "type": "array", "items": { "type": "string" } },
+                "relevant_job_count": { "type": "integer", "minimum": 0 },
+                "company_count": { "type": "integer", "minimum": 0 },
+                "observed_job_count": { "type": "integer", "minimum": 0 },
+                "previous_observed_job_count": { "type": ["integer", "null"], "minimum": 0 },
+                "observed_job_delta": { "type": ["integer", "null"] },
+                "new_job_count": { "type": "integer", "minimum": 0 },
+                "representative_jobs": { "type": "array", "items": { "type": "string" } }
+              }
+            }
           }
         }
       }

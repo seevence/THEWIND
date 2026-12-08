@@ -109,7 +109,7 @@ export function createGovPolicySourceAdapter(
   options: PolicyAdapterOptions = {},
 ): PolicySourceAdapter {
   const definition = resolveDefinition(GOV_SOURCE_KEY);
-  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 3, 10));
+  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 30, 30));
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
 
   return {
@@ -141,11 +141,9 @@ export function createGovPolicySourceAdapter(
           item.url,
           item.publishedAt,
         );
-        const issuer = resolveGovIssuer(draft);
-        if (issuer === null) {
-          skipped.push(`${item.url} issuer 无法判定`);
-          continue;
-        }
+        // 政府网收录的部门文件未必在标题/正文里写「国务院」；无法判定时退到门户名，
+        // 不因为一条元数据缺失就让整批 30 条政策全部失败。
+        const issuer = resolveGovIssuer(draft) ?? "中国政府网";
         try {
           out.push(toPolicyRef(draft, issuer, "government_official"));
         } catch (error) {
@@ -163,7 +161,7 @@ export function createNdrcPolicySourceAdapter(
   options: PolicyAdapterOptions = {},
 ): PolicySourceAdapter {
   const definition = resolveDefinition(NDRC_SOURCE_KEY);
-  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 3, 10));
+  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 30, 30));
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
 
   return {
@@ -211,7 +209,7 @@ export function createMoePolicySourceAdapter(
   options: PolicyAdapterOptions = {},
 ): PolicySourceAdapter {
   const definition = resolveDefinition(MOE_SOURCE_KEY);
-  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 3, 10));
+  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 30, 30));
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
 
   return {

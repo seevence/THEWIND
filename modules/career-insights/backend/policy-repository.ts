@@ -91,6 +91,10 @@ function jsonThemes(themeIds: readonly string[]) {
   return postgresSql.json(themeIds as unknown as JSONValue);
 }
 
+/**
+ * 政策原文必须是官方来源。政府域名允许 http：部分部委/地方站点只提供明文页面
+ * （如长沙人社局、国资委），来源定义里已如实标注篡改风险；媒体来源仍要求 https。
+ */
 function isOfficialUrl(value: string): boolean {
   let url: URL;
   try {
@@ -98,7 +102,8 @@ function isOfficialUrl(value: string): boolean {
   } catch {
     return false;
   }
-  if (url.protocol !== "https:") return false;
+  const isGovernmentHost = url.hostname === "gov.cn" || url.hostname.endsWith(".gov.cn");
+  if (url.protocol !== "https:" && !(url.protocol === "http:" && isGovernmentHost)) return false;
   return OFFICIAL_HOSTS.some((host) => url.hostname === host || url.hostname.endsWith(`.${host}`));
 }
 

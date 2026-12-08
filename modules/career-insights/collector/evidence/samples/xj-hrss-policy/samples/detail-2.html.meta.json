@@ -1,0 +1,15 @@
+{
+  "sample_id": "e30391e7c1699991",
+  "request_key": "GET https://rst.xinjiang.gov.cn/xjrst/zcwj/202608/1e75f9f817b34b679f18b5168160c025.shtml",
+  "request_url": "https://rst.xinjiang.gov.cn/xjrst/zcwj/202608/1e75f9f817b34b679f18b5168160c025.shtml",
+  "final_url": "https://rst.xinjiang.gov.cn/xjrst/zcwj/202608/1e75f9f817b34b679f18b5168160c025.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "e30391e7c1699991c71db0194fb32571d743e7e91f3bfb1e523ae2891426bd04",
+  "captured_at": "2026-12-07T01:28:57.405Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "xj-hrss-policy/samples/detail-2.html"
+}

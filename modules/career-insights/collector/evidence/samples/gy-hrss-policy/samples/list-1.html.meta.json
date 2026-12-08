@@ -1,0 +1,15 @@
+{
+  "sample_id": "856f04c061af13bc",
+  "request_key": "GET https://rsj.guiyang.gov.cn/zfxxgk/fdzdgklm/zfxxgkfggw/fggwbmwj/",
+  "request_url": "https://rsj.guiyang.gov.cn/zfxxgk/fdzdgklm/zfxxgkfggw/fggwbmwj/",
+  "final_url": "https://rsj.guiyang.gov.cn/zfxxgk/fdzdgklm/zfxxgkfggw/fggwbmwj/",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "856f04c061af13bceb6bbed9e866865f0c14753862ad5d7b98ebd1498264f702",
+  "captured_at": "2026-12-07T01:28:03.971Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=1",
+  "body_file": "gy-hrss-policy/samples/list-1.html"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "12371de6f9f0c0df",
+  "request_key": "GET https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/index.html",
+  "request_url": "https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/index.html",
+  "final_url": "https://www.gd.gov.cn/zwgk/wjk/qbwj/yf/index.html",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "12371de6f9f0c0dfaa3684b4c373c8df7328e8f8ac1acac8c8a35e61eea5fd9a",
+  "captured_at": "2026-12-07T02:32:36.817Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=2",
+  "body_file": "gd-gov-plan-policy/samples/list-1.html"
+}

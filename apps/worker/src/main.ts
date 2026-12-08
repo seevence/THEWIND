@@ -14,12 +14,14 @@ import { registerSchedules } from "./schedules.ts";
 import { ensureContentTargets } from "@aihot/backend/notify/deliver";
 import { startHeartbeat } from "@aihot/backend/operations/heartbeat";
 import { closeInterruptedRuns } from "@aihot/backend/jobs/runs";
+import { retryDatabaseStartup } from "@aihot/backend/jobs/startup";
 
 installModules(SERVER_MODULES);
 assertProductionSecrets([["auth", "IMG_PROXY_SIGN_SECRET"]]);
 
-await ensureContentTargets();
-await closeInterruptedRuns();
+// db 容器 healthy 时 PostgreSQL 仍可能处于 recovery，启动期这两处读写先重试，避免 worker 崩溃重启。
+await retryDatabaseStartup("ensureContentTargets", ensureContentTargets);
+await retryDatabaseStartup("closeInterruptedRuns", closeInterruptedRuns);
 const boss = await getBoss({ supervise: true });
 await registerContentJobs(boss);
 if (process.env.COLLECT_ENABLED === "true") await registerSourceJobs(boss);

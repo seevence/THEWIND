@@ -1,0 +1,15 @@
+{
+  "sample_id": "95de7da2b96e32f0",
+  "request_key": "GET https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+  "request_url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+  "final_url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "95de7da2b96e32f02aceb9a03e27111bd167075b303199d2e8c459c6c52ae3c1",
+  "captured_at": "2026-12-07T01:27:10.549Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "mof-policy/samples/list-1.html"
+}

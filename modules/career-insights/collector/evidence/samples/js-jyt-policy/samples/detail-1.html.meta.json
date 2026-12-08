@@ -1,0 +1,15 @@
+{
+  "sample_id": "c4e4e929cff61ebe",
+  "request_key": "GET http://jyt.jiangsu.gov.cn/art/2026/5/8/art_77616_11809395.html",
+  "request_url": "http://jyt.jiangsu.gov.cn/art/2026/5/8/art_77616_11809395.html",
+  "final_url": "http://jyt.jiangsu.gov.cn/art/2026/5/8/art_77616_11809395.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "c4e4e929cff61ebe64978480be9fe9a8fbc797cf3205b5a183e99c6bfcfcc5f1",
+  "captured_at": "2026-12-07T01:27:41.008Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone",
+  "body_file": "js-jyt-policy/samples/detail-1.html"
+}

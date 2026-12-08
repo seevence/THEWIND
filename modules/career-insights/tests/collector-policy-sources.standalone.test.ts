@@ -140,7 +140,7 @@ function govStub(listHtml: string, detailHtml: string): FetchTransport {
   };
 }
 
-test("国务院政策 issuer 无法判定时整批 ParseFailedError，不返回部分成功", async () => {
+test("国务院政策 issuer 无法判定时回退到「中国政府网」，不让整批 30 条全部失败", async () => {
   const listHtml =
     '<ul><li><a href="https://www.gov.cn/zhengce/202611/content_9001.htm">某部门关于推动就业工作的通知</a><span>2026-11-18</span></li></ul>';
   const detailHtml =
@@ -149,14 +149,9 @@ test("国务院政策 issuer 无法判定时整批 ParseFailedError，不返回�
     sleep: async () => {},
   });
 
-  await assert.rejects(adapter.collect(), (error: unknown) => {
-    assert.ok(error instanceof ParseFailedError);
-    assert.equal(error.failureType, "parse_failed");
-    assert.equal(error.sourceKey, "state-council-policy");
-    assert.match(error.message, /issuer 无法判定/);
-    assert.match(error.message, /content_9001\.htm/);
-    return true;
-  });
+  const policies = await adapter.collect();
+  assert.equal(policies.length, 1);
+  assert.equal(policies[0]?.issuer, "中国政府网");
 });
 
 test("国务院政策缺少发布时间时整批 ParseFailedError，不静默丢弃", async () => {

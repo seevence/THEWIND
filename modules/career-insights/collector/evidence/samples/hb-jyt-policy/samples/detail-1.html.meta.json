@@ -1,0 +1,15 @@
+{
+  "sample_id": "295bc4c6b96e06d9",
+  "request_key": "GET http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/202601/t20260105_5848377.shtml",
+  "request_url": "http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/202601/t20260105_5848377.shtml",
+  "final_url": "http://jyt.hubei.gov.cn/zfxxgk/zc_GK2020/gfxwj_GK2020/202601/t20260105_5848377.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "295bc4c6b96e06d9b82f57628da02cb8ed56686568bf27bce4c01dda98302730",
+  "captured_at": "2026-12-07T01:28:21.756Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone,icp_license",
+  "body_file": "hb-jyt-policy/samples/detail-1.html"
+}

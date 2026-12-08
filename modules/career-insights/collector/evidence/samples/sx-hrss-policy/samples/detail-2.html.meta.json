@@ -1,0 +1,15 @@
+{
+  "sample_id": "4c6045f860ccdc22",
+  "request_key": "GET https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202603/t20260317_10081450.shtml",
+  "request_url": "https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202603/t20260317_10081450.shtml",
+  "final_url": "https://rst.shanxi.gov.cn/zwyw/zcfg/bmwj/202603/t20260317_10081450.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "4c6045f860ccdc22e4b32f5915473543b2422563f114d2cb708f49e51d7bd80b",
+  "captured_at": "2026-12-07T01:27:51.076Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:org_phone",
+  "body_file": "sx-hrss-policy/samples/detail-2.html"
+}

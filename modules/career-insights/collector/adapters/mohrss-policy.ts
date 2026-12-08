@@ -29,7 +29,7 @@ export const MOHRSS_POLICY_LIST_URL = "https://chinajob.mohrss.gov.cn/zcfg/zxzc/
 const PAGE_TIMEOUT_MS = 25_000;
 const MIN_INTERVAL_MS = 1_000;
 const MAX_PAGES = 3;
-const MAX_ITEMS = 10;
+const MAX_ITEMS = 30;
 const EXCERPT_LENGTH = 200;
 const MAX_THEMES = 3;
 const MIN_BODY_LENGTH = 20;
@@ -264,8 +264,8 @@ export function createMohrssPolicyAdapter(
   options: MohrssAdapterOptions = {},
 ): PolicySourceAdapter {
   const definition = resolveMohrssDefinition();
-  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 3, MAX_ITEMS));
-  const pageLimit = Math.max(1, Math.min(options.pageLimit ?? 1, MAX_PAGES));
+  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 30, MAX_ITEMS));
+  const pageLimit = Math.max(1, Math.min(options.pageLimit ?? 2, MAX_PAGES));
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
 
   return {

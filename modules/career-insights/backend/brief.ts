@@ -4,20 +4,25 @@
 // 落库前再做一次确定性中文化清洗，任何数字都仍然必须已在输入中出现。
 import type { Db } from "@aihot/backend/db";
 import { BEIJING_TIMEZONE } from "@aihot/contracts/time";
-import type { CareerBriefV1, CareerShortTermTrendV1 } from "../contracts/insights.ts";
+import type { CareerBriefLongTermDirectionV1, CareerBriefV1, CareerShortTermTrendV1 } from "../contracts/insights.ts";
+import type { PolicyExtractionV1 } from "../contracts/policy-extraction.ts";
 import { ROLE_FAMILY_LABELS, SKILL_LABELS } from "../data/dictionaries.ts";
+import { INDUSTRY_CHAINS } from "../data/industry-chains.ts";
 import { loadCareerCatalog, type CareerCatalogOptions } from "./career-catalog.ts";
 import { loadCareerShortTermTrend } from "./career-trends.ts";
 import { listPolicyExtractions } from "./policy-extraction.ts";
 import { careerPolicyRelevanceSql } from "./policy-relevance.ts";
 
-export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/6";
+export const CAREER_BRIEF_PROMPT_VERSION = "career-brief/18";
 export const CAREER_BRIEF_PURPOSE = "career-brief";
 export const CAREER_BRIEF_CONTRACT_VERSION = "0.1" as const;
 
 const MAX_FACT_CHARS = 60;
 const JOB_EVIDENCE_LIMIT = 10;
 const POLICY_EVIDENCE_LIMIT = 5;
+const MAX_POLICY_TARGET_LABELS = 6;
+const MAX_LONG_TERM_POLICIES = 3;
+const MAX_REPRESENTATIVE_JOBS = 3;
 const MIN_OBSERVATION_DAYS = 2;
 const SHORT_TERM_MIN_OBSERVATION_DAYS = 30;
 const MAX_TOKENS_HINT = "不超过 60 个字";
@@ -46,11 +51,12 @@ const YEAR_MAX = 2100;
 
 const SYSTEM_PROMPT = [
   "你是学生就业数据研判助手。输入是一份中文 JSON 聚合统计：数据截止、观察窗天数、样本量、观测日数、方向、职位、技能、技能占比分母、政策长期方向、岗位供给、短期周度变化，以及可引用证据；所有名称都是中文展示值。",
-  "只输出一个 JSON 对象，字段为 facts、inferences、actions、limitations、confidence、evidence，不要输出 JSON 之外的文字。",
+  "只输出一个 JSON 对象，字段为 facts、inferences、actions、limitations、confidence、evidence、primary_chains，不要输出 JSON 之外的文字。",
   "正文（facts、inferences、actions、limitations 的文本）必须全部使用中文，不得出现任何内部 ID、英文标识或英文字段名（例如 role_family、skills、share、ai_application_development、data_analysis 都不得出现在正文里）；JSON 字段名（facts、inferences、actions、limitations、confidence、evidence）、枚举值（job/policy、low/medium/high）与证据编号（UUID）属于接口格式，不在此限。引用职族或技能必须使用输入里的中文名称；引用技能占比必须写成百分比并在同一处说明分母（例如「占 166 个有技能岗位的 43.4%」），不要单独写百分比、不要写小数或 share；facts、inferences、actions、limitations 都适用。日期只写中文年月日（如 2026年11月25日），不要写 ISO 时间戳、T、Z、毫秒或生成时间。",
   "facts：只陈述输入中已有的事实，每条只写一件事（不要在一句里罗列多个方向或技能），每条不超过 60 个字；inferences：趋势推断，必须写明观察窗或置信度措辞；actions：给学生可执行的准备建议；limitations：数据与方法的限制。",
-  "facts 和 inferences 都必须包含长期趋势：输入有政策长期方向时，facts 至少一条写政策目标产业方向与相关岗位数、公司数；inferences 至少一条写长期方向判断。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
-  "短期趋势只依据输入的短期状态、原因和周度数据。短期观察窗口不足 30 天时，在 inferences 和 limitations 中写明“观察窗口 X 天（不足 30 天），暂不给出短期趋势”，不得输出需求上升或下降判断。",
+  "长期趋势由页面按字段展示（政策方向、产业链、相关岗位数、公司数、近 30 天观测岗位数与变化、代表岗位），facts 与 inferences 都不要写长期方向条目，也不要在正文重复这些字段；inferences 只写短期趋势、技能信号和总体判断。长期趋势只陈述供给事实，不得把政策写成岗位变化的原因，不作因果推断。",
+  "primary_chains：按输入「长期趋势.政策方向」的顺序，为每个方向选择一个最相关的产业链，必须原样取自该方向的「目标产业链」；只输出字符串数组，不写解释，不要输出内部 ID。",
+  "短期趋势只依据输入的短期状态、原因和周度数据。短期观察窗口不足 30 天时，只在 limitations 中写明“观察窗口 X 天（不足 30 天），暂不给出短期趋势”，不得输出需求上升或下降判断。",
   `只能使用输入中已经出现的数字，禁止编造或自行推算新数字（facts 每条${MAX_TOKENS_HINT}）。禁止任何算术运算（加、减、乘、除、求和、合并、平均、占比换算）；不要把一个以上输入数字组合成一个新数字，也不要写“合计/总共/累计”等汇总数；需要比较时分别引用两个原始数字。`,
   "引用技能必须使用输入「技能」中的具体技能名称（如 Python、英语、数据分析、单片机、PLC），不得用「自动化」「电子电路」「测试」等宽泛技术类别替代；输入没有具体技能时不要编造。",
   "evidence：只能引用输入「可引用证据」中已有的编号；输出时 kind 取 job（对应类型 岗位）或 policy（对应类型 政策），id 填该编号，title 原样返回；没有可引用项时给空数组。",
@@ -158,8 +164,13 @@ export interface CareerBriefInputV1 {
       policy_item_id: string;
       title: string;
       target_chains: string[];
+      representative_jobs: string[];
       relevant_job_count: number;
       company_count: number;
+      observed_job_count: number;
+      previous_observed_job_count: number | null;
+      observed_job_delta: number | null;
+      new_job_count: number;
     }>;
   } | null;
   evidence_candidates: CareerBriefEvidenceV1[];
@@ -197,7 +208,12 @@ interface CareerBriefPromptInputV1 {
   长期趋势: {
     政策方向: Array<{
       政策标题: string;
-      目标产业链节点: string[];
+      目标产业链: string[];
+      代表岗位: string[];
+      近30天观测岗位数: number;
+      上一周期观测岗位数: number | null;
+      观测岗位数变化: number | null;
+      近30天新增岗位数: number;
       相关岗位数: number;
       相关公司数: number;
     }>;
@@ -283,6 +299,120 @@ interface PolicySupplyRow {
   company_count: number;
 }
 
+interface PolicyJobTitleRow {
+  policy_item_id: string;
+  title: string;
+  score: number;
+}
+
+interface PolicyTrendRow {
+  policy_item_id: string;
+  observed_current: number;
+  observed_previous: number;
+  new_current: number;
+}
+
+interface ObservationSpanRow {
+  first_at: Date | null;
+  last_at: Date | null;
+}
+
+const CHAIN_BY_NODE: ReadonlyMap<string, string> = new Map(
+  INDUSTRY_CHAINS.flatMap((chain) =>
+    chain.nodes.map((node) => [node.name, chain.name] as const),
+  ),
+);
+
+interface PolicyTargetEntry {
+  readonly key: string;
+  readonly label: string;
+  readonly chainName: string | null;
+  readonly nodes: string[];
+}
+
+/**
+ * 政策目标方向：链节点能对上产业词典时写成「产业链（节点、节点）」，否则回退主行业名称。
+ * 只保留 chain_node 会让养老、教育、中医药等未进 8 条产业链的政策从长期趋势里消失；
+ * 只写节点又看不出属于哪条产业链，读者无法判断方向。
+ */
+export function policyTargetLabels(extraction: PolicyExtractionV1): string[] {
+  const primary = extraction.industries.filter((industry) => industry.is_primary !== false);
+  const entries: PolicyTargetEntry[] = [];
+  const index = new Map<string, PolicyTargetEntry>();
+
+  for (const industry of primary) {
+    const node = industry.chain_node?.trim() ?? "";
+    if (node.length > 0) {
+      const chainName = CHAIN_BY_NODE.get(node);
+      if (chainName === undefined) {
+        const key = `node:${node}`;
+        if (!index.has(key)) {
+          const entry = { key, label: node, chainName: null, nodes: [] };
+          entries.push(entry);
+          index.set(key, entry);
+        }
+        continue;
+      }
+      const key = `chain:${chainName}`;
+      const existing = index.get(key);
+      if (existing !== undefined) {
+        if (!existing.nodes.includes(node)) existing.nodes.push(node);
+        continue;
+      }
+      const entry = { key, label: chainName, chainName, nodes: [node] };
+      entries.push(entry);
+      index.set(key, entry);
+      continue;
+    }
+
+    const name = industry.industry_name.trim();
+    if (name.length === 0) continue;
+    const key = `industry:${name}`;
+    if (index.has(key)) continue;
+    const entry = { key, label: name, chainName: null, nodes: [] };
+    entries.push(entry);
+    index.set(key, entry);
+  }
+
+  return entries
+    .slice(0, MAX_POLICY_TARGET_LABELS)
+    .map((entry) =>
+      entry.chainName === null ? entry.label : `${entry.chainName}（${entry.nodes.join("、")}）`,
+    );
+}
+
+const TECH_ENABLER_MARKERS = ["人工智能", "软件", "机器人", "脑机接口", "智能消费", "新材料", "新能源", "半导体", "集成电路"];
+const BROAD_PLAN_MARKERS = ["规划纲要", "五年规划", "建议", "国民经济和社会发展"];
+
+/**
+ * 选择卡片标题使用的“最主要产业链”：
+ * - 规划纲要/建议这类宽口径文件，尊重模型选择；
+ * - 农业、残疾人、教育、医疗等非科技政策，优先选非技术使能类方向，避免所有卡片都写成人工智能；
+ * - 模型选择不在候选内时回退到第一个候选。
+ */
+export function choosePrimaryChain(
+  policyTitle: string,
+  chains: readonly string[],
+  modelChoice?: string,
+): string {
+  if (chains.length === 0) return "";
+  const validChoice = modelChoice !== undefined && chains.includes(modelChoice) ? modelChoice : undefined;
+  const broad = BROAD_PLAN_MARKERS.some((marker) => policyTitle.includes(marker));
+  const sameTerm = (chain: string): boolean => {
+    const core = chain.replace(/（.*?）/g, "");
+    return policyTitle.includes(core) || (core.length >= 2 && policyTitle.includes(core.slice(0, 2)));
+  };
+  const enabler = (chain: string): boolean => TECH_ENABLER_MARKERS.some((marker) => chain.includes(marker));
+  if (validChoice !== undefined && (broad || !enabler(validChoice) || sameTerm(validChoice))) {
+    return validChoice;
+  }
+  if (!broad) {
+    const specific = chains.find((chain) => !enabler(chain));
+    if (specific !== undefined) return specific;
+  }
+  return validChoice ?? chains[0] ?? "";
+}
+
 export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOptions): Promise<CareerBriefInputV1> {
   const catalogOptions: CareerCatalogOptions = { limit: options.limit, window_days: options.window_days };
   const shortTerm = await loadCareerShortTermTrend(db, { window_days: options.window_days });
@@ -295,6 +425,9 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
     policyEvidence,
     policyExtractions,
     policySupply,
+    policyJobTitles,
+    policyTrends,
+    observationSpan,
   ] = await Promise.all([
     loadCareerCatalog(db, catalogOptions),
     db<ObservationDaysRow[]>`
@@ -327,23 +460,80 @@ export async function buildCareerBriefInput(db: Db, options: CareerBriefInputOpt
       FROM career_policy_job_links l
       JOIN career_jobs j ON j.id = l.job_id
       GROUP BY l.policy_item_id`,
+    db<PolicyJobTitleRow[]>`
+      SELECT l.policy_item_id, j.title, MAX(l.score)::float8 AS score
+      FROM career_policy_job_links l
+      JOIN career_jobs j ON j.id = l.job_id
+      GROUP BY l.policy_item_id, j.title
+      ORDER BY l.policy_item_id ASC, score DESC, j.title ASC`,
+    db<PolicyTrendRow[]>`
+      WITH anchor AS (SELECT MAX(observed_at) AS at FROM career_job_observations)
+      SELECT l.policy_item_id,
+             COUNT(DISTINCT o.job_id) FILTER (WHERE o.observed_at >= anchor.at - ${options.window_days}::int * interval '1 day')::int AS observed_current,
+             COUNT(DISTINCT o.job_id) FILTER (WHERE o.observed_at >= anchor.at - ${options.window_days}::int * interval '2 days' AND o.observed_at < anchor.at - ${options.window_days}::int * interval '1 day')::int AS observed_previous,
+             COUNT(DISTINCT j.id) FILTER (WHERE j.first_seen_at >= anchor.at - ${options.window_days}::int * interval '1 day')::int AS new_current
+      FROM career_policy_job_links l
+      JOIN career_jobs j ON j.id = l.job_id
+      CROSS JOIN anchor
+      LEFT JOIN career_job_observations o ON o.job_id = l.job_id
+      GROUP BY l.policy_item_id`,
+    db<ObservationSpanRow[]>`
+      SELECT MIN(observed_at) AS first_at, MAX(observed_at) AS last_at
+      FROM career_job_observations`,
   ]);
 
   const supplyByPolicy = new Map(policySupply.map((row) => [row.policy_item_id, row]));
-  const policies = policyExtractions.map((extraction) => {
-    const supply = supplyByPolicy.get(extraction.policy_item_id);
-    const targetChains = (extraction.industries ?? [])
-      .filter((industry) => industry.is_primary !== false)
-      .map((industry) => industry.chain_node?.trim() ?? "")
-      .filter((node) => node !== "");
-    return {
-      policy_item_id: extraction.policy_item_id,
-      title: extraction.policy_title,
-      target_chains: [...new Set(targetChains)],
-      relevant_job_count: supply?.relevant_job_count ?? 0,
-      company_count: supply?.company_count ?? 0,
-    };
-  });
+  const linkedTitlesByPolicy = new Map<string, string[]>();
+  const trendByPolicy = new Map(policyTrends.map((row) => [row.policy_item_id, row]));
+  // 观测历史不足两个窗口时没有上一周期可比，变化量如实置空，不拿 0 充数。
+  const span = observationSpan[0];
+  const spanMs =
+    span === undefined || span.first_at === null || span.last_at === null
+      ? 0
+      : new Date(span.last_at).getTime() - new Date(span.first_at).getTime();
+  const changeComparable = spanMs >= options.window_days * 2 * 24 * 60 * 60 * 1000;
+  for (const row of policyJobTitles) {
+    const titles = linkedTitlesByPolicy.get(row.policy_item_id) ?? [];
+    if (titles.length >= MAX_REPRESENTATIVE_JOBS) continue;
+    if (!titles.includes(row.title)) titles.push(row.title);
+    linkedTitlesByPolicy.set(row.policy_item_id, titles);
+  }
+  const policies = policyExtractions
+    .map((extraction) => {
+      const supply = supplyByPolicy.get(extraction.policy_item_id);
+      const trend = trendByPolicy.get(extraction.policy_item_id);
+      // 代表岗位优先用政策抽取的目标职业；不足 3 个时用已匹配岗位标题补齐。
+      const representativeJobs = [
+        ...new Set(
+          extraction.occupations
+            .filter((occupation) => occupation.is_primary !== false)
+            .map((occupation) => occupation.occupation_name.trim())
+            .filter((name) => name.length > 0),
+        ),
+      ].slice(0, MAX_REPRESENTATIVE_JOBS);
+      for (const title of linkedTitlesByPolicy.get(extraction.policy_item_id) ?? []) {
+        if (representativeJobs.length >= MAX_REPRESENTATIVE_JOBS) break;
+        if (!representativeJobs.includes(title)) representativeJobs.push(title);
+      }
+      return {
+        policy_item_id: extraction.policy_item_id,
+        title: extraction.policy_title,
+        target_chains: policyTargetLabels(extraction),
+        representative_jobs: representativeJobs,
+        relevant_job_count: supply?.relevant_job_count ?? 0,
+        observed_job_count: trend?.observed_current ?? 0,
+        previous_observed_job_count: changeComparable ? (trend?.observed_previous ?? 0) : null,
+        observed_job_delta: changeComparable ? (trend?.observed_current ?? 0) - (trend?.observed_previous ?? 0) : null,
+        new_job_count: trend?.new_current ?? 0,
+        company_count: supply?.company_count ?? 0,
+      };
+    })
+    .sort(
+      (left, right) =>
+        right.relevant_job_count - left.relevant_job_count ||
+        left.title.localeCompare(right.title, "zh-CN"),
+    )
+    .slice(0, MAX_LONG_TERM_POLICIES);
 
   return {
     as_of: catalog.as_of,
@@ -426,7 +616,12 @@ function buildCareerBriefPromptInput(input: CareerBriefInputV1): CareerBriefProm
     长期趋势: input.long_term === null ? null : {
       政策方向: input.long_term.policies.map((policy) => ({
         政策标题: policy.title,
-        目标产业链节点: policy.target_chains,
+        目标产业链: policy.target_chains,
+        代表岗位: policy.representative_jobs,
+        近30天观测岗位数: policy.observed_job_count,
+        上一周期观测岗位数: policy.previous_observed_job_count,
+        观测岗位数变化: policy.observed_job_delta,
+        近30天新增岗位数: policy.new_job_count,
         相关岗位数: policy.relevant_job_count,
         相关公司数: policy.company_count,
       })),
@@ -704,6 +899,9 @@ export function composeCareerBrief(
   let limitations = textItems(rawDraft.limitations, "limitations").map(localizeDomainTerms);
   const actions = textItems(rawDraft.actions, "actions").map(localizeDomainTerms);
   const evidence = knownEvidence(input, rawDraft.evidence);
+  const primaryChains = Array.isArray(rawDraft.primary_chains)
+    ? textItems(rawDraft.primary_chains, "primary_chains")
+    : [];
   assertNoInternalTerms([...localizedFacts, ...inferences, ...actions, ...limitations]);
   assertOnlyKnownNumbers(input, [...localizedFacts, ...inferences, ...actions, ...limitations]);
   const facts = localizedFacts.map(clampFact);
@@ -721,13 +919,21 @@ export function composeCareerBrief(
     if (!limitations.includes(EARLY_LIMITATION)) limitations = [...limitations, EARLY_LIMITATION];
   }
   if (input.short_term !== null && input.short_term.observation_days < SHORT_TERM_MIN_OBSERVATION_DAYS) {
-    const observationLimit = `观察窗口 ${input.short_term.observation_days} 天（不足 30 天），暂不给出短期趋势`;
-    if (!inferences.includes(observationLimit)) inferences.push(observationLimit);
-    if (!limitations.includes(observationLimit)) limitations.push(observationLimit);
+    const observationLimit = `观察窗口 ${Math.round(input.short_term.observation_days)} 天（不足 30 天），暂不给出短期趋势`;
+    // 模型可能写成“短期观察窗口…”或带句号，统一收回，只保留一条固定表述。
+    const isObservationLimit = (item: string): boolean =>
+      item.includes("不足 30 天") && item.includes("暂不给出短期趋势");
+    inferences = inferences.filter((item) => !isObservationLimit(item));
+    limitations = limitations.filter((item) => !isObservationLimit(item));
+    limitations.push(observationLimit);
   }
   if (!inferences.some((item) => WINDOW_WORDS.some((word) => item.includes(word)))) {
     inferences.push(`以上基于 ${input.window_days} 天观察窗，置信度：${CONFIDENCE_LABELS[confidence]}。`);
   }
+
+  // 模型偶尔会输出重复句子；同一批缓存里只保留一次。
+  inferences = [...new Set(inferences)];
+  limitations = [...new Set(limitations)];
 
   return {
     contract_version: CAREER_BRIEF_CONTRACT_VERSION,
@@ -740,6 +946,22 @@ export function composeCareerBrief(
     actions,
     evidence,
     limitations,
+    long_term: (input.long_term?.policies ?? []).map((policy, index) => {
+      const candidate = primaryChains[index];
+      const primaryChain = choosePrimaryChain(policy.title, policy.target_chains, candidate);
+      return {
+        policy_title: policy.title,
+        primary_chain: primaryChain,
+        target_chains: policy.target_chains,
+        relevant_job_count: policy.relevant_job_count,
+        company_count: policy.company_count,
+        observed_job_count: policy.observed_job_count,
+        previous_observed_job_count: policy.previous_observed_job_count,
+        observed_job_delta: policy.observed_job_delta,
+        new_job_count: policy.new_job_count,
+        representative_jobs: policy.representative_jobs,
+      };
+    }),
     confidence,
     observation_days: input.observation_days,
     prompt_version: options.prompt_version ?? CAREER_BRIEF_PROMPT_VERSION,
@@ -759,11 +981,12 @@ interface CareerBriefRow {
   actions: string[];
   evidence: CareerBriefEvidenceV1[];
   limitations: string[];
+  long_term: CareerBriefLongTermDirectionV1[] | null;
 }
 
 export async function loadCareerBrief(db: Db): Promise<CareerBriefV1 | null> {
   const rows = await db<CareerBriefRow[]>`
-    SELECT as_of, generated_at, sample_size, window_days, confidence, facts, inferences, actions, evidence, limitations
+    SELECT as_of, generated_at, sample_size, window_days, confidence, facts, inferences, actions, evidence, limitations, long_term
     FROM career_briefs
     ORDER BY generated_at DESC, as_of DESC, prompt_version DESC
     LIMIT 1`;
@@ -780,6 +1003,7 @@ export async function loadCareerBrief(db: Db): Promise<CareerBriefV1 | null> {
     actions: row.actions,
     evidence: row.evidence,
     limitations: row.limitations,
+    long_term: row.long_term ?? [],
     confidence: row.confidence as CareerBriefV1["confidence"],
   };
 }
@@ -788,12 +1012,12 @@ export async function saveCareerBrief(db: Db, record: CareerBriefRecordV1): Prom
   await db`
     INSERT INTO career_briefs (
       contract_version, as_of, generated_at, sample_size, window_days, observation_days, prompt_version,
-      confidence, facts, inferences, actions, evidence, limitations, receipt_id, model
+      confidence, facts, inferences, actions, evidence, limitations, long_term, receipt_id, model
     ) VALUES (
       ${record.contract_version}, ${record.as_of}, ${record.generated_at}, ${record.sample_size},
       ${record.window_days}, ${record.observation_days}, ${record.prompt_version}, ${record.confidence},
       ${db.json(record.facts)}::jsonb, ${db.json(record.inferences)}::jsonb, ${db.json(record.actions)}::jsonb,
-      ${db.json(record.evidence)}::jsonb, ${db.json(record.limitations)}::jsonb, ${record.receipt_id}, ${record.model}
+      ${db.json(record.evidence)}::jsonb, ${db.json(record.limitations)}::jsonb, ${db.json(record.long_term ?? [])}::jsonb, ${record.receipt_id}, ${record.model}
     )
     ON CONFLICT (as_of, prompt_version) DO UPDATE SET
       contract_version = EXCLUDED.contract_version,
@@ -807,6 +1031,7 @@ export async function saveCareerBrief(db: Db, record: CareerBriefRecordV1): Prom
       actions = EXCLUDED.actions,
       evidence = EXCLUDED.evidence,
       limitations = EXCLUDED.limitations,
+      long_term = EXCLUDED.long_term,
       receipt_id = EXCLUDED.receipt_id,
       model = EXCLUDED.model,
       updated_at = now()`;

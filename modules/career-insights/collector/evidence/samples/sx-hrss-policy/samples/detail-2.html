@@ -1,0 +1,682 @@
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>山西省人力资源和社会保障厅</title>
+		<meta name="description" content="山西省人力资源和社会保障厅" />
+		<link rel="stylesheet" href="../../../../images/index_new0620.css">
+		<script language="javascript" src="../../../../images/jquery.js"></script>
+		<link rel="stylesheet" href="../../../../images/swiper.min.css">
+		<script src="../../../../images/swiper.min.js"></script>
+		<style>
+			@media (min-device-width:320px) and (max-width:1000px),
+			(max-device-width:760px) {
+				.topbanner {
+					width: 1220px;
+					height: 227px;
+				}
+
+				.navtop {
+					width: 1220px;
+					height: 76px;
+				}
+
+				.rsfoot {
+					width: 1220px;
+				}
+			}
+		</style>
+		<style>
+			.rstab .zwgktab .tabwidth1 dd .zcwjbox button:last-child {
+				margin-right: 28px;
+			}
+
+			.rstab .zwgktab .tabwidth1 dd .zcwjbox button {
+				float: left;
+				border: none;
+				background-color: #edf7ff;
+				width: 137px;
+				height: 45px;
+				border-radius: 5px;
+				margin-right: 21px;
+				color: #555;
+				font-weight: 600;
+			}
+
+			.menu li {
+				height: 30px;
+			}
+
+			.bszntab .tabwidth1 dd a i {
+				width: 92px;
+			}
+		</style>
+	</head>
+
+
+	<body>
+		<div class="sxsrst clearfix">
+			<!-- top条 -->
+			<div class="sxrs_top clearfix">
+				<div class="content">
+					<div class="rstop left clearfix">
+						<a href="https://www.shanxi.gov.cn" target="Self"><img src="../../../../images/ghs2_new.png" alt="ghs2_new.png" title="ghs2_new.png" />山西省人民政府网站</a>
+						<a href="http://www.mohrss.gov.cn" target="Self"><img src="../../../../images/ghs2_new.png" alt="ghs2_new.png" title="ghs2_new.png" />中华人民共和国人力资源和社会保障部</a>
+					</div>
+					<div class="rstoprig right clearfix">
+						<script type="text/javascript">
+							function clock_12h() {
+								var today = new Date(); //获得当前时间
+								//获得年、月、日，Date()函数中的月份是从0－11计算
+								var year = today.getFullYear();
+								var month = today.getMonth() + 1;
+								var date = today.getDate();
+								var hour = today.getHours(); //获得小时、分钟、秒
+								var minute = today.getMinutes();
+								var second = today.getSeconds();
+
+								var weekday = 0;
+								switch (today.getDay()) {
+									case 0:
+										weekday = "星期日";
+										break;
+									case 1:
+										weekday = "星期一";
+										break;
+									case 2:
+										weekday = "星期二";
+										break;
+									case 3:
+										weekday = "星期三";
+										break;
+									case 4:
+										weekday = "星期四";
+										break;
+									case 5:
+										weekday = "星期五";
+										break;
+									case 6:
+										weekday = "星期六";
+										break;
+								}
+
+								/*设置div的内容为当前时间*/
+								document.getElementById("myclock").innerHTML = "<p>" + year + "年" + month + "月" + date + "日&nbsp;" +
+									weekday + "</p>";
+
+							}
+							/*使用setInterval()每间隔指定毫秒后调用clock_12h()*/
+							var myTime = setInterval("clock_12h()", 1000);
+						</script>
+						<div id="myclock"
+							style="font-size: 15px;font-weight: 400;height: 22px;line-height: 22px;float: left;color:#333;padding: 0;margin: 8px 0 0">
+						</div>
+						<a href="javascript:void(0)" id="toolbarSwitch" title="无障碍浏览"><img src="../../../../images/rst1_wza.png" style="width: 100px;margin: 5px 0 0 -4px" /></a>
+					</div>
+				</div>
+			</div>
+			<!-- top条结束 -->
+			<style>
+#nav > ul > li{ width:16.66%;}
+.navtop{ background-image:url("../../../../images/rst5_0620_new.png");}
+#nav li ul{ z-index:999;}
+.rsfoot ul li:nth-child(2){ margin:0px; width:660px;}
+.rsfoot ul li p{ font-size:14px; margin-bottom:10px;}
+.rsfoot{ padding:30px 0 20px;}
+</style>
+<div class="topbanner clearfix">
+	<div class="content">
+		<div class="sxrslogo left clearfix">
+			<a href="https://rst.shanxi.gov.cn/"><img src="../../../../images/rst2.png" style="width: 640px;margin-top: 69px;" /></a>
+		</div>
+		<div class="rslogorig right clearfix">
+			<div class="calendar clearfix">
+				<iframe width="350" height="20" frameborder="0" scrolling="no" hspace="0"
+					src="https://i.tianqi.com/?c=code&a=getcode&id=11&icon=1"></iframe>
+			</div>
+			<div class="rsjs clearfix">
+				<input type="text" value="" name="searchword" id="search_txt" />
+				<button><img src="../../../../images/rst3.png" alt="rst3.png" title="rst3.png" id="s-img" /></button>
+			</div>
+<script>
+//检索
+ $('#s-img').click(function() {
+        var siteTag = 1
+        var siteid=25;
+        if(!$('#search_txt').val()) {
+            alert('请输入搜索内容')
+            return
+        }
+        //if($('.logo .logoR1 button span').text() == '搜本站') {
+         // siteTag = 1
+        //}
+         window.open("/dept_search/#/Door?keywords=" +$('#search_txt').val()+"&siteTag="+siteTag+"&siteid="+siteid);
+      })
+      //按下回车键搜索
+      $('#search_txt').bind('keyup', function(event) {
+          if (event.keyCode == "13") {
+              $('#s-img').click();
+          }
+      });
+</script>
+		</div>
+	</div>
+</div>
+<!-- topbanner条结束 -->
+<!-- 导航 -->
+<div class="rstnav clearfix">
+	<div class="navbottom clearfix">
+		<div class="navtop clearfix">
+			<div class="content">
+				<nav id="nav" role="navigation">
+					<ul class="clearfix">
+						<li><a href="https://rst.shanxi.gov.cn/">首页</a></li>
+						<li><a href="../../../gzdt/" target="_blank"><span>人社动态</span></a>
+							<ul>
+								<!--<li><a href="../../../gzdt/xwtt/" target="_blank">头条新闻</a></li>
+								<li><a href="../../../gzdt/szyw/" target="_blank">时政要闻</a></li>-->
+								<li><a href="../../../gzdt/gndt/" target="_blank">省厅动态</a></li>
+								<li><a href="../../../tzgg/" target="_blank">通知公告</a></li>							
+<li><a href="../../../../ztzl/mtkrs/" target="_blank">媒体看人社</a></li>
+
+								<li><a href="../../../gzdt/tpxw/" target="_blank">图片新闻</a></li>
+								<li><a href="../../../gzdt/jcdt/" target="_blank">基层动态</a></li>								
+							</ul>
+						</li>
+						<li><a href="../../../../zfxxgk/"><span>政府信息公开</span></a>
+							<ul>
+								
+									<li>
+										<a href="../../../../zfxxgk/zfxxgkzn/" target="_blank">政府信息公开指南</a>
+									</li>
+								
+									<li>
+										<a href="../../../../zfxxgk/zfxxgkzd/" target="_blank">政府信息公开制度</a>
+									</li>
+								
+									<li>
+										<a href="../../../../zfxxgk/fdzdgknr/" target="_blank">法定主动公开内容</a>
+									</li>
+								
+									<li>
+										<a href="../../../../zfxxgk/zfxxgknb/" target="_blank">政府信息公开年报</a>
+									</li>
+								
+							</ul>
+						</li>
+						<li><a href="../../../../12333zx/">政民互动</a>
+							<ul>
+								<li><a href="../../../../12333zx/tzxx_new/" target="_blank">厅长信箱</a></li>
+								<li><a href="../../../../12333zx/jyxc_new/" target="_blank">建言献策</a></li>
+								<li><a href="../../../../12333zx/dyjh_new/" target="_blank">答疑解惑</a></li>
+								<li><a href="../../../../12333zx/shjjjdjb/" target="_blank">社保基金监督举报</a>
+								</li>
+							</ul>
+						</li>
+						<li><a href="http://www.sxzwfw.gov.cn/icity/icity/departmental_matters?deptid=1000">政务服务</a></li>
+						<li><a href="../../../../ztzl/" target="_blank">专题专栏</a>
+							<ul>
+								<li><a href="../../../../ztzl/jyfwj/" target="_blank">就业服务局</a></li>
+								<li><a href="../../../../ztzl/shbxj/" target="_blank">社会保险局</a></li>
+								<!--<li><a href="../../../../ztzl/zrstjjzgzxx/"
+										target="_blank">驻人社厅纪检组工作信息</a></li>-->
+								<li><a href="../../../../ztzl/zpxx/" target="_blank">事业单位公开招聘信息</a>
+								</li>
+								<li><a href="../../../../ztzl/sgs/" target="_blank">行政执法专栏</a></li>
+								<li><a href="../../../../sxszyjnjdzx/" target="_blank">山西省职业技能鉴定中心</a></li>
+								<li><a href="../../../../ztzl/shbxj/" target="_blank">更多</a></li>
+							</ul>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</div>
+</div>
+			<!-- 正文 -->
+			<style>
+				.rsmain-rs {
+					width: 100%;
+					padding: 10px 0 50px
+				}
+
+				/*当前位置*/
+				.wz_top {
+					height: auto;
+					font-size: 14px;
+				}
+
+				.wz_top span {
+					display: block;
+					line-height: 20px;
+					padding: 10px 0 10px 24px;
+					background: url("images/postion.png") 5px 11px no-repeat;
+				}
+
+				.wz_top i {
+					font-style: normal;
+				}
+
+				.leftnr {
+					width: 240px;
+					border-top: 0 none;
+				}
+
+				.lmtitle {
+					overflow: hidden;
+					background: url("images/lmtitbg.gif") right center no-repeat #015293;
+				}
+
+				.lmtitle h1 {
+					line-height: 26px;
+					font-size: 18px;
+					font-weight: bold;
+					color: #fff;
+					padding: 10px 30px 10px 22px;
+				}
+
+				.menunr {
+					width: 239px;
+					min-height: 534px;
+					border: 1px solid #eee;
+					background: #fcfcfc;
+				}
+
+				.menunr ul li {
+					border-bottom: 1px solid #ddd;
+				}
+
+				.menunr ul li a {
+					line-height: 44px;
+					padding: 0 35px 0 15px;
+					display: block;
+					background: url("images/lmlibg.png") right center no-repeat;
+					height: 45px;
+					margin: 0 15px;
+					white-space: nowrap;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					font-size: 16px;
+				}
+
+				.menunr ul li a {
+					line-height: 44px;
+					padding: 0 35px 0 15px;
+					display: block;
+					background: url("images/lmlibg.png") right center no-repeat;
+					height: 45px;
+					margin: 0 15px;
+					white-space: nowrap;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					font-size: 16px;
+				}
+
+				a {
+					color: #333;
+					text-decoration: none;
+					outline: none;
+				}
+
+				.menunr ul li a:hover,
+				.menunr ul li.active a,
+				.menunr ul li a.active {
+					color: #005da8;
+					background-image: url("images/lmlibgh.png");
+				}
+
+				.dqlanmu {
+					position: relative;
+					clear: both;
+					background: url("images/telbg.gif") left bottom repeat-x;
+					margin-bottom: 10px;
+					font-size: 18px;
+					height: 49px;
+					font-family: "微软雅黑"
+				}
+
+				.dqlanmu span {
+					height: 49px;
+					line-height: 46px;
+					border-bottom: 2px solid #005da8;
+					color: #005da8;
+					padding: 0 10px;
+					display: block;
+					float: left;
+					box-sizing: border-box;
+					max-width: 100%;
+					white-space: nowrap;
+					overflow: hidden;
+					text-overflow: ellipsis;
+				}
+
+				.rightnr {
+					margin-left: 255px;
+					overflow: hidden;
+					position: relative;
+					min-height: 500px;
+				}
+
+				.init {
+					background: url();
+					width: 297px;
+					height: 297px;
+				}
+
+				.listnews {
+					font-size: 16px;
+					line-height: 2;
+					padding: 0 4px 20px;
+					overflow: hidden;
+					min-height: 488px;
+					height: auto;
+					border-top: 0 none;
+				}
+
+				.listnews ul.doc_list {
+					padding-bottom: 5px;
+				}
+
+				.listnews ul {
+					clear: both;
+				}
+
+				.listnews ul.doc_list li,
+				.listnews ul.download-list li {
+					overflow: hidden;
+				}
+
+				.listnews li {
+					background: url("images/icon1.png") 0 center no-repeat;
+					padding: 2px 0 2px 14px;
+					font-size: 16px;
+					line-height: 32px;
+					color: #999;
+					position: relative;
+				}
+
+				.left,
+				.fl {
+					float: left;
+				}
+
+				.listnews li .date {
+					white-space: nowrap;
+					font-size: 13px;
+					display: block;
+					position: absolute;
+					right: 0;
+					top: 2px;
+					float: none;
+				}
+
+				.listnews ul.doc_list li,
+				.listnews ul.download-list li {
+					overflow: hidden;
+				}
+
+				.listnews li.lm_line {
+					margin: 10px 0 0;
+					border-top: 1px dashed rgb(221, 221, 221);
+					height: 10px;
+					overflow: hidden;
+					background: none;
+				}
+
+				.pagination {
+					clear: both;
+					width: 100%;
+					text-align: right;
+					margin: 10px 0;
+					padding: 3px 0;
+					line-height: 20px;
+					font-size: 14px;
+					font-family: "Microsoft YaHei", 微软雅黑;
+				}
+
+				.pagination span.disabled,
+				.pagination span.disabled:hover {
+					border: 1px solid #e0e0e0;
+					color: #868585;
+					background: #f1f1f1;
+				}
+
+				.pagination a,
+				.pagination span {
+					display: inline-block;
+					border: 1px solid #e0e0e0;
+					color: #868585;
+					margin: 3px;
+					padding: 0 8px;
+					text-decoration: none;
+					white-space: nowrap;
+					height: 24px;
+					border-radius: 3px;
+				}
+
+				.pagination span.current,
+				.pagination span.current:hover,
+				.pagination .inputBar button:hover {
+					background: #f1f1f1;
+					border: 1px solid #e0e0e0;
+					color: #868585;
+				}
+
+				.pagination .total {
+					border: 0;
+					height: 24px;
+					padding: 0;
+				}
+
+				.pagination .inputBar input {
+					width: 40px;
+					height: 20px;
+					line-height: 24px;
+					padding: 2px 5px;
+					border: #e0e0e0 1px solid;
+					margin: -3px 3px 0;
+					*margin: -3px 3px 0;
+					_margin: -3px 3px 0;
+					background: #f1f1f1;
+					vertical-align: middle;
+					border-radius: 3px;
+					color: #868585;
+				}
+
+				.pagination .inputBar {
+					border: 0;
+					height: 24px;
+					padding: 0 6px;
+				}
+
+				.pagination .inputBar button {
+					width: 40px;
+					height: 26px;
+					line-height: 20px;
+					padding: 2px 5px;
+					border: #e0e0e0 1px solid;
+					margin: -3px 3px 0;
+					*margin: -3px 3px 0;
+					_margin: -3px 3px 0;
+					background: #fff;
+					vertical-align: middle;
+					border-radius: 3px;
+					color: #868585;
+				}
+
+				.listnews li a {
+					max-width: 773px;
+					white-space: nowrap;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					display: block;
+				}
+
+				.listnews li a:hover {
+					color: #dd0000;
+					text-decoration: none;
+				}
+
+
+				/*有效代码*/
+				.rightnr2 {
+					overflow: hidden;
+					position: relative;
+					min-height: 500px;
+				}
+
+				.newsinfo,
+				.zn_newsinfo {
+					height: auto;
+					line-height: 28px;
+					font-size: 14px;
+					padding: 11px 5px;
+					color: #666;
+					text-align: center;
+					border-top: 1px #ddd solid;
+					margin-top: 13px;
+				}
+
+				.hide {
+					display: none !important;
+				}
+
+				.minh500 {
+					height: auto;
+					min-height: 500px;
+				}
+
+				.newscontnet {
+					font-size: 16px;
+					margin: 0 auto;
+					color: #333;
+					line-height: 2;
+					padding: 40px 0 20px;
+					overflow-x: auto;
+				}
+
+				.newsinfo i {
+					font-style: normal;
+				}
+
+				.newsinfo span {
+					display: inline-block;
+					padding: 0 0.4em;
+				}
+
+				.wzbot1 {
+					width: 100%;
+					height: 24px;
+					line-height: 24px;
+					padding: 10px 0;
+					margin-top: 30px;
+					border-top: 1px solid #015293;
+				}
+
+				.wzbot1 a {
+					display: block;
+					float: left;
+					margin-right: 5px;
+					border: 1px solid #ddd;
+					padding: 0 17px;
+					font-size: 12px;
+					color: #a09091;
+				}
+			</style>
+
+
+
+			<div class="rsmain-rs clearfix">
+				<div class="content">
+					<div class="clearfix">
+						<div class="lmcontent bg">
+							<div class="wz_top wza-region_nav" id="ls_position" role="navigation" aria-label="栏目路径"
+								data-wza-scan="true">
+								<span>
+									<a href="../../../../" title="首页" class=outdir11 class="CurrChnlCls">首页</a>&nbsp;&gt;&gt;&nbsp;<a href="../../../" title="人社动态" class=outdir11 class="CurrChnlCls">人社动态</a>&nbsp;&gt;&gt;&nbsp;<a href="../../" title="政策法规" class=outdir11 class="CurrChnlCls">政策法规</a>&nbsp;&gt;&gt;&nbsp;<a href="../" title="部门文件" class=outdir11 class="CurrChnlCls">部门文件</a>
+								</span>
+							</div>
+							<div class="ls-content wza-region_content" id="ls_wenzhang" role="article" aria-label="内容"
+								data-wza-scan="true">
+								<div class="newsinfo news_info2">
+									<span>发布时间：2026-03-16 16:55:00</span><span
+										class="j-share-info hidden-xs hidden-sm"></span>
+								</div>
+								<div class="j-fontContent newscontnet minh500">
+<!-- 									<p class="p" align="center"
+										style="margin: 0pt; text-align: center; font-family: Calibri; font-size: 12pt; color: rgb(0, 0, 0); text-indent: 0pt; padding: 0pt; line-height: 28pt; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;margin-bottom: 20px">
+										<span
+											style="font-family: 方正小标宋简体; letter-spacing: 0pt; font-size: 20pt; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;"> 关于进一步规范劳务派遣单位参加工伤保险有关工作的通知</span>
+
+									</p> -->
+									<p>
+										<span><div class="trs_editor_view TRS_UEDITOR trs_paper_default trs_word trs_web"><div style="text-indent: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px; line-height: 2em; overflow-x: auto;"><p style="text-align: center; line-height: 2em; font-family: 仿宋, FangSong; text-indent: 0em; font-size: 29px;"><a name="OLE_LINK3" style="line-height: 2em; font-family: 宋体, SimSun; font-size: 29px;"><span data-index="4" style="font-family: 宋体, SimSun; font-size: 29px;"><strong><span style="line-height: 2em; font-family: 宋体, SimSun; font-size: 29px;" data-index="6">关于进一步规范劳务派遣单位参加</span></strong></span></a><strong style="font-family: 宋体, SimSun; text-align: left; text-indent: 0em;"><span style="line-height: 2em;" data-index="6">工伤保险有关工作的通知</span></strong></p><p style="text-align: center; line-height: 2em; font-family: 仿宋, FangSong; text-indent: 0em; font-size: 21px;"><span data-index="6" style="line-height: 2em; font-family: 楷体, SimKai; font-size: 21px;">晋人社规字〔2026〕6号</span></p><p style="text-align: center; line-height: 2em; font-family: 仿宋, FangSong; text-indent: 0em; font-size: 29px;"><span data-index="4" style="font-family: 仿宋, FangSong; font-size: 21px; line-height: 2em;"><br/></span></p><p style="text-align: justify; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px; text-indent: 0em;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">各市人力资源和社会保障局：</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">为进一步规范劳务派遣单位参加工伤保险工作，切实维护社会保险基金安全和劳动者合法权益，依据《中华人民共和国社会保险法》、《工伤保险条例》、《劳务派遣暂行规定》、《人力资源社会保障部办公厅关于印发工伤保险经办规程的通知》以及《山西省工伤保险费率管理办法》和《山西省工伤保险经办业务规程（试行）》等相关规定，结合工作实际，现就有关问题通知如下：<br/>     一、参保登记</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">（一）参保范围在我省行政区域内注册登记，且依法取得劳务派遣经营许可的劳务派遣单位，及其分支机构（以下简称“劳务派遣单位”）。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">（二）参保方式<br/>　  省内劳务派遣单位应在企业营业执照登记地同级社保经办机构为单位、本部职工及被派遣至本市（设区市，下同）内用工单位的被派遣劳动者办理社会保险登记，并按时足额缴纳社会保险费。<br/>　  劳务派遣单位在我省内跨市派遣劳动者的，且在用工单位所在地设立分支机构的，由分支机构为被派遣劳动者办理社会保险登记和缴纳社会保险费；劳务派遣单位未在用工单位所在地设立分支机构的，由用工单位代劳务派遣单位为被派遣劳动者办理社会保险登记和缴纳社会保险费。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">对在同一社保经办机构参保登记的劳务派遣单位，可以按用工单位的行业类别分户或设立分支机构的方式分行业类别管理。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">我省注册的劳务派遣单位跨省派遣劳动者的，被派遣劳动者不得在我省参加工伤保险，应当严格按照省外用工单位所在地的相关规定，为被派遣劳动者办理社会保险登记。省外注册的劳务派遣单位向我省派遣劳动者的，应当按照本通知要求，在我省为被派遣劳动者办理社会保险登记，并按时足额缴纳社会保险费。</span></p><p style="text-align: justify; margin-left: 0px; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">（三）参保流程</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">1．劳务派遣单位办理单位社会保险登记时，填报《企业信息补录登记表》，并提供《山西省劳务派遣单位参加工伤保险承诺书》和《劳务派遣经营许可证》。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">劳务派遣单位为本部职工和被派遣劳动者办理职工社会保险登记时，填报《山西省劳务派遣单位参加社会保险人员增减申报表》，并提供《山西省劳务派遣单位参加工伤保险承诺书》。</span></p><p style="text-indent: 2em; line-height: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">2．劳务派遣单位应依法依规参加各项社会保险。被派遣劳动者跨区域（包括跨省、跨市）参保的，其原有社保关系（包括养老、失业保险）随同转移至用工单位所在地社保经办机构办理参保登记。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">3．用工单位代劳务派遣单位在用工单位所在地社保经办机构办理参保手续时，除提供上述规定的资料外，还需提供劳务派遣单位委托用工单位代办社保的委托书和劳务派遣协议原件及复印件（原件备查，复印件留存）。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">二、参保管理劳务派遣单位应严格按照《中华人民共和国社会保险法》、《劳务派遣暂行规定》等国家和我省社会保险相关规定，依法为单位本部职工及被派遣劳动者办理各项社会保险（包括企业职工养老保险、失业保险和工伤保险）登记，并按时足额缴纳各项社会保险费用。除政策规定可以单独参加工伤保险的情形外，劳务派遣单位及其人员不得单独参加工伤保险。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">（一）缴费基数</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">劳务派遣单位应按规定如实申报缴纳工伤保险的基数，并与其他各项社会保险费的缴费基数保持一致，不得瞒报、漏报。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">（二）基准费率<br/>    劳务派遣单位缴纳工伤保险费的基准费率按照以下办法确定：<br/>    1．劳务派遣单位本部和所派遣劳动者的用工单位，全部属于同一行业工伤风险类别的，其工伤保险基准费率按照该行业类别费率标准确定；<br/>　　2．<a name="OLE_LINK1" style="font-family: 仿宋, FangSong; font-size: 21px; line-height: 2em;">劳务派遣单位本部和所派遣劳动者的用工单位，涉及两个或两个以上</a><a name="OLE_LINK2" style="font-family: 仿宋, FangSong; font-size: 21px; line-height: 2em;">不同行业工伤风险类别</a>时，按就高原则确定；</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">3．由用工单位代劳务派遣单位为被派遣到本用工单位的劳动者办理社会保险登记和缴费申报的，被派遣劳动者的工伤保险基准费率与用工单位保持一致。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">4．劳务派遣单位应当实行浮动费率，按照《山西省工伤保险费率管理办法》（晋政办发〔2024〕34号）的规定执行。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">（三）相关责任</span></p><p style="text-indent: 2em; line-height: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">劳务派遣单位有人员增减变化的，或者被派遣劳动者用工单位发生变化的，应当将变化情况及时向参保地社会保险经办机构申报，因申报不及时导致社会保险经办机构依法不应支付的工伤保险待遇由劳务派遣单位承担。</span></p><p style="text-indent: 2em; line-height: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">劳务派遣单位按时足额为本单位全部职工参保缴费的，相关工伤费用按规定由工伤保险基金支付。其中，新参加工伤保险人员从完成参保登记，且按税务部门规定在参保时的对应费款所属期内完成当期缴费的，从完成参保登记的次日零点（含）起发生工伤的，相关费用按规定由工伤保险基金支付；已参加工伤保险人员且在缴费期内连续缴费的，期间发生工伤的，相关费用按规定由工伤保险基金支付。</span></p><p style="text-indent: 2em; line-height: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">劳务派遣单位未按规定参保缴费及有历史欠费、逾期未缴费或者跨月缴费等情形的，由劳务派遣单位按照国家和我省相关规定承担相关责任。</span></p><p style="text-indent: 2em; line-height: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">其他单位参照上述“相关责任”的内容执行。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">三、工作要求</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">（一）加大政策宣传力度<br/>    各级人社部门要切实提高政治站位，广泛宣传政策，将规范劳务派遣单位参保工作作为重要任务抓牢抓实。要结合本地实际情况，通过组织召开专题工作座谈会、培训班、印制并发放宣传手册等方式，督促劳务派遣单位依法依规办理社保业务。<br/>　  （二）全面加强参保管理</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">各级人社部门要加强劳务派遣单位的参保管理，对短期参保申报待遇、批量或频繁人员增减等异常情况的进行监管，严禁选择性参保、虚假参保、挂靠参保、不如实申报缴费基数以及未按时足额缴纳社会保险费等违法违规行为。</span></p><p style="text-align: justify; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px; text-indent: 0em;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">    （三）实施数据比对核验<br/>    各级人社部门要全面推进跨险种、跨部门数据核验比对工作，严防虚构劳动关系参保登记等行为；积极开展数据治理，在参保登记环节对劳务派遣单位进行统一标识，实时与国家人口基础库、劳务派遣单位名录库进行数据比对，确保数据的准确性与完整性。<br/>　  （四）严打欺诈骗保行为<br/>    各级人社部门要会同有关部门严厉打击违规单独参加工伤保险、弄虚作假伪造证明材料、虚构工伤事实、协议机构违规操作、公职人员内外勾结骗取工伤保险待遇等欺诈骗保行为，对各类违法违规行为涉及的单位和人员严惩不贷。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">（五）开展风险警示教育</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">各级人社部门要聚焦劳务派遣单位和社保经办人员，开展常态化基金安全风险警示教育，以社会保险领域典型案例的身边事教育身边人。引导劳务派遣单位树立诚信经营理念，严格遵守社会保险法律法规，履行依法参保缴费义务；教育经办机构广大干部职工树立底线思维，增强法治意识，依法依规经办社保业务。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">四、其他事项</span></p><p style="text-indent: 2em; line-height: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">经营性人力资源服务机构办理劳务派遣相关业务的，以及用人单位以承揽、外包等名义，按劳务派遣用工形式使用劳动者的，按照本通知规定执行，确保各类用工形式下劳动者的合法权益均能得到有效保障。　</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">本通知自印发之日起至2026年4月30日止为过渡期，劳务派遣单位应按照本通知要求积极推进落实参保缴费主体责任，在过渡期内按规定办理参保登记缴费和转移接续等相关手续，确保参保职工及时享受工伤保险待遇。</span></p><p style="text-align: justify; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">本通知自2026年5月1日起正式施行，有效期五年。其他未尽事宜，按照国家和我省相关规定执行。</span></p><p style="text-indent: 2em; line-height: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">附件：</span><span style="text-decoration: none;"><span style="text-indent: 0em; line-height: 2em; text-decoration: none;">1</span><span style="font-family: 仿宋, FangSong; text-indent: 0em; line-height: 2em; text-decoration: none;">．</span></span><a appendix="true" data-appendix="true" needdownload="true" data-needdownload="true" otheroperation="false" data-otheroperation="false" href="./P020260317329245426860.docx" title="附件1山西省劳务派遣单位参加社会保险人员增减申请表.docx" download="附件1山西省劳务派遣单位参加社会保险人员增减申请表.docx" style="text-indent: 2em; color: rgb(0, 102, 204); font-family: 仿宋, FangSong; text-decoration: underline;"><span style="font-family: 仿宋, FangSong;">山西省劳务派遣单位参加社会保险人员增减申请表</span></a></p><p style="margin-left: 48px; line-height: 2em; text-indent: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; line-height: 2em; font-family: 仿宋, FangSong; text-decoration: none;"> 2．</span><a appendix="true" data-appendix="true" needdownload="true" data-needdownload="true" otheroperation="false" data-otheroperation="false" href="./P020260317329245507698.docx" title="附件2山西省劳务派遣单位参加工伤保险承诺书.docx" download="附件2山西省劳务派遣单位参加工伤保险承诺书.docx" style="text-indent: 2em; color: rgb(0, 102, 204); font-family: 仿宋, FangSong; text-decoration: underline;"><span style="font-family: 仿宋, FangSong;">山西省劳务派遣单位参加工伤保险承诺书</span></a></p><p style="margin-left: 48px; line-height: 2em; text-align: justify; font-family: 仿宋, FangSong; font-size: 21px; text-indent: 0em;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">　<br/>　</span><br/></p><p style="text-align: right; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">山西省人力资源和社会保障厅</span></p><p style="text-align: right; margin-left: 106px; text-indent: 2em; line-height: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6">2026年2月26日</span></p><p style="text-align: justify; line-height: 2em; text-indent: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><br/></p><p style="text-align: justify; line-height: 2em; text-indent: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><br/></p><p style="text-align: justify; line-height: 2em; text-indent: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><strong><span style="font-family: 仿宋, FangSong;">相关解读：</span></strong><a href="http://rst.shanxi.gov.cn/zwyw/zcfg/zcjd3/202603/t20260316_10081149.shtml" target="_self" needdownload="false" data-needdownload="false" data-needparse="false" style="color: rgb(11, 119, 205); text-decoration: underline; font-family: 仿宋, FangSong;"><strong><span style="font-family: 仿宋, FangSong;">山西省劳务派遣单位参加工伤保险办事指南</span></strong></a></p><p style="text-align: justify; line-height: 2em; text-indent: 2em; font-family: 仿宋, FangSong; font-size: 21px;"><span style="font-size: 21px; font-family: 仿宋, FangSong; line-height: 2em;" data-index="6"><br/></span></p><p style="text-align: justify; font-family: 仿宋, FangSong; font-size: 21px; line-height: 2em; overflow-x: auto; text-indent: 0em;"><br/></p><p style="text-align: justify; font-family: 仿宋, FangSong; font-size: 21px; line-height: 2em; overflow-x: auto; text-indent: 0em;"><br/></p><p style="text-align: justify; font-family: 仿宋, FangSong; font-size: 21px; line-height: 2em; overflow-x: auto; text-indent: 0em;"><br/></p></div><p><br/></p><p><br/></p><p><br/></p></div></span>
+									</p>
+								</div>
+								<div class="wzbot1 clearfix">
+									<a href="javascript:scroll(0,0)" class="j-gotoTop" role="button"
+										aria-label="返回顶部，按回车键确认回到顶部，按tab键跳过" data-wza-scan="true">【返回顶部】</a>
+									<a href="javascript:window.print();" role="button"
+										aria-label="打印此页，按回车键确认打印，按esc键退出打印，按tab键跳过" data-wza-scan="true">【打印此页】</a>
+									<a href="javascript:window.opener=null;window.close();" role="button"
+										aria-label="关闭窗口，按回车键确认关闭窗口，按tab键跳过" data-wza-scan="true">【关闭窗口】</a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+			<!-- 正文结束 -->
+			<!-- foot -->
+			<div class="rsfoot clearfix">
+				<div class="content">
+					<ul>
+						<li>
+							<a href="http://bszs.conac.cn/sitename?method=show&id=08058F9BB90F78A4E053022819AC7BD2"><img src="../../../../images/rstfoot.png" style="margin-right: 20px;margin-left: 20px;" /></a>
+							<a
+								href="https://zfwzgl.www.gov.cn/exposure/jiucuo.html?site_code=1400000038&url=https%3A%2F%2Fwww.shanxi.gov.cn%2Fywdt%2Fzcjd%2F"><img src="../../../../images/jiucuo.png" /></a>
+						</li>
+						<li>
+							<p>主办单位：山西省人力资源和社会保障厅 版权所有：山西省人力资源和社会保障厅</p>
+							
+							<p>地址：太原市万柏林区滨河西路南段129号山西焦煤双创基地B座14-18层</p>
+<p>办公时间：8:30-12:00 14:00-17:30&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;电话：0351-3809301</p>
+							<p>网站标识码1400000038 &nbsp;&nbsp;&nbsp;晋ICP07000928号
+<a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=14010902000503" style="text-align:center;font-size: 15px;color: #fff; margin-bottom: 20px;"><img src="../../../../images/ghs.png" />晋公网安备 14010902000503号</a></p>
+						</li>
+						<li>
+							<img src="../../../../images/rst20.png" alt="rst20.png" title="rst20.png" style="margin-right: 20px" />
+							<img src="../../../../images/rst21.png" alt="rst21.png" title="rst21.png" style="margin-right: 20px" />
+							<img src="../../../../images/rst22.png" alt="rst22.png" title="rst22.png" />
+						</li>
+					</ul>
+				</div>
+			</div>
+<script src="../../../../images/esdToolsInit.js" charset="UTF-8"></script>
+<script id="_trs_ta_js" src="//ta.trs.cn/c/js/ta.js?mpid=5366" async="async" defer="defer"></script>
+			<script id="_trs_ta_js" src="//ta.trs.cn/c/js/ta.js?mpid=5366" async="async" defer="defer"></script>   
+			<script type="text/javascript">
+			$(document).ready(function(){
+			    var _urltitle="关于进一步规范劳务派遣单位参加工伤保险有关工作的通知"; 
+			    var _url="./t20260317_10081450.shtml"; 
+			    var _type=1;
+			    var _docid="10081450";
+			    var _channelid="2384";
+			    var postdata={"urltitle":_urltitle,"url":_url,"type":_type,"docid":_docid,"channelid":_channelid};
+			    $.ajax({ 
+			        url:"/click/getvisitnumservice.do", 
+			        type:"post", 
+			        data:postdata, 
+			        success:function(data){
+			            $("#clicknum").html(data.visitnum);
+			            $("#clicknumcount").html(data.visitnum);
+			        }, 
+			        error:function(data){
+			            console.log("dataerror"); 
+			        }});
+			});
+			</script>
+		</div>
+	</body>
+</html>

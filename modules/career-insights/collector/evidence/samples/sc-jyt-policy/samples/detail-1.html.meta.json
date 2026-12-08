@@ -1,0 +1,15 @@
+{
+  "sample_id": "02ccd7a826d7b031",
+  "request_key": "GET https://edu.sc.gov.cn/scedu/cjfwjb/2026/9/30/da75e77ddb2f42efa92b5e73319115c8.shtml",
+  "request_url": "https://edu.sc.gov.cn/scedu/cjfwjb/2026/9/30/da75e77ddb2f42efa92b5e73319115c8.shtml",
+  "final_url": "https://edu.sc.gov.cn/scedu/cjfwjb/2026/9/30/da75e77ddb2f42efa92b5e73319115c8.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "02ccd7a826d7b0314756d703732ab11e0254a54939264e21921c92df695cb0dc",
+  "captured_at": "2026-12-07T01:28:25.517Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=3",
+  "body_file": "sc-jyt-policy/samples/detail-1.html"
+}

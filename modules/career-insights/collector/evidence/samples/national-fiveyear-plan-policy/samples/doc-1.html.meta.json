@@ -1,0 +1,15 @@
+{
+  "sample_id": "35ce0160280dcd7b",
+  "request_key": "GET https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm",
+  "request_url": "https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm",
+  "final_url": "https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "35ce0160280dcd7bec2dd03c94131bad8adcaefaf466ed5bb19b77e6e102fb40",
+  "captured_at": "2026-12-07T02:54:24.970Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "doc-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "national-fiveyear-plan-policy/samples/doc-1.html"
+}

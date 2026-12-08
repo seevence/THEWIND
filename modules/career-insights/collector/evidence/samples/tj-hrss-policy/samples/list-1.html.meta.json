@@ -1,0 +1,15 @@
+{
+  "sample_id": "a1170f649823c729",
+  "request_key": "GET https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/",
+  "request_url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/",
+  "final_url": "https://hrss.tj.gov.cn/zhengwugongkai/zhengcezhinan/zxwjnew/",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "a1170f649823c729feb7a7479ee5b9239d499424de80f37a8711c29ebdf127cb",
+  "captured_at": "2026-12-07T01:28:00.221Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "tj-hrss-policy/samples/list-1.html"
+}

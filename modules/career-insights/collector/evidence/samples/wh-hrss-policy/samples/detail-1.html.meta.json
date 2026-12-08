@@ -1,0 +1,15 @@
+{
+  "sample_id": "5df9f808e2711fda",
+  "request_key": "GET https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/202512/t20251229_2703584.html",
+  "request_url": "https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/202512/t20251229_2703584.html",
+  "final_url": "https://rsj.wuhan.gov.cn/zwgk_17/zc/qtzdgkwj/zcfg/202512/t20251229_2703584.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "5df9f808e2711fda4a210c8838e5e4ecec2800022805e339ca4b973d06807eec",
+  "captured_at": "2026-12-07T01:27:26.929Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "wh-hrss-policy/samples/detail-1.html"
+}

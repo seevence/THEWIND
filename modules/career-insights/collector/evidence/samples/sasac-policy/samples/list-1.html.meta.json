@@ -1,0 +1,15 @@
+{
+  "sample_id": "673165869d1ca4c6",
+  "request_key": "GET http://www.sasac.gov.cn/n2588035/n2588320/index.html",
+  "request_url": "http://www.sasac.gov.cn/n2588035/n2588320/index.html",
+  "final_url": "http://www.sasac.gov.cn/n2588035/n2588320/index.html",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "673165869d1ca4c623d9356bfa0afc7fc562d151e64c236129dfc2909b660548",
+  "captured_at": "2026-12-07T01:28:45.733Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "sasac-policy/samples/list-1.html"
+}

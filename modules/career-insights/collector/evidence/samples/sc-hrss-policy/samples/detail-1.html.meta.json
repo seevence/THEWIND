@@ -1,0 +1,15 @@
+{
+  "sample_id": "faee13a198e97d7d",
+  "request_key": "GET http://rst.sc.gov.cn/rst/zcfaguifl/2024/9/27/513da2001c384766bc521c51125e85c8.shtml",
+  "request_url": "http://rst.sc.gov.cn/rst/zcfaguifl/2024/9/27/513da2001c384766bc521c51125e85c8.shtml",
+  "final_url": "http://rst.sc.gov.cn/rst/zcfaguifl/2024/9/27/513da2001c384766bc521c51125e85c8.shtml",
+  "http_status": 200,
+  "content_type": "text/html",
+  "body_sha256": "faee13a198e97d7d6bb3a58b9da7328c6e0fb37bd1af760f4ff57f6da94ed9f9",
+  "captured_at": "2026-12-07T01:27:37.518Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "sc-hrss-policy/samples/detail-1.html"
+}

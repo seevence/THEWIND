@@ -1,0 +1,14 @@
+{
+  "sample_id": "ac78af253b56b938",
+  "request_key": "GET https://www.beijing.gov.cn/zhengce/zfwj/",
+  "request_url": "https://www.beijing.gov.cn/zhengce/zfwj/",
+  "final_url": "https://www.beijing.gov.cn/zhengce/zfwj/",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "ac78af253b56b9384e950285336e30cb42819bc5079d1314e8883a5ca18f9db9",
+  "captured_at": "2026-12-07T02:32:40.577Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "bj-gov-plan-policy/samples/list-1.html"
+}

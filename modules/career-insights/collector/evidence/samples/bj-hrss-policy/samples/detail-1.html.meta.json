@@ -1,0 +1,15 @@
+{
+  "sample_id": "341219c75e988322",
+  "request_key": "GET https://rsj.beijing.gov.cn/xxgk/2024zcwj/202612/t20261201_4961865.html",
+  "request_url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202612/t20261201_4961865.html",
+  "final_url": "https://rsj.beijing.gov.cn/xxgk/2024zcwj/202612/t20261201_4961865.html",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "341219c75e9883225df56a401ee052c824fbdd886dd72deac47cc7edb09cfafb",
+  "captured_at": "2026-12-07T01:27:23.477Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "bj-hrss-policy/samples/detail-1.html"
+}

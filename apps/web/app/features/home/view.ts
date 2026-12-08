@@ -1,5 +1,10 @@
 // 首页区块的展示口径：纯函数与文案，客户端与服务端共用以保证 SSR 与交互后文本一致。
-import type { MetricResultV1, MetricSpecV1, SummaryResponseV1 } from "@aihot/career-insights/contracts";
+import type {
+  CareerBriefLongTermDirectionV1,
+  MetricResultV1,
+  MetricSpecV1,
+  SummaryResponseV1,
+} from "@aihot/career-insights/contracts";
 
 export const BLOCK_UNAVAILABLE = "本区块暂时不可用";
 export const BLOCK_UNAVAILABLE_HINT = "该区块的数据请求失败，其余内容不受影响，可稍后刷新重试。";
@@ -15,6 +20,34 @@ export interface HomeIndicatorV1 {
 
 function metric(summary: SummaryResponseV1, metricId: MetricSpecV1["metric_id"]): MetricResultV1 | null {
   return summary.metrics.find((entry) => entry.metric_id === metricId) ?? null;
+}
+
+function changePhrase(delta: number | null): string {
+  if (delta === null) return "历史不足待观察";
+  if (delta === 0) return "与上一周期持平";
+  return delta > 0 ? `较上一周期增加 ${delta} 个` : `较上一周期减少 ${Math.abs(delta)} 个`;
+}
+
+/**
+ * 首页研判的长期方向总结：主产业链、岗位供给、变化与计算依据。
+ * 变化取本期与前一个窗口的观测数之差；历史不足两个窗口时只说明暂不判断，不拿 0 充数。
+ */
+export function homeLongTermSummary(
+  directions: readonly CareerBriefLongTermDirectionV1[],
+  windowDays: number,
+): string | null {
+  if (directions.length === 0) return null;
+  const hasDelta = directions.some((direction) => direction.observed_job_delta !== null);
+  const parts = directions.map((direction) => {
+    const chain = direction.primary_chain || direction.target_chains[0] || "未匹配具体方向";
+    const change = hasDelta ? `，${changePhrase(direction.observed_job_delta)}` : "";
+    return `「${chain}」（${direction.relevant_job_count} 个岗位${change}）`;
+  });
+  const scope = directions.length > 1 ? ` ${directions.length} 个政策方向` : "";
+  const basis = hasDelta
+    ? `岗位数变化为本期与前一个 ${windowDays} 天窗口的观测数之差。`
+    : `岗位数变化暂不判断：观测历史不足两个 ${windowDays} 天窗口。`;
+  return `长期看，岗位供给集中在${parts.join("、")}${scope}。${basis}`;
 }
 
 /** 三个指标：观察窗新增岗位、活跃招聘企业、学生友好岗位。数据不足时只显示「继续积累观测」。 */

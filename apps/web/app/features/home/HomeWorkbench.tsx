@@ -21,6 +21,7 @@ import {
   KEEP_OBSERVING,
   KEEP_OBSERVING_HINT,
   homeIndicators,
+  homeLongTermSummary,
 } from "./view.ts";
 
 const SECTION_CLASS = "rounded-card border border-line bg-surface p-5";
@@ -97,8 +98,11 @@ function ConclusionList({ lines, limit }: { lines: readonly string[]; limit: num
   );
 }
 
-/** AI 就业研判：只留趋势判断（带置信度）与可以做的事，各最多 3 条。 */
+/** AI 就业研判：先给一句长期方向总结，再留短期趋势判断（带置信度）与可以做的事，各最多 3 条。 */
 function Brief({ brief }: { brief: HomeBriefState }) {
+  const longTermSummary = brief.status === "ok"
+    ? homeLongTermSummary(brief.data.long_term ?? [], brief.data.window_days)
+    : null;
   return (
     <section aria-labelledby="home-brief" className={SECTION_CLASS}>
       <SectionHeader id="home-brief" title="AI 就业研判" />
@@ -111,10 +115,15 @@ function Brief({ brief }: { brief: HomeBriefState }) {
       )}
       {brief.status === "ok" && (
         <>
-          <dl className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {longTermSummary !== null && (
+            <p data-home-long-term="" className="mt-3 text-[13.5px] leading-relaxed text-ink-2 break-words">
+              {longTermSummary}
+            </p>
+          )}
+          <dl className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div>
               <dt className="flex flex-wrap items-baseline gap-2 text-[12px] font-medium text-ink-4">
-                长期趋势（政策方向）与短期趋势（岗位需求波动）
+                短期趋势与技能信号
                 <span className="rounded-full bg-bg-sunk px-2 py-0.5 text-[11px] font-normal text-ink-3">
                   {confidenceLabel(brief.data.confidence)}
                 </span>

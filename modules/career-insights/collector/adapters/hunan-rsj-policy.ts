@@ -27,7 +27,7 @@ export const HUNAN_RSJ_ISSUER = "湖南省人力资源和社会保障厅";
 
 const PAGE_TIMEOUT_MS = 25_000;
 const MIN_INTERVAL_MS = 1_000;
-const MAX_ITEMS = 10;
+const MAX_ITEMS = 30;
 const EXCERPT_LENGTH = 200;
 const MAX_THEMES = 3;
 const LIST_DATE_PATTERN = /(\d{4})-(\d{1,2})-(\d{1,2})/g;
@@ -245,7 +245,7 @@ export function createHunanRsjPolicyAdapter(
   options: HunanRsjAdapterOptions = {},
 ): PolicySourceAdapter {
   const definition = resolveDefinition(options.definition);
-  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 3, MAX_ITEMS));
+  const itemLimit = Math.max(1, Math.min(options.itemLimit ?? 30, MAX_ITEMS));
   const sleep =
     options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
 

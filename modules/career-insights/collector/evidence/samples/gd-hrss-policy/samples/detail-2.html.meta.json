@@ -1,0 +1,15 @@
+{
+  "sample_id": "ce00f208239c0885",
+  "request_key": "GET https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4980684.html",
+  "request_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4980684.html",
+  "final_url": "https://hrss.gd.gov.cn/zwgk/xxgkml/bmwj/gfxwj/content/post_4980684.html",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "ce00f208239c0885a378e256f379e8b417c74af4ec0c20dc7df372ee3aef694b",
+  "captured_at": "2026-12-07T01:27:17.249Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "gd-hrss-policy/samples/detail-2.html"
+}

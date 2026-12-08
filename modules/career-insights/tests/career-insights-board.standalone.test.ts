@@ -175,6 +175,18 @@ const BRIEF = {
   evidence: [{ kind: "job" as const, id: "job-1", title: "算法工程师" }],
   limitations: ["样本仅来自公开渠道。"],
   confidence: "low" as const,
+  long_term: [{
+    policy_title: "十五五规划纲要",
+    primary_chain: "半导体和集成电路",
+    target_chains: ["半导体和集成电路", "人工智能（模型/算法）"],
+    relevant_job_count: 452,
+    company_count: 109,
+    observed_job_count: 210,
+    previous_observed_job_count: 175,
+    observed_job_delta: 35,
+    new_job_count: 40,
+    representative_jobs: ["集成电路工程技术人员", "人工智能工程技术人员"],
+  }],
 };
 
 /** 旧缓存里常见的内部 ID 文本：渲染前必须中文化，不得把这些标识直接展示给读者。 */
@@ -938,4 +950,21 @@ test("the catalog URL round-trips the keyword and the dashboard job links keep i
     buildJobsHref({ q: "数据分析", page: 1, page_size: 20 }),
     "/career-insights?q=%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90&page=1&page_size=20",
   );
+});
+
+
+test("the brief section lays out long-term directions as fields with chain, supply, change and jobs", () => {
+  const html = board(SUMMARY, CATALOG);
+  const block = html("[data-brief-long-term]");
+  assert.equal(block.length, 1);
+  assert.equal(block.find("[data-long-term-direction]").length, 1);
+  assert.match(block.text(), /方向 1｜半导体和集成电路/);
+  assert.match(block.text(), /452 个岗位 · 109 家公司/);
+  assert.equal(block.find("[data-long-term-primary-chain]").length, 1);
+  assert.equal(block.find("[data-long-term-chain]").length, 1);
+  assert.match(block.text(), /还有 1 个相关方向/);
+  assert.match(block.text(), /近 30 天：有观测 210 个（上期 175 个） · 其中首次观测 40 个 · 较上一周期增加 35 个/);
+  assert.match(block.text(), /岗位数变化为本期与前一个 30 天窗口的观测数之差/);
+  assert.match(block.text(), /怎么看：在 1 个方向中岗位最多，可先从代表岗位核对入行门槛/);
+  assert.match(block.text(), /代表岗位：集成电路工程技术人员、人工智能工程技术人员/);
 });

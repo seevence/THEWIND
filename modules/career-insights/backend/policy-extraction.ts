@@ -274,7 +274,7 @@ export function buildPolicyExtractionPrompt(input: PolicyExtractionInputV1): {
     "只依据给定原文，不补充外部知识，不猜测，不评价政策好坏。",
     "每条判断必须附 evidence_quote，且必须是原文中逐字出现的一句话或短语；找不到原文依据就不要输出该条。",
     "industries 表示政策直接支持/规范的行业及其产业链环节；occupations 表示政策直接提及或明确指向的职业/岗位方向。",
-    "industry_name 必须优先使用下方受控行业词表的规范名，并填对应 industry_code；不在词表内时保留原文行业名、industry_code 填 null，禁止编造代码。",
+    "industry_name 优先保留政策原文中的具体产业方向（如高端制造、人工智能、生物医药、具身智能、低空经济、商业航天）；与下方受控行业词表同义时使用规范名并填 industry_code，不要把具体方向改写成“制造业”“卫生和社会工作”等宽泛门类；不在词表内时保留原文行业名、industry_code 填 null，禁止编造代码。",
     "occupation_name 必须优先使用下方受控职业词表；能匹配时填对应 occupation_code，不能匹配时 occupation_code 填 null。",
     "is_primary 表示该行业/职业是否为政策直接支持、规范或发展的对象；因技术融合、应用场景、金融支持、监管对象等顺带提及的填 false。",
     "受控行业词表（industry_code  规范名）：",
@@ -354,26 +354,17 @@ export async function extractPolicyStructure(
   });
 }
 
-export async function listPoliciesForExtraction(
-  db: Db,
-  limit = 50,
-): Promise<PolicyExtractionInputV1[]> {
-  const rows = await db<
-    {
-      policy_item_id: string;
-      title: string;
-      issuer: string;
-      published_at: Date | string | null;
-      source_tier: PolicySourceTier;
-      body_text: string;
-    }[]
-  >`
-    SELECT policy_item_id, title, issuer, published_at, source_tier, body_text
-    FROM career_policies
-    WHERE body_text <> '' AND published_at IS NOT NULL
-    ORDER BY published_at DESC, policy_item_id ASC
-    LIMIT ${Math.min(Math.max(limit, 0), 500)}`;
-  return rows.map((row) => ({
+interface PolicyExtractionRow {
+  policy_item_id: string;
+  title: string;
+  issuer: string;
+  published_at: Date | string | null;
+  source_tier: PolicySourceTier;
+  body_text: string;
+}
+
+function toExtractionInput(row: PolicyExtractionRow): PolicyExtractionInputV1 {
+  return {
     policy_item_id: row.policy_item_id,
     title: row.title,
     issuer: row.issuer,
@@ -385,7 +376,38 @@ export async function listPoliciesForExtraction(
           : new Date(row.published_at).toISOString().slice(0, 10),
     source_tier: row.source_tier,
     body_text: row.body_text,
-  }));
+  };
+}
+
+export async function listPoliciesForExtraction(
+  db: Db,
+  limit = 50,
+): Promise<PolicyExtractionInputV1[]> {
+  const rows = await db<PolicyExtractionRow[]>`
+    SELECT policy_item_id, title, issuer, published_at, source_tier, body_text
+    FROM career_policies
+    WHERE body_text <> '' AND published_at IS NOT NULL
+    ORDER BY published_at DESC, policy_item_id ASC
+    LIMIT ${Math.min(Math.max(limit, 0), 500)}`;
+  return rows.map(toExtractionInput);
+}
+
+/**
+ * 定向回填指定政策：新增重点政策（如国家规划）常常排在 published_at 榜单中段，
+ * 按 limit 顺序回填会先抽到大量低价值条目；这里按 policy_item_id 精确取，不做数量截断。
+ */
+export async function listPoliciesForExtractionByIds(
+  db: Db,
+  policyIds: readonly string[],
+): Promise<PolicyExtractionInputV1[]> {
+  const ids = [...new Set(policyIds.map((id) => id.trim()).filter((id) => id.length > 0))];
+  if (ids.length === 0) return [];
+  const rows = await db<PolicyExtractionRow[]>`
+    SELECT policy_item_id, title, issuer, published_at, source_tier, body_text
+    FROM career_policies
+    WHERE policy_item_id IN ${db(ids)} AND body_text <> '' AND published_at IS NOT NULL
+    ORDER BY published_at DESC, policy_item_id ASC`;
+  return rows.map(toExtractionInput);
 }
 
 export async function savePolicyExtraction(db: Db, extraction: PolicyExtractionV1): Promise<void> {

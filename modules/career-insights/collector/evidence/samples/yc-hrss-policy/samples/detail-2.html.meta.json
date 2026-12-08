@@ -1,0 +1,15 @@
+{
+  "sample_id": "a52c29c36b565870",
+  "request_key": "GET https://www.yinchuan.gov.cn/xxgk/bmxxgkml/srsj_2124/xxgkml_2127/bmqtwj_2135/202609/t20260904_5333319.html",
+  "request_url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/srsj_2124/xxgkml_2127/bmqtwj_2135/202609/t20260904_5333319.html",
+  "final_url": "https://www.yinchuan.gov.cn/xxgk/bmxxgkml/srsj_2124/xxgkml_2127/bmqtwj_2135/202609/t20260904_5333319.html",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "body_sha256": "a52c29c36b565870c3e5df72a3f82f17f297451a2a214ef51d283287a9b179ec",
+  "captured_at": "2026-12-07T01:28:43.154Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "detail-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:icp_license",
+  "body_file": "yc-hrss-policy/samples/detail-2.html"
+}
