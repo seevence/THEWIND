@@ -1,0 +1,15 @@
+{
+  "sample_id": "8e3d4376700d33bf",
+  "request_key": "POST https://sanhome.zhiye.com/api/Jobad/GetJobAdPageList#e5c81b01bfdd4f20",
+  "request_url": "https://sanhome.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sanhome.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8e3d4376700d33bfc78a3c1a8aa2da1764095a113656d797b89bb07bfffb2e3c",
+  "captured_at": "2026-12-07T12:06:09.700Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sanhome-official-careers/samples/list-2.json"
+}

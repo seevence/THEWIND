@@ -1,0 +1,14 @@
+{
+  "sample_id": "dd9d7f40dd5274fe",
+  "request_key": "POST https://yftech2012.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://yftech2012.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://yftech2012.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "dd9d7f40dd5274fe207210f4554936042b9dad518683446180a16e4eb4169632",
+  "captured_at": "2026-12-07T12:25:55.141Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "yftech2012-feishu-careers/samples/csrf.json"
+}

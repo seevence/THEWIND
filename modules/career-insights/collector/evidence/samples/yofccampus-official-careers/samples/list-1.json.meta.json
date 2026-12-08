@@ -1,0 +1,15 @@
+{
+  "sample_id": "5b008fc9fa15b0d9",
+  "request_key": "POST https://yofccampus.zhiye.com/api/Jobad/GetJobAdPageList#bf21d90c07269257",
+  "request_url": "https://yofccampus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yofccampus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5b008fc9fa15b0d9f93929f0c7d918d5e6a56b4fed5377d1359799b48d1145bc",
+  "captured_at": "2026-12-07T12:05:28.788Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yofccampus-official-careers/samples/list-1.json"
+}

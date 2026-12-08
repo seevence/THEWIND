@@ -1,0 +1,14 @@
+{
+  "sample_id": "974efc3fbe79be8f",
+  "request_key": "POST https://payermax.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#42601c96c1dc9a0f",
+  "request_url": "https://payermax.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://payermax.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "974efc3fbe79be8fcf80063f0a305fa06e0a115826cc69ba32f2cad8f46b0495",
+  "captured_at": "2026-12-07T12:23:13.726Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "payermax-feishu-careers/samples/list-2.json"
+}

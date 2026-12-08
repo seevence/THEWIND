@@ -1,0 +1,14 @@
+{
+  "sample_id": "475707523ffa7b95",
+  "request_key": "POST https://moonton.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://moonton.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://moonton.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "475707523ffa7b95a25aa4fc91f8f3ea341bc33ca03a8eb6c75c0bbf0bad26d7",
+  "captured_at": "2026-12-07T10:25:45.650Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "moonton-feishu-careers/samples/csrf.json"
+}

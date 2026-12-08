@@ -1,0 +1,15 @@
+{
+  "sample_id": "a9f4b1de052a11b9",
+  "request_key": "POST https://mailveken.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://mailveken.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mailveken.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a9f4b1de052a11b9a19e160e55cfb1d78ac086246fcd00f0d59e97ec6f40cf8d",
+  "captured_at": "2026-12-07T13:25:31.102Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mailveken-official-careers/samples/list-5.json"
+}

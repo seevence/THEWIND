@@ -1,0 +1,15 @@
+{
+  "sample_id": "86af3f6c4bf3100a",
+  "request_key": "POST https://ruhlamat.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+  "request_url": "https://ruhlamat.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ruhlamat.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "86af3f6c4bf3100a39abd5111cfe10671e6861f2f95fc74a4f86d441282a26af",
+  "captured_at": "2026-12-07T12:12:13.699Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ruhlamat-official-careers/samples/list-3.json"
+}

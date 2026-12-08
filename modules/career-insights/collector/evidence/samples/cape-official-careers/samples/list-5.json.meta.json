@@ -1,0 +1,15 @@
+{
+  "sample_id": "6e1146ae21b8a021",
+  "request_key": "POST https://cape.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://cape.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cape.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6e1146ae21b8a021d975a45283dd0e10d16a24fae1afd52e904dac5d771c5034",
+  "captured_at": "2026-12-07T13:25:14.935Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cape-official-careers/samples/list-5.json"
+}

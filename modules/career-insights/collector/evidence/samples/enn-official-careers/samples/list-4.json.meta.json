@@ -1,0 +1,15 @@
+{
+  "sample_id": "19dc1c4d62311eea",
+  "request_key": "POST https://enn.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://enn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://enn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "19dc1c4d62311eeadada52615cbc00c4ccf1886253c524c42b5a58d77660aa26",
+  "captured_at": "2026-12-07T11:59:31.199Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "enn-official-careers/samples/list-4.json"
+}

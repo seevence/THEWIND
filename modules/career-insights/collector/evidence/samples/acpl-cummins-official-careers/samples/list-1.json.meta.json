@@ -1,0 +1,15 @@
+{
+  "sample_id": "0babb933471acdbb",
+  "request_key": "POST https://acpl-cummins.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://acpl-cummins.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://acpl-cummins.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0babb933471acdbb0e9c4f1d2a082aad0bf67034398a3cb11724d2cfa64376a6",
+  "captured_at": "2026-12-07T12:21:37.602Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "acpl-cummins-official-careers/samples/list-1.json"
+}

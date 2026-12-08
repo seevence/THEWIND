@@ -1,0 +1,14 @@
+{
+  "sample_id": "cc8e991c5875489b",
+  "request_key": "POST https://banyangcap.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e5612c15bc71d83d",
+  "request_url": "https://banyangcap.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://banyangcap.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cc8e991c5875489b12ec821ed984b8eddbebce34d44755a5eb149cd3a1e3a1f1",
+  "captured_at": "2026-12-07T12:26:15.750Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "banyangcap-feishu-careers/samples/list-5.json"
+}

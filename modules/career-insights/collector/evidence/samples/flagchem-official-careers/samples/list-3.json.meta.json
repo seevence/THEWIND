@@ -1,0 +1,15 @@
+{
+  "sample_id": "ad8f1a9723ffa492",
+  "request_key": "POST https://flagchem.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://flagchem.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://flagchem.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ad8f1a9723ffa4929bcc22a11d6930503d2176fb742fa00860cd90557198741c",
+  "captured_at": "2026-12-07T12:13:02.642Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "flagchem-official-careers/samples/list-3.json"
+}

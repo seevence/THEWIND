@@ -1,0 +1,15 @@
+{
+  "sample_id": "ef9a2341eff4c71c",
+  "request_key": "POST https://mywind.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://mywind.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mywind.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ef9a2341eff4c71c27f70e92664c5cb3615e49a42f2cbb13269360f4c912dae3",
+  "captured_at": "2026-12-07T11:58:20.873Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mywind-official-careers/samples/list-3.json"
+}

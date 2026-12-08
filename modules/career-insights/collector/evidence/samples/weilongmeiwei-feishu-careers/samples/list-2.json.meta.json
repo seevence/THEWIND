@@ -1,0 +1,14 @@
+{
+  "sample_id": "4d149a3d646a7dc3",
+  "request_key": "POST https://weilongmeiwei.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=18&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#f23d3e3ec132bc67",
+  "request_url": "https://weilongmeiwei.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=18&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://weilongmeiwei.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=18&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4d149a3d646a7dc3488ddab2a27be597e1900aa6ab595cf61693881424711427",
+  "captured_at": "2026-12-07T12:23:02.810Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "weilongmeiwei-feishu-careers/samples/list-2.json"
+}

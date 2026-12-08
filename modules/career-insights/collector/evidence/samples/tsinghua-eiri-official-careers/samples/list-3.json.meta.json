@@ -1,0 +1,15 @@
+{
+  "sample_id": "d157ac452df9a6d7",
+  "request_key": "POST https://tsinghua-eiri.zhiye.com/api/Jobad/GetJobAdPageList#0722c642a91614a5",
+  "request_url": "https://tsinghua-eiri.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tsinghua-eiri.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d157ac452df9a6d7f274e4ac1fdea1f479118a37b7873bc8a41bd276ac223158",
+  "captured_at": "2026-12-07T13:14:30.728Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tsinghua-eiri-official-careers/samples/list-3.json"
+}

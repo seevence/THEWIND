@@ -1,0 +1,15 @@
+{
+  "sample_id": "539edeac86392bfd",
+  "request_key": "POST https://intsig.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://intsig.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://intsig.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "539edeac86392bfd7f58aa32d27e1818e2cbc0379b646b5a7de4e89aa2ce1b1d",
+  "captured_at": "2026-12-07T13:22:28.405Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "intsig-official-careers/samples/list-1.json"
+}

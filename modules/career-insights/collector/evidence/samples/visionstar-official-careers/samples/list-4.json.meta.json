@@ -1,0 +1,15 @@
+{
+  "sample_id": "4a7ae8d2173f30de",
+  "request_key": "POST https://visionstar.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://visionstar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://visionstar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4a7ae8d2173f30de3137c4c0724cde9e245d1bc5c86aefc7ff79e218c12ca2b6",
+  "captured_at": "2026-12-07T12:19:41.791Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "visionstar-official-careers/samples/list-4.json"
+}

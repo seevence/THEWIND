@@ -1,0 +1,15 @@
+{
+  "sample_id": "8e6e4d802c67814f",
+  "request_key": "POST https://ascentagepharma.zhiye.com/api/Jobad/GetJobAdPageList#9c0244c5b0bd11e5",
+  "request_url": "https://ascentagepharma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ascentagepharma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8e6e4d802c67814fe6de71d00e0a1abd914a9bb0bc90a81a10658c0aa12c89ed",
+  "captured_at": "2026-12-07T12:02:59.704Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ascentagepharma-official-careers/samples/list-4.json"
+}

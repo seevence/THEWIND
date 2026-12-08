@@ -1,0 +1,15 @@
+{
+  "sample_id": "b2f69b39436f317a",
+  "request_key": "POST https://youshan.zhiye.com/api/Jobad/GetJobAdPageList#687f60b645617a4a",
+  "request_url": "https://youshan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://youshan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b2f69b39436f317a2cf0a4b47c35561175ddb6b0297b61f3a8d63e4a88a1e224",
+  "captured_at": "2026-12-07T13:17:15.224Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "youshan-official-careers/samples/list-1.json"
+}

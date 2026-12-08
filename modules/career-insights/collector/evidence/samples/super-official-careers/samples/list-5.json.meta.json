@@ -1,0 +1,15 @@
+{
+  "sample_id": "56387f613eaacb04",
+  "request_key": "POST https://super.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://super.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://super.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "56387f613eaacb0452294f7795505e7050dd63454df298492e35bacdfa09c553",
+  "captured_at": "2026-12-07T12:13:37.033Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "super-official-careers/samples/list-5.json"
+}

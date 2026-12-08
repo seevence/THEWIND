@@ -1,0 +1,15 @@
+{
+  "sample_id": "8c182dcb0f9b7871",
+  "request_key": "POST https://chang-qiang.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://chang-qiang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chang-qiang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8c182dcb0f9b7871f4de07bd26c5fe746fe4d702984f3b7a84fe49ff3a4a088e",
+  "captured_at": "2026-12-07T13:30:16.082Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chang-qiang-official-careers/samples/list-4.json"
+}

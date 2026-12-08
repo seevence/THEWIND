@@ -1,0 +1,15 @@
+{
+  "sample_id": "7847600daa66039c",
+  "request_key": "POST https://neweastech.zhiye.com/api/Jobad/GetJobAdPageList#f73eded52f92b0ae",
+  "request_url": "https://neweastech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://neweastech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7847600daa66039c755f02bfd27ef0ef45a7d64acf1eb4aec3cda96fe2351bb6",
+  "captured_at": "2026-12-07T12:00:51.294Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "neweastech-official-careers/samples/list-4.json"
+}

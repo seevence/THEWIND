@@ -1,0 +1,15 @@
+{
+  "sample_id": "12af3dcf67859197",
+  "request_key": "POST https://kumhosunny2.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://kumhosunny2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kumhosunny2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "12af3dcf67859197b25c4c9171df7236d3573757ff3860e0335719d505b01a30",
+  "captured_at": "2026-12-07T11:38:12.811Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kumhosunny2-official-careers/samples/list-2.json"
+}

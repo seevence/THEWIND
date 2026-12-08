@@ -1,0 +1,15 @@
+{
+  "sample_id": "800781d0f2a33997",
+  "request_key": "POST https://wljhealth1.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://wljhealth1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://wljhealth1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "800781d0f2a339979eef101a0b75729c2ba92610a49612f4eb61c175016d7a3b",
+  "captured_at": "2026-12-07T13:23:23.443Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "wljhealth1-official-careers/samples/list-1.json"
+}

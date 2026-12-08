@@ -1,0 +1,15 @@
+{
+  "sample_id": "513df877d2cb4515",
+  "request_key": "POST https://lxjchina1.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://lxjchina1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lxjchina1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "513df877d2cb4515231a86c17233aa06828475e3182c2c39747cb47ccab6167b",
+  "captured_at": "2026-12-07T13:18:37.185Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lxjchina1-official-careers/samples/list-4.json"
+}

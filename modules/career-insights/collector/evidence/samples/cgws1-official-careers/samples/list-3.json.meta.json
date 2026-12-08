@@ -1,0 +1,15 @@
+{
+  "sample_id": "986049208e2effa0",
+  "request_key": "POST https://cgws1.zhiye.com/api/Jobad/GetJobAdPageList#f1056597a9ad5f69",
+  "request_url": "https://cgws1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cgws1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "986049208e2effa0b6a7af66ec4bba20f7cf71e7fdb4d265d0dab2a1b8525a78",
+  "captured_at": "2026-12-07T13:14:07.365Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cgws1-official-careers/samples/list-3.json"
+}

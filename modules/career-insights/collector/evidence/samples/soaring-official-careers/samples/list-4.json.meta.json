@@ -1,0 +1,15 @@
+{
+  "sample_id": "80aeb424363a3a48",
+  "request_key": "POST https://soaring.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+  "request_url": "https://soaring.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://soaring.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "80aeb424363a3a484966778f54b841a837cfe272752704bc2d2653a04a218693",
+  "captured_at": "2026-12-07T12:15:03.672Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "soaring-official-careers/samples/list-4.json"
+}

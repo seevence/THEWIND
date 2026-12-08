@@ -1,0 +1,15 @@
+{
+  "sample_id": "738b9408e6011774",
+  "request_key": "POST https://ceecoic.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://ceecoic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ceecoic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "738b9408e60117740a43eace3153e2e0e3c3cb4970625f4b8e919bdf277a19a3",
+  "captured_at": "2026-12-07T13:27:56.611Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ceecoic-official-careers/samples/list-1.json"
+}

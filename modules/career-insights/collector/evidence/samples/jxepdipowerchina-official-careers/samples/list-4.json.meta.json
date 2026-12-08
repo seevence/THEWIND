@@ -1,0 +1,15 @@
+{
+  "sample_id": "300a1cd0e4035df4",
+  "request_key": "POST https://jxepdipowerchina.zhiye.com/api/Jobad/GetJobAdPageList#f54cd903b827c92b",
+  "request_url": "https://jxepdipowerchina.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jxepdipowerchina.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "300a1cd0e4035df4f332bc43dff534b796b5953533c46b19fd18a62e65d17c2b",
+  "captured_at": "2026-12-07T12:01:55.716Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jxepdipowerchina-official-careers/samples/list-4.json"
+}

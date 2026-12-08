@@ -1,0 +1,15 @@
+{
+  "sample_id": "4a67454ffeeb4329",
+  "request_key": "POST https://newland.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://newland.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://newland.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4a67454ffeeb4329f9acd238d43d144f504106388c172e4a7e3507b1f89b9f7f",
+  "captured_at": "2026-12-07T12:18:45.597Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "newland-official-careers/samples/list-3.json"
+}

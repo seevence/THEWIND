@@ -1,0 +1,15 @@
+{
+  "sample_id": "adbae6c4dfa54d2e",
+  "request_key": "POST https://jovohr.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://jovohr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jovohr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "adbae6c4dfa54d2e56e781a1fe6d9525d7ab290052cebda72b81ca996588e02d",
+  "captured_at": "2026-12-07T11:23:39.967Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jovohr-official-careers/samples/list-3.json"
+}

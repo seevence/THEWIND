@@ -1,0 +1,15 @@
+{
+  "sample_id": "dc2b3267549afc26",
+  "request_key": "POST https://sokon.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://sokon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sokon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "dc2b3267549afc2692dd6a5b5a05136b6f03f34c8a4d23be0ff443a4a99d8d5f",
+  "captured_at": "2026-12-07T10:51:56.219Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sokon-official-careers/samples/list-3.json"
+}

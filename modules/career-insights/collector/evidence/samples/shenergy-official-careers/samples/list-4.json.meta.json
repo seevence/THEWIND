@@ -1,0 +1,15 @@
+{
+  "sample_id": "beeab44002af06c0",
+  "request_key": "POST https://shenergy.zhiye.com/api/Jobad/GetJobAdPageList#cd2b8dd81699b7df",
+  "request_url": "https://shenergy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shenergy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "beeab44002af06c06ab0e0751f0ea97830efe3ab99df596b04c04fe16e37f119",
+  "captured_at": "2026-12-07T11:18:59.689Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shenergy-official-careers/samples/list-4.json"
+}

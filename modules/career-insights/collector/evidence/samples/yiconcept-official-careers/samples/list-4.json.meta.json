@@ -1,0 +1,15 @@
+{
+  "sample_id": "f0e1bd09a82dc5ed",
+  "request_key": "POST https://yiconcept.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+  "request_url": "https://yiconcept.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yiconcept.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f0e1bd09a82dc5ed24bcf53acf7650c9da777a37eb3b8bcd5699267b8424d372",
+  "captured_at": "2026-12-07T13:22:55.976Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yiconcept-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "34eb92b3a197abeb",
+  "request_key": "POST https://knowinai.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://knowinai.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://knowinai.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "34eb92b3a197abebdfc6afe2a472be36e1b5e0c4bd208d255175face4acf8017",
+  "captured_at": "2026-12-07T13:33:51.438Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "knowinai-feishu-careers/samples/csrf.json"
+}

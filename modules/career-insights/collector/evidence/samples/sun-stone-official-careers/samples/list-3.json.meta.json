@@ -1,0 +1,15 @@
+{
+  "sample_id": "29ea248a247c45e8",
+  "request_key": "POST https://sun-stone.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://sun-stone.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sun-stone.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "29ea248a247c45e848fa751f8e8075498929085f0b0b0f17b0ec788b69f7d1a6",
+  "captured_at": "2026-12-07T13:11:50.962Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sun-stone-official-careers/samples/list-3.json"
+}

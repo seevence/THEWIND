@@ -1,0 +1,15 @@
+{
+  "sample_id": "249a504202823db9",
+  "request_key": "POST https://babybus.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://babybus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://babybus.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "249a504202823db9b132d13429c219209f41d67b2c1c54ba376c41839d024bf6",
+  "captured_at": "2026-12-07T12:10:41.272Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "babybus-official-careers/samples/list-1.json"
+}

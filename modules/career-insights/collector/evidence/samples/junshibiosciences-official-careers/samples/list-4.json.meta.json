@@ -1,0 +1,15 @@
+{
+  "sample_id": "70fcc91d9a272d80",
+  "request_key": "POST https://junshibiosciences.zhiye.com/api/Jobad/GetJobAdPageList#f73eded52f92b0ae",
+  "request_url": "https://junshibiosciences.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://junshibiosciences.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "70fcc91d9a272d80096d908147b46d8268effda49e125df9445c2cd01f92ac2e",
+  "captured_at": "2026-12-07T12:00:59.593Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "junshibiosciences-official-careers/samples/list-4.json"
+}

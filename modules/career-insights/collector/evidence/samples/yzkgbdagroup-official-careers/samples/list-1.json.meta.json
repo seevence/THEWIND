@@ -1,0 +1,15 @@
+{
+  "sample_id": "9156709ad5d9f7e8",
+  "request_key": "POST https://yzkgbdagroup.zhiye.com/api/Jobad/GetJobAdPageList#746a3df2ed790c18",
+  "request_url": "https://yzkgbdagroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yzkgbdagroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9156709ad5d9f7e8d3fd9a1549fec35ed1ed5a514c3358140260382351787f7b",
+  "captured_at": "2026-12-07T11:18:08.792Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yzkgbdagroup-official-careers/samples/list-1.json"
+}

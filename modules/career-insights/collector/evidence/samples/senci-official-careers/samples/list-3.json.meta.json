@@ -1,0 +1,15 @@
+{
+  "sample_id": "33e77855a9b527cf",
+  "request_key": "POST https://senci.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://senci.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://senci.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "33e77855a9b527cf65a096b11841f1f51047a488e65838b9c2783c3e4597228c",
+  "captured_at": "2026-12-07T11:34:23.408Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "senci-official-careers/samples/list-3.json"
+}

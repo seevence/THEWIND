@@ -1,0 +1,15 @@
+{
+  "sample_id": "17574ea45bc17973",
+  "request_key": "POST https://sph.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://sph.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sph.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "17574ea45bc17973b7c7ce4430c4cedc0c38cae763bab795d5fbc748847d6176",
+  "captured_at": "2026-12-07T11:17:16.896Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sph-official-careers/samples/list-4.json"
+}

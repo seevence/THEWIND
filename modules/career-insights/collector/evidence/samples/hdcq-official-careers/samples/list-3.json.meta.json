@@ -1,0 +1,15 @@
+{
+  "sample_id": "763090c8bd8ff19a",
+  "request_key": "POST https://hdcq.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://hdcq.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hdcq.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "763090c8bd8ff19a5f69f8fc60743897d28d6c60ca26f3842c473c27b864922b",
+  "captured_at": "2026-12-07T11:20:34.811Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hdcq-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "5987c42df65bdb25",
+  "request_key": "POST https://vinda.zhiye.com/api/Jobad/GetJobAdPageList#cbe70e973b96c409",
+  "request_url": "https://vinda.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://vinda.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5987c42df65bdb2572eff0eb5de197b9daa508adf2190c15e0549d7e2b87de04",
+  "captured_at": "2026-12-07T13:15:36.310Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "vinda-official-careers/samples/list-5.json"
+}

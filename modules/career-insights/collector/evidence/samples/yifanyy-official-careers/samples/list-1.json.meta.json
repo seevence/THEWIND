@@ -1,0 +1,15 @@
+{
+  "sample_id": "dc9ce5d5d3b73c08",
+  "request_key": "POST https://yifanyy.zhiye.com/api/Jobad/GetJobAdPageList#08c2cdbab617235f",
+  "request_url": "https://yifanyy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yifanyy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "dc9ce5d5d3b73c08b854877003efaf9e4a4289269e6f7a029ddc37bc11ee73e5",
+  "captured_at": "2026-12-07T13:13:48.525Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yifanyy-official-careers/samples/list-1.json"
+}

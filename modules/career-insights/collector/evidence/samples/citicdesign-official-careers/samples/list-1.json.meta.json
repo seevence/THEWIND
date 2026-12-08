@@ -1,0 +1,15 @@
+{
+  "sample_id": "3ec006e0599eb1fc",
+  "request_key": "POST https://citicdesign.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://citicdesign.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://citicdesign.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3ec006e0599eb1fc2a1e3e593181b80ef1277e48d164ce9fc0979aa2de650b6a",
+  "captured_at": "2026-12-07T12:16:58.278Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "citicdesign-official-careers/samples/list-1.json"
+}

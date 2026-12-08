@@ -1,0 +1,14 @@
+{
+  "sample_id": "c92f3ac86fc78b61",
+  "request_key": "POST https://ninedragonspaper.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#989f4edccf4f1e65",
+  "request_url": "https://ninedragonspaper.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://ninedragonspaper.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c92f3ac86fc78b613dcd993ebe409fc1e5f60f7346c05365562c46a9efb6a408",
+  "captured_at": "2026-12-07T11:38:36.600Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "ninedragonspaper-feishu-careers/samples/list-1.json"
+}

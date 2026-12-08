@@ -1,0 +1,15 @@
+{
+  "sample_id": "a504f6b210d3d712",
+  "request_key": "POST https://megarobo.zhiye.com/api/Jobad/GetJobAdPageList#0b22790946ef01f5",
+  "request_url": "https://megarobo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://megarobo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a504f6b210d3d71245a6734f1942554541e4878e55e606456d631001df90ef92",
+  "captured_at": "2026-12-07T13:14:16.127Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "megarobo-official-careers/samples/list-4.json"
+}

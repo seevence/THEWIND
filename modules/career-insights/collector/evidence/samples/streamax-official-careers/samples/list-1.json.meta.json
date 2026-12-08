@@ -1,0 +1,15 @@
+{
+  "sample_id": "1bd73a01dc07b5f2",
+  "request_key": "POST https://streamax.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://streamax.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://streamax.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1bd73a01dc07b5f2c4d384a2824883b0d71df41aed570e254a56b9825a19adc2",
+  "captured_at": "2026-12-07T12:09:13.670Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "streamax-official-careers/samples/list-1.json"
+}

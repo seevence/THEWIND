@@ -1,0 +1,15 @@
+{
+  "sample_id": "a61e59605c82ab0c",
+  "request_key": "POST https://siic.zhiye.com/api/Jobad/GetJobAdPageList#f73eded52f92b0ae",
+  "request_url": "https://siic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://siic.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a61e59605c82ab0c52364f55be06ee716561a27f6665a2895e94db53a40e7dc7",
+  "captured_at": "2026-12-07T13:13:36.440Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "siic-official-careers/samples/list-4.json"
+}

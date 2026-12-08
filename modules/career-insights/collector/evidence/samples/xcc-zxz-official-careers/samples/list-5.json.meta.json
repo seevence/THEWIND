@@ -1,0 +1,15 @@
+{
+  "sample_id": "74dd7ebad640513b",
+  "request_key": "POST https://xcc-zxz.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://xcc-zxz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xcc-zxz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "74dd7ebad640513b86801321cccf8c2ece41b820ae830f06c00310f47853a313",
+  "captured_at": "2026-12-07T13:24:42.049Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xcc-zxz-official-careers/samples/list-5.json"
+}

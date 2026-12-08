@@ -1,0 +1,15 @@
+{
+  "sample_id": "d9429d32da3e8bd3",
+  "request_key": "POST https://sanan-e.zhiye.com/api/Jobad/GetJobAdPageList#47a399bd14ee7c43",
+  "request_url": "https://sanan-e.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sanan-e.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d9429d32da3e8bd3937e69576d161eafc543aef0a3f411ba9e756065368d3f14",
+  "captured_at": "2026-12-07T13:13:24.381Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sanan-e-official-careers/samples/list-2.json"
+}

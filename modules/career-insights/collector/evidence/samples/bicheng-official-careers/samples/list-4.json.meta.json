@@ -1,0 +1,15 @@
+{
+  "sample_id": "b563bc84e4d307c9",
+  "request_key": "POST https://bicheng.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://bicheng.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bicheng.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b563bc84e4d307c9dc8f3a1bde0ee1e51c3d824a9b806956663799f78d50dd38",
+  "captured_at": "2026-12-07T12:17:25.804Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bicheng-official-careers/samples/list-4.json"
+}

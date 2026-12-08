@@ -1,0 +1,15 @@
+{
+  "sample_id": "7e3827bf057c1c0f",
+  "request_key": "POST https://xmhjjt.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+  "request_url": "https://xmhjjt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xmhjjt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7e3827bf057c1c0f99e20d2db7c96fb20bad3ef63e5a014a60e93223f1fdfe5d",
+  "captured_at": "2026-12-07T12:08:44.883Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xmhjjt-official-careers/samples/list-4.json"
+}

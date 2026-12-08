@@ -1,0 +1,15 @@
+{
+  "sample_id": "68a39ef7c3828e0f",
+  "request_key": "POST https://lopal.zhiye.com/api/Jobad/GetJobAdPageList#3eafe60ba5825b52",
+  "request_url": "https://lopal.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lopal.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "68a39ef7c3828e0feba4e46de97ed8a09e9088cd79eafe93237ea3b89fda8aac",
+  "captured_at": "2026-12-07T12:04:54.853Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lopal-official-careers/samples/list-4.json"
+}

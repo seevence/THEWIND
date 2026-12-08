@@ -1,0 +1,15 @@
+{
+  "sample_id": "c595a217a379ac07",
+  "request_key": "POST https://pharmaresources.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://pharmaresources.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://pharmaresources.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c595a217a379ac07a68f4ec34dd36b127db324e52c1d3160802657134a560643",
+  "captured_at": "2026-12-07T12:12:54.847Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "pharmaresources-official-careers/samples/list-3.json"
+}

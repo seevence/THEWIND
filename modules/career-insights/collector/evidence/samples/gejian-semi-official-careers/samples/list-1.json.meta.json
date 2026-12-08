@@ -1,0 +1,15 @@
+{
+  "sample_id": "4c8e3ede7b684e0b",
+  "request_key": "POST https://gejian-semi.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://gejian-semi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gejian-semi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4c8e3ede7b684e0b9c7129ec01d7182ef5b6e5581f111643afa88e440d9c9471",
+  "captured_at": "2026-12-07T13:19:37.507Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gejian-semi-official-careers/samples/list-1.json"
+}

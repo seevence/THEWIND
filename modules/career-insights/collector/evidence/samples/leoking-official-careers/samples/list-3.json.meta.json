@@ -1,0 +1,15 @@
+{
+  "sample_id": "2991cdcc36f784bd",
+  "request_key": "POST https://leoking.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+  "request_url": "https://leoking.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://leoking.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2991cdcc36f784bd1901ef916fde4fb792aae77973beee5a4a4a8e48c0ecdcc1",
+  "captured_at": "2026-12-07T13:21:13.265Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "leoking-official-careers/samples/list-3.json"
+}

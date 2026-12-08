@@ -1,0 +1,15 @@
+{
+  "sample_id": "efc6a4d3aa118bb9",
+  "request_key": "POST https://voss.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://voss.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://voss.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "efc6a4d3aa118bb91c31611be837ff24981bc5077b6eed3ed274f89fe4d805eb",
+  "captured_at": "2026-12-07T12:15:24.754Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "voss-official-careers/samples/list-2.json"
+}

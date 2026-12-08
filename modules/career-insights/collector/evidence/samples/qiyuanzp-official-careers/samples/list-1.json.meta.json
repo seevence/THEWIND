@@ -1,0 +1,15 @@
+{
+  "sample_id": "9087856ed8bfed4f",
+  "request_key": "POST https://qiyuanzp.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://qiyuanzp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://qiyuanzp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9087856ed8bfed4f3fa4e8e6ded0193f5c535fb4729848c143c5938afebc6231",
+  "captured_at": "2026-12-07T12:11:55.380Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "qiyuanzp-official-careers/samples/list-1.json"
+}

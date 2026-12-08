@@ -1,0 +1,14 @@
+{
+  "sample_id": "b3dca92ce2297842",
+  "request_key": "POST https://ciderglobal.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://ciderglobal.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://ciderglobal.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b3dca92ce229784224c509aecfda1acd21054d0b7b640d4fd62a8f108739c625",
+  "captured_at": "2026-12-07T11:39:20.222Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "ciderglobal-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "bb3a981cf6a90b1a",
+  "request_key": "POST https://aiper.zhiye.com/api/Jobad/GetJobAdPageList#cd2b8dd81699b7df",
+  "request_url": "https://aiper.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aiper.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bb3a981cf6a90b1a5889fdc64835c1849901fbab43a095c5200dda74a86ee52d",
+  "captured_at": "2026-12-07T13:17:34.016Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aiper-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "eb7075e07994302d",
+  "request_key": "POST https://joywingmau.zhiye.com/api/Jobad/GetJobAdPageList#eb4175bdf3a11f7e",
+  "request_url": "https://joywingmau.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://joywingmau.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "eb7075e07994302d4e85c4259a654698ee8f2b9362dbd647eb53a0c33617d681",
+  "captured_at": "2026-12-07T13:16:14.692Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "joywingmau-official-careers/samples/list-4.json"
+}

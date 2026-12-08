@@ -1,0 +1,15 @@
+{
+  "sample_id": "8da0f469c0ba9860",
+  "request_key": "POST https://wika.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+  "request_url": "https://wika.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://wika.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8da0f469c0ba98604f1f22a3ebb8c159287b8e9360e732bf2e79510299c00590",
+  "captured_at": "2026-12-07T12:15:41.451Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "wika-official-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "8fa9647f7de1c488",
+  "request_key": "POST https://amies.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://amies.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://amies.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8fa9647f7de1c4882b6d2fd52763cfbf421565829d70d6a4ab9bb25cc81c1462",
+  "captured_at": "2026-12-07T13:28:48.070Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "amies-official-careers/samples/list-5.json"
+}

@@ -64,7 +64,7 @@ background and cached, so pages never call a model.
     Innosilicon, BESI Semiconductor (屹唐半导体), BPSemi, Centec, SMEE, CFMEE, Fullsemi, CALB, Kaijin, Pudu Robotics,
     Jouav, Lyncon, Kingsoft Cloud, BJSASC, Samsung China, Cnsszn, T-Ray, CIQTEK, Shanghai Sansi, Yaskawa China,
     Dongfeng Nissan, Raytrontek and Luxshare Tech;
-- Feishu Hire portals (142 sources): public Feishu Hire (ATS-X) job JSON with an anonymous CSRF token — no signature,
+- Feishu Hire portals (224 sources): public Feishu Hire (ATS-X) job JSON with an anonymous CSRF token — no signature,
   no CAPTCHA, no reverse engineering. Companies include NIO, Li Auto, XPENG, J&T Express, Haidilao, Poizon, Dongchedi,
   Qunar, Bambu Lab, AGIBOT, ModelBest, Shengshu, AsiaInfo Security, Nations Technologies, AlphaESS and 36 more
   (full list in `FEISHU_SOURCE_SPECS`);

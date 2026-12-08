@@ -1,0 +1,15 @@
+{
+  "sample_id": "f43d75925a270b94",
+  "request_key": "POST https://yuewen.zhiye.com/api/Jobad/GetJobAdPageList#989d936862858f96",
+  "request_url": "https://yuewen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yuewen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f43d75925a270b9458b2a5f5a58c202161128aa00737c5582ce312f1ada663d8",
+  "captured_at": "2026-12-07T13:17:50.601Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yuewen-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "de0108e8bfc001bd",
+  "request_key": "POST https://yiducloud1.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://yiducloud1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yiducloud1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "de0108e8bfc001bdf96440699a094837a0ac7db749e7a0cdcff8c6b2ed067be9",
+  "captured_at": "2026-12-07T13:12:40.130Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yiducloud1-official-careers/samples/list-4.json"
+}

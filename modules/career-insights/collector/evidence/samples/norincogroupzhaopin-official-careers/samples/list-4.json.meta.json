@@ -1,0 +1,15 @@
+{
+  "sample_id": "97cc426be17ac7eb",
+  "request_key": "POST https://norincogroupzhaopin.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://norincogroupzhaopin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://norincogroupzhaopin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "97cc426be17ac7ebc129f8581a22f39d4d1137b6362a0e14b68b5b6f8a7590ba",
+  "captured_at": "2026-12-07T11:16:53.833Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "norincogroupzhaopin-official-careers/samples/list-4.json"
+}

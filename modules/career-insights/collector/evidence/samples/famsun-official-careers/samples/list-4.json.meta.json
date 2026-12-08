@@ -1,0 +1,15 @@
+{
+  "sample_id": "fac95aaabf878705",
+  "request_key": "POST https://famsun.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://famsun.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://famsun.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fac95aaabf878705b1cf921634a65c802a1b3330bdb9da2803eb2afa2e647e52",
+  "captured_at": "2026-12-07T12:06:36.265Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "famsun-official-careers/samples/list-4.json"
+}

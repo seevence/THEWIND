@@ -1,0 +1,15 @@
+{
+  "sample_id": "01bd83dfea8208bc",
+  "request_key": "POST https://hr-zjtkjt.zhiye.com/api/Jobad/GetJobAdPageList#6abe912da4c56564",
+  "request_url": "https://hr-zjtkjt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hr-zjtkjt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "01bd83dfea8208bc97eaf7f17e9f480644f4bdec483ff43683c81ae79c67f642",
+  "captured_at": "2026-12-07T13:17:04.377Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hr-zjtkjt-official-careers/samples/list-5.json"
+}

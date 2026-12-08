@@ -779,8 +779,7 @@ class PostgresCareerJobStore implements CandidateStore {
                  role_family, student_friendly, normalizer_version
           FROM career_jobs
           WHERE normalizer_version IS DISTINCT FROM ${LLM_NORMALIZER_VERSION}
-            AND (role_family = 'unknown' OR student_friendly = 'unknown'
-                 OR skills IS NULL OR skills = '[]'::jsonb)
+            AND role_family = 'unknown'
           ORDER BY id`
       : await this.client<CareerJobRow[]>`
           SELECT id::text AS id, title, raw_text, degree_raw, experience_raw, skills,

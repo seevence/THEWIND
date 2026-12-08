@@ -1,0 +1,15 @@
+{
+  "sample_id": "882fe517cf4d0f59",
+  "request_key": "POST https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+  "request_url": "https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://metapwr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "882fe517cf4d0f596b08eb6f6be0f2c2c869b6da5732ebe5cff7bbee43cacc81",
+  "captured_at": "2026-12-07T10:55:47.847Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "metapwr-official-careers/samples/list-2.json"
+}

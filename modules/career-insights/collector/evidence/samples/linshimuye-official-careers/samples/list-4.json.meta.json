@@ -1,0 +1,15 @@
+{
+  "sample_id": "853dbe3cc38984ff",
+  "request_key": "POST https://linshimuye.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://linshimuye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://linshimuye.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "853dbe3cc38984ff124824be3fac30d02acaf70898c905ec1123482099fcaab9",
+  "captured_at": "2026-12-07T11:16:46.354Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "linshimuye-official-careers/samples/list-4.json"
+}

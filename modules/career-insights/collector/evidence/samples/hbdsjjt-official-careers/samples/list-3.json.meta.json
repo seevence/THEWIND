@@ -1,0 +1,15 @@
+{
+  "sample_id": "1e51aeb188339c77",
+  "request_key": "POST https://hbdsjjt.zhiye.com/api/Jobad/GetJobAdPageList#55c32db057a9c033",
+  "request_url": "https://hbdsjjt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hbdsjjt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1e51aeb188339c77545e1a8125b3b9a0b5b1d3a925710b4a70497a5ce4259eec",
+  "captured_at": "2026-12-07T12:02:17.973Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hbdsjjt-official-careers/samples/list-3.json"
+}

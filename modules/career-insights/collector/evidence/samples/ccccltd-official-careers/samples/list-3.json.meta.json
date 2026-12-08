@@ -1,0 +1,15 @@
+{
+  "sample_id": "517dd89a24b87765",
+  "request_key": "POST https://ccccltd.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://ccccltd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ccccltd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "517dd89a24b87765cf5e28d37f3c0dc3bc3ac3299f41b644e53badab1764ac03",
+  "captured_at": "2026-12-07T11:15:35.225Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ccccltd-official-careers/samples/list-3.json"
+}

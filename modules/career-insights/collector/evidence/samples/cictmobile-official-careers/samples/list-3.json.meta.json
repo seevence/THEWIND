@@ -1,0 +1,15 @@
+{
+  "sample_id": "180681fc890e27c4",
+  "request_key": "POST https://cictmobile.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://cictmobile.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cictmobile.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "180681fc890e27c4507c86547c8f0b6e23bed2025549225db0a2ddc4fa6ed9cc",
+  "captured_at": "2026-12-07T12:20:04.381Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cictmobile-official-careers/samples/list-3.json"
+}

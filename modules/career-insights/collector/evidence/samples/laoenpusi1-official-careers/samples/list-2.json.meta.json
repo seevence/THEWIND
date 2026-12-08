@@ -1,0 +1,15 @@
+{
+  "sample_id": "83afe2a09f5e2a6b",
+  "request_key": "POST https://laoenpusi1.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+  "request_url": "https://laoenpusi1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://laoenpusi1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "83afe2a09f5e2a6b7f35c30266cddc520bf56ac23653e88eeab3ce1e0e87cf84",
+  "captured_at": "2026-12-07T12:10:10.818Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "laoenpusi1-official-careers/samples/list-2.json"
+}

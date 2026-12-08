@@ -1,0 +1,15 @@
+{
+  "sample_id": "64dbae4404b0722d",
+  "request_key": "POST https://homa-hr.zhiye.com/api/Jobad/GetJobAdPageList#989d936862858f96",
+  "request_url": "https://homa-hr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://homa-hr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "64dbae4404b0722dca39b825ed7a0921c5615bbd9a4917006df5ca8fcc3d9891",
+  "captured_at": "2026-12-07T12:05:57.380Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "homa-hr-official-careers/samples/list-5.json"
+}

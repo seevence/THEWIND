@@ -1,0 +1,15 @@
+{
+  "sample_id": "5fb75ed7b1aaf535",
+  "request_key": "POST https://tuoren.zhiye.com/api/Jobad/GetJobAdPageList#aa4a0f06fe2fe97f",
+  "request_url": "https://tuoren.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tuoren.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5fb75ed7b1aaf53559a48b7b74ddf4cd36dc6ebacc91d1ee650e4b27dfd1629b",
+  "captured_at": "2026-12-07T12:04:34.084Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tuoren-official-careers/samples/list-5.json"
+}

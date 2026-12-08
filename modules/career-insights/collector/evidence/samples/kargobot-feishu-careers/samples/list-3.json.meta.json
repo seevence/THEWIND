@@ -1,0 +1,14 @@
+{
+  "sample_id": "807d65b4db3be792",
+  "request_key": "POST https://kargobot.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=5&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#616c54cd07cd2e29",
+  "request_url": "https://kargobot.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=5&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://kargobot.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=5&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "807d65b4db3be792bd31687bb01a01aeb382e014656db4224ed8ea2101717bd1",
+  "captured_at": "2026-12-07T12:24:01.273Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "kargobot-feishu-careers/samples/list-3.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "76cf35b6cf3be0c8",
+  "request_key": "POST https://joinsilicon.zhiye.com/api/Jobad/GetJobAdPageList#3f005769534d5e1d",
+  "request_url": "https://joinsilicon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://joinsilicon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "76cf35b6cf3be0c815c26c7b9f02abdd5451f8cfb0c6d8a0c475d0703489b709",
+  "captured_at": "2026-12-07T12:07:25.837Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "joinsilicon-official-careers/samples/list-5.json"
+}

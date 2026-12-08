@@ -1,0 +1,14 @@
+{
+  "sample_id": "d2734f874b37be85",
+  "request_key": "POST https://a4x-paas.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://a4x-paas.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://a4x-paas.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d2734f874b37be85d22d798c2154f4a343f233d13554379704f83e491f59ab90",
+  "captured_at": "2026-12-07T11:40:51.809Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "a4x-paas-feishu-careers/samples/csrf.json"
+}

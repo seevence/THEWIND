@@ -1,0 +1,15 @@
+{
+  "sample_id": "abf0e397d96d5464",
+  "request_key": "POST https://hetao101.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://hetao101.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hetao101.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "abf0e397d96d546436393e33d528df9da54550b835f2eff3062de38d022d2656",
+  "captured_at": "2026-12-07T11:33:33.667Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hetao101-official-careers/samples/list-4.json"
+}

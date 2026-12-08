@@ -1,0 +1,15 @@
+{
+  "sample_id": "feb8e0cf5ecd9b31",
+  "request_key": "POST https://kapeixi.zhiye.com/api/Jobad/GetJobAdPageList#989d936862858f96",
+  "request_url": "https://kapeixi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kapeixi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "feb8e0cf5ecd9b3194628709b5fe6fcdc1db20d81505198627ddecd4e4e101e8",
+  "captured_at": "2026-12-07T13:17:27.739Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kapeixi-official-careers/samples/list-5.json"
+}

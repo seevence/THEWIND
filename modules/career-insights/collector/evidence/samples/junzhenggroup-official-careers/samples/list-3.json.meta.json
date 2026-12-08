@@ -1,0 +1,15 @@
+{
+  "sample_id": "73c94d452b4bbf93",
+  "request_key": "POST https://junzhenggroup.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+  "request_url": "https://junzhenggroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://junzhenggroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "73c94d452b4bbf932600ab8918d09b969d83877760c79c1cbfec8a251ebd34c4",
+  "captured_at": "2026-12-07T13:20:41.822Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "junzhenggroup-official-careers/samples/list-3.json"
+}

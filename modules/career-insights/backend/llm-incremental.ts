@@ -445,8 +445,10 @@ export class SqlIncrementalJobStore implements IncrementalCandidateStore {
       FROM career_jobs
       WHERE updated_at >= ${since}
         AND normalizer_version IS DISTINCT FROM ${LLM_NORMALIZER_VERSION}
-        AND (role_family = 'unknown' OR student_friendly = 'unknown'
-             OR skills IS NULL OR skills = '[]'::jsonb)
+        AND role_family = 'unknown'
+      -- 只兜职族。student_friendly / skills 缺失的绝大多数是 JD 本身没写经验要求或技能清单
+      -- （实测 17,465 行 student_friendly 未知中，16,879 行经验为空、正文含「应届」的 0 行），
+      -- 这类字段模型也只能猜；把预算花在那里等于花钱买概率，还会挤占真正需要判职族的行。
       -- 新出现的职位优先：预算不够时先补新入库的 unknown，旧职位（每天重新出现）排后面。
       ORDER BY first_seen_at DESC, id`;
   }

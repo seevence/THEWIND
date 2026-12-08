@@ -1,0 +1,15 @@
+{
+  "sample_id": "879efaa83b3c6ac9",
+  "request_key": "POST https://eastonpharma.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+  "request_url": "https://eastonpharma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://eastonpharma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "879efaa83b3c6ac9af899fb19a08164c24114288fd05a42699b8df0c59bcf190",
+  "captured_at": "2026-12-07T13:20:57.907Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "eastonpharma-official-careers/samples/list-3.json"
+}

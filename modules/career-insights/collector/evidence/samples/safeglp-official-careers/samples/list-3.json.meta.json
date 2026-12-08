@@ -1,0 +1,15 @@
+{
+  "sample_id": "9a1793ca31ae6b95",
+  "request_key": "POST https://safeglp.zhiye.com/api/Jobad/GetJobAdPageList#6f45bd533c3501ec",
+  "request_url": "https://safeglp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://safeglp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9a1793ca31ae6b95585c9b6cf7f6f9ca077a1940066d7c0a32070c8f2654913f",
+  "captured_at": "2026-12-07T13:20:18.433Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "safeglp-official-careers/samples/list-3.json"
+}

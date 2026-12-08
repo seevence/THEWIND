@@ -1,0 +1,15 @@
+{
+  "sample_id": "e9e48e7b95b7e544",
+  "request_key": "POST https://baictruck.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://baictruck.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://baictruck.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e9e48e7b95b7e544999324e6097821bc5903d146f501d4f318200fd3a8655354",
+  "captured_at": "2026-12-07T12:14:28.042Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "baictruck-official-careers/samples/list-1.json"
+}

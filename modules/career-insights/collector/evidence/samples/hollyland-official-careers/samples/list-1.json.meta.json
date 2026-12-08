@@ -1,0 +1,15 @@
+{
+  "sample_id": "66eaa6454fd28eae",
+  "request_key": "POST https://hollyland.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://hollyland.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hollyland.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "66eaa6454fd28eaedff1a74b2ad3718e68df5e192ab37b7eaf438a34479f00ee",
+  "captured_at": "2026-12-07T12:22:16.924Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hollyland-official-careers/samples/list-1.json"
+}

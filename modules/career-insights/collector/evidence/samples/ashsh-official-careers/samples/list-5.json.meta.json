@@ -1,0 +1,15 @@
+{
+  "sample_id": "e2be7578e3487ba0",
+  "request_key": "POST https://ashsh.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://ashsh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ashsh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e2be7578e3487ba019a8dc0c72a4c375638b73ac1d715404e5a7e700b4278de8",
+  "captured_at": "2026-12-07T12:13:28.747Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ashsh-official-careers/samples/list-5.json"
+}

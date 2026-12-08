@@ -1,0 +1,15 @@
+{
+  "sample_id": "7ef591ecf8fc77ce",
+  "request_key": "POST https://astroai.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+  "request_url": "https://astroai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://astroai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7ef591ecf8fc77ce10446360e4ed9a5780ab070e1212c5839d5bb75b4009bb70",
+  "captured_at": "2026-12-07T12:17:16.796Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "astroai-official-careers/samples/list-3.json"
+}

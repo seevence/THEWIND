@@ -1,0 +1,14 @@
+{
+  "sample_id": "54e906e0ac98b3dd",
+  "request_key": "POST https://weilongmeiwei.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://weilongmeiwei.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://weilongmeiwei.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "54e906e0ac98b3ddb2ad6b02ff7999dba8c1802d29da9a656625a694703f3da5",
+  "captured_at": "2026-12-07T12:22:58.412Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "weilongmeiwei-feishu-careers/samples/csrf.json"
+}

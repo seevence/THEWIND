@@ -1,0 +1,15 @@
+{
+  "sample_id": "683754e2bf75a8c4",
+  "request_key": "POST https://ghsmc.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://ghsmc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ghsmc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "683754e2bf75a8c4a98d57843330a1433c941ec52adbee5441e0b561fb1816d1",
+  "captured_at": "2026-12-07T11:59:36.754Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ghsmc-official-careers/samples/list-2.json"
+}

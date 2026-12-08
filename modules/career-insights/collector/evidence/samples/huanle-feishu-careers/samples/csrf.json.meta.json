@@ -1,0 +1,14 @@
+{
+  "sample_id": "dd55d6ab4d6df995",
+  "request_key": "POST https://huanle.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://huanle.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://huanle.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "dd55d6ab4d6df995d4a2237f15fb13fd4d29f0d90f4fc4990f7fc277d1f2490c",
+  "captured_at": "2026-12-07T13:33:29.334Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "huanle-feishu-careers/samples/csrf.json"
+}

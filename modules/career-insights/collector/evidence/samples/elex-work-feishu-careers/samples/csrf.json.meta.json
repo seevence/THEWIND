@@ -1,0 +1,14 @@
+{
+  "sample_id": "ca5227757fac4c04",
+  "request_key": "POST https://elex-work.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://elex-work.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://elex-work.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ca5227757fac4c043705c153a2ce3cdade6dfc82163bbb93e799c1ed78f30bf5",
+  "captured_at": "2026-12-07T13:36:29.335Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "elex-work-feishu-careers/samples/csrf.json"
+}

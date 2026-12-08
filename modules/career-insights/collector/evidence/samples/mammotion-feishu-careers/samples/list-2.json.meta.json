@@ -1,0 +1,14 @@
+{
+  "sample_id": "c0d07a5632ed7d22",
+  "request_key": "POST https://mammotion.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=16&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#60f63d7da1b58a13",
+  "request_url": "https://mammotion.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=16&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://mammotion.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=16&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c0d07a5632ed7d221fd9da4e379245632de2fe03511590fb38d35089eff27918",
+  "captured_at": "2026-12-07T11:24:28.231Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "mammotion-feishu-careers/samples/list-2.json"
+}

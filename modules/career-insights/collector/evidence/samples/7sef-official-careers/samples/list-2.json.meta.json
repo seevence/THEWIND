@@ -1,0 +1,15 @@
+{
+  "sample_id": "6e71f0f4bbd2ebb8",
+  "request_key": "POST https://7sef.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://7sef.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://7sef.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6e71f0f4bbd2ebb81e75d71a4c88003d2c2df4d477e280b036edc091d801ea12",
+  "captured_at": "2026-12-07T12:17:40.477Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "7sef-official-careers/samples/list-2.json"
+}

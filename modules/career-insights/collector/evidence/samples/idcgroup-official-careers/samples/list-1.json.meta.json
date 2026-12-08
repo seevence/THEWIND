@@ -1,0 +1,15 @@
+{
+  "sample_id": "0cd0cff9c097a0ce",
+  "request_key": "POST https://idcgroup.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://idcgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://idcgroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0cd0cff9c097a0ce794a340964547040210f31616e0f8aefdf2afa161a38531e",
+  "captured_at": "2026-12-07T11:37:08.218Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "idcgroup-official-careers/samples/list-1.json"
+}

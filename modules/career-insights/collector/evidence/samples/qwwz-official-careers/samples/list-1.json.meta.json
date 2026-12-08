@@ -1,0 +1,15 @@
+{
+  "sample_id": "a36eebce0b8e2062",
+  "request_key": "POST https://qwwz.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://qwwz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://qwwz.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a36eebce0b8e20625a110ef7b77b17d36eebbfbe38c1682c582c913f396826e0",
+  "captured_at": "2026-12-07T11:34:57.288Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "qwwz-official-careers/samples/list-1.json"
+}

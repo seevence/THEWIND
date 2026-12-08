@@ -1,0 +1,15 @@
+{
+  "sample_id": "ee472a362dc2c6c6",
+  "request_key": "POST https://aucma.zhiye.com/api/Jobad/GetJobAdPageList#d0fb873fcbbd0be2",
+  "request_url": "https://aucma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aucma.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ee472a362dc2c6c67849e8b43c870691eb42a67f7ba089e4a2eebddc47ececfe",
+  "captured_at": "2026-12-07T11:34:47.449Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aucma-official-careers/samples/list-5.json"
+}

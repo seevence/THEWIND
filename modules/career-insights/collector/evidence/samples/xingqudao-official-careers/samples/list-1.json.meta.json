@@ -1,0 +1,15 @@
+{
+  "sample_id": "a567a39f8f536770",
+  "request_key": "POST https://xingqudao.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://xingqudao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xingqudao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a567a39f8f53677002af80bd2312f91ebb1cad201f6e92021beeb9f7d0ac4be2",
+  "captured_at": "2026-12-07T12:21:13.750Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xingqudao-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "02611731184b3770",
+  "request_key": "POST https://kargobot.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://kargobot.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://kargobot.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "02611731184b377023cb6c2341a8c23a51efd7c7233c40ba05db4578a4e97799",
+  "captured_at": "2026-12-07T12:23:55.640Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "kargobot-feishu-careers/samples/csrf.json"
+}

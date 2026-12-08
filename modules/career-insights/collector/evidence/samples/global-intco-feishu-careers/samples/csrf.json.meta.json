@@ -1,0 +1,14 @@
+{
+  "sample_id": "64e72b71a4a59190",
+  "request_key": "POST https://global-intco.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://global-intco.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://global-intco.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "64e72b71a4a5919056bf220ebc6fadf8dc0f760f6c8a363c2cfe6e59b713a241",
+  "captured_at": "2026-12-07T10:26:53.129Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "global-intco-feishu-careers/samples/csrf.json"
+}

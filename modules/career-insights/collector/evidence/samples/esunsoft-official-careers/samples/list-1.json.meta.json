@@ -1,0 +1,15 @@
+{
+  "sample_id": "66ee094ebabcdef5",
+  "request_key": "POST https://esunsoft.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://esunsoft.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://esunsoft.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "66ee094ebabcdef52a9759c9be93bb66ab946fbc5b023f7350295dd1fc27169f",
+  "captured_at": "2026-12-07T11:23:14.147Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "esunsoft-official-careers/samples/list-1.json"
+}

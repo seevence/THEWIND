@@ -1,0 +1,15 @@
+{
+  "sample_id": "51950bc61a0a0ed8",
+  "request_key": "POST https://winnermedical.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+  "request_url": "https://winnermedical.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://winnermedical.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "51950bc61a0a0ed83697af4869537b8702ff1ac15117451cf457dc0e2a3e8bda",
+  "captured_at": "2026-12-07T12:11:01.290Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "winnermedical-official-careers/samples/list-4.json"
+}

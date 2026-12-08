@@ -1,0 +1,14 @@
+{
+  "sample_id": "7682fa6b84afad79",
+  "request_key": "POST https://asiainfo-sec.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://asiainfo-sec.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://asiainfo-sec.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7682fa6b84afad79815dde46562b7d2ba0de68952e96afdf5ab3d500725f5af8",
+  "captured_at": "2026-12-07T10:26:19.722Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "asiainfo-sec-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "be5497061aa4edd0",
+  "request_key": "POST https://higold.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://higold.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://higold.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "be5497061aa4edd0c0b10eaabb2cc6638dac65fa2badcaad35add95eb9d4fc77",
+  "captured_at": "2026-12-07T13:26:56.228Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "higold-official-careers/samples/list-2.json"
+}

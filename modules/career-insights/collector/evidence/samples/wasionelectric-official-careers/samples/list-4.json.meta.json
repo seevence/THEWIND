@@ -1,0 +1,15 @@
+{
+  "sample_id": "d3c96ecb906c9a18",
+  "request_key": "POST https://wasionelectric.zhiye.com/api/Jobad/GetJobAdPageList#f54cd903b827c92b",
+  "request_url": "https://wasionelectric.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://wasionelectric.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d3c96ecb906c9a1896d43a1db179519fd6e6920b8762cb264c1c0f6571c8b0cf",
+  "captured_at": "2026-12-07T12:01:31.930Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "wasionelectric-official-careers/samples/list-4.json"
+}

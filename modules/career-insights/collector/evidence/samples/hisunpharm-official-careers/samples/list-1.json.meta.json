@@ -1,0 +1,15 @@
+{
+  "sample_id": "541bbc6c81641d7f",
+  "request_key": "POST https://hisunpharm.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://hisunpharm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hisunpharm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "541bbc6c81641d7f4693c6122e53118780c43abbaaf43e51e540f14cd746caa6",
+  "captured_at": "2026-12-07T11:35:11.723Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hisunpharm-official-careers/samples/list-1.json"
+}

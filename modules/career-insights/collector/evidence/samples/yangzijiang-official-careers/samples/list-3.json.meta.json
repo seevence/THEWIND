@@ -1,0 +1,15 @@
+{
+  "sample_id": "4c23492e3fd5737d",
+  "request_key": "POST https://yangzijiang.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://yangzijiang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yangzijiang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4c23492e3fd5737d22f1f912e1087eca5babc603fe7ed3a7abb4222cc4a8b7b5",
+  "captured_at": "2026-12-07T11:16:06.270Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yangzijiang-official-careers/samples/list-3.json"
+}

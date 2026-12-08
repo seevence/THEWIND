@@ -1,0 +1,15 @@
+{
+  "sample_id": "4691ed596c7f17e5",
+  "request_key": "POST https://csc108.zhiye.com/api/Jobad/GetJobAdPageList#f35c656394940c82",
+  "request_url": "https://csc108.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://csc108.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4691ed596c7f17e555e934e0a134af966312b83d3816ca7c6bc52fa894d7b56d",
+  "captured_at": "2026-12-07T12:03:39.119Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "csc108-official-careers/samples/list-4.json"
+}

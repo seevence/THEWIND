@@ -1,0 +1,15 @@
+{
+  "sample_id": "3fdf4a0c110a5ff6",
+  "request_key": "POST https://vistar.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://vistar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://vistar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3fdf4a0c110a5ff616656417934e02ac0cee66584a40c80493db7109ef4dbac8",
+  "captured_at": "2026-12-07T11:33:23.138Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "vistar-official-careers/samples/list-1.json"
+}

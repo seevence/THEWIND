@@ -1,0 +1,15 @@
+{
+  "sample_id": "c2e05aaf175abe4c",
+  "request_key": "POST https://zhongshianhong2.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+  "request_url": "https://zhongshianhong2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhongshianhong2.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c2e05aaf175abe4cf76d3bd09176efa6619c57de97fa06aac9c868e2defce7c0",
+  "captured_at": "2026-12-07T12:16:52.945Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhongshianhong2-official-careers/samples/list-3.json"
+}

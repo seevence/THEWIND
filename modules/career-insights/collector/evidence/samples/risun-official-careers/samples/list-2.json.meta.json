@@ -1,0 +1,15 @@
+{
+  "sample_id": "6ad353d41d72f9dd",
+  "request_key": "POST https://risun.zhiye.com/api/Jobad/GetJobAdPageList#a5bc8696d69287f7",
+  "request_url": "https://risun.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://risun.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6ad353d41d72f9ddd3b933c3f7b0e1ba87f352cc353860f9856d4476d9f35571",
+  "captured_at": "2026-12-07T12:02:48.947Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "risun-official-careers/samples/list-2.json"
+}

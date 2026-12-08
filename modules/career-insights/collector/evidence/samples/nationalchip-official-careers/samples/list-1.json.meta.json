@@ -1,0 +1,15 @@
+{
+  "sample_id": "4e9a9efc10f1d3ac",
+  "request_key": "POST https://nationalchip.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://nationalchip.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://nationalchip.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4e9a9efc10f1d3ac66ce2bc800903d681dee1103751664f4cf54902f7d74b990",
+  "captured_at": "2026-12-07T12:18:02.472Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "nationalchip-official-careers/samples/list-1.json"
+}

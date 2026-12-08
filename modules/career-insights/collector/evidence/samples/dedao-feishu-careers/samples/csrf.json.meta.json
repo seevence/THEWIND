@@ -1,0 +1,14 @@
+{
+  "sample_id": "eeffa35210501abb",
+  "request_key": "POST https://dedao.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://dedao.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://dedao.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "eeffa35210501abbf607575ecd24f3cd95f43b933969dc8a997107931e2428f6",
+  "captured_at": "2026-12-07T13:36:40.308Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "dedao-feishu-careers/samples/csrf.json"
+}

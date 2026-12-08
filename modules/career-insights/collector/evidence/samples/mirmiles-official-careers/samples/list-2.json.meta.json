@@ -1,0 +1,15 @@
+{
+  "sample_id": "e2614d92c3ae57c8",
+  "request_key": "POST https://mirmiles.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://mirmiles.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mirmiles.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e2614d92c3ae57c885b224a82a5761d4821d3f3a8fc472dd8e0b05244fcf9f50",
+  "captured_at": "2026-12-07T12:15:56.401Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mirmiles-official-careers/samples/list-2.json"
+}

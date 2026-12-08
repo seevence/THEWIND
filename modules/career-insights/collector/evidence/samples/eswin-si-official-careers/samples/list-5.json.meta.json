@@ -1,0 +1,15 @@
+{
+  "sample_id": "743ecd02fa03a38a",
+  "request_key": "POST https://eswin-si.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://eswin-si.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://eswin-si.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "743ecd02fa03a38a178fa6076045a0fc7e04ab699c69facc57013a2bf07e1733",
+  "captured_at": "2026-12-07T12:14:40.830Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "eswin-si-official-careers/samples/list-5.json"
+}

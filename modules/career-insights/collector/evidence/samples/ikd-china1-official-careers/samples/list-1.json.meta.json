@@ -1,0 +1,15 @@
+{
+  "sample_id": "c8d90a4b6fb1818c",
+  "request_key": "POST https://ikd-china1.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://ikd-china1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ikd-china1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c8d90a4b6fb1818cc266663c3efff0828fdca1f0f1911dc571f5033fd7f14797",
+  "captured_at": "2026-12-07T11:23:22.252Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ikd-china1-official-careers/samples/list-1.json"
+}

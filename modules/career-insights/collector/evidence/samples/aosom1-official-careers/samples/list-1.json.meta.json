@@ -1,0 +1,15 @@
+{
+  "sample_id": "f8325720a6ba6b89",
+  "request_key": "POST https://aosom1.zhiye.com/api/Jobad/GetJobAdPageList#aaf053d59ca7f1bc",
+  "request_url": "https://aosom1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aosom1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f8325720a6ba6b89a141eec006c24d6ca16df807b7c5c3b6fdb05be96101c29e",
+  "captured_at": "2026-12-07T12:02:23.335Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aosom1-official-careers/samples/list-1.json"
+}

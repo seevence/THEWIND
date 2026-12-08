@@ -1,0 +1,15 @@
+{
+  "sample_id": "91a812d3de92c10f",
+  "request_key": "POST https://mspharm3.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://mspharm3.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mspharm3.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "91a812d3de92c10f4f6dc84cc6df9523338645fd17b5518a973d1fdcc1f19545",
+  "captured_at": "2026-12-07T11:36:34.484Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mspharm3-official-careers/samples/list-4.json"
+}

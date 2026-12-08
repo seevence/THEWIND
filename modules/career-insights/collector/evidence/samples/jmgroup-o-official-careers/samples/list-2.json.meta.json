@@ -1,0 +1,15 @@
+{
+  "sample_id": "cbec4494481708a6",
+  "request_key": "POST https://jmgroup-o.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://jmgroup-o.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jmgroup-o.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cbec4494481708a692cd568572229c09c4bb1ed391add99afc343513efa67b57",
+  "captured_at": "2026-12-07T11:31:49.340Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=1",
+  "body_file": "jmgroup-o-official-careers/samples/list-2.json"
+}

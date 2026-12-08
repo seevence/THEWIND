@@ -1,0 +1,15 @@
+{
+  "sample_id": "d2b2bad156370364",
+  "request_key": "POST https://genxinyuecom.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://genxinyuecom.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://genxinyuecom.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d2b2bad156370364d121ff58205d3054045401f565e0223b6123249bec4e8483",
+  "captured_at": "2026-12-07T12:20:21.518Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "genxinyuecom-official-careers/samples/list-4.json"
+}

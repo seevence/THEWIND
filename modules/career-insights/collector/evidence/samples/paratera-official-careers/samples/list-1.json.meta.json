@@ -1,0 +1,15 @@
+{
+  "sample_id": "1e6b1ca3f0924222",
+  "request_key": "POST https://paratera.zhiye.com/api/Jobad/GetJobAdPageList#bf21d90c07269257",
+  "request_url": "https://paratera.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://paratera.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1e6b1ca3f0924222206d32b93d6136717938c22044ef507f2781a134b3532eff",
+  "captured_at": "2026-12-07T12:05:06.208Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "paratera-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "f2bf343e5d2ba058",
+  "request_key": "POST https://yangtenggroup.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://yangtenggroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yangtenggroup.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f2bf343e5d2ba0580ee1aec037fd94687f7388443514df18288967b9abe2d30c",
+  "captured_at": "2026-12-07T12:06:52.080Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yangtenggroup-official-careers/samples/list-4.json"
+}

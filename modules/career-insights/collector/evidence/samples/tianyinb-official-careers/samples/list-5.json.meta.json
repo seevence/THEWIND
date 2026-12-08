@@ -1,0 +1,15 @@
+{
+  "sample_id": "6c16532b590ff219",
+  "request_key": "POST https://tianyinb.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://tianyinb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tianyinb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6c16532b590ff21987a5c5509a8e79edd74419e60637ec9ad58f526a3dc36472",
+  "captured_at": "2026-12-07T12:19:35.237Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tianyinb-official-careers/samples/list-5.json"
+}

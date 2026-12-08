@@ -1,0 +1,15 @@
+{
+  "sample_id": "ad61b6f277881bf8",
+  "request_key": "POST https://avicmti.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://avicmti.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://avicmti.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ad61b6f277881bf866f78a978654b143fe0b0b5d033aab5dc9f9a69e01ea6d7f",
+  "captured_at": "2026-12-07T13:29:41.229Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "avicmti-official-careers/samples/list-3.json"
+}

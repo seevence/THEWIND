@@ -1,0 +1,15 @@
+{
+  "sample_id": "5bd45fc206a0d725",
+  "request_key": "POST https://eeo.zhiye.com/api/Jobad/GetJobAdPageList#a5bc8696d69287f7",
+  "request_url": "https://eeo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://eeo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5bd45fc206a0d725fc0d25f6316cc9995d81e52a0776bcb2db33dcb2007dc59d",
+  "captured_at": "2026-12-07T12:02:41.358Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "eeo-official-careers/samples/list-2.json"
+}

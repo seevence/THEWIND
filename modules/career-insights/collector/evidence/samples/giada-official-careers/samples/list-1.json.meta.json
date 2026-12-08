@@ -1,0 +1,15 @@
+{
+  "sample_id": "02623cde16bb8cad",
+  "request_key": "POST https://giada.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://giada.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://giada.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "02623cde16bb8cad682a1c2343c66e2a8236e4503e5b0e57a0a06dbed6b24f9f",
+  "captured_at": "2026-12-07T12:19:54.400Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "giada-official-careers/samples/list-1.json"
+}

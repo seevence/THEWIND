@@ -1,0 +1,15 @@
+{
+  "sample_id": "2246385444789bc5",
+  "request_key": "POST https://tuniu.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://tuniu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tuniu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2246385444789bc5ee1498296ce9613b4a41b98c423ea666e0eff5aa8164294a",
+  "captured_at": "2026-12-07T12:21:09.858Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tuniu-official-careers/samples/list-4.json"
+}

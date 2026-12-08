@@ -1,0 +1,15 @@
+{
+  "sample_id": "ce055ab1d94b6e79",
+  "request_key": "POST https://ylyuehuolizp.zhiye.com/api/Jobad/GetJobAdPageList#9c0244c5b0bd11e5",
+  "request_url": "https://ylyuehuolizp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ylyuehuolizp.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ce055ab1d94b6e79d74981df6091aa08e06234c885a9566b5e5e7d65c4220f8e",
+  "captured_at": "2026-12-07T11:17:55.899Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ylyuehuolizp-official-careers/samples/list-4.json"
+}

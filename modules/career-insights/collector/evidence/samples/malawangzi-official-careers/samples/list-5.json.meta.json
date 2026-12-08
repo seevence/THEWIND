@@ -1,0 +1,15 @@
+{
+  "sample_id": "bfe99201e604a4ed",
+  "request_key": "POST https://malawangzi.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://malawangzi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://malawangzi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bfe99201e604a4ed8a2cd7ce3bbd6441d74c73981d8db1dd3ec33cef0c27df33",
+  "captured_at": "2026-12-07T13:28:24.991Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "malawangzi-official-careers/samples/list-5.json"
+}

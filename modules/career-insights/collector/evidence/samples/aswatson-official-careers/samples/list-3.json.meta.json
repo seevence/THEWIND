@@ -1,0 +1,15 @@
+{
+  "sample_id": "c6a87bd59f5dfa6a",
+  "request_key": "POST https://aswatson.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://aswatson.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aswatson.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c6a87bd59f5dfa6acb7da015865c69e3d360ebe10ec47de0c2bb92c37bb40620",
+  "captured_at": "2026-12-07T12:19:48.645Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aswatson-official-careers/samples/list-3.json"
+}

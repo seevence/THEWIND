@@ -1,0 +1,15 @@
+{
+  "sample_id": "ae5db17d13d0fa7f",
+  "request_key": "POST https://univhr.zhiye.com/api/Jobad/GetJobAdPageList#eb4175bdf3a11f7e",
+  "request_url": "https://univhr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://univhr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ae5db17d13d0fa7f0db216fb140f33eb6921f86f80104336e49b79d6fe535c4d",
+  "captured_at": "2026-12-07T12:04:25.384Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "univhr-official-careers/samples/list-4.json"
+}

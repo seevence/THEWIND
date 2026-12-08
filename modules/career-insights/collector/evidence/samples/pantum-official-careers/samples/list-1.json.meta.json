@@ -1,0 +1,15 @@
+{
+  "sample_id": "6ce520dd9a3e12cd",
+  "request_key": "POST https://pantum.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://pantum.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://pantum.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6ce520dd9a3e12cd301b8e41754aa96853c9d4feefa1d7eb3ffe18574a01f902",
+  "captured_at": "2026-12-07T11:37:16.199Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "pantum-official-careers/samples/list-1.json"
+}

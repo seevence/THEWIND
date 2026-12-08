@@ -1,0 +1,15 @@
+{
+  "sample_id": "8c640bad789e9f79",
+  "request_key": "POST https://mengniu.zhiye.com/api/Jobad/GetJobAdPageList#db7ae8b67ac4a002",
+  "request_url": "https://mengniu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mengniu.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8c640bad789e9f7950e8c36cc56ca49b685395c0dae20580e4fb47cfd7c2a41a",
+  "captured_at": "2026-12-07T11:18:41.832Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mengniu-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "1a17c8582320c3d5",
+  "request_key": "POST https://cmi.zhiye.com/api/Jobad/GetJobAdPageList#f35c656394940c82",
+  "request_url": "https://cmi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cmi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1a17c8582320c3d5a62b2bfedafabfdd5a59671b7cd03dae407e2a69f5c0cecf",
+  "captured_at": "2026-12-07T13:15:51.320Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cmi-official-careers/samples/list-4.json"
+}

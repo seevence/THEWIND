@@ -1,0 +1,15 @@
+{
+  "sample_id": "d75c659b4195d82d",
+  "request_key": "POST https://70mai.zhiye.com/api/Jobad/GetJobAdPageList#742117cf0ded6dd4",
+  "request_url": "https://70mai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://70mai.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d75c659b4195d82dfc98995d77e2847a9f7fb39ffff326c2a1dde860375fd201",
+  "captured_at": "2026-12-07T12:08:26.728Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "70mai-official-careers/samples/list-2.json"
+}

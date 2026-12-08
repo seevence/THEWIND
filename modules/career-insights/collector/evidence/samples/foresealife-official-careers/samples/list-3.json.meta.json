@@ -1,0 +1,15 @@
+{
+  "sample_id": "00dcd03a1aca4bcc",
+  "request_key": "POST https://foresealife.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+  "request_url": "https://foresealife.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://foresealife.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "00dcd03a1aca4bccd4478603576faba7e3a0757b77492994059da8f244eb2951",
+  "captured_at": "2026-12-07T12:16:44.852Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "foresealife-official-careers/samples/list-3.json"
+}

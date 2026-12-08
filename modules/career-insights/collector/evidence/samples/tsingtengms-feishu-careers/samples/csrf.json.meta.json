@@ -1,0 +1,14 @@
+{
+  "sample_id": "e7d5fdff13650226",
+  "request_key": "POST https://tsingtengms.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://tsingtengms.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://tsingtengms.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e7d5fdff136502267bb5a67e009789b461bc2a28481407a2e87b6e188a6ab76b",
+  "captured_at": "2026-12-07T12:24:39.741Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "tsingtengms-feishu-careers/samples/csrf.json"
+}

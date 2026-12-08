@@ -1,0 +1,14 @@
+{
+  "sample_id": "eeb016cf3712dc7e",
+  "request_key": "POST https://osr-tech.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://osr-tech.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://osr-tech.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "eeb016cf3712dc7e1e5bce93df429bf093a69e4cb23ea7b761f7a72c23b8fcff",
+  "captured_at": "2026-12-07T12:26:17.467Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "osr-tech-feishu-careers/samples/csrf.json"
+}

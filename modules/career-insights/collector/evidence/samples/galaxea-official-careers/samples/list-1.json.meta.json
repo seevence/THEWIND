@@ -1,0 +1,15 @@
+{
+  "sample_id": "b027866da68760da",
+  "request_key": "POST https://galaxea.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://galaxea.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://galaxea.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b027866da68760da1d1e4c78e46f7aa92571daf1d2775328822ebce651d7a552",
+  "captured_at": "2026-12-07T13:20:31.496Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "galaxea-official-careers/samples/list-1.json"
+}

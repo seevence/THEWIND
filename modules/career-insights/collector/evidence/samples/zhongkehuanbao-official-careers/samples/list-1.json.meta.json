@@ -1,0 +1,15 @@
+{
+  "sample_id": "7c43ba0a56045b8e",
+  "request_key": "POST https://zhongkehuanbao.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://zhongkehuanbao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhongkehuanbao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7c43ba0a56045b8e23c9cb3e2652fc9afdf9c3c8647243baa8f02c79e2979992",
+  "captured_at": "2026-12-07T12:17:54.566Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhongkehuanbao-official-careers/samples/list-1.json"
+}

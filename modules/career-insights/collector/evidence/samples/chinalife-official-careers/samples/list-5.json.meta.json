@@ -1,0 +1,15 @@
+{
+  "sample_id": "c26a98eff9a8fdb9",
+  "request_key": "POST https://chinalife.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+  "request_url": "https://chinalife.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chinalife.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c26a98eff9a8fdb90ba2a6c07e7820a78ff93a965ffd674d3aafba7951fcb51d",
+  "captured_at": "2026-12-07T11:30:45.927Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chinalife-official-careers/samples/list-5.json"
+}

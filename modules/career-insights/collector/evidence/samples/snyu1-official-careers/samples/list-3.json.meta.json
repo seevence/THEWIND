@@ -1,0 +1,15 @@
+{
+  "sample_id": "549cf3b0e91e9321",
+  "request_key": "POST https://snyu1.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://snyu1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://snyu1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "549cf3b0e91e93216a8fe15843a805d929adbaa193146f805b00f82954c33597",
+  "captured_at": "2026-12-07T12:20:36.058Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "snyu1-official-careers/samples/list-3.json"
+}

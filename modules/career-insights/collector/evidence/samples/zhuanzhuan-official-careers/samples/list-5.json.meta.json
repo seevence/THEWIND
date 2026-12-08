@@ -1,0 +1,15 @@
+{
+  "sample_id": "ef9427aeab341e63",
+  "request_key": "POST https://zhuanzhuan.zhiye.com/api/Jobad/GetJobAdPageList#3cb0d5776f097946",
+  "request_url": "https://zhuanzhuan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zhuanzhuan.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ef9427aeab341e63ac637fa92edbb71acefbe8452fac85a1d6791a6517e88aab",
+  "captured_at": "2026-12-07T12:00:44.837Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zhuanzhuan-official-careers/samples/list-5.json"
+}

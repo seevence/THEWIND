@@ -1,0 +1,15 @@
+{
+  "sample_id": "564a31a2494e437f",
+  "request_key": "POST https://uniqlo.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://uniqlo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://uniqlo.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "564a31a2494e437fa08072365758f1dfc9c49ff13df3155c169753243d77c0ca",
+  "captured_at": "2026-12-07T11:32:26.162Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "uniqlo-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "31c67f7c04b35e3f",
+  "request_key": "POST https://robotphoenix.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://robotphoenix.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://robotphoenix.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "31c67f7c04b35e3fd03f9f8c4b938cc911ee365d345afdc86998b8a19fbe1c4d",
+  "captured_at": "2026-12-07T12:14:13.592Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "robotphoenix-official-careers/samples/list-2.json"
+}

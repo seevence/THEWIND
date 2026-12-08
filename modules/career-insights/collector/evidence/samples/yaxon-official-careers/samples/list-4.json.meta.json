@@ -1,0 +1,15 @@
+{
+  "sample_id": "a634940e987041d9",
+  "request_key": "POST https://yaxon.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://yaxon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yaxon.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a634940e987041d9f3ef21456445899903eb1f7ba4d9ff09639b27b11e4eb028",
+  "captured_at": "2026-12-07T11:37:51.285Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yaxon-official-careers/samples/list-4.json"
+}

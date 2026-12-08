@@ -1,0 +1,15 @@
+{
+  "sample_id": "980cdd6d4b0cba54",
+  "request_key": "POST https://ingin.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+  "request_url": "https://ingin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ingin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "980cdd6d4b0cba54a13e641b9ac4c95c790a63bbb85142575b95728a46673239",
+  "captured_at": "2026-12-07T13:26:33.060Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ingin-official-careers/samples/list-3.json"
+}

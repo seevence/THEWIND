@@ -1,0 +1,15 @@
+{
+  "sample_id": "76c8c84beae5912c",
+  "request_key": "POST https://fast.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://fast.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://fast.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "76c8c84beae5912ce35183eadaf6698ec69c014d7f2420752f2fca8b65925822",
+  "captured_at": "2026-12-07T12:12:48.808Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "fast-official-careers/samples/list-5.json"
+}

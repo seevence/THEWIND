@@ -1,0 +1,15 @@
+{
+  "sample_id": "ee22d47022443809",
+  "request_key": "POST https://darryring.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://darryring.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://darryring.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ee22d47022443809e0ec8573ff761dbf7ee4bc3ba8a2536d7113e8b73e6411e8",
+  "captured_at": "2026-12-07T13:31:34.112Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "darryring-official-careers/samples/list-3.json"
+}

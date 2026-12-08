@@ -1,0 +1,15 @@
+{
+  "sample_id": "cea91689056afc20",
+  "request_key": "POST https://babycare.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://babycare.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://babycare.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cea91689056afc201173306fa3fc1703a4cf75a01da339248e7045c6acb892f7",
+  "captured_at": "2026-12-07T12:00:03.024Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "babycare-official-careers/samples/list-4.json"
+}

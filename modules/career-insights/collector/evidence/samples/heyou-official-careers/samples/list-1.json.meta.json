@@ -1,0 +1,15 @@
+{
+  "sample_id": "a32cc44475c9770e",
+  "request_key": "POST https://heyou.zhiye.com/api/Jobad/GetJobAdPageList#0bdf817751575fdc",
+  "request_url": "https://heyou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://heyou.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a32cc44475c9770eec1e8d793bb46f42e023800782573970c1783a8dd52b926b",
+  "captured_at": "2026-12-07T12:07:53.170Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "heyou-official-careers/samples/list-1.json"
+}

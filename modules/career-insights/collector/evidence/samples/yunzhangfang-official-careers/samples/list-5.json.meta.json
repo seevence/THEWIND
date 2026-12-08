@@ -1,0 +1,15 @@
+{
+  "sample_id": "552a20d4cb197fc2",
+  "request_key": "POST https://yunzhangfang.zhiye.com/api/Jobad/GetJobAdPageList#29ecc37376898db7",
+  "request_url": "https://yunzhangfang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yunzhangfang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "552a20d4cb197fc2f0f759b09cead126100189a70b5c54bbdf071b4e8667cedb",
+  "captured_at": "2026-12-07T11:35:45.029Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yunzhangfang-official-careers/samples/list-5.json"
+}

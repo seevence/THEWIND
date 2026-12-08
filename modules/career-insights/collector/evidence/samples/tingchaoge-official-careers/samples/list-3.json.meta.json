@@ -1,0 +1,15 @@
+{
+  "sample_id": "f903ec04850b3ba8",
+  "request_key": "POST https://tingchaoge.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+  "request_url": "https://tingchaoge.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tingchaoge.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f903ec04850b3ba8182f2864cc9dda46e9ae7f5044d5eb64747a4acf93e83599",
+  "captured_at": "2026-12-07T12:10:28.250Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tingchaoge-official-careers/samples/list-3.json"
+}

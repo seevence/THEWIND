@@ -1,0 +1,15 @@
+{
+  "sample_id": "ac854ba0899c5924",
+  "request_key": "POST https://chinacpt.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://chinacpt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://chinacpt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ac854ba0899c5924a686cf44b48c5a05b4f3c6969f6975b7cd4d2d5415f908ec",
+  "captured_at": "2026-12-07T12:18:59.297Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "chinacpt-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "56b0e40a1907c85b",
+  "request_key": "POST https://rivotek.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://rivotek.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://rivotek.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "56b0e40a1907c85bec718e1734f559b95c14bf0f34451efe952622c06bc49176",
+  "captured_at": "2026-12-07T12:22:47.773Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "rivotek-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "e44fb40cbcc3b184",
+  "request_key": "POST https://gention.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://gention.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gention.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e44fb40cbcc3b184be11a4740dedbe74927a06568c2889489e74c93adf95235a",
+  "captured_at": "2026-12-07T11:36:06.671Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gention-official-careers/samples/list-5.json"
+}

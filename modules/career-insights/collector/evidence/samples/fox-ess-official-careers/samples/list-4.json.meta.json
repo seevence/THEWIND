@@ -1,0 +1,15 @@
+{
+  "sample_id": "4690bf20b5b4bd08",
+  "request_key": "POST https://fox-ess.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://fox-ess.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://fox-ess.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4690bf20b5b4bd08cb6b1a9287a8c23773cea05346deb583b23c728e6b1433ad",
+  "captured_at": "2026-12-07T11:32:50.680Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "fox-ess-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "30a1601a17d2f0a8",
+  "request_key": "POST https://zxmoto.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://zxmoto.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zxmoto.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "30a1601a17d2f0a8479f4ef8f265a69e10e596d5d2b707d8885c3c03871d73ea",
+  "captured_at": "2026-12-07T12:12:03.118Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zxmoto-official-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "994e00ea5636cf77",
+  "request_key": "POST https://pliith.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://pliith.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://pliith.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "994e00ea5636cf7779f3651c1d33ad85d17c46c62b2c9e55c66356c8286bb88d",
+  "captured_at": "2026-12-07T13:22:38.768Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "pliith-official-careers/samples/list-3.json"
+}

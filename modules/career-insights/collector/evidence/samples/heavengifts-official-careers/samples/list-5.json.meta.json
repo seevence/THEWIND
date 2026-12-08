@@ -1,0 +1,15 @@
+{
+  "sample_id": "c0bfb32805bc087e",
+  "request_key": "POST https://heavengifts.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://heavengifts.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://heavengifts.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "c0bfb32805bc087ef1548db70691b35580696d1a050f2e4660b4217c83d9dc01",
+  "captured_at": "2026-12-07T12:14:57.228Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "heavengifts-official-careers/samples/list-5.json"
+}

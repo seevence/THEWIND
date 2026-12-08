@@ -1,0 +1,15 @@
+{
+  "sample_id": "78f3a8790e66f9da",
+  "request_key": "POST https://jobtaikang.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://jobtaikang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jobtaikang.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "78f3a8790e66f9da59f0ae201e4b9cedc732d895f00ed73d4dbc77b015560bfa",
+  "captured_at": "2026-12-07T11:30:52.094Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jobtaikang-official-careers/samples/list-4.json"
+}

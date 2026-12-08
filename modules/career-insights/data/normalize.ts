@@ -21,7 +21,7 @@ import {
 import { computeContentHash, computeJobKey } from "./dedupe.ts";
 import { validateNormalizedJobV1, type ValidationIssueV1 } from "./validate.ts";
 
-export const NORMALIZER_VERSION = "normalizer/0.3.0";
+export const NORMALIZER_VERSION = "normalizer/0.3.10";
 
 /** LLM 兜底回填写入的版本前缀（见 scripts/backfill-normalizer-llm.ts）。 */
 export const LLM_NORMALIZER_VERSION_PREFIX = "normalizer/llm-";

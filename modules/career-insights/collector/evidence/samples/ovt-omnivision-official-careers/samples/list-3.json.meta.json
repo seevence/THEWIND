@@ -1,0 +1,15 @@
+{
+  "sample_id": "1d655a0e86c1c66b",
+  "request_key": "POST https://ovt-omnivision.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://ovt-omnivision.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ovt-omnivision.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1d655a0e86c1c66b15abb24749fc358792da99199f03eb6361fc037ff65501c3",
+  "captured_at": "2026-12-07T11:58:52.013Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ovt-omnivision-official-careers/samples/list-3.json"
+}

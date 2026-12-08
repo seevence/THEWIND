@@ -1,0 +1,15 @@
+{
+  "sample_id": "1b9f767b8b0954fa",
+  "request_key": "POST https://eppen.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+  "request_url": "https://eppen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://eppen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1b9f767b8b0954fa45a63d39af73fcf12f644b21a7666043ebc332e5d2d4998b",
+  "captured_at": "2026-12-07T11:32:40.981Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "eppen-official-careers/samples/list-2.json"
+}

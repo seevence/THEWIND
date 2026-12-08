@@ -1,0 +1,15 @@
+{
+  "sample_id": "0208ee13c1be31d6",
+  "request_key": "POST https://noposion.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://noposion.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://noposion.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0208ee13c1be31d6b60c9abdfda181b236bd88049628095d7b2d5fd37b631ff7",
+  "captured_at": "2026-12-07T12:15:12.528Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "noposion-official-careers/samples/list-5.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "4cbe622970c39f5e",
+  "request_key": "POST https://yuto.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+  "request_url": "https://yuto.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yuto.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4cbe622970c39f5e5755d3de92040bbdadb6bebc68a7e1887f3b57b3c280b8e6",
+  "captured_at": "2026-12-07T11:21:16.285Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yuto-official-careers/samples/list-4.json"
+}

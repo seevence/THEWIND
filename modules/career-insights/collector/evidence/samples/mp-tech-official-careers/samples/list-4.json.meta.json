@@ -1,0 +1,15 @@
+{
+  "sample_id": "993929c5fb62e57c",
+  "request_key": "POST https://mp-tech.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://mp-tech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mp-tech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "993929c5fb62e57c59be8c328c2423d33293c8a591eb7b8a3d336c0af8e93558",
+  "captured_at": "2026-12-07T12:16:23.332Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mp-tech-official-careers/samples/list-4.json"
+}

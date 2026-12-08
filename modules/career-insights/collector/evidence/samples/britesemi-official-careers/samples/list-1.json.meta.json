@@ -1,0 +1,15 @@
+{
+  "sample_id": "f7c236f0b5877e45",
+  "request_key": "POST https://britesemi.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+  "request_url": "https://britesemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://britesemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f7c236f0b5877e452cc4ce12b2df1a2354c69e1306120fe8784f4b164d0f3ca2",
+  "captured_at": "2026-12-07T11:34:50.067Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "britesemi-official-careers/samples/list-1.json"
+}

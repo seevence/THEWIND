@@ -1,0 +1,15 @@
+{
+  "sample_id": "17d8ee14616e9da4",
+  "request_key": "POST https://longshine1.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+  "request_url": "https://longshine1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://longshine1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "17d8ee14616e9da4100478bd64a9c2ba6157e5f8bfc5676e0671d84817bd7f4d",
+  "captured_at": "2026-12-07T13:31:16.397Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "longshine1-official-careers/samples/list-2.json"
+}

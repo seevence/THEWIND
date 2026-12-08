@@ -1,0 +1,15 @@
+{
+  "sample_id": "40d42c63e3339535",
+  "request_key": "POST https://smbccn.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://smbccn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://smbccn.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "40d42c63e333953552d35ebff4fb91231b8bb48bb2fa28c84d0cbdfaaa8d5ec4",
+  "captured_at": "2026-12-07T12:13:20.968Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "smbccn-official-careers/samples/list-5.json"
+}

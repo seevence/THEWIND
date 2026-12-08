@@ -1,0 +1,15 @@
+{
+  "sample_id": "f575a9d596889cf9",
+  "request_key": "POST https://thad.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://thad.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://thad.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f575a9d596889cf99167c15287a33bec47e39f1961b7a86e8b821212caf4c909",
+  "captured_at": "2026-12-07T11:22:02.379Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "thad-official-careers/samples/list-3.json"
+}

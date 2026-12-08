@@ -1,0 +1,14 @@
+{
+  "sample_id": "5341973641a7c4b2",
+  "request_key": "POST https://gamealestudio.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://gamealestudio.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://gamealestudio.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5341973641a7c4b2026990215089c6d528d07d78ee3ed3f4741a691e6d348ea0",
+  "captured_at": "2026-12-07T12:25:32.583Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "gamealestudio-feishu-careers/samples/csrf.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "e1a9115882e748c2",
+  "request_key": "POST https://ksb.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+  "request_url": "https://ksb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ksb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e1a9115882e748c2ec0f54b05a7296d3dd79dfb205ec3620dbd0d17da4f9fb04",
+  "captured_at": "2026-12-07T13:21:58.768Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ksb-official-careers/samples/list-2.json"
+}

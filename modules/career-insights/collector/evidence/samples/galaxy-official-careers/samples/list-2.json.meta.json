@@ -1,0 +1,15 @@
+{
+  "sample_id": "248f32672716d9b6",
+  "request_key": "POST https://galaxy.zhiye.com/api/Jobad/GetJobAdPageList#e5c81b01bfdd4f20",
+  "request_url": "https://galaxy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://galaxy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "248f32672716d9b6a74de8a5a105251e63c78624c5783e6e286ff5e52573afd7",
+  "captured_at": "2026-12-07T13:17:08.933Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "galaxy-official-careers/samples/list-2.json"
+}

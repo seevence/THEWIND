@@ -1,0 +1,15 @@
+{
+  "sample_id": "58bc3aa43ea66e8d",
+  "request_key": "POST https://ghbank.zhiye.com/api/Jobad/GetJobAdPageList#0722c642a91614a5",
+  "request_url": "https://ghbank.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ghbank.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "58bc3aa43ea66e8daa228b6eb6fab1a49a015ab90c9c4ac6eecb2c44b98eed2a",
+  "captured_at": "2026-12-07T12:03:13.334Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ghbank-official-careers/samples/list-3.json"
+}

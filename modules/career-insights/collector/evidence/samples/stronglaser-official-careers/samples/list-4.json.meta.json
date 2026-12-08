@@ -1,0 +1,15 @@
+{
+  "sample_id": "0b1cfbc98bda760a",
+  "request_key": "POST https://stronglaser.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://stronglaser.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://stronglaser.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0b1cfbc98bda760ab39675e3c8a90864cdf10f52b5dfbc92da6e7aa9dbfe2ef0",
+  "captured_at": "2026-12-07T13:24:57.614Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "stronglaser-official-careers/samples/list-4.json"
+}

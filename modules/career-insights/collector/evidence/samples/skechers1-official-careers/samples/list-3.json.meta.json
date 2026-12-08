@@ -1,0 +1,15 @@
+{
+  "sample_id": "b02162a03efda2b2",
+  "request_key": "POST https://skechers1.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+  "request_url": "https://skechers1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://skechers1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b02162a03efda2b20ba51f46c6ab833b31ebd50c44fd7ec9392268f62e74e0ed",
+  "captured_at": "2026-12-07T11:19:38.493Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "skechers1-official-careers/samples/list-3.json"
+}

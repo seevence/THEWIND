@@ -1,0 +1,15 @@
+{
+  "sample_id": "1edaa95ab9615264",
+  "request_key": "POST https://tnong.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+  "request_url": "https://tnong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tnong.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1edaa95ab9615264fac4686aa34ba9f4b6e5511ff3b24e70021a7d684131ab48",
+  "captured_at": "2026-12-07T13:24:06.215Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tnong-official-careers/samples/list-3.json"
+}

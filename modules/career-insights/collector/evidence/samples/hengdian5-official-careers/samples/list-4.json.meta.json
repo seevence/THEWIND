@@ -1,0 +1,15 @@
+{
+  "sample_id": "56af41b0ec08d9f0",
+  "request_key": "POST https://hengdian5.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://hengdian5.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hengdian5.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "56af41b0ec08d9f0a38b38b72a6616977902076abb18eed8a92e346ff134e34c",
+  "captured_at": "2026-12-07T11:38:23.705Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hengdian5-official-careers/samples/list-4.json"
+}

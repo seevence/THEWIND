@@ -1,0 +1,15 @@
+{
+  "sample_id": "86fd358758b6b0be",
+  "request_key": "POST https://lbxx.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://lbxx.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lbxx.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "86fd358758b6b0be2400577bc552eded5f17eed9f72ae52472a9dac8665fd25a",
+  "captured_at": "2026-12-07T13:23:39.072Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lbxx-official-careers/samples/list-1.json"
+}

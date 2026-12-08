@@ -1,0 +1,15 @@
+{
+  "sample_id": "6d082b6603419759",
+  "request_key": "POST https://lgensol.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+  "request_url": "https://lgensol.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lgensol.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6d082b6603419759f8a7a2b42bd6479789f78c7f512544414ab961305571b529",
+  "captured_at": "2026-12-07T13:21:36.038Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lgensol-official-careers/samples/list-2.json"
+}

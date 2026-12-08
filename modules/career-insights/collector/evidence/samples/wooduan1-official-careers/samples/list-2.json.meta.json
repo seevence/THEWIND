@@ -1,0 +1,15 @@
+{
+  "sample_id": "839d7204a5809d5c",
+  "request_key": "POST https://wooduan1.zhiye.com/api/Jobad/GetJobAdPageList#80ae64aa32e77605",
+  "request_url": "https://wooduan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://wooduan1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "839d7204a5809d5c200b0474d04e35890ef64ef9aaf720bbe45526833a89fc2b",
+  "captured_at": "2026-12-07T13:16:20.502Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "wooduan1-official-careers/samples/list-2.json"
+}

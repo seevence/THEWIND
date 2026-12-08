@@ -1,0 +1,15 @@
+{
+  "sample_id": "ab779bef21af68d8",
+  "request_key": "POST https://westmining.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://westmining.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://westmining.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "ab779bef21af68d8bb93483a42972f09f02fb581b8068e9cd1f1eea9b20a1486",
+  "captured_at": "2026-12-07T11:22:42.108Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "westmining-official-careers/samples/list-1.json"
+}

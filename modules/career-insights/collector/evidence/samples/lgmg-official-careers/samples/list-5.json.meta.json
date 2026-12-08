@@ -1,0 +1,15 @@
+{
+  "sample_id": "caa4c00ef9d6545c",
+  "request_key": "POST https://lgmg.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+  "request_url": "https://lgmg.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://lgmg.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "caa4c00ef9d6545ca066529a5861ebb517ac2870e67bab0181568adf350a3610",
+  "captured_at": "2026-12-07T12:14:24.977Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "lgmg-official-careers/samples/list-5.json"
+}

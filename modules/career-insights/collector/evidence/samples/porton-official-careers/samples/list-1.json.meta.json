@@ -1,0 +1,15 @@
+{
+  "sample_id": "251f4070f56584a0",
+  "request_key": "POST https://porton.zhiye.com/api/Jobad/GetJobAdPageList#bf21d90c07269257",
+  "request_url": "https://porton.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://porton.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "251f4070f56584a066622362205a870594dbc6bc1f2f3852dcf3e7428336f692",
+  "captured_at": "2026-12-07T12:05:21.373Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "porton-official-careers/samples/list-1.json"
+}

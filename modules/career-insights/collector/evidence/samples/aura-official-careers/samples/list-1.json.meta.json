@@ -1,0 +1,15 @@
+{
+  "sample_id": "7538b3e1ca076347",
+  "request_key": "POST https://aura.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://aura.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aura.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7538b3e1ca076347f31aac84e3f052f39d41f1e0b7ed8d47740dd487adef2ecf",
+  "captured_at": "2026-12-07T13:25:17.980Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aura-official-careers/samples/list-1.json"
+}

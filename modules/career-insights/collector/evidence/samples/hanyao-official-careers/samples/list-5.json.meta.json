@@ -1,0 +1,15 @@
+{
+  "sample_id": "9379307e87495c13",
+  "request_key": "POST https://hanyao.zhiye.com/api/Jobad/GetJobAdPageList#3f005769534d5e1d",
+  "request_url": "https://hanyao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hanyao.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9379307e87495c131c7166a8becf3a6291760339cc45743190679a1b1d4daf40",
+  "captured_at": "2026-12-07T12:07:49.892Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hanyao-official-careers/samples/list-5.json"
+}

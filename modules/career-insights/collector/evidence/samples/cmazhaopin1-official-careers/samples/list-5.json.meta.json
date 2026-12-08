@@ -1,0 +1,15 @@
+{
+  "sample_id": "59edd128adc75e54",
+  "request_key": "POST https://cmazhaopin1.zhiye.com/api/Jobad/GetJobAdPageList#d0fb873fcbbd0be2",
+  "request_url": "https://cmazhaopin1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cmazhaopin1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "59edd128adc75e545cd9198cbb00bf00547fd1572b80e6f57038f925007a7714",
+  "captured_at": "2026-12-07T11:21:02.291Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cmazhaopin1-official-careers/samples/list-5.json"
+}

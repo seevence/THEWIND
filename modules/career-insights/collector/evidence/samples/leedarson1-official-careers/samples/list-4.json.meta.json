@@ -1,0 +1,15 @@
+{
+  "sample_id": "d6cf96609655821e",
+  "request_key": "POST https://leedarson1.zhiye.com/api/Jobad/GetJobAdPageList#cd2b8dd81699b7df",
+  "request_url": "https://leedarson1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://leedarson1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d6cf96609655821eb6d32de1b01db34e63336beefa6c78dbb8e4630589d920fa",
+  "captured_at": "2026-12-07T12:05:40.462Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "leedarson1-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "a4335e2750c65638",
+  "request_key": "POST https://atazpower.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://atazpower.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://atazpower.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a4335e2750c65638609c6b935a12c91e0a36711201ad5b786052659aeba1fbdc",
+  "captured_at": "2026-12-07T11:22:55.510Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "atazpower-official-careers/samples/list-5.json"
+}

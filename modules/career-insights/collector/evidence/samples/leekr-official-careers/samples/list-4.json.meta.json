@@ -1,0 +1,15 @@
+{
+  "sample_id": "9241275a7ae41255",
+  "request_key": "POST https://leekr.zhiye.com/api/Jobad/GetJobAdPageList#0b22790946ef01f5",
+  "request_url": "https://leekr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://leekr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "9241275a7ae41255c09b220c99a7e94407bc8ab0dca890c318715103aff4599c",
+  "captured_at": "2026-12-07T11:17:47.750Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "leekr-official-careers/samples/list-4.json"
+}

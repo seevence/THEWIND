@@ -1,0 +1,15 @@
+{
+  "sample_id": "d3cea563280f1fb4",
+  "request_key": "POST https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList#6abe912da4c56564",
+  "request_url": "https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://farasisenergy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d3cea563280f1fb44dc7515058fd0194ea7fe402d7112b798d79162812692960",
+  "captured_at": "2026-12-07T10:47:28.755Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "farasisenergy-official-careers/samples/list-5.json"
+}

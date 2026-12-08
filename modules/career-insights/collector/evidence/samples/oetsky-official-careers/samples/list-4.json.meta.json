@@ -1,0 +1,15 @@
+{
+  "sample_id": "71e863cfc83bd5e2",
+  "request_key": "POST https://oetsky.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+  "request_url": "https://oetsky.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://oetsky.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "71e863cfc83bd5e2b10d3565b43e54b598ab28283470b47fc58d5b5b93fe1fe9",
+  "captured_at": "2026-12-07T12:10:52.897Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "oetsky-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "bc674d6486764570",
+  "request_key": "POST https://sansec.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://sansec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sansec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bc674d64867645709b86501d741b0c31387ab821444432d493ef13c7b7e57783",
+  "captured_at": "2026-12-07T12:15:16.680Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sansec-official-careers/samples/list-2.json"
+}

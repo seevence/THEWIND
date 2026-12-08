@@ -1,0 +1,15 @@
+{
+  "sample_id": "6ce55da738a64e5f",
+  "request_key": "POST https://sgm.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://sgm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sgm.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6ce55da738a64e5f60b9eebee12dd49ef8ecbb6c73f54d36bc3c0c29effd3a46",
+  "captured_at": "2026-12-07T11:22:17.519Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "sanitize_note": "redacted:email=1",
+  "body_file": "sgm-official-careers/samples/list-2.json"
+}

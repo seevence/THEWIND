@@ -1,0 +1,14 @@
+{
+  "sample_id": "3dd0beb750dacc75",
+  "request_key": "POST https://herogames.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://herogames.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://herogames.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3dd0beb750dacc75f906297b03a0782d2a9e8d9e2c97ba1481b7f87732b26511",
+  "captured_at": "2026-12-07T11:38:57.626Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "herogames-feishu-careers/samples/csrf.json"
+}

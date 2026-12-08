@@ -1,0 +1,15 @@
+{
+  "sample_id": "1e1db0fe2ba6431d",
+  "request_key": "POST https://svolt.zhiye.com/api/Jobad/GetJobAdPageList#55c32db057a9c033",
+  "request_url": "https://svolt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://svolt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1e1db0fe2ba6431d167312efe01d6afda405d809ebc3ce5e39d81e71f99909e4",
+  "captured_at": "2026-12-07T12:01:39.112Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "svolt-official-careers/samples/list-3.json"
+}

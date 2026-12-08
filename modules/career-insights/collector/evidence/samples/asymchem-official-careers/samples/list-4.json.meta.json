@@ -1,0 +1,15 @@
+{
+  "sample_id": "a8ffbb635783db28",
+  "request_key": "POST https://asymchem.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://asymchem.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://asymchem.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "a8ffbb635783db280518fc27dee4af21c7bb8f0dc71953be3c26f6f54c35e5b9",
+  "captured_at": "2026-12-07T11:57:13.382Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "asymchem-official-careers/samples/list-4.json"
+}

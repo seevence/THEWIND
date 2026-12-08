@@ -1,0 +1,15 @@
+{
+  "sample_id": "08d836f827491ceb",
+  "request_key": "POST https://zybio.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+  "request_url": "https://zybio.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://zybio.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "08d836f827491ceb8dfab4a72c26addf68c55d0321c92cd382c144a9e714c950",
+  "captured_at": "2026-12-07T12:15:34.575Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "zybio-official-careers/samples/list-4.json"
+}

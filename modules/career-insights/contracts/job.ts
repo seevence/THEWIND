@@ -10,6 +10,9 @@ export type RoleFamily =
   | "manufacturing_quality"
   | "sales_business"
   | "corporate_functions"
+  | "design_creative"
+  | "healthcare"
+  | "education_training"
   | "unknown";
 export type EmploymentType = "campus" | "internship" | "experienced" | "other" | "unknown";
 export type DegreeLevel = "any_explicit" | "bachelor" | "master" | "doctor" | "other" | "unknown";

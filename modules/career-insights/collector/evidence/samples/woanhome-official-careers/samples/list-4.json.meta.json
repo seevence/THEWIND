@@ -1,0 +1,15 @@
+{
+  "sample_id": "af6853f9c879b678",
+  "request_key": "POST https://woanhome.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+  "request_url": "https://woanhome.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://woanhome.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "af6853f9c879b67831a35b49985c66a6b19fa4509af6d3c7ef00be75fff5fdac",
+  "captured_at": "2026-12-07T11:36:48.543Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "woanhome-official-careers/samples/list-4.json"
+}

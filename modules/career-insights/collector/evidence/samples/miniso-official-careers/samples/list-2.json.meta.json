@@ -1,0 +1,15 @@
+{
+  "sample_id": "f2a5a1cb23514236",
+  "request_key": "POST https://miniso.zhiye.com/api/Jobad/GetJobAdPageList#db7ae8b67ac4a002",
+  "request_url": "https://miniso.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://miniso.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f2a5a1cb235142365c36ec453df94af65b568378e66743186b20f979df01a9ec",
+  "captured_at": "2026-12-07T11:18:49.391Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "miniso-official-careers/samples/list-2.json"
+}

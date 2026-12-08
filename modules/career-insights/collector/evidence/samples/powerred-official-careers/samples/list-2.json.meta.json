@@ -1,0 +1,15 @@
+{
+  "sample_id": "38c666ae769ca29f",
+  "request_key": "POST https://powerred.zhiye.com/api/Jobad/GetJobAdPageList#c8da36a6fe85a9e3",
+  "request_url": "https://powerred.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://powerred.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "38c666ae769ca29fdae5c61f90da48f000c50181b4f416fc7ee83e033eb61228",
+  "captured_at": "2026-12-07T13:14:52.945Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "powerred-official-careers/samples/list-2.json"
+}

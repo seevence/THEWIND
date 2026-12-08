@@ -1,0 +1,15 @@
+{
+  "sample_id": "76f031fbe14b02d0",
+  "request_key": "POST https://denso.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://denso.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://denso.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "76f031fbe14b02d038c0ec4252de3a10b86e1ffc94e9fb9c1a1aafc3b1cbd60c",
+  "captured_at": "2026-12-07T13:29:10.238Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "denso-official-careers/samples/list-4.json"
+}

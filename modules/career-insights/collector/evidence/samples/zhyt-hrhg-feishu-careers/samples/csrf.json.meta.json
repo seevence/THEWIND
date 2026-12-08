@@ -1,0 +1,14 @@
+{
+  "sample_id": "56e4c7d6feefd04f",
+  "request_key": "POST https://zhyt-hrhg.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://zhyt-hrhg.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://zhyt-hrhg.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "56e4c7d6feefd04f24223320db9488ee9ab2e0bd585bffc58ed05c44994c0ce6",
+  "captured_at": "2026-12-07T13:32:00.388Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "zhyt-hrhg-feishu-careers/samples/csrf.json"
+}

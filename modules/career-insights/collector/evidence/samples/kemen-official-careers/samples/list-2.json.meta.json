@@ -1,0 +1,15 @@
+{
+  "sample_id": "8affe81ad1434476",
+  "request_key": "POST https://kemen.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://kemen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kemen.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "8affe81ad1434476a11021c890812a0715ab5a06fde2503658eccd0728b18104",
+  "captured_at": "2026-12-07T13:24:13.267Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kemen-official-careers/samples/list-2.json"
+}

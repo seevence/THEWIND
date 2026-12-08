@@ -1,0 +1,15 @@
+{
+  "sample_id": "4ea9b48d70ca72fa",
+  "request_key": "POST https://hwatsing1.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+  "request_url": "https://hwatsing1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hwatsing1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "4ea9b48d70ca72faf883b298fee0f77531818731c796aebeb548d194d43d4048",
+  "captured_at": "2026-12-07T13:26:04.380Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hwatsing1-official-careers/samples/list-5.json"
+}

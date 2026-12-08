@@ -1,0 +1,15 @@
+{
+  "sample_id": "54731c478c633f85",
+  "request_key": "POST https://czcb.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://czcb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://czcb.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "54731c478c633f85ddd4d322b449ed9dd52cac46b814e50f9a27917890945a66",
+  "captured_at": "2026-12-07T11:58:36.109Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "czcb-official-careers/samples/list-3.json"
+}

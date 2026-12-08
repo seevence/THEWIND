@@ -1,0 +1,15 @@
+{
+  "sample_id": "6e6ccec26597a020",
+  "request_key": "POST https://cmfchina.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://cmfchina.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cmfchina.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "6e6ccec26597a0201dc286544c7e1e786fe9b6847cb5ca907a3c52d42f7cc69a",
+  "captured_at": "2026-12-07T11:35:33.221Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cmfchina-official-careers/samples/list-1.json"
+}

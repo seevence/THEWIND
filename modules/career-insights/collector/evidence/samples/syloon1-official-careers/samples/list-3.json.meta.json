@@ -1,0 +1,15 @@
+{
+  "sample_id": "53365a16fd081b57",
+  "request_key": "POST https://syloon1.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://syloon1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://syloon1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "53365a16fd081b57f3c8d9cac7d3278e6446944feb8c331ed1c1e1d2a707bbf2",
+  "captured_at": "2026-12-07T13:29:17.012Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "syloon1-official-careers/samples/list-3.json"
+}

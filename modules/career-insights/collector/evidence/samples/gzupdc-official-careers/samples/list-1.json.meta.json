@@ -1,0 +1,15 @@
+{
+  "sample_id": "d6920044c1f27025",
+  "request_key": "POST https://gzupdc.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://gzupdc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://gzupdc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "d6920044c1f27025ce554dfa21dcf88c476fa26bf6caf74c328a6173eca1af8b",
+  "captured_at": "2026-12-07T13:29:22.542Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "gzupdc-official-careers/samples/list-1.json"
+}

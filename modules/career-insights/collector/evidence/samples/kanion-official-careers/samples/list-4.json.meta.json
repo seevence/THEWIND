@@ -1,0 +1,15 @@
+{
+  "sample_id": "5998a89ab9285193",
+  "request_key": "POST https://kanion.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://kanion.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://kanion.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5998a89ab9285193f7d1743641bb2363577b07f2325181c139d6bcb850b3ba56",
+  "captured_at": "2026-12-07T11:31:14.579Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "kanion-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "2354275c68a94664",
+  "request_key": "POST https://jala-sh.zhiye.com/api/Jobad/GetJobAdPageList#3f005769534d5e1d",
+  "request_url": "https://jala-sh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jala-sh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2354275c68a94664b6721247e0735dd6d28b0b6401cc1c22f50bfd3ab68b2b4a",
+  "captured_at": "2026-12-07T13:19:10.780Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jala-sh-official-careers/samples/list-5.json"
+}
