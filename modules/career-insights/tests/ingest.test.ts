@@ -8,6 +8,7 @@ import { closeDb, sql } from "@aihot/backend/db";
 import type { CareerObservationBatchV1, NormalizedJobV1 } from "../contracts/index.ts";
 import { InvalidParameterError } from "../backend/errors.ts";
 import { ingestBatch } from "../backend/ingest.ts";
+import { NORMALIZER_VERSION } from "../data/normalize.ts";
 import { careerIngestQueue } from "../backend/queue.ts";
 import { ingestWithRun } from "../backend/run-ingest.ts";
 import { listRuns } from "../backend/run-repository.ts";
@@ -561,7 +562,7 @@ test("rule normalizer does not downgrade an existing LLM-classified row", async 
     batchOf([
       job({
         fetched_at: "2026-01-02T00:00:00.000Z",
-        normalizer_version: "normalizer/0.3.0",
+        normalizer_version: NORMALIZER_VERSION,
         role_family: "unknown",
         student_friendly: "unknown",
         skills: [],
