@@ -1,4 +1,5 @@
 import { sql, type Db } from "@aihot/backend/db";
+import { cachedByKey } from "@aihot/backend/lib/cache";
 import type {
   CareerObservationBatchV1,
   HomeSummaryV1,
@@ -42,7 +43,6 @@ import { listPolicyJobLinks } from "./policy-job-link-read.ts";
 import { listPolicyInferredLinks } from "./policy-inferred-links-read.ts";
 import { listPolicyEventStudies } from "./policy-event-study-read.ts";
 import { resolveDataOrigin } from "./provenance.ts";
-import { cachedByKey } from "@aihot/backend/lib/cache";
 import type { CareerRepository } from "./repository.ts";
 import { buildHomeSummary, buildSummary } from "./summary.ts";
 
