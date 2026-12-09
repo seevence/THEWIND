@@ -214,7 +214,8 @@ test("the home renders three brief conclusions only, keeps the daily entry and r
         "/api/site/career-insights/brief",
         "/api/site/career-insights/catalog?limit=3",
         "/api/site/career-insights/daily",
-        "/api/site/career-insights/summary",
+        // 首页只读精简版，不再拉完整 summary（2.9MB）。
+        "/api/site/career-insights/summary/home",
       ],
     );
   } finally {
