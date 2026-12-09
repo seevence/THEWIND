@@ -170,18 +170,25 @@ function skillIdsForKeyword(keyword: string): string[] {
  *
  * 整串当一个子串匹配时，「电气 工程师」多一个空格就是 0 条；切词后它和「电气工程师」等价，
  * 而「电气 控制」这类复合写法也能命中「电气控制工程师」。分隔符只认真正的分隔符：`%` `_` `\`
- * 是字面量（见 escapeLikePattern），不能切。
+ * 是字面量（见 escapeLikePattern），`+` `&` 属于词本身（C++、R&D），都不能切。
  */
-const KEYWORD_SEPARATORS = /[\s\u3000、，,；;：:／/｜|＋+＆&（）()【】\[\]《》〈〉·～~]+/;
+const KEYWORD_SEPARATORS = /[\s\u3000、，,；;：:／/｜|（）()【】\[\]《》〈〉·～~]+/;
 const MAX_KEYWORD_TOKENS = 6;
+/** 单个 ASCII 字母/数字：多词查询里几乎都是切词切出来的碎片（A/B 的 A），单独当词只会命中全站。 */
+const SINGLE_ASCII_CHAR = /^[A-Za-z0-9]$/;
 
 export function keywordTokens(keyword: string): string[] {
-  const tokens: string[] = [];
+  const parts: string[] = [];
   for (const part of keyword.split(KEYWORD_SEPARATORS)) {
     const token = part.trim();
-    if (token !== "" && !tokens.includes(token)) tokens.push(token);
+    if (token !== "" && !parts.includes(token)) parts.push(token);
   }
-  return tokens.slice(0, MAX_KEYWORD_TOKENS);
+  // 多词时丢掉单字符 ASCII 碎片：skills::text 里几乎每个技能 ID 都含 a/b，这种词只会把全站带进来。
+  // 整句就是一个单字符（用户真的搜「C」）时保留原样。
+  const meaningful = parts.length > 1 ? parts.filter((token) => !SINGLE_ASCII_CHAR.test(token)) : parts;
+  // 只有分隔符的关键词（「、、」）没有可匹配的词：退回原句当一个词，结果是 0 条而不是全站。
+  if (meaningful.length === 0) return [keyword.trim()];
+  return meaningful.slice(0, MAX_KEYWORD_TOKENS);
 }
 
 /**

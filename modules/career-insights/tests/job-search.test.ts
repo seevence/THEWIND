@@ -116,6 +116,22 @@ test("a keyword split by separators is matched word by word", async () => {
   assert.deepEqual(await titlesFor({ q: "电气/控制" }), ["电气控制工程师"]);
 });
 
+test("symbols stay inside a token and single-character fragments are dropped", async () => {
+  await seed(
+    job({ job_key: "cpp", title: "C++ 开发工程师", skills: ["cpp"] }),
+    job({ job_key: "cad", title: "CAD 绘图员", skills: ["cad"] }),
+    job({ job_key: "test", title: "测试工程师" }),
+    job({ job_key: "platform", title: "平台工程师", skills: ["data_analysis"] }),
+  );
+
+  // C++ 里的 + 是词的一部分，不能切：切成「C」会让整站岗位都算命中。
+  assert.deepEqual(await titlesFor({ q: "C++" }), ["C++ 开发工程师"]);
+  // 「A/B 测试」切出的 A、B 是碎片（技能 ID 里到处是 a/b），丢掉后只剩「测试」。
+  assert.deepEqual(await titlesFor({ q: "A/B 测试" }), ["测试工程师"]);
+  // 只有分隔符的关键词没有可匹配的词：0 条，而不是把全站当结果返回。
+  assert.deepEqual(await titlesFor({ q: "、、" }), []);
+});
+
 test("a known occupation name also finds the other spellings of that occupation", async () => {
   await seed(
     job({ job_key: "elec", title: "电气工程师" }),
