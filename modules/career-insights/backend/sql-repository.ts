@@ -41,6 +41,7 @@ import { listPolicyJobLinks } from "./policy-job-link-read.ts";
 import { listPolicyInferredLinks } from "./policy-inferred-links-read.ts";
 import { listPolicyEventStudies } from "./policy-event-study-read.ts";
 import { resolveDataOrigin } from "./provenance.ts";
+import { createReadCache, readCacheTtlMs, type ReadCache } from "./read-cache.ts";
 import type { CareerRepository } from "./repository.ts";
 import { buildSummary } from "./summary.ts";
 
@@ -256,13 +257,21 @@ function jobFilterCondition(filters: JobFiltersV1): ReturnType<typeof sql> {
 
 export class SqlCareerRepository implements CareerRepository {
   private readonly db: Db;
+  /** 读路径缓存（catalog/signals/summary/daily）；TTL 由 CAREER_READ_CACHE_TTL_MS 控制，缺省关闭。 */
+  private readonly readCache: ReadCache | null;
 
-  constructor(db: Db = sql) {
+  constructor(db: Db = sql, readCache: ReadCache | null = createReadCache(readCacheTtlMs())) {
     this.db = db;
+    this.readCache = readCache;
+  }
+
+  /** 命中缓存直接返回；未启用缓存时每次都算。 */
+  private cached<T>(key: string, compute: () => Promise<T>): Promise<T> {
+    return this.readCache === null ? compute() : this.readCache.get(key, compute);
   }
 
   async summary(): Promise<SummaryResponseV1> {
-    return this.run(() => buildSummary(this.db));
+    return this.cached("summary", () => this.run(() => buildSummary(this.db)));
   }
 
   async listJobs(filters: JobFiltersV1): Promise<JobListResponseV1> {
@@ -388,15 +397,17 @@ export class SqlCareerRepository implements CareerRepository {
   }
 
   async dailySummary(): Promise<CareerDailyResponseV1> {
-    return this.run(() => loadCareerDaily(this.db));
+    return this.cached("daily", () => this.run(() => loadCareerDaily(this.db)));
   }
 
   async careerSignals(options: CareerSignalsOptions): Promise<CareerSignalsResponseV1> {
-    return this.run(() => loadCareerSignals(this.db, options));
+    const key = `signals:${options.limit}:${options.window_days}`;
+    return this.cached(key, () => this.run(() => loadCareerSignals(this.db, options)));
   }
 
   async careerCatalog(options: CareerCatalogOptions): Promise<CareerCatalogResponseV1> {
-    return this.run(() => loadCareerCatalog(this.db, options));
+    const key = `catalog:${options.limit}:${options.window_days}`;
+    return this.cached(key, () => this.run(() => loadCareerCatalog(this.db, options)));
   }
 
   async careerBrief(): Promise<CareerBriefV1 | null> {

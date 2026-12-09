@@ -65,6 +65,11 @@ function round2(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
+/** 时间列的毫秒值：postgres.js 给的是 Date，其它驱动可能给字符串或数字。 */
+function toMillis(value: Date | string | number): number {
+  return value instanceof Date ? value.getTime() : new Date(value).getTime();
+}
+
 /** 北京时间（UTC+8，无夏令时）自然周的周一，返回 YYYY-MM-DD。 */
 function beijingWeekStart(time: number): string {
   const shifted = new Date(time + 8 * 60 * 60 * 1000);
@@ -120,14 +125,15 @@ export async function loadCareerShortTermTrend(
             AND previous_run.fetched_at < bounds.latest_at - (${windowDays} * INTERVAL '1 day')
         )
       )
-    ORDER BY r.source_key ASC, r.fetched_at ASC, r.created_at ASC, r.id ASC, j.job_key ASC`;
+  `;
 
   const batchesById = new Map<string, Batch>();
   let earliest = Number.POSITIVE_INFINITY;
   let latest = Number.NEGATIVE_INFINITY;
   for (const row of rows) {
-    const fetchedAt = new Date(row.fetched_at).getTime();
-    const observedAt = row.observed_at === null ? fetchedAt : new Date(row.observed_at).getTime();
+    // postgres.js 已经把 timestamptz 解析成 Date：再 new Date() 是逐行复制，80 万行就是 160 万次分配。
+    const fetchedAt = toMillis(row.fetched_at);
+    const observedAt = row.observed_at === null ? fetchedAt : toMillis(row.observed_at);
     earliest = Math.min(earliest, fetchedAt);
     latest = Math.max(latest, fetchedAt);
     let batch = batchesById.get(row.batch_id);
@@ -160,6 +166,14 @@ export async function loadCareerShortTermTrend(
         published_at: row.published_at,
       });
     }
+  }
+
+  // 行序不再交给 SQL：80 万行的外排要写 169MB 临时文件、约 1.7 秒，而这里真正依赖的只有
+  // 「批次内按 job_key 升序」（diff 的 added/updated/removed 保持该顺序）。批次之间的顺序本来就由
+  // 下面按 fetched_at 重排决定，所以这里把批次内的岗位按 job_key 排回去，结果与原 ORDER BY 逐条一致。
+  for (const batch of batchesById.values()) {
+    const sorted = [...batch.jobs.values()].sort((left, right) => (left.job_key < right.job_key ? -1 : left.job_key > right.job_key ? 1 : 0));
+    batch.jobs = new Map(sorted.map((job) => [job.job_key, job]));
   }
 
   const batches = [...batchesById.values()];

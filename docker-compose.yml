@@ -17,6 +17,9 @@ x-backend: &backend
     API_BASE_URL: http://api:3001
     # No proxy in front limits pushes to /api/ingest/items: the api does (per client and minute; 0 turns it off).
     INGEST_RATE_LIMIT: ${INGEST_RATE_LIMIT:-10}
+    # 职业读路径（catalog/signals/summary/daily）每次都要整表聚合，单次 0.7–3.8 秒；
+    # 按接口已经声明的 max-age=60 同口径在进程内留 60 秒，重复请求直接返回。0 关闭。
+    CAREER_READ_CACHE_TTL_MS: ${CAREER_READ_CACHE_TTL_MS:-60000}
   volumes:
     - data:/data
   depends_on:
