@@ -37,6 +37,12 @@ export function careerApi(url: URL, res: ServerResponse, overrides: CareerApiOve
         first_observed_at: at, last_observed_at: at, has_multiple_snapshots: false, metrics: [], shared_themes: [],
         dictionary_version: "fixture", warnings: [],
       };
+    case "/api/site/career-insights/summary/home":
+      // 首页只读精简版：标量 + 两个指标，不含 shared_themes 与证据。
+      return {
+        contract_version: "0.1", data_origin: "live", as_of: at, sample_size: 0, company_count: 0, source_count: 0,
+        has_multiple_snapshots: false, metrics: [],
+      };
     case "/api/site/career-insights/catalog":
       return { contract_version: "0.1", data_origin: "live", as_of: at, window_days: 30, sample_size: 0, directions: [], titles: [], skills: [] };
     case "/api/site/career-insights/signals":

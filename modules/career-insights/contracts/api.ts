@@ -65,6 +65,22 @@ export interface SummaryResponseV1 {
   warnings: CareerWarningV1[];
 }
 
+/**
+ * 首页用的精简 summary：只带首页渲染需要的标量与两个指标。
+ * 完整 summary 的 metrics[].evidence 与 shared_themes 合计约 2.9MB，首页一个字段都不用。
+ */
+export interface HomeSummaryV1 {
+  contract_version: "0.1";
+  data_origin: DataOrigin;
+  as_of: string;
+  sample_size: number;
+  company_count: number;
+  source_count: number;
+  has_multiple_snapshots: boolean;
+  /** 只含 observed_new_jobs 与 student_friendly_share；evidence 为空数组（首页不展示证据）。 */
+  metrics: MetricResultV1[];
+}
+
 export interface JobFiltersV1 {
   role_family?: RoleFamily;
   company?: string;

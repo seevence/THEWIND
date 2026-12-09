@@ -4,7 +4,6 @@ import type {
   CareerTrendState,
   CareerTrendWeekV1,
 } from "../contracts/insights.ts";
-import { diffCareerBatches, type CareerBatchSnapshotV1 } from "../data/batch-diff.ts";
 import { classifyPublicationBucket } from "../data/publication-buckets.ts";
 
 export interface CareerShortTermTrendOptions {
@@ -20,23 +19,21 @@ const EVIDENCE_LIMIT = 10;
 const DEFAULT_WINDOW_DAYS = 30;
 const DEFAULT_MIN_REAL_NEW = 5;
 
-interface ObservationRow {
+interface BatchRow {
   batch_id: string;
-  fetched_at: Date;
-  observed_at: Date | null;
-  content_hash: string | null;
-  job_id: string | null;
-  job_key: string | null;
   source_key: string;
-  company_name: string | null;
-  published_at: string | null;
+  fetched_at: Date;
   complete: boolean | null;
+  observed_at: Date | null;
 }
 
-interface BatchJob {
-  job_key: string;
-  content_hash: string;
-  job_id: string;
+interface MemberRow {
+  batch_id: string;
+  job_ids: string[];
+}
+
+interface JobDetailRow {
+  id: string;
   company_name: string;
   published_at: string | null;
 }
@@ -47,7 +44,8 @@ interface Batch {
   fetched_at: number;
   observed_at: number;
   complete: boolean | null;
-  jobs: Map<string, BatchJob>;
+  /** 该批次采到的岗位 id。同一岗位在一个批次里可能有多条观测，Set 天然去重。 */
+  jobs: Set<string>;
 }
 
 interface WeekBucket {
@@ -65,6 +63,11 @@ function round2(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
+/** 时间列的毫秒值：postgres.js 给的是 Date，其它驱动可能给字符串或数字。 */
+function toMillis(value: Date | string | number): number {
+  return value instanceof Date ? value.getTime() : new Date(value).getTime();
+}
+
 /** 北京时间（UTC+8，无夏令时）自然周的周一，返回 YYYY-MM-DD。 */
 function beijingWeekStart(time: number): string {
   const shifted = new Date(time + 8 * 60 * 60 * 1000);
@@ -78,15 +81,6 @@ function mergeCoverage(left: boolean | null, right: boolean | null): boolean | n
   return true;
 }
 
-function toSnapshot(batch: Batch): CareerBatchSnapshotV1 {
-  return {
-    batch_id: batch.batch_id,
-    source_key: batch.source_key,
-    observed_at: new Date(batch.observed_at).toISOString(),
-    complete: batch.complete,
-    jobs: [...batch.jobs.values()].map((job) => ({ job_key: job.job_key, content_hash: job.content_hash })),
-  };
-}
 
 export async function loadCareerShortTermTrend(
   db: Db,
@@ -95,20 +89,20 @@ export async function loadCareerShortTermTrend(
   const windowDays = options.window_days ?? DEFAULT_WINDOW_DAYS;
   const minRealNew = options.min_real_new ?? DEFAULT_MIN_REAL_NEW;
 
-  // 每个来源只读取当前窗口及窗口前最近一个基线批次；空 run 也保留为空岗位快照。
-  const rows = await db<ObservationRow[]>`
+  // 每个来源只读取当前窗口及窗口前最近一个基线批次；空 run 也保留为空批次。
+  // 批次头一次取回（12k 行），岗位成员按批次聚成数组再一次取回：原先是 80 万行 × 10 列的宽表，
+  // 其中 content_hash / company_name / published_at 只有「新增岗位」才用得上，现在改成按需再取。
+  const batchRows = await db<BatchRow[]>`
     WITH bounds AS (
       SELECT MAX(fetched_at) AS latest_at
       FROM career_ingest_runs
       WHERE kind = 'jobs'
     )
-    SELECT r.id AS batch_id, r.fetched_at, o.observed_at, o.content_hash,
-           j.id AS job_id, j.job_key, r.source_key, j.company_name, j.published_at,
-           r.complete
+    SELECT r.id AS batch_id, r.source_key, r.fetched_at, r.complete,
+           MAX(o.observed_at) AS observed_at
     FROM career_ingest_runs r
     CROSS JOIN bounds
     LEFT JOIN career_job_observations o ON o.batch_id = r.id
-    LEFT JOIN career_jobs j ON j.id = o.job_id
     WHERE r.kind = 'jobs'
       AND (
         r.fetched_at >= bounds.latest_at - (${windowDays} * INTERVAL '1 day')
@@ -120,48 +114,37 @@ export async function loadCareerShortTermTrend(
             AND previous_run.fetched_at < bounds.latest_at - (${windowDays} * INTERVAL '1 day')
         )
       )
-    ORDER BY r.source_key ASC, r.fetched_at ASC, r.created_at ASC, r.id ASC, j.job_key ASC`;
+    GROUP BY r.id, r.source_key, r.fetched_at, r.complete`;
+
+  const memberRows = batchRows.length === 0 ? [] : await db<MemberRow[]>`
+    SELECT batch_id, array_agg(job_id::text) AS job_ids
+    FROM career_job_observations
+    WHERE batch_id = ANY(${batchRows.map((row) => row.batch_id)}::uuid[])
+    GROUP BY batch_id`;
+  const jobsByBatch = new Map(memberRows.map((row) => [row.batch_id, row.job_ids]));
 
   const batchesById = new Map<string, Batch>();
   let earliest = Number.POSITIVE_INFINITY;
   let latest = Number.NEGATIVE_INFINITY;
-  for (const row of rows) {
-    const fetchedAt = new Date(row.fetched_at).getTime();
-    const observedAt = row.observed_at === null ? fetchedAt : new Date(row.observed_at).getTime();
+  for (const row of batchRows) {
+    const fetchedAt = toMillis(row.fetched_at);
     earliest = Math.min(earliest, fetchedAt);
     latest = Math.max(latest, fetchedAt);
-    let batch = batchesById.get(row.batch_id);
-    if (!batch) {
-      batch = {
-        batch_id: row.batch_id,
-        source_key: row.source_key,
-        fetched_at: fetchedAt,
-        observed_at: observedAt,
-        complete: row.complete,
-        jobs: new Map(),
-      };
-      batchesById.set(row.batch_id, batch);
-    }
-    batch.observed_at = Math.max(batch.observed_at, observedAt);
-    if (
-      row.job_id === null
-      || row.job_key === null
-      || row.content_hash === null
-      || row.company_name === null
-    ) {
-      continue;
-    }
-    if (!batch.jobs.has(row.job_key)) {
-      batch.jobs.set(row.job_key, {
-        job_key: row.job_key,
-        content_hash: row.content_hash,
-        job_id: row.job_id,
-        company_name: row.company_name,
-        published_at: row.published_at,
-      });
-    }
+    batchesById.set(row.batch_id, {
+      batch_id: row.batch_id,
+      source_key: row.source_key,
+      fetched_at: fetchedAt,
+      observed_at: row.observed_at === null ? fetchedAt : toMillis(row.observed_at),
+      complete: row.complete,
+      jobs: new Set(jobsByBatch.get(row.batch_id) ?? []),
+    });
   }
 
+  // 新增岗位的公司与发布日期：只有 real_new 计数、头部公司占比与证据列表用得到。
+  const jobDetails = new Map<string, JobDetailRow>();
+  for (const row of await db<JobDetailRow[]>`SELECT id, company_name, published_at FROM career_jobs`) {
+    jobDetails.set(row.id, row);
+  }
   const batches = [...batchesById.values()];
   const bySource = new Map<string, Batch[]>();
   for (const batch of batches) {
@@ -201,16 +184,20 @@ export async function loadCareerShortTermTrend(
   };
 
   for (const [sourceKey, sourceBatches] of bySource) {
-    const known = new Set<string>(sourceBatches[0]?.jobs.keys() ?? []);
+    const known = new Set<string>(sourceBatches[0]?.jobs ?? []);
     // 每个岗位连续在覆盖完整批次中缺席的次数；确认下架后不再重复计数，重新出现则重置。
     const absence = new Map<string, { count: number; confirmed: boolean }>();
     for (let index = 1; index < sourceBatches.length; index += 1) {
       const previous = sourceBatches[index - 1]!;
       const current = sourceBatches[index]!;
       const currentWeek = weekOf(current);
-      const diff = diffCareerBatches(toSnapshot(previous), toSnapshot(current));
+      // 只用集合差：added 的明细决定周桶与证据，removed 只进变化率。
+      const added: string[] = [];
+      for (const jobId of current.jobs) if (!previous.jobs.has(jobId)) added.push(jobId);
+      let removed = 0;
+      for (const jobId of previous.jobs) if (!current.jobs.has(jobId)) removed += 1;
 
-      const changeRatio = (diff.added.length + diff.removed.length) / Math.max(previous.jobs.size, 1);
+      const changeRatio = (added.length + removed) / Math.max(previous.jobs.size, 1);
       if (changeRatio > MAX_SET_CHANGE_RATIO) {
         coverageChanged = true;
         reasons.push(
@@ -218,18 +205,18 @@ export async function loadCareerShortTermTrend(
         );
       }
 
-      for (const added of diff.added) {
-        const job = current.jobs.get(added.job_key);
+      for (const jobId of added) {
+        const job = jobDetails.get(jobId);
         if (!job) continue;
         const bucket = classifyPublicationBucket(job.published_at, new Date(current.observed_at));
         currentWeek[bucket] += 1;
         if (bucket === "real_new") {
           currentWeek.realNewCompanies.set(job.company_name, (currentWeek.realNewCompanies.get(job.company_name) ?? 0) + 1);
-          realNewEvidence.push({ job_id: job.job_id, observed_at: current.fetched_at });
+          realNewEvidence.push({ job_id: jobId, observed_at: current.fetched_at });
         }
       }
 
-      const currentKeys = new Set(current.jobs.keys());
+      const currentKeys = current.jobs;
       for (const key of known) {
         const state = absence.get(key) ?? { count: 0, confirmed: false };
         if (currentKeys.has(key)) {

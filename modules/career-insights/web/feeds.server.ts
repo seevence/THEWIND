@@ -5,6 +5,7 @@ import type {
   CareerDailyResponseV1,
   CareerHotResponseV1,
   CareerSignalsResponseV1,
+  HomeSummaryV1,
   SummaryResponseV1,
 } from "../contracts/index.ts";
 import { careerApiPath, loadCareerApi } from "./api.ts";
@@ -35,6 +36,11 @@ export function careerSummaryPath(): string {
   return careerApiPath("/summary");
 }
 
+/** 首页只读精简 summary：完整版约 2.9MB，首页只用两个指标与几个标量。 */
+export function careerHomeSummaryPath(): string {
+  return careerApiPath("/summary/home");
+}
+
 /** C-CATALOG@1：方向榜与职位榜共用 limit，技能榜固定前 10。 */
 export function careerCatalogPath(limit: number): string {
   return `${careerApiPath("/catalog")}?limit=${limit}`;
@@ -62,6 +68,10 @@ export function loadCareerDaily(signal?: AbortSignal): Promise<CareerDailyRespon
 
 export function loadCareerSummary(signal?: AbortSignal): Promise<SummaryResponseV1> {
   return loadCareerApi<SummaryResponseV1>(careerSummaryPath(), signal);
+}
+
+export function loadCareerHomeSummary(signal?: AbortSignal): Promise<HomeSummaryV1> {
+  return loadCareerApi<HomeSummaryV1>(careerHomeSummaryPath(), signal);
 }
 
 /**

@@ -1,5 +1,6 @@
 import type {
   CareerObservationBatchV1,
+  HomeSummaryV1,
   IngestResultV1,
   JobDetailResponseV1,
   JobFiltersV1,
@@ -29,6 +30,8 @@ import type { PolicyFiltersV1, PolicyListResponseV1 } from "./policy-read.ts";
 
 export interface CareerRepository {
   summary(): Promise<SummaryResponseV1>;
+  /** 首页只读标量与两个指标：完整 summary 的证据与共享主题首页一个字段都用不上。 */
+  summaryHome(): Promise<HomeSummaryV1>;
   listJobs(filters: JobFiltersV1): Promise<JobListResponseV1>;
   jobDetail(id: string): Promise<JobDetailResponseV1 | null>;
   /** 收藏页批量探测：每个 id 返回 visible/missing，未知 id 记 missing。 */
