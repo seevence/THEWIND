@@ -83,14 +83,25 @@ S0 → S1a → S1b → S2 → S3 → S4
 
 | 阶段 | 状态 | commit |
 |---|---|---|
-| S0 | 已完成 | 本提交 |
+| S0 | 已完成 | `89cfdb2` |
 | S1a | 待做 | |
-| S1b | 待评审 | |
+| S1b | **已通过评审** | `12c938ff` |
 | S2 | 待做 | |
 | S3 | 待做 | |
 | S4 | 待做 | |
 
-## 5. 流程偏差说明
+## 5. 阶段评审记录
+
+### S1b（`12c938ff`）— 通过
+
+- 变更文件：14 个（契约 `HomeSummaryV1`；`summary.ts` 抽出共用查询 + `buildHomeSummary`；
+  仓储 `summaryHome()`；路由 `/summary/home`；首页 loader 与展示类型；新增 `summary-home.test.ts` 与三处假仓储补齐）。
+- 验收：`npm run typecheck` 通过；职业模块 DB 926/926、standalone 678/678；
+  生产库只读实测 `/summary/home` 981 B（完整版 3,019,856 B）；首页 HTML 2,256,955 → 188,299 B（br 30,831 B）；
+  浏览器实测首页数字与完整版一致、无控制台错误。
+- 遗留风险：精简版不带 warnings、指标 evidence 恒空（首页若要展示证据须先改这里）；洞察页仍读完整 summary。
+
+## 6. 流程偏差说明
 
 PR #13（进程内缓存 + 趋势 SQL 下推 + 响应压缩）在本文件之前完成，已推送并通过 CI；
 其中自建的 `read-cache.ts` 将在 S1a 被仓库先例替换。S1b 的代码已写但未提交，本文件先行入库后再按 review 门提交。
