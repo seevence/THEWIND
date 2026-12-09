@@ -140,6 +140,20 @@ S0 → S1a → S1b → S2 → S3 → S4
 - 已知既有问题（不在本次范围）：`/career-insights/jobs?q=` 与 `/daily` 偶发 React #418 hydration 文本不一致。
   对照实验：摘掉压缩后同样出现，且失败页面集合每次不同；SSR 与 DOM 文本仅「节点切分」差异、内容一致 → 既有竞态，非本次改动引入。
 
+### S4 复验补记（CI 抓到的两条回归，均已修复）
+
+本地深度 debug 未覆盖 Web 测试（我误以为缺浏览器），CI 补上了这一层，抓到两条：
+
+1. `apps/web/tests/web-server.ts` 的合成 API 缺 `/summary/home` → 首页该区块 404 并写错误日志，
+   `request-target.test.ts` 的「无错误日志」断言失败。修复：补夹具分支（`77a315e`）。
+2. `apps/web/tests/cache.test.ts` 的「首页只读四条 career 接口」清单过期。
+   修复：改为 `/summary/home`（`99b9c4a`）。
+
+验证方式上的教训（已纠正）：本地跑 `npm run test:web` 前必须先 `npm run build -w @aihot/web`，
+否则测的是旧构建——第 1 条就是这样在本地漏过的。
+
+第三轮 CI：`check` 5m34s ✅、`docker` 1m25s ✅。
+
 ## 6. 流程偏差说明
 
 PR #13（进程内缓存 + 趋势 SQL 下推 + 响应压缩）在本文件之前完成，已推送并通过 CI；
