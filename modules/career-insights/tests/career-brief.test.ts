@@ -131,6 +131,7 @@ function fakeRepository(read: () => Promise<CareerBriefV1 | null>): CareerReposi
   };
   return {
     summary: notUsed,
+    summaryHome: notUsed,
     listJobs: notUsed,
     jobDetail: notUsed,
     jobAvailability: notUsed,

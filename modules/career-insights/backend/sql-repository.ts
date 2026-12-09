@@ -1,6 +1,7 @@
 import { sql, type Db } from "@aihot/backend/db";
 import type {
   CareerObservationBatchV1,
+  HomeSummaryV1,
   IngestResultV1,
   JobDetailResponseV1,
   JobDetailV1,
@@ -43,7 +44,7 @@ import { listPolicyEventStudies } from "./policy-event-study-read.ts";
 import { resolveDataOrigin } from "./provenance.ts";
 import { createReadCache, readCacheTtlMs, type ReadCache } from "./read-cache.ts";
 import type { CareerRepository } from "./repository.ts";
-import { buildSummary } from "./summary.ts";
+import { buildHomeSummary, buildSummary } from "./summary.ts";
 
 const EPOCH_ISO = "1970-01-01T00:00:00.000Z";
 const OBSERVATION_LIMIT = 20;
@@ -272,6 +273,10 @@ export class SqlCareerRepository implements CareerRepository {
 
   async summary(): Promise<SummaryResponseV1> {
     return this.cached("summary", () => this.run(() => buildSummary(this.db)));
+  }
+
+  async summaryHome(): Promise<HomeSummaryV1> {
+    return this.cached("summary-home", () => this.run(() => buildHomeSummary(this.db)));
   }
 
   async listJobs(filters: JobFiltersV1): Promise<JobListResponseV1> {

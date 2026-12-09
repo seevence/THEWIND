@@ -8,7 +8,7 @@ import type {
   CareerCatalogResponseV1,
   CareerDailyResponseV1,
   CareerDirectionV1,
-  SummaryResponseV1,
+  HomeSummaryV1,
 } from "@aihot/career-insights/contracts";
 import { ROLE_FAMILY_LABELS, confidenceLabel } from "../../../../../modules/career-insights/web/labels.ts";
 import { UNKNOWN_RATIO_LABEL, formatRatioPercent } from "../../../../../modules/career-insights/web/feeds.ts";
@@ -47,7 +47,7 @@ function SectionHeader({ id, title, aside }: { id: string; title: string; aside?
 }
 
 /** 今日概览：as_of / 样本量 / 来源 / 观察窗。 */
-function Overview({ summary, catalog }: { summary: SummaryResponseV1 | null; catalog: CareerCatalogResponseV1 | null }) {
+function Overview({ summary, catalog }: { summary: HomeSummaryV1 | null; catalog: CareerCatalogResponseV1 | null }) {
   return (
     <section aria-labelledby="home-overview" className={SECTION_CLASS}>
       <SectionHeader
@@ -145,7 +145,7 @@ function Brief({ brief }: { brief: HomeBriefState }) {
 }
 
 /** 需求变化三指标：学生友好岗位只计明确证据，口径写在注里。 */
-function Indicators({ summary }: { summary: SummaryResponseV1 | null }) {
+function Indicators({ summary }: { summary: HomeSummaryV1 | null }) {
   return (
     <section aria-labelledby="home-indicators">
       <SectionHeader id="home-indicators" title="需求变化" />
@@ -240,7 +240,7 @@ function DirectionEntry({ catalog }: { catalog: CareerCatalogResponseV1 | null }
 }
 
 export function HomeWorkbench({ summary, catalog, daily, brief }: {
-  summary: SummaryResponseV1 | null;
+  summary: HomeSummaryV1 | null;
   catalog: CareerCatalogResponseV1 | null;
   daily: CareerDailyResponseV1 | null;
   brief: HomeBriefState;

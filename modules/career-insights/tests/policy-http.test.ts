@@ -72,6 +72,9 @@ function fakeRepository(overrides: Partial<CareerRepository> = {}): CareerReposi
     summary: async () => {
       throw new Error("not used");
     },
+    summaryHome: async () => {
+      throw new Error("not used");
+    },
     listJobs: async () => {
       throw new Error("not used");
     },

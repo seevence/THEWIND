@@ -426,6 +426,12 @@ export function registerCareerHttp(app: FastifyInstance, repository: CareerRepos
     return repository.summary();
   }));
 
+  // 首页只读精简版：完整 summary 约 2.9MB，首页只用两个指标与几个标量。
+  app.get("/api/site/career-insights/summary/home", async (request, reply) => respondPublic(request, reply, "career-summary-home", async () => {
+    assertNoQuery(request.query);
+    return repository.summaryHome();
+  }));
+
   app.get("/api/site/career-insights/jobs", async (request, reply) => respondPublic(request, reply, "career-jobs", async () => {
     return repository.listJobs(parseJobFilters(request.query));
   }));

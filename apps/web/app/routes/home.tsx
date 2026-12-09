@@ -5,7 +5,7 @@ import type {
   CareerBriefV1,
   CareerCatalogResponseV1,
   CareerDailyResponseV1,
-  SummaryResponseV1,
+  HomeSummaryV1,
 } from "@aihot/career-insights/contracts";
 import { cachedPage } from "../lib/api.server";
 import { logError } from "../lib/errors.server";
@@ -20,11 +20,11 @@ import {
   careerBriefPath,
   careerCatalogPath,
   careerDailyPath,
-  careerSummaryPath,
+  careerHomeSummaryPath,
   loadCareerBrief,
   loadCareerCatalog,
   loadCareerDaily,
-  loadCareerSummary,
+  loadCareerHomeSummary,
 } from "../../../../modules/career-insights/web/feeds.server.ts";
 
 export const handle: Screen = { tab: "featured", name: "首页" };
@@ -76,7 +76,7 @@ export async function loader({ request }: Route.LoaderArgs) {
   const signal = request.signal;
   // 首页只读五段要用的数据；信号、完整方向榜、技能榜与最新岗位列表只在洞察页/岗位页取。
   const [summary, catalog, daily, brief] = await Promise.all([
-    settled<SummaryResponseV1>(careerSummaryPath(), loadCareerSummary(signal), signal),
+    settled<HomeSummaryV1>(careerHomeSummaryPath(), loadCareerHomeSummary(signal), signal),
     settled<CareerCatalogResponseV1>(
       careerCatalogPath(HOME_CATALOG_LIMIT),
       loadCareerCatalog<CareerCatalogResponseV1>(HOME_CATALOG_LIMIT, signal),

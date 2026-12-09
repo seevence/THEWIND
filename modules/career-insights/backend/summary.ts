@@ -3,6 +3,7 @@ import { BEIJING_TIMEZONE } from "@aihot/contracts/time";
 import type {
   CareerWarningV1,
   EvidenceLinkV1,
+  HomeSummaryV1,
   MetricResultV1,
   SummaryResponseV1,
 } from "../contracts/api.ts";
@@ -134,18 +135,39 @@ async function studentEvidence(db: Db): Promise<EvidenceLinkV1[]> {
   return toEvidence(rows);
 }
 
+/** 样本口径的总量：完整 summary 与首页精简版共用同一条 SQL，避免两处口径漂移。 */
+function summaryCounts(db: Db) {
+  return db<SummaryCounts[]>`
+    SELECT COUNT(*)::int AS sample_size,
+           COUNT(DISTINCT company_name)::int AS company_count,
+           COUNT(DISTINCT source_key)::int AS source_count,
+           COUNT(*) FILTER (WHERE data_origin = 'live')::int AS live_count,
+           COUNT(*) FILTER (WHERE data_origin = 'verified_import')::int AS import_count,
+           COUNT(*) FILTER (WHERE data_origin = 'synthetic_fixture')::int AS synthetic_count,
+           MIN(first_seen_at) AS first_observed_at,
+           MAX(last_seen_at) AS last_observed_at
+    FROM career_jobs`;
+}
+
+function studentCounts(db: Db) {
+  return db<StudentCounts[]>`
+    SELECT COUNT(*) FILTER (WHERE student_friendly = 'yes')::int AS yes_count,
+           COUNT(*) FILTER (WHERE student_friendly = 'unknown')::int AS unknown_count
+    FROM career_jobs`;
+}
+
+/** 最近两个快照日：has_multiple_snapshots 与「观察窗新增岗位」的窗口都取自这里。 */
+function latestSnapshots(db: Db) {
+  return db<{ observed_at: Date }[]>`
+    SELECT DISTINCT date_trunc('day', observed_at AT TIME ZONE ${BEIJING_TIMEZONE}) AT TIME ZONE ${BEIJING_TIMEZONE} AS observed_at
+    FROM career_job_observations
+    ORDER BY observed_at DESC
+    LIMIT 2`;
+}
+
 export async function buildSummary(db: Db): Promise<SummaryResponseV1> {
   const [counts, familyRows, skillRows, student, snapshots, unknownSkill, staleNormalizer] = await Promise.all([
-    db<SummaryCounts[]>`
-      SELECT COUNT(*)::int AS sample_size,
-             COUNT(DISTINCT company_name)::int AS company_count,
-             COUNT(DISTINCT source_key)::int AS source_count,
-             COUNT(*) FILTER (WHERE data_origin = 'live')::int AS live_count,
-             COUNT(*) FILTER (WHERE data_origin = 'verified_import')::int AS import_count,
-             COUNT(*) FILTER (WHERE data_origin = 'synthetic_fixture')::int AS synthetic_count,
-             MIN(first_seen_at) AS first_observed_at,
-             MAX(last_seen_at) AS last_observed_at
-      FROM career_jobs`,
+    summaryCounts(db),
     db<RoleFamilyCount[]>`
       SELECT role_family, COUNT(*)::int AS job_count
       FROM career_jobs
@@ -157,15 +179,8 @@ export async function buildSummary(db: Db): Promise<SummaryResponseV1> {
       GROUP BY skill.skill_id
       ORDER BY job_count DESC, skill.skill_id ASC
       LIMIT ${SKILL_METRIC_LIMIT}`,
-    db<StudentCounts[]>`
-      SELECT COUNT(*) FILTER (WHERE student_friendly = 'yes')::int AS yes_count,
-             COUNT(*) FILTER (WHERE student_friendly = 'unknown')::int AS unknown_count
-      FROM career_jobs`,
-    db<{ observed_at: Date }[]>`
-      SELECT DISTINCT date_trunc('day', observed_at AT TIME ZONE ${BEIJING_TIMEZONE}) AT TIME ZONE ${BEIJING_TIMEZONE} AS observed_at
-      FROM career_job_observations
-      ORDER BY observed_at DESC
-      LIMIT 2`,
+    studentCounts(db),
+    latestSnapshots(db),
     db<{ unknown_count: number }[]>`
       SELECT COUNT(*) FILTER (WHERE COALESCE(skills, '[]'::jsonb) = '[]'::jsonb)::int AS unknown_count
       FROM career_jobs`,
@@ -355,18 +370,21 @@ async function newJobsMetric(
   latestDay: Date,
   sampleSize: number,
   asOf: string,
+  withEvidence = true,
 ): Promise<MetricResultV1> {
   const [counts, evidence] = await Promise.all([
     db<{ new_jobs: number }[]>`
       SELECT COUNT(*)::int AS new_jobs
       FROM career_jobs
       WHERE first_seen_at >= ${latestDay} AND first_seen_at < ${latestDay} + interval '1 day'`,
-    db<EvidenceRow[]>`
-      SELECT id, title, official_url
-      FROM career_jobs
-      WHERE first_seen_at >= ${latestDay} AND first_seen_at < ${latestDay} + interval '1 day'
-      ORDER BY last_seen_at DESC, id ASC
-      LIMIT ${EVIDENCE_LIMIT}`,
+    withEvidence
+      ? db<EvidenceRow[]>`
+          SELECT id, title, official_url
+          FROM career_jobs
+          WHERE first_seen_at >= ${latestDay} AND first_seen_at < ${latestDay} + interval '1 day'
+          ORDER BY last_seen_at DESC, id ASC
+          LIMIT ${EVIDENCE_LIMIT}`
+      : Promise.resolve([] as EvidenceRow[]),
   ]);
   const newJobs = counts[0]?.new_jobs ?? 0;
   return metric("observed_new_jobs", {
@@ -379,4 +397,62 @@ async function newJobsMetric(
     dimension: {},
     evidence: toEvidence(evidence),
   });
+}
+
+/**
+ * 首页用的精简 summary：只算首页要用的标量与两个指标。
+ *
+ * 完整 summary 要为 25 个指标各查一次证据、还要算政策与岗位的共享主题，载荷约 2.9MB；
+ * 首页只用「观察窗新增岗位」「学生友好岗位」两个指标和几个标量，这里就不查证据、不算主题。
+ */
+export async function buildHomeSummary(db: Db): Promise<HomeSummaryV1> {
+  const [counts, student, snapshots] = await Promise.all([summaryCounts(db), studentCounts(db), latestSnapshots(db)]);
+  const count = counts[0];
+  const students = student[0];
+  if (count === undefined || students === undefined) throw new Error("Summary aggregates returned no row");
+
+  const sampleSize = count.sample_size;
+  const asOf = toIsoOrEpoch(count.last_observed_at);
+  const hasMultipleSnapshots = snapshots.length >= 2;
+
+  const studentFriendlyMetric = metric("student_friendly_share", {
+    status: sampleSize === 0 ? "insufficient_data" : "ok",
+    value: ratioValue(students.yes_count, sampleSize),
+    numerator_count: students.yes_count,
+    denominator_count: sampleSize,
+    sample_size: sampleSize,
+    as_of: asOf,
+    dimension: {},
+    unknown_count: students.unknown_count,
+    unknown_ratio: ratioValue(students.unknown_count, sampleSize),
+    evidence: [],
+  });
+
+  const observedNewJobsMetric = hasMultipleSnapshots
+    ? await newJobsMetric(db, snapshots[0].observed_at, sampleSize, asOf, false)
+    : metric("observed_new_jobs", {
+        status: "insufficient_data",
+        value: null,
+        numerator_count: 0,
+        denominator_count: null,
+        sample_size: sampleSize,
+        as_of: asOf,
+        dimension: {},
+        evidence: [],
+      });
+
+  return {
+    contract_version: "0.1",
+    data_origin: resolveDataOrigin({
+      live: count.live_count,
+      verified_import: count.import_count,
+      synthetic_fixture: count.synthetic_count,
+    }),
+    as_of: asOf,
+    sample_size: sampleSize,
+    company_count: count.company_count,
+    source_count: count.source_count,
+    has_multiple_snapshots: hasMultipleSnapshots,
+    metrics: [studentFriendlyMetric, observedNewJobsMetric],
+  };
 }

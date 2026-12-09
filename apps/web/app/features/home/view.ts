@@ -3,7 +3,7 @@ import type {
   CareerBriefLongTermDirectionV1,
   MetricResultV1,
   MetricSpecV1,
-  SummaryResponseV1,
+  HomeSummaryV1,
 } from "@aihot/career-insights/contracts";
 
 export const BLOCK_UNAVAILABLE = "本区块暂时不可用";
@@ -18,7 +18,7 @@ export interface HomeIndicatorV1 {
   pending: boolean;
 }
 
-function metric(summary: SummaryResponseV1, metricId: MetricSpecV1["metric_id"]): MetricResultV1 | null {
+function metric(summary: HomeSummaryV1, metricId: MetricSpecV1["metric_id"]): MetricResultV1 | null {
   return summary.metrics.find((entry) => entry.metric_id === metricId) ?? null;
 }
 
@@ -51,7 +51,7 @@ export function homeLongTermSummary(
 }
 
 /** 三个指标：观察窗新增岗位、活跃招聘企业、学生友好岗位。数据不足时只显示「继续积累观测」。 */
-export function homeIndicators(summary: SummaryResponseV1): HomeIndicatorV1[] {
+export function homeIndicators(summary: HomeSummaryV1): HomeIndicatorV1[] {
   const newJobs = metric(summary, "observed_new_jobs");
   const friendly = metric(summary, "student_friendly_share");
   const newJobsReady = newJobs?.status === "ok" && newJobs.value !== null;

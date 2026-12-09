@@ -19,6 +19,7 @@ async function build(repository: CareerRepository) {
 
 const READ_URLS = [
   "/api/site/career-insights/summary",
+  "/api/site/career-insights/summary/home",
   "/api/site/career-insights/jobs",
   `/api/site/career-insights/jobs/${JOB_ID}`,
   "/api/site/career-insights/policies",
