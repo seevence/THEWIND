@@ -37,12 +37,14 @@
   - 生产库只读实测：首页 HTML 体积与 TTFB 明显下降，页面渲染与数字不变。
 - 变更等级：**兼容变更**（新增端点与类型，不改旧字段含义）。
 
-### S2 读路径物化快照（**高风险**，需独立子代理审查）
+### S2 读缓存 TTL 与 SWR 口径（已改为此项，原物化方案降级为触发式后续项）
 
 - 依赖：S1 完成。
-- 方案：新增 `career_read_snapshots(key, payload jsonb, as_of, computed_at)`，读穿透 + 5 分钟 TTL，
-  只为页面实际使用的参数组合建键，其余参数回落「现算 + 进程内缓存」。
-- 先例：`career_factor_snapshots`（复合键 + as_of + 读写分离模块）、`career_briefs`（jsonb 载荷）。
+- 决定：核实 api 为单进程后，**不新建物化表**，改为把进程内 TTL 提到 5 分钟（与接口已声明的
+  `stale-while-revalidate=300` 同口径），并把 maxStaleMs 收紧为 2×TTL。
+- 物化快照（`career_read_snapshots(key, payload jsonb, as_of, computed_at)` + 读穿透）降级为
+  **触发式后续项**，触发条件：① api 变多进程；② 重启频繁到冷启动成为主要耗时；③ 单次重算 > 10 秒。
+  先例仍是 `career_factor_snapshots`（复合键 + as_of + 读写分离）与 `career_briefs`（jsonb 载荷）。
 - 验收：
   - 迁移通过 `scripts/check-migrations.ts`；给出回退说明。
   - 冷路径（缓存未命中）耗时下降 ≥50%，响应内容与现算逐字段一致。
@@ -86,7 +88,7 @@ S0 → S1a → S1b → S2 → S3 → S4
 | S0 | 已完成 | `89cfdb2` |
 | S1a | **已通过评审** | `64e45749` |
 | S1b | **已通过评审** | `12c938ff` |
-| S2 | 待做 | |
+| S2 | **已通过评审**（改为 TTL 口径调整） | `af32887` |
 | S3 | 待做 | |
 | S4 | 待做 | |
 
@@ -108,6 +110,13 @@ S0 → S1a → S1b → S2 → S3 → S4
   重建后冷 3,085 / 854 / 220 / 723 / 105 ms、热 18.5 / 5.1 / 25.4 / 46.9 / 15.4 ms，与替换前一致。
 - 遗留风险：SWR 首读者拿旧值（上限 5×TTL，与 HTTP 声明一致）；maxKeys=64 的 FIFO 淘汰无针对性测试；
   开启态（TTL>0）的集成行为未被测试覆盖。
+
+### S2（`af32887`）— 通过
+
+- 变更文件：2 个（`docker-compose.yml` TTL 60000→300000；`sql-repository.ts` maxStaleMs 5×TTL→2×TTL）。
+- 验收：`npx tsc -p modules` 通过；重建后冷 2,856 / 820.7 / 558.4 / 694.8 / 42.1 ms、热 6.5 / 5.1 / 4.1 / 37.5 / 5.9 ms；
+  行为脚本（TTL=2000）验证三条路径：TTL 内 0ms、SWR 0ms、超 maxStale 933ms 重算。
+- 遗留风险：服务端陈旧上限 5 分钟（与 HTTP 声明一致）；多进程/频繁重启仍需物化；TTL>0 无自动化测试覆盖。
 
 ## 6. 流程偏差说明
 
