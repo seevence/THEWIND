@@ -98,6 +98,54 @@ test("a keyword matches the title, the company, a skill and a city", async () =>
   assert.deepEqual(await titlesFor({ q: "数据" }), ["后端工程师", "数据分析工程师", "算法工程师"]);
 });
 
+test("a keyword split by separators is matched word by word", async () => {
+  await seed(
+    job({ job_key: "exact", title: "电气工程师" }),
+    job({ job_key: "control", title: "电气控制工程师" }),
+    job({ job_key: "ess", title: "电气工程师（储能）" }),
+    job({ job_key: "mech", title: "机械工程师" }),
+  );
+
+  // 多一个空格/顿号不再把结果打成 0：每个词都要命中，顺序与写法无关。
+  const expected = ["电气工程师", "电气工程师（储能）", "电气控制工程师"].sort();
+  assert.deepEqual(await titlesFor({ q: "电气 工程师" }), expected);
+  assert.deepEqual(await titlesFor({ q: "电气、工程师" }), expected);
+  assert.deepEqual(await titlesFor({ q: " 电气 / 工程师 " }), expected);
+  // 逐词 AND：有一个词不命中就没有结果，「电气／机械」不该把两类岗位混在一起。
+  assert.deepEqual(await titlesFor({ q: "电气 机械" }), []);
+  assert.deepEqual(await titlesFor({ q: "电气/控制" }), ["电气控制工程师"]);
+});
+
+test("a known occupation name also finds the other spellings of that occupation", async () => {
+  await seed(
+    job({ job_key: "elec", title: "电气工程师" }),
+    job({ job_key: "power", title: "电力电子工程师" }),
+    job({ job_key: "ess", title: "储能系统工程师" }),
+    job({ job_key: "battery", title: "电池系统工程师" }),
+    job({ job_key: "technician", title: "自动化技术员" }),
+  );
+
+  // 职业词表把「电气工程师」与电力电子/储能/电池放在同一条目：常用岗位的几种写法都要搜得到。
+  assert.deepEqual(
+    await titlesFor({ q: "电气工程师" }),
+    ["储能系统工程师", "电池系统工程师", "电力电子工程师", "电气工程师"].sort(),
+  );
+  // 泛词「工程师」不做别名扩展，只按字面命中，不会把同条目的具体职业塞进结果。
+  assert.deepEqual(await titlesFor({ q: "工程师" }), ["储能系统工程师", "电力电子工程师", "电池系统工程师", "电气工程师"].sort());
+});
+
+test("title matches rank before skill-only matches", async () => {
+  await seed(
+    job({ job_key: "skill-only", title: "设备助理工程师", skills: ["electrical"], fetched_at: "2026-01-03T00:00:00.000Z" }),
+    job({ job_key: "title-hit", title: "电气工程设计师", skills: ["cad"], fetched_at: "2026-01-01T00:00:00.000Z" }),
+  );
+
+  const list = await repository.listJobs({ q: "电气工程", page: 1, page_size: 20 });
+  assert.equal(list.total, 2);
+  // 技能标签「电气工程」= electrical，会把设备岗一起带出来；标题命中的必须排前面，否则第一页全是无关岗位。
+  assert.deepEqual(list.items.map((item) => item.title), ["电气工程设计师", "设备助理工程师"]);
+});
+
 test("a Chinese skill label matches the skill id stored on the row", async () => {
   await seed(
     job({ job_key: "backend", title: "后端工程师", company_name: "甲公司", locations: ["北京"], skills: ["data_analysis"] }),
