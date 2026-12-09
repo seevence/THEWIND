@@ -261,7 +261,8 @@ export class SqlCareerRepository implements CareerRepository {
   /**
    * 读路径缓存（catalog / signals / summary / summary-home / daily），复用仓库的 cachedByKey：
    * freshMs 内直接返回，过期后先返回旧值并在后台刷新（stale-while-revalidate），超过 maxStaleMs 才等待。
-   * 60s/300s 与接口已经声明的 `public, max-age=60, stale-while-revalidate=300` 同口径。
+   * maxStaleMs 取 2×TTL：正常情况下陈旧度只多一次刷新的时间，刷新持续失败时最多再顶一个 TTL，
+   * 不让一次数据库故障把旧值无限期端给读者。
    * TTL 由 CAREER_READ_CACHE_TTL_MS 控制，缺省 0 = 关闭（测试默认关闭，避免同进程「先 seed 再读」拿到旧值）。
    */
   private readonly readCache: ((key: string) => Promise<unknown>) | null;
@@ -270,7 +271,7 @@ export class SqlCareerRepository implements CareerRepository {
     this.db = db;
     const ttl = Number(process.env.CAREER_READ_CACHE_TTL_MS);
     this.readCache = Number.isFinite(ttl) && ttl > 0
-      ? cachedByKey<string, unknown>((key) => key, (key) => this.loadByKey(key), { freshMs: ttl, maxStaleMs: ttl * 5, maxKeys: 64 })
+      ? cachedByKey<string, unknown>((key) => key, (key) => this.loadByKey(key), { freshMs: ttl, maxStaleMs: ttl * 2, maxKeys: 64 })
       : null;
   }
 
