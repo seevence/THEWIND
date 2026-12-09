@@ -288,6 +288,23 @@ export function resolveOccupationVocabulary(text: string): OccupationVocabularyM
   };
 }
 
+/**
+ * 精确命中某职业条目时，返回该条目的全部写法（职业名 + 别名），供岗位搜索做同义扩展。
+ *
+ * 只认**精确**相等：岗位搜索会把关键词当子串匹配，若这里也做 contains，「工程师」这种泛词会被
+ * 扩成某一个具体职业，把无关岗位塞进结果。匹配不到返回空数组。
+ */
+export function occupationAliasesForExactTerm(term: string): string[] {
+  const normalized = normalizeOccupationTerm(term);
+  if (normalized === "") return [];
+  for (const entry of OCCUPATION_VOCABULARY) {
+    for (const candidate of [entry.occupation_name, ...entry.aliases]) {
+      if (normalizeOccupationTerm(candidate) === normalized) return [entry.occupation_name, ...entry.aliases];
+    }
+  }
+  return [];
+}
+
 /** 给抽取 prompt 的紧凑职业词表。 */
 export function formatOccupationVocabularyForPrompt(): string {
   return OCCUPATION_VOCABULARY.map(

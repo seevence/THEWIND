@@ -18,6 +18,7 @@ import type {
 } from "../contracts/policy-inferred-links.ts";
 import type { PolicyEventStudyResponseV1 } from "../contracts/policy-event-study.ts";
 import { SKILL_LABELS } from "../data/dictionaries.ts";
+import { occupationAliasesForExactTerm } from "../data/occupation-vocabulary.ts";
 import type {
   CareerBriefV1,
   CareerCatalogResponseV1,
@@ -165,19 +166,80 @@ function skillIdsForKeyword(keyword: string): string[] {
 }
 
 /**
+ * 关键词条件：把关键词按分隔符切成多个词，逐词 AND —— 每个词都要命中，任一词不命中就没有结果。
+ *
+ * 整串当一个子串匹配时，「电气 工程师」多一个空格就是 0 条；切词后它和「电气工程师」等价，
+ * 而「电气 控制」这类复合写法也能命中「电气控制工程师」。分隔符只认真正的分隔符：`%` `_` `\`
+ * 是字面量（见 escapeLikePattern），`+` `&` 属于词本身（C++、R&D），都不能切。
+ */
+const KEYWORD_SEPARATORS = /[\s\u3000、，,；;：:／/｜|（）()【】\[\]《》〈〉·～~]+/;
+const MAX_KEYWORD_TOKENS = 6;
+/** 单个 ASCII 字母/数字：多词查询里几乎都是切词切出来的碎片（A/B 的 A），单独当词只会命中全站。 */
+const SINGLE_ASCII_CHAR = /^[A-Za-z0-9]$/;
+
+export function keywordTokens(keyword: string): string[] {
+  const parts: string[] = [];
+  for (const part of keyword.split(KEYWORD_SEPARATORS)) {
+    const token = part.trim();
+    if (token !== "" && !parts.includes(token)) parts.push(token);
+  }
+  // 多词时丢掉单字符 ASCII 碎片：skills::text 里几乎每个技能 ID 都含 a/b，这种词只会把全站带进来。
+  // 整句就是一个单字符（用户真的搜「C」）时保留原样。
+  const meaningful = parts.length > 1 ? parts.filter((token) => !SINGLE_ASCII_CHAR.test(token)) : parts;
+  // 只有分隔符的关键词（「、、」）没有可匹配的词：退回原句当一个词，结果是 0 条而不是全站。
+  if (meaningful.length === 0) return [keyword.trim()];
+  return meaningful.slice(0, MAX_KEYWORD_TOKENS);
+}
+
+/**
+ * 一个词的标题匹配样式：词本身，加上职业词表里同一职业的其它写法（电气工程师 → 电力电子工程师、
+ * 储能系统工程师…）。词表只做精确命中，避免泛词被扩成某个具体职业。
+ */
+function titlePatternsFor(token: string): string[] {
+  return [token, ...occupationAliasesForExactTerm(token)].map((term) => `%${escapeLikePattern(term)}%`);
+}
+
+/**
+ * 单个词的匹配条件：标题（含职业别名）、公司名、城市，以及技能。
+ *
+ * 技能反查只对「整句关键词」启用：技能列存 ID，中文标签（电气工程 / 数据分析）要反查才能命中，
+ * 这是单词搜索的核心能力；但多词查询里技能不能顶替某一个词——否则「电气 工程师」中「电气」靠
+ * electrical 技能就成立，会把这批岗位里所有「…工程师」都带进来（实测 3,300+ 条噪声）。
+ */
+function tokenCondition(token: string, allowSkill: boolean): ReturnType<typeof sql> {
+  const pattern = `%${escapeLikePattern(token)}%`;
+  const skillPatterns = allowSkill ? skillIdsForKeyword(token).map((id) => `%${escapeLikePattern(id)}%`) : [];
+  return sql`(
+    title ILIKE ANY(${titlePatternsFor(token)}::text[])
+    OR company_name ILIKE ${pattern}
+    OR locations::text ILIKE ${pattern}
+    OR skills::text ILIKE ${pattern}
+    OR skills::text ILIKE ANY(${skillPatterns}::text[])
+  )`;
+}
+
+/**
  * 关键词同时匹配职位名、公司名、技能与城市；pg 的 ILIKE 对 ASCII 不区分大小写，中文按字面匹配。
  * 技能列存 ID，中文标签反查出的 ID 也一起匹配（参数化、按字面转义）。
  */
 function keywordCondition(keyword: string): ReturnType<typeof sql> {
-  const pattern = `%${escapeLikePattern(keyword)}%`;
-  const skillPatterns = skillIdsForKeyword(keyword).map((id) => `%${escapeLikePattern(id)}%`);
-  return sql`AND (
-    title ILIKE ${pattern}
-    OR company_name ILIKE ${pattern}
-    OR skills::text ILIKE ${pattern}
-    OR locations::text ILIKE ${pattern}
-    OR skills::text ILIKE ANY(${skillPatterns}::text[])
-  )`;
+  const tokens = keywordTokens(keyword);
+  if (tokens.length === 0) return sql``;
+  const allowSkill = tokens.length === 1;
+  const condition = tokens
+    .map((token) => tokenCondition(token, allowSkill))
+    .reduce((left, right) => sql`${left} AND ${right}`);
+  return sql`AND (${condition})`;
+}
+
+/**
+ * 带关键词时先排标题命中的，再按最近可见（last_seen_at）：「电气工程」这类词一半以上命中来自
+ * 技能标签反查，不按标题命中优先排，第一页全是无关岗位。不带关键词时只按最近可见。
+ */
+function orderBy(filters: JobFiltersV1): ReturnType<typeof sql> {
+  const patterns = filters.q === undefined ? [] : keywordTokens(filters.q).flatMap(titlePatternsFor);
+  if (patterns.length === 0) return sql`last_seen_at DESC, id ASC`;
+  return sql`(title ILIKE ANY(${patterns}::text[])) DESC, last_seen_at DESC, id ASC`;
 }
 
 function jobFilterCondition(filters: JobFiltersV1): ReturnType<typeof sql> {
@@ -212,7 +274,7 @@ export class SqlCareerRepository implements CareerRepository {
           SELECT ${LIST_COLUMNS}
           FROM career_jobs
           WHERE TRUE ${condition}
-          ORDER BY last_seen_at DESC, id ASC
+          ORDER BY ${orderBy(filters)}
           LIMIT ${pageSize} OFFSET ${(page - 1) * pageSize}`,
         this.db<{
           total: number;
