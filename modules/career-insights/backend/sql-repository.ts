@@ -42,7 +42,7 @@ import { listPolicyJobLinks } from "./policy-job-link-read.ts";
 import { listPolicyInferredLinks } from "./policy-inferred-links-read.ts";
 import { listPolicyEventStudies } from "./policy-event-study-read.ts";
 import { resolveDataOrigin } from "./provenance.ts";
-import { createReadCache, readCacheTtlMs, type ReadCache } from "./read-cache.ts";
+import { cachedByKey } from "@aihot/backend/lib/cache";
 import type { CareerRepository } from "./repository.ts";
 import { buildHomeSummary, buildSummary } from "./summary.ts";
 
@@ -258,25 +258,45 @@ function jobFilterCondition(filters: JobFiltersV1): ReturnType<typeof sql> {
 
 export class SqlCareerRepository implements CareerRepository {
   private readonly db: Db;
-  /** 读路径缓存（catalog/signals/summary/daily）；TTL 由 CAREER_READ_CACHE_TTL_MS 控制，缺省关闭。 */
-  private readonly readCache: ReadCache | null;
+  /**
+   * 读路径缓存（catalog / signals / summary / summary-home / daily），复用仓库的 cachedByKey：
+   * freshMs 内直接返回，过期后先返回旧值并在后台刷新（stale-while-revalidate），超过 maxStaleMs 才等待。
+   * 60s/300s 与接口已经声明的 `public, max-age=60, stale-while-revalidate=300` 同口径。
+   * TTL 由 CAREER_READ_CACHE_TTL_MS 控制，缺省 0 = 关闭（测试默认关闭，避免同进程「先 seed 再读」拿到旧值）。
+   */
+  private readonly readCache: ((key: string) => Promise<unknown>) | null;
 
-  constructor(db: Db = sql, readCache: ReadCache | null = createReadCache(readCacheTtlMs())) {
+  constructor(db: Db = sql) {
     this.db = db;
-    this.readCache = readCache;
+    const ttl = Number(process.env.CAREER_READ_CACHE_TTL_MS);
+    this.readCache = Number.isFinite(ttl) && ttl > 0
+      ? cachedByKey<string, unknown>((key) => key, (key) => this.loadByKey(key), { freshMs: ttl, maxStaleMs: ttl * 5, maxKeys: 64 })
+      : null;
   }
 
-  /** 命中缓存直接返回；未启用缓存时每次都算。 */
-  private cached<T>(key: string, compute: () => Promise<T>): Promise<T> {
-    return this.readCache === null ? compute() : this.readCache.get(key, compute);
+  /** 缓存键 → 实际查询：键里带参数，缓存层据此重建同一次读。 */
+  private loadByKey(key: string): Promise<unknown> {
+    const [kind, first, second] = key.split(":");
+    switch (kind) {
+      case "summary": return this.run(() => buildSummary(this.db));
+      case "summary-home": return this.run(() => buildHomeSummary(this.db));
+      case "daily": return this.run(() => loadCareerDaily(this.db));
+      case "signals": return this.run(() => loadCareerSignals(this.db, { limit: Number(first), window_days: Number(second) }));
+      case "catalog": return this.run(() => loadCareerCatalog(this.db, { limit: Number(first), window_days: Number(second) }));
+      default: throw new Error(`unknown career read key: ${key}`);
+    }
+  }
+
+  private cached<T>(key: string): Promise<T> {
+    return (this.readCache === null ? this.loadByKey(key) : this.readCache(key)) as Promise<T>;
   }
 
   async summary(): Promise<SummaryResponseV1> {
-    return this.cached("summary", () => this.run(() => buildSummary(this.db)));
+    return this.cached<SummaryResponseV1>("summary");
   }
 
   async summaryHome(): Promise<HomeSummaryV1> {
-    return this.cached("summary-home", () => this.run(() => buildHomeSummary(this.db)));
+    return this.cached<HomeSummaryV1>("summary-home");
   }
 
   async listJobs(filters: JobFiltersV1): Promise<JobListResponseV1> {
@@ -402,17 +422,15 @@ export class SqlCareerRepository implements CareerRepository {
   }
 
   async dailySummary(): Promise<CareerDailyResponseV1> {
-    return this.cached("daily", () => this.run(() => loadCareerDaily(this.db)));
+    return this.cached<CareerDailyResponseV1>("daily");
   }
 
   async careerSignals(options: CareerSignalsOptions): Promise<CareerSignalsResponseV1> {
-    const key = `signals:${options.limit}:${options.window_days}`;
-    return this.cached(key, () => this.run(() => loadCareerSignals(this.db, options)));
+    return this.cached<CareerSignalsResponseV1>(`signals:${options.limit}:${options.window_days}`);
   }
 
   async careerCatalog(options: CareerCatalogOptions): Promise<CareerCatalogResponseV1> {
-    const key = `catalog:${options.limit}:${options.window_days}`;
-    return this.cached(key, () => this.run(() => loadCareerCatalog(this.db, options)));
+    return this.cached<CareerCatalogResponseV1>(`catalog:${options.limit}:${options.window_days}`);
   }
 
   async careerBrief(): Promise<CareerBriefV1 | null> {
