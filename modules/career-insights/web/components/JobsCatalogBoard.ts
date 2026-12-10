@@ -9,6 +9,7 @@ import { buildJobHref, serializeJobFilters, withJobsListAnchor } from "../filter
 import { formatRatioPercent, publishedAtText } from "../feeds.ts";
 import { EMPLOYMENT_TYPE_LABELS, ROLE_FAMILY_LABELS, STUDENT_FRIENDLY_LABELS, skillLabel } from "../labels.ts";
 import { CareerTime } from "../time.ts";
+import { compareText } from "../compare.ts";
 
 export const CATALOG_PATH = "/career-insights/jobs";
 export const TITLE_RANKING_LIMIT = 20;
@@ -40,7 +41,7 @@ export function catalogCityOptions(titles: readonly CareerTitleV1[]): string[] {
     for (const city of title.cities) counts.set(city, (counts.get(city) ?? 0) + 1);
   }
   return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .sort((a, b) => b[1] - a[1] || compareText(a[0], b[0]))
     .slice(0, CITY_OPTION_LIMIT)
     .map(([city]) => city);
 }
@@ -60,7 +61,7 @@ export function directionRankCount(direction: CareerDirectionV1, filters: JobFil
 
 export function sortDirections(directions: readonly CareerDirectionV1[], filters: JobFiltersV1): CareerDirectionV1[] {
   return [...directions].sort(
-    (a, b) => directionRankCount(b, filters) - directionRankCount(a, filters) || a.role_family.localeCompare(b.role_family),
+    (a, b) => directionRankCount(b, filters) - directionRankCount(a, filters) || compareText(a.role_family, b.role_family),
   );
 }
 
