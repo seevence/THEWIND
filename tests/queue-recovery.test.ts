@@ -98,6 +98,24 @@ test("recovery closes a killed process's runs, preserves live and foreign owners
   }
 });
 
+test("a run whose container was replaced is closed by age, not by owner", async () => {
+  // 容器重建会换 hostname：按 host 比对永远清不掉这类孤儿记录，只能按开始时间兜底。
+  const id = `stale-${tag()}`;
+  const owner = { ...(await runOwner()), host: "replaced-container" };
+  const [stale] = await sql`INSERT INTO job_runs(job, detail, started_at)
+    VALUES(${id}, ${sql.json({ owner })}, now() - interval '7 hours') RETURNING id`;
+  const [fresh] = await sql`INSERT INTO job_runs(job, detail, started_at)
+    VALUES(${`${id}-fresh`}, ${sql.json({ owner })}, now() - interval '1 hour') RETURNING id`;
+  const result = await closeInterruptedRuns();
+  assert.ok(result.jobs >= 1, "超过 6 小时的运行要被关闭");
+  assert.equal((await sql`SELECT status FROM job_runs WHERE id=${stale!.id}`)[0]!.status, "skipped");
+  assert.equal((await sql`SELECT status FROM job_runs WHERE id=${fresh!.id}`)[0]!.status, "running", "未超过 6 小时的不动");
+  const [audited] = await sql`SELECT before,after FROM audit_log WHERE action='run.interrupted' AND subject=${`job_runs:${stale!.id}`}`;
+  assert.equal(audited!.before.status, "running");
+  assert.equal(audited!.after.status, "skipped");
+  await sql`DELETE FROM job_runs WHERE id IN (${stale!.id}, ${fresh!.id})`;
+});
+
 test("a failed first database connection does not poison all later queue requests", async () => {
   const original = config.databaseUrl;
   const missing = new URL(original);

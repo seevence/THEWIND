@@ -1,4 +1,5 @@
 import type { Scheduled, ServerModule } from "@aihot/backend/modules";
+import { sql } from "@aihot/backend/db";
 import { runCareerIngest, type CareerIngestRunResult } from "./collector/cli/ingest-career.ts";
 import { careerIngestAlerts } from "./backend/alerts.ts";
 import { registerCareerHttp } from "./backend/http.ts";
@@ -253,6 +254,8 @@ export async function runCareerDailyCommentCron(
 
 /** 补跑启动宽限的注入点；生产用默认值，测试用假 uptime/sleep，不真的等两分钟。 */
 export interface CareerDailyScheduleOptions {
+  /** 当天是否已成功跑过；返回 true 则整轮跳过。默认不跳过（测试与首启）。 */
+  ranToday?: () => Promise<boolean>;
   /** 进程启动后至少等这么多毫秒再开始采集；0 表示不等。 */
   startupGraceMs?: number;
   /** 进程已运行的毫秒数；默认 process.uptime()。 */
@@ -278,6 +281,31 @@ export type CareerDailyResult = CareerIngestRunResult & {
   comment: CareerDailyCommentCronDetail;
 };
 
+/** 当天已经成功跑过时的返回值：记一行 detail 说明为什么什么都没做，不重复采集与模型调用。 */
+export interface CareerDailySkipped {
+  skipped: true;
+  reason: string;
+}
+
+/**
+ * 今天（Asia/Shanghai）是否已经有成功的采集运行。
+ *
+ * 一天只在 06:10 触发一次时，机器没开机或运行被容器重建打断，当天就再也没有产出——研判与日报评论
+ * 会停在昨天。改成 06:10 / 12:10 / 18:10 三个时段后，这个守卫保证「已经成功过就不再重复」，
+ * 于是补跑只在真正缺数据时发生，不额外增加采集与模型成本。
+ */
+export async function careerRanToday(): Promise<boolean> {
+  const [row] = await sql<{ done: boolean }[]>`
+    SELECT EXISTS (
+      SELECT 1 FROM job_runs
+      WHERE job = 'career.ingest'
+        AND status = 'ok'
+        AND (detail->>'skipped') IS DISTINCT FROM 'true'
+        AND started_at >= date_trunc('day', now() AT TIME ZONE 'Asia/Shanghai') AT TIME ZONE 'Asia/Shanghai'
+    ) AS done`;
+  return row?.done === true;
+}
+
 /**
  * 采集 → LLM 兜底 → 就业研判 → 日报 AI 评论的串行 run。四步必须在一个 job 里跑完：pg-boss 的 missed: "once"
  * 补跑会在 worker 启动时把同一时刻漏掉的槽位一起拉起来，拆成多个 schedule 时后一步会和采集同时启动
@@ -297,11 +325,14 @@ export type CareerDailyResult = CareerIngestRunResult & {
 function careerDailyRun(
   deps: CareerDailyDeps,
   options: CareerDailyScheduleOptions = {},
-): () => Promise<CareerDailyResult> {
+): () => Promise<CareerDailyResult | CareerDailySkipped> {
   const graceMs = options.startupGraceMs ?? 0;
   const uptimeMs = options.uptimeMs ?? (() => process.uptime() * 1000);
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+  const ranToday = options.ranToday ?? (async () => false);
   return async () => {
+    // 当天已经成功跑过就跳过：06:10 成功之后的 12:10 / 18:10 不再重复采集与模型调用。
+    if (await ranToday()) return { skipped: true as const, reason: "今天已有成功的采集运行，跳过本次补跑" };
     // 只拦「进程刚起来就补跑」：已运行的 worker 在 06:10 正常触发时 uptime 早已超过宽限，不会等待。
     const remainingMs = graceMs - uptimeMs();
     if (remainingMs > 0) await sleep(remainingMs);
@@ -351,7 +382,7 @@ export function createCareerSchedules(
   deps: CareerDailyDeps,
   options: CareerDailyScheduleOptions = {},
 ): Scheduled[] {
-  return [{ name: "career.ingest", cron: "10 6 * * *", missed: "once", expireInSeconds: 4 * 3600, run: careerDailyRun(deps, options) }];
+  return [{ name: "career.ingest", cron: "10 6,12,18 * * *", missed: "once", expireInSeconds: 4 * 3600, run: careerDailyRun(deps, options) }];
 }
 
 const server: ServerModule = {
@@ -383,7 +414,7 @@ const server: ServerModule = {
         brief: () => runCareerBriefCron(),
         comment: () => runCareerDailyCommentCron(),
       },
-      { startupGraceMs: CAREER_INGEST_STARTUP_GRACE_MS },
+      { startupGraceMs: CAREER_INGEST_STARTUP_GRACE_MS, ranToday: careerRanToday },
     ),
     // 就业日报/新增岗位推送：默认关闭，配置 CAREER_PUSH_ENABLED + webhook 后生效（backend/notify.ts）。
     careerPushDailySchedule(),

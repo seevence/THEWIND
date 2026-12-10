@@ -89,5 +89,23 @@ export async function closeInterruptedRuns(): Promise<{ jobs: number; fetches: n
       }
     });
   }
+  // 容器被重建时宿主名会变，按 host 比对永远清不掉这类孤儿记录：进程随容器一起没了，记录却一直是
+  // running（例如每日采集被 docker compose up --build 打断）。任何运行都撑不到 6 小时——cron 队列的
+  // expireInSeconds 是 4 小时——所以按开始时间兜底关闭，只结记录、不重跑业务。
+  const staleReason = "运行超过 6 小时未结束，按已中断处理；不重跑业务";
+  for (const table of ["job_runs", "fetch_runs"] as const) {
+    const stale = await sql<{ id: number }[]>`
+      SELECT id FROM ${sql(table)} WHERE status = 'running' AND started_at < now() - interval '6 hours'`;
+    for (const { id } of stale) {
+      await sql.begin(async tx => {
+        const [before] = await tx`SELECT * FROM ${tx(table)} WHERE id = ${id} AND status = 'running' FOR UPDATE`;
+        if (!before) return;
+        const [after] = await tx`UPDATE ${tx(table)} SET status = 'skipped', finished_at = now(), error = ${staleReason}
+          WHERE id = ${id} AND status = 'running' RETURNING *`;
+        await audit("ops.recover", "run.interrupted", `${table}:${id}`, staleReason, before, after, { db: tx });
+      });
+      result[table === "job_runs" ? "jobs" : "fetches"] += 1;
+    }
+  }
   return result;
 }
