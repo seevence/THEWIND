@@ -126,14 +126,15 @@ async function runBriefScript(args: readonly string[], env: NodeJS.ProcessEnv) {
   }
 }
 
-test("career-insights 只有一条每日 06:10 的 schedule，missed 只补一次", () => {
+test("career-insights 只有一条每日 06:10 / 12:10 / 18:10 的 schedule，missed 只补一次", () => {
   const schedules = server.schedules ?? [];
   assert.equal(schedules.length, 2, "采集、兜底、研判与日报评论在同一个 run 里；推送是独立的默认关闭 schedule");
   assert.deepEqual(schedules.map((entry) => entry.name), ["career.ingest", "career.push-daily"], "career.llm-normalize 已删除；推送默认关闭但 schedule 已注册");
 
   const [schedule] = schedules;
   assert.ok(schedule);
-  assert.equal(schedule.cron, "10 6 * * *");
+  // 三个时段：机器早上才开机时 06:10 常落空，12:10 / 18:10 是同类日内的补跑机会。
+  assert.equal(schedule.cron, "10 6,12,18 * * *");
   assert.equal(schedule.missed, "once");
   assert.equal(typeof schedule.run, "function");
 });
@@ -704,4 +705,27 @@ test("脚本 --json 契约（禁用模型）：stdout 只有一行 ok:false、�
   assert.notEqual(human.code, 0);
   assert.equal(human.stdout.trim(), "", "不加 --json 时 stdout 保持为空，人读错误走 stderr");
   assert.match(human.stderr, /MODEL_CALLS_ENABLED/);
+});
+
+test("当天已有成功运行就整轮跳过，不重复采集与模型调用", async () => {
+  const calls: string[] = [];
+  const deps: CareerDailyDeps = {
+    ingest: async () => {
+      calls.push("ingest");
+      return ingestResult();
+    },
+    llm: async () => llmResult(true),
+    brief: async () => briefResult(true),
+    comment: async () => commentResult(true),
+  };
+
+  const [skipping] = createCareerSchedules(deps, { ranToday: async () => true });
+  const skipped = await skipping!.run();
+  assert.deepEqual(calls, [], "跳过时四步都不执行");
+  assert.equal((skipped as { skipped?: boolean }).skipped, true);
+  assert.match(String((skipped as { reason?: string }).reason), /今天已有成功的采集运行/);
+
+  const [running] = createCareerSchedules(deps, { ranToday: async () => false });
+  await running!.run();
+  assert.deepEqual(calls, ["ingest"], "当天还没有成功运行时照常跑完四步");
 });
