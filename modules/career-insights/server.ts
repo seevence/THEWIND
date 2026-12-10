@@ -1,5 +1,6 @@
 import type { Scheduled, ServerModule } from "@aihot/backend/modules";
 import { sql } from "@aihot/backend/db";
+import { beijingDate, beijingMidnight } from "@aihot/contracts/time";
 import { runCareerIngest, type CareerIngestRunResult } from "./collector/cli/ingest-career.ts";
 import { careerIngestAlerts } from "./backend/alerts.ts";
 import { registerCareerHttp } from "./backend/http.ts";
@@ -295,13 +296,15 @@ export interface CareerDailySkipped {
  * 于是补跑只在真正缺数据时发生，不额外增加采集与模型成本。
  */
 export async function careerRanToday(): Promise<boolean> {
+  // 北京当日零点由 contracts/time.ts 算好再传进 SQL：时区换算只在那一处，架构守卫会拦住别处手写。
+  const since = beijingMidnight(beijingDate(Date.now()));
   const [row] = await sql<{ done: boolean }[]>`
     SELECT EXISTS (
       SELECT 1 FROM job_runs
       WHERE job = 'career.ingest'
         AND status = 'ok'
         AND (detail->>'skipped') IS DISTINCT FROM 'true'
-        AND started_at >= date_trunc('day', now() AT TIME ZONE 'Asia/Shanghai') AT TIME ZONE 'Asia/Shanghai'
+        AND started_at >= ${since}
     ) AS done`;
   return row?.done === true;
 }
