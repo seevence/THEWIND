@@ -30,6 +30,26 @@ docker compose up -d --build
 
 `docker compose` 会起五个容器：`db`（PostgreSQL 17）、`setup`（每次启动先跑数据库迁移和种子数据，然后退出）、`api`、`worker`（抓取、模型处理、定时任务）、`web`（网页）。`web` 只接收网站地址、API 地址等网页配置，通过 HTTP 读取 API；数据库、模型和管理员密钥，以及数据卷，只交给后端容器。
 
+### 本地自检（与 CI 的 docker 作业同口径）
+
+改完代码、重建镜像后，从宿主机直接跑这两条：
+
+```bash
+# 冒烟：静态资源、页面、公开接口、MCP
+node --experimental-strip-types scripts/smoke.ts --base http://localhost:3000
+
+# 职业链路：健康检查、洞察页、summary / jobs 接口、非法 ID
+node --experimental-strip-types scripts/check-career-integration.ts --base http://localhost:3000
+```
+
+用 `localhost` 访问时 `/api/mcp` 的 Host 校验默认通过，不需要任何额外配置。
+
+只有在容器内网里跑（`--base http://web:3000`）时才需要额外一步：`web` 这个主机名不在
+`/api/mcp` 的 Host 允许列表里（那是防 DNS rebinding 的安全控制），得在启动 api 时把
+`MCP_ALLOWED_HOSTS=web` 交给它（compose 通过 `env_file: .env` 读取，所以要么临时放进 `.env`，
+要么用 `MCP_ALLOWED_HOSTS=web docker compose up -d api` 在 shell 里传）。**不要把它写进常驻的
+`.env`**：那等于让一个测试用的主机名长期留在安全允许列表里。
+
 ### 在中国大陆的服务器上
 
 - 构建时 npm 走国内镜像：`docker compose build --build-arg NPM_REGISTRY=https://registry.npmmirror.com`，然后 `docker compose up -d`。
