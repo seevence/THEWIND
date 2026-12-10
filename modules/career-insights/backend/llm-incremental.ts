@@ -35,7 +35,20 @@ export const DEFAULT_CONCURRENCY = 3;
 /** 兜底最多 80 行模型调用（与 DEFAULT_BUDGET_ROWS 同口径），15 分钟仍未结束视为失败。 */
 const CLI_TIMEOUT_MS = 15 * 60_000;
 const CLI_MAX_BUFFER = 4 * 1024 * 1024;
-export const INCREMENTAL_LLM_CLI = "scripts/backfill-incremental-llm.ts";
+/**
+ * 每日 cron 的兜底 CLI。
+ *
+ * 有平台网关配置（PLATFORM_LLM_ENDPOINT + PLATFORM_LLM_PUBLISHABLE_KEY）时默认走平台模型版：
+ * 它免密钥、按平台积分计费，峰时不必花按 token 计费的 DeepSeek；没配置时退回 DeepSeek 版。
+ * INCREMENTAL_LLM_CLI 仍可显式指定，优先级最高。
+ */
+export function incrementalLlmCli(env: NodeJS.ProcessEnv): string {
+  if (env.INCREMENTAL_LLM_CLI) return env.INCREMENTAL_LLM_CLI;
+  if (env.PLATFORM_LLM_ENDPOINT && env.PLATFORM_LLM_PUBLISHABLE_KEY) return "scripts/backfill-incremental-llm-platform.ts";
+  return "scripts/backfill-incremental-llm.ts";
+}
+
+export const INCREMENTAL_LLM_CLI = incrementalLlmCli(process.env);
 
 export interface IncrementalJobRow {
   id: string;

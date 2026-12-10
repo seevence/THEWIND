@@ -11,6 +11,7 @@ import {
   incrementalLlmArgs,
   isIncrementalCandidate,
   parseIncrementalLlmDetail,
+  incrementalLlmCli,
   runIncrementalLlm,
   runIncrementalLlmCron,
   type IncrementalCandidateStore,
@@ -416,4 +417,22 @@ test("汇总 JSON 取 stdout 最后一行的对象，日志行与坏行被跳过
   assert.equal(parseIncrementalLlmDetail("not json"), null);
   const detail = parseIncrementalLlmDetail('log line\n{"candidates":3,"called":2}\n');
   assert.equal(detail?.candidates, 3);
+});
+
+test("有平台网关配置时兜底默认走平台免费模型，缺密钥或显式指定时按原规则", () => {
+  const deepseek = "scripts/backfill-incremental-llm.ts";
+  const platform = "scripts/backfill-incremental-llm-platform.ts";
+  assert.equal(incrementalLlmCli({}), deepseek, "什么都没配时用 DeepSeek");
+  assert.equal(incrementalLlmCli({ PLATFORM_LLM_ENDPOINT: "https://gw" }), deepseek, "只配了端点没密钥，不能切");
+  assert.equal(incrementalLlmCli({ PLATFORM_LLM_PUBLISHABLE_KEY: "k" }), deepseek, "只配了密钥没端点，不能切");
+  assert.equal(
+    incrementalLlmCli({ PLATFORM_LLM_ENDPOINT: "https://gw", PLATFORM_LLM_PUBLISHABLE_KEY: "k" }),
+    platform,
+    "端点与密钥都在时默认用免费的平台模型",
+  );
+  assert.equal(
+    incrementalLlmCli({ PLATFORM_LLM_ENDPOINT: "https://gw", PLATFORM_LLM_PUBLISHABLE_KEY: "k", INCREMENTAL_LLM_CLI: "scripts/custom.ts" }),
+    "scripts/custom.ts",
+    "显式指定优先于默认选择",
+  );
 });
