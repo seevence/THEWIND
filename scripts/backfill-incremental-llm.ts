@@ -115,6 +115,7 @@ function printHelp(): void {
   console.log(`  --budget-rows N：最多调用模型的行数（默认 ${DEFAULT_BUDGET_ROWS}），超出即停止并记录。`);
   console.log(`  --budget-tokens N：prompt token 估算上限（默认 ${DEFAULT_BUDGET_PROMPT_TOKENS}），超出即停止并记录。`);
   console.log(`  --since-hours N：只处理最近 N 小时内被采集更新过的行（默认 ${DEFAULT_SINCE_HOURS}）。`);
+  console.log("  --shard i/n：并行分片，只处理 id 哈希对 n 取模等于 i 的候选行（多进程配合使用）。");
   console.log("  需要 MODEL_CALLS_ENABLED=true（cron 子进程会显式设置），否则直接退出。");
 }
 
@@ -125,6 +126,37 @@ function loadDotEnvIfPresent(): void {
   for (const [key, value] of Object.entries(parsed)) {
     if (process.env[key] === undefined) process.env[key] = value;
   }
+}
+
+/** --shard i/n：多进程并行兜底时按 id 哈希切分候选，互不重叠（哈希与列表顺序无关，不同进程快照时点不同也稳定）。 */
+export function parseShardArg(argv: readonly string[]): { index: number; count: number } | null {
+  const index = argv.indexOf("--shard");
+  if (index < 0) return null;
+  const raw = argv[index + 1] ?? "";
+  const parts = raw.split("/");
+  const si = Number.parseInt(parts[0] ?? "", 10);
+  const sn = Number.parseInt(parts[1] ?? "", 10);
+  if (String(si) !== parts[0] || String(sn) !== parts[1] || sn < 1 || si < 0 || si >= sn) {
+    throw new Error("--shard 需要 i/n 格式且 0 <= i < n");
+  }
+  return { index: si, count: sn };
+}
+
+function shardHash(id: string): number {
+  let h = 0;
+  for (let c = 0; c < id.length; c += 1) h = (Math.imul(h, 31) + id.charCodeAt(c)) | 0;
+  return h >>> 0;
+}
+
+function shardStore(store: SqlIncrementalJobStore, shard: { index: number; count: number }) {
+  return {
+    listCandidates: async (since: Date) => {
+      const rows = await store.listCandidates(since);
+      return rows.filter((row) => shardHash(row.id) % shard.count === shard.index);
+    },
+    updateLlmFields: (id: string, fields: Parameters<SqlIncrementalJobStore["updateLlmFields"]>[1]) =>
+      store.updateLlmFields(id, fields),
+  };
 }
 
 /** 失败也输出形状一致的结构化汇总：cron 的 job_runs.detail 不会因为退出码丢信息。 */
@@ -165,6 +197,14 @@ async function main(): Promise<void> {
     return;
   }
 
+  let shard: { index: number; count: number } | null;
+  try {
+    shard = parseShardArg(process.argv);
+  } catch (error) {
+    printFailure(since, args, error instanceof Error ? error.message : String(error));
+    return;
+  }
+
   try {
     const { chatJson } = await import("../packages/backend/src/providers/llm.ts");
     const { sql, closeDb } = await import("../packages/backend/src/db.ts");
@@ -191,7 +231,7 @@ async function main(): Promise<void> {
         apply: args.apply,
         maxRows: args.budgetRows,
         maxPromptTokens: args.budgetTokens,
-        store: new SqlIncrementalJobStore(sql),
+        store: shard ? shardStore(new SqlIncrementalJobStore(sql), shard) : new SqlIncrementalJobStore(sql),
         callLlm,
         spec: careerNormalizationSpec,
         log: (line) => console.error(line),
