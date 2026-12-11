@@ -495,7 +495,17 @@ async function captureMokaSource(
   const samples: ManifestSampleRef[] = [];
   await sleep(REQUEST_INTERVAL_MS);
   const count = await probeMokaCount(transport, listUrl, spec, log);
-  for (let pageIndex = 0; pageIndex < MOKA_PAGE_COUNT; pageIndex += 1) {
+  // 稀疏源按实测总数收缩 pageSize/pageCount（与 zhiye 的 planZhiyePageSize 同口径），
+  // 否则 total 小于一页时只能拿到 1 份样本，配额会判缺口。
+  const pageSize =
+    count === null
+      ? MOKA_PAGE_SIZE
+      : Math.min(MOKA_PAGE_SIZE, Math.max(1, Math.ceil(count / MOKA_PAGE_COUNT)));
+  const pageCount =
+    count === null
+      ? MOKA_PAGE_COUNT
+      : Math.min(MOKA_PAGE_COUNT, Math.max(1, Math.ceil(count / pageSize)));
+  for (let pageIndex = 0; pageIndex < pageCount; pageIndex += 1) {
     await sleep(REQUEST_INTERVAL_MS);
     try {
       const result = await capture(
@@ -505,7 +515,7 @@ async function captureMokaSource(
           url: listUrl,
           method: "POST",
           headers,
-          body: JSON.stringify(buildMokaListBody(spec, pageIndex * MOKA_PAGE_SIZE, MOKA_PAGE_SIZE)),
+          body: JSON.stringify(buildMokaListBody(spec, pageIndex * pageSize, pageSize)),
           sourceKey: spec.sourceKey,
           extractionRef: `list-${pageIndex + 1}`,
           bodyFile: `${spec.sourceKey}/samples/list-${pageIndex + 1}.json`,
@@ -519,7 +529,7 @@ async function captureMokaSource(
         samples.push(result.ref);
       }
     } catch (error) {
-      log.gaps.push(`${spec.sourceKey} PageIndex=${pageIndex} PageSize=${MOKA_PAGE_SIZE}: ${messageOf(error)}`);
+      log.gaps.push(`${spec.sourceKey} PageIndex=${pageIndex} PageSize=${pageSize}: ${messageOf(error)}`);
     }
   }
   if (samples.length === 0) {

@@ -86,7 +86,7 @@ test("注册表只构造已启用来源，job 与 policy 分离且不发起网�
       ...ZHIYE_SOURCE_SPECS.filter((spec) => !ZHIYE_DISABLED_SOURCE_KEYS.has(spec.sourceKey)).map((spec) => spec.sourceKey),
     ],
   );
-  assert.equal(set.jobs.length, 1642);
+  assert.equal(set.jobs.length, 1664);
   assert.deepEqual(
     set.policies.map((adapter) => adapter.definition.source_key),
     [

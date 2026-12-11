@@ -1,0 +1,14 @@
+{
+  "sample_id": "00174b85a52aaf32",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4c99f071c8b2e2b1",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "00174b85a52aaf3275ba5dc00fd6ba2c3084ad0c8d7f871b21cfcc74b903c615",
+  "captured_at": "2026-12-11T11:23:09.224Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "pudaocredit-moka-careers/samples/list-2.json"
+}

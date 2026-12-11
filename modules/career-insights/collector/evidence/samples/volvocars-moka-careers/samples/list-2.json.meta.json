@@ -1,0 +1,14 @@
+{
+  "sample_id": "374534f8da15f088",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#7ad330c5117bef97",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "374534f8da15f0880a6a19a6d7863784949ab435ac88d27d4c2bf648717a36ed",
+  "captured_at": "2026-12-11T11:23:01.910Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "volvocars-moka-careers/samples/list-2.json"
+}

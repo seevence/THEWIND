@@ -1,11 +1,12 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-11T08:44:40.264Z",
+  "generated_at": "2026-12-11T11:23:28.992Z",
   "capture_notes": [
     "note: hwatsing/amphenol/sosen 在招各 1 条（Count=1），各落盘 1 份数据页正文；空页响应与其他源字节相同，受 sample_id 全局唯一约束已跨源去重，配额 required=min(5,1)=1，无缺口。",
     "note: 运行期采集记录（打码 note 与缺口 gap）以 run: 前缀追加到本字段，并同时写 stderr；--only 重抓只替换 run: 条目，规格性说明保留。",
     "note: 稀疏源配额按 min(5, max(1, Count)) 计算（risen 4→4、apsystems 1→1、benq 3→3），不再按 Count+1 计，避免把跨源去重后的空页算成缺份。",
-    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。"
+    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。",
+    "run: gap: topsunpower-moka-careers: 仅取得 3/4 份列表样本，证据缺口"
   ],
   "sources": [
     {
@@ -87625,6 +87626,610 @@
           "extraction_ref": "list-5",
           "body_file": "simceredx-moka-careers/samples/list-5.json",
           "body_sha256": "7105b3e5c924e39707b4ce9f0d3f6a54728035181dce501054b6a5b999413dc3"
+        }
+      ]
+    },
+    {
+      "source_key": "sunlord-moka-careers",
+      "kind": "job",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "1b60526ccdc2e484",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c50719f819a1c2b8",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:21:58.384Z",
+          "extraction_ref": "list-1",
+          "body_file": "sunlord-moka-careers/samples/list-1.json",
+          "body_sha256": "1b60526ccdc2e4845d5621631eaa2f6e6b243f2129806919f9b2daf360c20a3b"
+        },
+        {
+          "sample_id": "dde8970190bb7cbf",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#abef4fbd7a75a785",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:01.044Z",
+          "extraction_ref": "list-2",
+          "body_file": "sunlord-moka-careers/samples/list-2.json",
+          "body_sha256": "dde8970190bb7cbfbdefb4aa04a0b272da79c33019ddc27fb55750f06a912ffb"
+        },
+        {
+          "sample_id": "22c96ffdad64f14b",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4a25c2499a8aaba6",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:02.520Z",
+          "extraction_ref": "list-3",
+          "body_file": "sunlord-moka-careers/samples/list-3.json",
+          "body_sha256": "22c96ffdad64f14b5e2adf365da0ca14d2ff22fc8598ec0414f0e1c08ca784aa"
+        }
+      ]
+    },
+    {
+      "source_key": "ultrapower-moka-careers",
+      "kind": "job",
+      "sample_count": 4,
+      "samples": [
+        {
+          "sample_id": "3ac4c68d374dedb7",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c2ae6c6b95d7d353",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:05.116Z",
+          "extraction_ref": "list-1",
+          "body_file": "ultrapower-moka-careers/samples/list-1.json",
+          "body_sha256": "3ac4c68d374dedb7e3fc5732cbbb0bedd8daf50bba2dc2d3e8144bcf23e8f018"
+        },
+        {
+          "sample_id": "699d987d6b643d32",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#51ca515c82e9a46e",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:06.451Z",
+          "extraction_ref": "list-2",
+          "body_file": "ultrapower-moka-careers/samples/list-2.json",
+          "body_sha256": "699d987d6b643d320227fac8f20869ddb785036d6ebde72b68d013271ed4d26e"
+        },
+        {
+          "sample_id": "e7a842088ddeca21",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#cbb4b2a988a79134",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:07.687Z",
+          "extraction_ref": "list-3",
+          "body_file": "ultrapower-moka-careers/samples/list-3.json",
+          "body_sha256": "e7a842088ddeca21c29e93705759a96203fd60e269aeafdd272818bc380b3f7c"
+        },
+        {
+          "sample_id": "de3b8e9f51707c52",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d87dbe9a8b4b137c",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:08.961Z",
+          "extraction_ref": "list-4",
+          "body_file": "ultrapower-moka-careers/samples/list-4.json",
+          "body_sha256": "de3b8e9f51707c5269f74fda795b59e3597050a3d8bdefd9e4fcbe1d424c0b5a"
+        }
+      ]
+    },
+    {
+      "source_key": "topsunpower-moka-careers",
+      "kind": "job",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "cd63936dfce17dd9",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e92ff522020b5c7d",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:11.568Z",
+          "extraction_ref": "list-1",
+          "body_file": "topsunpower-moka-careers/samples/list-1.json",
+          "body_sha256": "cd63936dfce17dd948c4330bafe766546f2045e3ebc9c268d0db14d39bad3054"
+        },
+        {
+          "sample_id": "044c642fec388d1a",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#66a313c56bd8172b",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:12.795Z",
+          "extraction_ref": "list-2",
+          "body_file": "topsunpower-moka-careers/samples/list-2.json",
+          "body_sha256": "044c642fec388d1a2009f574ca981683640f0ddcfa17e066debbe19a53a916e3"
+        },
+        {
+          "sample_id": "8383d2cd4ef1c596",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e353681989670d5c",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:14.229Z",
+          "extraction_ref": "list-3",
+          "body_file": "topsunpower-moka-careers/samples/list-3.json",
+          "body_sha256": "8383d2cd4ef1c596f8537df58b8f3008d501a4b25fccfe4c351405a644f60407"
+        }
+      ]
+    },
+    {
+      "source_key": "handetouzi-moka-careers",
+      "kind": "job",
+      "sample_count": 4,
+      "samples": [
+        {
+          "sample_id": "08e2fbff02e987da",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#ec045cafadf18aa8",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:17.014Z",
+          "extraction_ref": "list-1",
+          "body_file": "handetouzi-moka-careers/samples/list-1.json",
+          "body_sha256": "08e2fbff02e987da06228a7092c1018b5e591cf96cf9f98154c257aaed8409e4"
+        },
+        {
+          "sample_id": "0662fa4c197a8551",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#6cae07dba515a848",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:18.245Z",
+          "extraction_ref": "list-2",
+          "body_file": "handetouzi-moka-careers/samples/list-2.json",
+          "body_sha256": "0662fa4c197a8551b578ca7969095cf14ea51e8cff3d8f46f365d0f03c45e94e"
+        },
+        {
+          "sample_id": "deba39573cf6f0e0",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c3908a9f5c3157ab",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:19.777Z",
+          "extraction_ref": "list-3",
+          "body_file": "handetouzi-moka-careers/samples/list-3.json",
+          "body_sha256": "deba39573cf6f0e02f9b846f6499db33a167691c13c04d45066cbda9086842d9"
+        },
+        {
+          "sample_id": "f3df2406116a058a",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e3d4f17c913ad1e8",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:20.995Z",
+          "extraction_ref": "list-4",
+          "body_file": "handetouzi-moka-careers/samples/list-4.json",
+          "body_sha256": "f3df2406116a058a4f55ece166e3bd5768d6732ba0574d7f77cc5045b9d7a063"
+        }
+      ]
+    },
+    {
+      "source_key": "fairlandgroup-moka-careers",
+      "kind": "job",
+      "sample_count": 4,
+      "samples": [
+        {
+          "sample_id": "34936e1efff7eeb5",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#6c401a5fc56c60e9",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:23.845Z",
+          "extraction_ref": "list-1",
+          "body_file": "fairlandgroup-moka-careers/samples/list-1.json",
+          "body_sha256": "34936e1efff7eeb5046058c4408323f43da0a4fe6714ed66cd70f75ae06dde10"
+        },
+        {
+          "sample_id": "bb9b7d6013aff17d",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#b7a79ffdc2552a34",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:25.061Z",
+          "extraction_ref": "list-2",
+          "body_file": "fairlandgroup-moka-careers/samples/list-2.json",
+          "body_sha256": "bb9b7d6013aff17de8e963ab8e7db4c64a32a908270cad26f96501f578d3ebfb"
+        },
+        {
+          "sample_id": "3c1b627ca82439a9",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#9a87e2608fcd1436",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:26.523Z",
+          "extraction_ref": "list-3",
+          "body_file": "fairlandgroup-moka-careers/samples/list-3.json",
+          "body_sha256": "3c1b627ca82439a9ab4bf2bc123021503571be5fecec5746628b942b04b7f2ef"
+        },
+        {
+          "sample_id": "90fc509a2328b602",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#9f91299d74a26643",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:27.849Z",
+          "extraction_ref": "list-4",
+          "body_file": "fairlandgroup-moka-careers/samples/list-4.json",
+          "body_sha256": "90fc509a2328b602d4938c5d8c932d79ab5265c66c123a4635af9f43bb64ae81"
+        }
+      ]
+    },
+    {
+      "source_key": "cheerwin-moka-careers",
+      "kind": "job",
+      "sample_count": 4,
+      "samples": [
+        {
+          "sample_id": "02220422cffc5dfc",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#689a7f5d02c602ea",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:30.715Z",
+          "extraction_ref": "list-1",
+          "body_file": "cheerwin-moka-careers/samples/list-1.json",
+          "body_sha256": "02220422cffc5dfc6579e338996c3d16861e0a7fed43174a97e80abfcb864c0d"
+        },
+        {
+          "sample_id": "b3d086a7921b5fde",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#0a1f69a1f64c2802",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:31.908Z",
+          "extraction_ref": "list-2",
+          "body_file": "cheerwin-moka-careers/samples/list-2.json",
+          "body_sha256": "b3d086a7921b5fde7e58bf9eb9f2b183c401eb4791ab7d03cd08a5cd9624b925"
+        },
+        {
+          "sample_id": "704479e15220eb2c",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#90ec49f84ef195a3",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:33.290Z",
+          "extraction_ref": "list-3",
+          "body_file": "cheerwin-moka-careers/samples/list-3.json",
+          "body_sha256": "704479e15220eb2c45984e5f7756782914df4768208c55c72cfe6a76ec262abd"
+        },
+        {
+          "sample_id": "808d33e997d66781",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#1b2490e4d3453531",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:34.505Z",
+          "extraction_ref": "list-4",
+          "body_file": "cheerwin-moka-careers/samples/list-4.json",
+          "body_sha256": "808d33e997d667819c25747d19f2e64f89a86a5c7f382cdbbc7d4d95d23eea27"
+        }
+      ]
+    },
+    {
+      "source_key": "bosssoft-moka-careers",
+      "kind": "job",
+      "sample_count": 4,
+      "samples": [
+        {
+          "sample_id": "329853fc578e5bd3",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e0b1de20722239fc",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:36.962Z",
+          "extraction_ref": "list-1",
+          "body_file": "bosssoft-moka-careers/samples/list-1.json",
+          "body_sha256": "329853fc578e5bd3ce70ca5b0a286ae04698030bd159b9db78de56dc97950983"
+        },
+        {
+          "sample_id": "00d2ed389a4f101e",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#194230b44aa9c8fc",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:38.191Z",
+          "extraction_ref": "list-2",
+          "body_file": "bosssoft-moka-careers/samples/list-2.json",
+          "body_sha256": "00d2ed389a4f101e30640b33f7d2000eb8d75acf5692513dc996b5438eded5ea"
+        },
+        {
+          "sample_id": "a8c457382fbf84a8",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#0b95818ed7f7e7e3",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:39.523Z",
+          "extraction_ref": "list-3",
+          "body_file": "bosssoft-moka-careers/samples/list-3.json",
+          "body_sha256": "a8c457382fbf84a8360c93bc6fa412d5d90df25ce6f7a4da6f23fb9f9f20e606"
+        },
+        {
+          "sample_id": "1bf5e9e40dbc9d4a",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#a17d6883b2eeb5c7",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:40.751Z",
+          "extraction_ref": "list-4",
+          "body_file": "bosssoft-moka-careers/samples/list-4.json",
+          "body_sha256": "1bf5e9e40dbc9d4a9d6b1effc121a8fa0caa649f661a1ebac8c37372f04a5233"
+        }
+      ]
+    },
+    {
+      "source_key": "honganrobots-moka-careers",
+      "kind": "job",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "52f77f0f25c421c5",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#cb1e89c8c23bb4b9",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:43.209Z",
+          "extraction_ref": "list-1",
+          "body_file": "honganrobots-moka-careers/samples/list-1.json",
+          "body_sha256": "52f77f0f25c421c5b6753c3943a482d948d24137bae99db49cdd487ead6e89fb"
+        },
+        {
+          "sample_id": "f94b5ab03802154e",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#a04d2837493eb303",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:44.437Z",
+          "extraction_ref": "list-2",
+          "body_file": "honganrobots-moka-careers/samples/list-2.json",
+          "body_sha256": "f94b5ab03802154e591851a1ed2eaa6335090928a34fa4d447ce04105de4fc88"
+        },
+        {
+          "sample_id": "13b5101ab30ebbac",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#bd4be24be7698933",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:45.769Z",
+          "extraction_ref": "list-3",
+          "body_file": "honganrobots-moka-careers/samples/list-3.json",
+          "body_sha256": "13b5101ab30ebbacc3c9e2f642deb3ad5d68ad4ddacb74d8bfbb0cea232dcea1"
+        }
+      ]
+    },
+    {
+      "source_key": "zichen-moka-careers",
+      "kind": "job",
+      "sample_count": 2,
+      "samples": [
+        {
+          "sample_id": "188e14142a32bed8",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#41994a586aea29b7",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:48.332Z",
+          "extraction_ref": "list-1",
+          "body_file": "zichen-moka-careers/samples/list-1.json",
+          "body_sha256": "188e14142a32bed8a3395580ae23195b669634632edb0d0e41d6cc33dc13afe4"
+        },
+        {
+          "sample_id": "3c6241bf9dc2eb2e",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#00b40048c8d41f3f",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:49.561Z",
+          "extraction_ref": "list-2",
+          "body_file": "zichen-moka-careers/samples/list-2.json",
+          "body_sha256": "3c6241bf9dc2eb2ee7495538d4d1cbd8c7061ae7617e45ea87e70ecaf83791e1"
+        }
+      ]
+    },
+    {
+      "source_key": "dianchu-moka-careers",
+      "kind": "job",
+      "sample_count": 3,
+      "samples": [
+        {
+          "sample_id": "c70a1e815393525d",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e6e9c3966287c458",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:51.986Z",
+          "extraction_ref": "list-1",
+          "body_file": "dianchu-moka-careers/samples/list-1.json",
+          "body_sha256": "c70a1e815393525dc4b87ac0922ed594f3078b2c8d32ce0fccc452d6783ab4ca"
+        },
+        {
+          "sample_id": "22f86a4201337b37",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#2d4afe7274f65497",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:53.171Z",
+          "extraction_ref": "list-2",
+          "body_file": "dianchu-moka-careers/samples/list-2.json",
+          "body_sha256": "22f86a4201337b37a0543cb9c5addc0d3701a653a4dbe06f13869d35582dc9b4"
+        },
+        {
+          "sample_id": "84a37e81f07e1f19",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#8efe001b1eb45c9a",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:54.575Z",
+          "extraction_ref": "list-3",
+          "body_file": "dianchu-moka-careers/samples/list-3.json",
+          "body_sha256": "84a37e81f07e1f193042186ab61a19c4d741fe0d0f42d1610b60b5b36096b57c"
+        }
+      ]
+    },
+    {
+      "source_key": "hntv-moka-careers",
+      "kind": "job",
+      "sample_count": 2,
+      "samples": [
+        {
+          "sample_id": "82c52eedf419036f",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#2e2425cf233aa8f9",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:57.033Z",
+          "extraction_ref": "list-1",
+          "body_file": "hntv-moka-careers/samples/list-1.json",
+          "body_sha256": "82c52eedf419036fc07b880aff2e7eb18343b5bfecba333eb31a9da98d1c4fd1"
+        },
+        {
+          "sample_id": "0ded1b31136ec7fb",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d880f6fc1169537f",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:22:58.261Z",
+          "extraction_ref": "list-2",
+          "body_file": "hntv-moka-careers/samples/list-2.json",
+          "body_sha256": "0ded1b31136ec7fb19b8bead6d188df7aa9eff114c656fc42fdeb92a9de2be46"
+        }
+      ]
+    },
+    {
+      "source_key": "volvocars-moka-careers",
+      "kind": "job",
+      "sample_count": 2,
+      "samples": [
+        {
+          "sample_id": "abada160da49b394",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#eaf4126af4751f91",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:00.719Z",
+          "extraction_ref": "list-1",
+          "body_file": "volvocars-moka-careers/samples/list-1.json",
+          "body_sha256": "abada160da49b394b6c23c3077b235da40ac7cebe6ecc0143c855ed5d918932f"
+        },
+        {
+          "sample_id": "374534f8da15f088",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#7ad330c5117bef97",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:01.910Z",
+          "extraction_ref": "list-2",
+          "body_file": "volvocars-moka-careers/samples/list-2.json",
+          "body_sha256": "374534f8da15f0880a6a19a6d7863784949ab435ac88d27d4c2bf648717a36ed"
+        }
+      ]
+    },
+    {
+      "source_key": "codemaohr-moka-careers",
+      "kind": "job",
+      "sample_count": 2,
+      "samples": [
+        {
+          "sample_id": "a4662321ffb1d4a2",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#bffaa7463e971b89",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:04.210Z",
+          "extraction_ref": "list-1",
+          "body_file": "codemaohr-moka-careers/samples/list-1.json",
+          "body_sha256": "a4662321ffb1d4a2d32b8efa4c48ac285e1d4564e68fcaa335b1ca3e1f7f0066"
+        },
+        {
+          "sample_id": "b7c6be8a082e687c",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#666e02db403ea988",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:05.429Z",
+          "extraction_ref": "list-2",
+          "body_file": "codemaohr-moka-careers/samples/list-2.json",
+          "body_sha256": "b7c6be8a082e687c22f633d03895367a7e74d257ddd5cfbcb2aaacc4bbf78081"
+        }
+      ]
+    },
+    {
+      "source_key": "pudaocredit-moka-careers",
+      "kind": "job",
+      "sample_count": 2,
+      "samples": [
+        {
+          "sample_id": "38b0574fc5712a2e",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#74083e8f2f350cea",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:07.993Z",
+          "extraction_ref": "list-1",
+          "body_file": "pudaocredit-moka-careers/samples/list-1.json",
+          "body_sha256": "38b0574fc5712a2e95e36ab7b9832d2be9d010d8b760907fed4aa118e157df13"
+        },
+        {
+          "sample_id": "00174b85a52aaf32",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4c99f071c8b2e2b1",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:09.224Z",
+          "extraction_ref": "list-2",
+          "body_file": "pudaocredit-moka-careers/samples/list-2.json",
+          "body_sha256": "00174b85a52aaf3275ba5dc00fd6ba2c3084ad0c8d7f871b21cfcc74b903c615"
+        }
+      ]
+    },
+    {
+      "source_key": "hncjjt-moka-careers",
+      "kind": "job",
+      "sample_count": 1,
+      "samples": [
+        {
+          "sample_id": "b7498c7aa0f43398",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#a87183fa7b41d1cf",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:11.676Z",
+          "extraction_ref": "list-1",
+          "body_file": "hncjjt-moka-careers/samples/list-1.json",
+          "body_sha256": "b7498c7aa0f433988a4cb6e4547518169d7e5e2f100887c8261367b6d5c9db62"
+        }
+      ]
+    },
+    {
+      "source_key": "geekvape-moka-careers",
+      "kind": "job",
+      "sample_count": 1,
+      "samples": [
+        {
+          "sample_id": "da81ec8d38ab6aef",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4f610016c98a7241",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:14.134Z",
+          "extraction_ref": "list-1",
+          "body_file": "geekvape-moka-careers/samples/list-1.json",
+          "body_sha256": "da81ec8d38ab6aefe72b4aad47441d2eb4fef0d58937f8b9e232ee462d16c2fa"
+        }
+      ]
+    },
+    {
+      "source_key": "fesco-moka-careers",
+      "kind": "job",
+      "sample_count": 1,
+      "samples": [
+        {
+          "sample_id": "f173a8f3d3b1ecd3",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#767e4070f2d909e3",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:16.694Z",
+          "extraction_ref": "list-1",
+          "body_file": "fesco-moka-careers/samples/list-1.json",
+          "body_sha256": "f173a8f3d3b1ecd3836eb42fdc61e7ab5b8035602c0d0e207b480280885e8adb"
+        }
+      ]
+    },
+    {
+      "source_key": "totopcreatives-moka-careers",
+      "kind": "job",
+      "sample_count": 1,
+      "samples": [
+        {
+          "sample_id": "513a0ff5610b62ca",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#5e3ef0cff0b86bb1",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:19.152Z",
+          "extraction_ref": "list-1",
+          "body_file": "totopcreatives-moka-careers/samples/list-1.json",
+          "body_sha256": "513a0ff5610b62cab8841b7aa2d785e1fc426d868eb07c24ef80a833e2049f10"
+        }
+      ]
+    },
+    {
+      "source_key": "pwrd-moka-careers",
+      "kind": "job",
+      "sample_count": 1,
+      "samples": [
+        {
+          "sample_id": "9908ec0a23a417b8",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#5a6e4de563b3095d",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:21.609Z",
+          "extraction_ref": "list-1",
+          "body_file": "pwrd-moka-careers/samples/list-1.json",
+          "body_sha256": "9908ec0a23a417b8ed27ca081221af48c24e056e0cc978b5f5484f60e4c33076"
+        }
+      ]
+    },
+    {
+      "source_key": "zkxx-moka-careers",
+      "kind": "job",
+      "sample_count": 1,
+      "samples": [
+        {
+          "sample_id": "410cb9cc767e0b05",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#ad29102a276608e5",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:24.067Z",
+          "extraction_ref": "list-1",
+          "body_file": "zkxx-moka-careers/samples/list-1.json",
+          "body_sha256": "410cb9cc767e0b0596761794dd8754f0832dc8eb351b7cc169411c8826bd58a6"
+        }
+      ]
+    },
+    {
+      "source_key": "abmfund-moka-careers",
+      "kind": "job",
+      "sample_count": 1,
+      "samples": [
+        {
+          "sample_id": "660385fead78ce2f",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#2c262ccbe89232b5",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:26.536Z",
+          "extraction_ref": "list-1",
+          "body_file": "abmfund-moka-careers/samples/list-1.json",
+          "body_sha256": "660385fead78ce2f75c3cf51cbf8c0f9ac4d06aa3ccaf704c5f279f56f591b7c"
+        }
+      ]
+    },
+    {
+      "source_key": "jingling-moka-careers",
+      "kind": "job",
+      "sample_count": 1,
+      "samples": [
+        {
+          "sample_id": "58256c42afc23c13",
+          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#608b0d420c23d893",
+          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+          "captured_at": "2026-12-11T11:23:28.986Z",
+          "extraction_ref": "list-1",
+          "body_file": "jingling-moka-careers/samples/list-1.json",
+          "body_sha256": "58256c42afc23c139e54a70c832d354133e20ec83fd75a6f320e3621992d167e"
         }
       ]
     }

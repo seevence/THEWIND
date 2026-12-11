@@ -1,0 +1,14 @@
+{
+  "sample_id": "f3df2406116a058a",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e3d4f17c913ad1e8",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "f3df2406116a058a4f55ece166e3bd5768d6732ba0574d7f77cc5045b9d7a063",
+  "captured_at": "2026-12-11T11:22:20.995Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "handetouzi-moka-careers/samples/list-4.json"
+}

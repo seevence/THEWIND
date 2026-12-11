@@ -1,0 +1,14 @@
+{
+  "sample_id": "00d2ed389a4f101e",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#194230b44aa9c8fc",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "00d2ed389a4f101e30640b33f7d2000eb8d75acf5692513dc996b5438eded5ea",
+  "captured_at": "2026-12-11T11:22:38.191Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "bosssoft-moka-careers/samples/list-2.json"
+}

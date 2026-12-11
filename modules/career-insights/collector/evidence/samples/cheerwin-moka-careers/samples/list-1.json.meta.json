@@ -1,0 +1,14 @@
+{
+  "sample_id": "02220422cffc5dfc",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#689a7f5d02c602ea",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "02220422cffc5dfc6579e338996c3d16861e0a7fed43174a97e80abfcb864c0d",
+  "captured_at": "2026-12-11T11:22:30.715Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "cheerwin-moka-careers/samples/list-1.json"
+}
