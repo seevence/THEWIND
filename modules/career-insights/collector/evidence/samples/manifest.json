@@ -79674,58 +79674,6 @@
       ]
     },
     {
-      "source_key": "sifotonics-moka-careers",
-      "kind": "job",
-      "sample_count": 5,
-      "samples": [
-        {
-          "sample_id": "86991a0340c555c6",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#915b1f94327f1582",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:25:41.771Z",
-          "extraction_ref": "list-1",
-          "body_file": "sifotonics-moka-careers/samples/list-1.json",
-          "body_sha256": "86991a0340c555c60bb74cdef9183db21b8d37ebd7c7229bfdb63dd5cc33146e"
-        },
-        {
-          "sample_id": "3ca27707fb98085b",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c100831b9fb96edd",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:25:42.961Z",
-          "extraction_ref": "list-2",
-          "body_file": "sifotonics-moka-careers/samples/list-2.json",
-          "body_sha256": "3ca27707fb98085bd24fd08adaf8887c976eedc5dd22cf24e10201997db7190a"
-        },
-        {
-          "sample_id": "af17dc97794c18e4",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#3d202fb02224164a",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:25:44.142Z",
-          "extraction_ref": "list-3",
-          "body_file": "sifotonics-moka-careers/samples/list-3.json",
-          "body_sha256": "af17dc97794c18e4cc76c5b89dc2111c47a2457b230e6c929638ae263354dab6"
-        },
-        {
-          "sample_id": "51185d9de402fc86",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d6667c628964844c",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:25:45.451Z",
-          "extraction_ref": "list-4",
-          "body_file": "sifotonics-moka-careers/samples/list-4.json",
-          "body_sha256": "51185d9de402fc86e3ec0767c96eccea6e008f17b4b811f11d23deea031f3b14"
-        },
-        {
-          "sample_id": "b5e5b69ad73ef39c",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#52a30666fbf99580",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:25:46.782Z",
-          "extraction_ref": "list-5",
-          "body_file": "sifotonics-moka-careers/samples/list-5.json",
-          "body_sha256": "b5e5b69ad73ef39cb42b0b4acbeb9feb0db0bb54bdb513c37fe977f00a13e0f5"
-        }
-      ]
-    },
-    {
       "source_key": "jxw-moka-careers",
       "kind": "job",
       "sample_count": 5,
@@ -82530,58 +82478,6 @@
           "extraction_ref": "list-5",
           "body_file": "novasky-moka-careers/samples/list-5.json",
           "body_sha256": "b56b125b52a341b6c45c376aebac92f1921c1417b38b84f8f32ced36b6000fa6"
-        }
-      ]
-    },
-    {
-      "source_key": "ultraprecision-moka-careers",
-      "kind": "job",
-      "sample_count": 5,
-      "samples": [
-        {
-          "sample_id": "ab10f24f111ca60d",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#daed60a003f144d3",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:32:37.105Z",
-          "extraction_ref": "list-1",
-          "body_file": "ultraprecision-moka-careers/samples/list-1.json",
-          "body_sha256": "ab10f24f111ca60dab502d8c00ecfb2a9f08c1dc52dbf298130cd9679ac4d9a3"
-        },
-        {
-          "sample_id": "892e1b52d529c4e5",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#fc2c6d45a8ac2fbe",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:32:38.333Z",
-          "extraction_ref": "list-2",
-          "body_file": "ultraprecision-moka-careers/samples/list-2.json",
-          "body_sha256": "892e1b52d529c4e5b8d90731021e491e6d36ccf56110ee73b9295f11191cd5b5"
-        },
-        {
-          "sample_id": "ef2af615564550c0",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#ba7fbdd7481c6cb6",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:32:39.664Z",
-          "extraction_ref": "list-3",
-          "body_file": "ultraprecision-moka-careers/samples/list-3.json",
-          "body_sha256": "ef2af615564550c08bdfe4c8c3084f3648099e6bd3d0129c371b4af4290b3f1f"
-        },
-        {
-          "sample_id": "4123d81ce307d8af",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#2d2f1e1691ff06ad",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:32:40.893Z",
-          "extraction_ref": "list-4",
-          "body_file": "ultraprecision-moka-careers/samples/list-4.json",
-          "body_sha256": "4123d81ce307d8afbce595675acc1ed4f1c17903700d704b9a80140112dc2f99"
-        },
-        {
-          "sample_id": "275b120eb4e919e3",
-          "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e1050c6b2d8141c5",
-          "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
-          "captured_at": "2026-12-11T08:32:42.122Z",
-          "extraction_ref": "list-5",
-          "body_file": "ultraprecision-moka-careers/samples/list-5.json",
-          "body_sha256": "275b120eb4e919e3824e7d505da831596188e29411089d4c9996b5aa3ff874cf"
         }
       ]
     },

@@ -29,7 +29,7 @@ background and cached, so pages never call a model.
 
 ## Data sources & license
 
-- Jobs (1,662 enabled sources; three registered sources are disabled: Alibaba returns 403 without auth, ByteDance needs a client-side signature, GHNY's upstream portal is offline): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
+- Jobs (1,660 enabled sources; three registered sources are disabled: Alibaba returns 403 without auth, ByteDance needs a client-side signature, GHNY's upstream portal is offline): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
   Construction, plus iFLYTEK, Dahua, Inovance, Sunwoda, BOE, Sugon, H3C, Mindray, United Imaging, INVT, SANY,
   Venustech, Xinje, Roborock, Dreame, AAC Technologies, Piotech, SIASUN, EFORT, Hopewind, SofarSolar, Deye,
   Chipone, Mornsun and Unitree, and 27 new companies (public pages, linked back):
@@ -68,7 +68,7 @@ background and cached, so pages never call a model.
   no CAPTCHA, no reverse engineering. Companies include NIO, Li Auto, XPENG, J&T Express, Haidilao, Poizon, Dongchedi,
   Qunar, Bambu Lab, AGIBOT, ModelBest, Shengshu, AsiaInfo Security, Nations Technologies, AlphaESS and 36 more
   (full list in `FEISHU_SOURCE_SPECS`);
-- Moka portals (436 sources): public Moka JSON behind an AES-128-CBC envelope (key delivered with each response
+- Moka portals (434 sources): public Moka JSON behind an AES-128-CBC envelope (key delivered with each response
   in `necromancer`, IV from the portal `aesIv`), with per-job detail calls when the list omits descriptions.
   Companies include Geely, Hengrui Pharma, Tesla, China Resources Land, CATL, Dongfeng Motor, Anta, Yuchai,
   Shokz, Sanhua, KPMG, Volkswagen China, Sanechips, ZTE, Huahong, East Money, Fude Life, SmartSens, Geek+,
