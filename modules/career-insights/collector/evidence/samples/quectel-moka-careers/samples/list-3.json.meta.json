@@ -1,0 +1,14 @@
+{
+  "sample_id": "8cd96ec25c6c01b2",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#257f65c47b8b5a09",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "8cd96ec25c6c01b219c9c94dbe7ed3039973160b95e4e43644e97a1df5d734a1",
+  "captured_at": "2026-12-11T08:12:09.706Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "quectel-moka-careers/samples/list-3.json"
+}

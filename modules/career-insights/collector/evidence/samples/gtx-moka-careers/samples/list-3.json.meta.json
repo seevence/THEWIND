@@ -1,0 +1,14 @@
+{
+  "sample_id": "4c1c06e4597875cd",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c8c41bf28657c968",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "4c1c06e4597875cd4e39986463dca67c574a661706f232730cf79939921df04b",
+  "captured_at": "2026-12-11T08:15:59.172Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "gtx-moka-careers/samples/list-3.json"
+}

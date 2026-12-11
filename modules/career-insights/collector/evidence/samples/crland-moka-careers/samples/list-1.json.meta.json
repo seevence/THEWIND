@@ -1,0 +1,14 @@
+{
+  "sample_id": "ff3ed7cc24ad4739",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#fb84a2d12206ed02",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "ff3ed7cc24ad4739a74463d807b1d2941ecf393b8e3b98cab13aef3733477fec",
+  "captured_at": "2026-12-11T07:45:45.913Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "crland-moka-careers/samples/list-1.json"
+}

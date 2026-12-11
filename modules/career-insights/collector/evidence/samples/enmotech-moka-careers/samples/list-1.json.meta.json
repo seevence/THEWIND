@@ -1,0 +1,14 @@
+{
+  "sample_id": "b10911b40ae9c6a9",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#815ead77e1a1a732",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "b10911b40ae9c6a9c6edc5301acfd60b31116bddd2f1bb3e3216abf683f7f7fa",
+  "captured_at": "2026-12-11T07:52:30.392Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "enmotech-moka-careers/samples/list-1.json"
+}

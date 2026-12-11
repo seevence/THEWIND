@@ -1,0 +1,14 @@
+{
+  "sample_id": "261e4a37a66ad13a",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#18d14623403ab9f9",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "261e4a37a66ad13a64cc24e5357d4d586a3d37faad8c2168f7bab3fbb8c34235",
+  "captured_at": "2026-12-11T08:40:01.117Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "maipu-moka-careers/samples/list-1.json"
+}

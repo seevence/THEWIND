@@ -1,0 +1,14 @@
+{
+  "sample_id": "73411dfd2ddabefb",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#f6e76fa431dad422",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "73411dfd2ddabefb0fbd11dfad3489fbb5eb43e0baf9dfdbdba848e86a6d0634",
+  "captured_at": "2026-12-11T07:58:51.039Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "jianke-fangzhou-moka-careers/samples/list-4.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "fecee08a712a44a0",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#eb660e13e20d8748",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "fecee08a712a44a0e9a2258cbe5d60690ace3a1e203e676cb6b1ce508b212b34",
+  "captured_at": "2026-12-11T08:19:57.491Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "xiwang-moka-careers/samples/list-4.json"
+}

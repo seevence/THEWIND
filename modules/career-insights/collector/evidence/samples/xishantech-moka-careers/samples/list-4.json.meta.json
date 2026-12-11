@@ -1,0 +1,14 @@
+{
+  "sample_id": "22fccbad75ba0003",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c1d0dccb193cbf15",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "22fccbad75ba0003439b8f46bd142273ad616b74adae0a90320b8c3359d7a84c",
+  "captured_at": "2026-12-11T08:43:39.062Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "xishantech-moka-careers/samples/list-4.json"
+}

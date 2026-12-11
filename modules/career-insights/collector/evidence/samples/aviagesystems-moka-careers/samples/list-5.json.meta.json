@@ -1,0 +1,14 @@
+{
+  "sample_id": "48153a5f8f70e321",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#233ff703eba9c6f3",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "48153a5f8f70e3210b03ecb7e71d08a09529a81bda7bbcc4ce8cb51d91335239",
+  "captured_at": "2026-12-11T07:57:06.234Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "aviagesystems-moka-careers/samples/list-5.json"
+}

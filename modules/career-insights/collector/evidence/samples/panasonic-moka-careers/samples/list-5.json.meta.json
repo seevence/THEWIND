@@ -1,0 +1,14 @@
+{
+  "sample_id": "09f452a223daee83",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#dc20805f65990fe1",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "09f452a223daee832746e868cb662ab9c2a750d6b9b3f7019e763a4d3b13a0c0",
+  "captured_at": "2026-12-11T07:56:29.993Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "panasonic-moka-careers/samples/list-5.json"
+}

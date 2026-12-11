@@ -1,0 +1,14 @@
+{
+  "sample_id": "9a858323b6414588",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#538a2bdae586fe33",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "9a858323b6414588676226a79219b6d7a7abf7d270ae8d14fd154e81e8cc8bdc",
+  "captured_at": "2026-12-11T07:54:15.053Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "nbdeli-moka-careers/samples/list-5.json"
+}

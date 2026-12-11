@@ -1,0 +1,14 @@
+{
+  "sample_id": "b901fb56858828ea",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#a99c2871af3b2dd2",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "b901fb56858828ea170c5d6506878ffe0f72137a8f56a134725d603245eb57ed",
+  "captured_at": "2026-12-11T07:45:42.067Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "tesla-moka-careers/samples/list-4.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "9f1af39e630d4c78",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#62bccd878fbfd67b",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "9f1af39e630d4c786a614c333dfdd0f57df225103276288f22217468a4c56b4c",
+  "captured_at": "2026-12-11T07:53:10.656Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "yeswood-moka-careers/samples/list-5.json"
+}

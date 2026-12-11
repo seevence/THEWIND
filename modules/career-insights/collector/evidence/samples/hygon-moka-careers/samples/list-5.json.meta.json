@@ -1,0 +1,14 @@
+{
+  "sample_id": "6a9a31dd185b6db8",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#6428f82fa61196a5",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "6a9a31dd185b6db81a2abb1249bc14c2a811d91b1f0a4086dd839a1003928b18",
+  "captured_at": "2026-12-11T08:30:07.905Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "hygon-moka-careers/samples/list-5.json"
+}

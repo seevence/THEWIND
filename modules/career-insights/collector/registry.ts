@@ -27,6 +27,10 @@ import {
   createFeishuOfficialCareersAdapter,
   FEISHU_SOURCE_SPECS,
 } from "./adapters/feishu-official-careers.ts";
+import {
+  createMokaOfficialCareersAdapter,
+  MOKA_SOURCE_SPECS,
+} from "./adapters/moka-official-careers.ts";
 import { createGenericPolicyAdapter } from "./adapters/policy-generic.ts";
 import { GENERIC_POLICY_SPECS } from "./adapters/policy-generic-specs.ts";
 import { createFixedPolicyAdapter } from "./adapters/policy-fixed.ts";
@@ -51,6 +55,22 @@ export function createCareerAdapters(transport: FetchTransport): CareerAdapterSe
   const policies: PolicySourceAdapter[] = [];
   for (const definition of CAREER_SOURCE_DEFINITIONS) {
     if (!definition.enabled) {
+      continue;
+    }
+    const mokaSpec = MOKA_SOURCE_SPECS.find(
+      (spec) => spec.sourceKey === definition.source_key,
+    );
+    if (mokaSpec) {
+      jobs.push(
+        createMokaOfficialCareersAdapter(transport, {
+          tenant: mokaSpec.tenant,
+          siteId: mokaSpec.siteId,
+          hireMode: mokaSpec.hireMode,
+          sourceKey: mokaSpec.sourceKey,
+          companyName: mokaSpec.companyName,
+          definition,
+        }),
+      );
       continue;
     }
     const feishuSpec = FEISHU_SOURCE_SPECS.find(

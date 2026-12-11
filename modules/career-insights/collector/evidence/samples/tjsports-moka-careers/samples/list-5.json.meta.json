@@ -1,0 +1,14 @@
+{
+  "sample_id": "7060c00553f65f0e",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#b6d515563a9bacdd",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "7060c00553f65f0eecf564cabe819df47c6746614864fe852d1dfa7b7948e488",
+  "captured_at": "2026-12-11T08:40:27.843Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "tjsports-moka-careers/samples/list-5.json"
+}

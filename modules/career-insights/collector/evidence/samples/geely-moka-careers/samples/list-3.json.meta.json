@@ -1,0 +1,14 @@
+{
+  "sample_id": "839f9fc3a5a8f8bb",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4754b386cde5dae1",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "839f9fc3a5a8f8bbb7830f30e27cb9e4384ab440d233278a45c8c1a2ab5fc236",
+  "captured_at": "2026-12-11T07:45:24.649Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "geely-moka-careers/samples/list-3.json"
+}

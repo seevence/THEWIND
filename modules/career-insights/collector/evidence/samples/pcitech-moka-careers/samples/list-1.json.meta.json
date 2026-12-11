@@ -1,0 +1,14 @@
+{
+  "sample_id": "c5b7167c2c4ca32a",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#ef445d27de44b394",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "c5b7167c2c4ca32aeaee9397f6643876c0e6f3685869a0c82a5cb0ae07f15782",
+  "captured_at": "2026-12-11T08:16:48.312Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "pcitech-moka-careers/samples/list-1.json"
+}

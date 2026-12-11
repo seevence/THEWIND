@@ -1,0 +1,14 @@
+{
+  "sample_id": "5956a4fb52759f9a",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#2fef7876e257b53c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "5956a4fb52759f9a0982e0c54a6aae3f330b689a87955cf4daaeba42b7d7025a",
+  "captured_at": "2026-12-11T08:11:14.272Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "amersports-moka-careers/samples/list-4.json"
+}

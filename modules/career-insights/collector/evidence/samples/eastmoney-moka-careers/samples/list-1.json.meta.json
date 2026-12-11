@@ -1,0 +1,14 @@
+{
+  "sample_id": "100fbe4609a4322e",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#415b6d4428968f05",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "100fbe4609a4322e6453be2bd0f86bdd932b8d7dd44f3d4c147565f759a0bdf0",
+  "captured_at": "2026-12-11T07:47:36.415Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "eastmoney-moka-careers/samples/list-1.json"
+}

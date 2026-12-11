@@ -18,6 +18,7 @@ import {
   zhiyeJobsPageUrl,
 } from "../collector/adapters/zhiye-official-careers.ts";
 import { FEISHU_SOURCE_SPECS } from "../collector/adapters/feishu-official-careers.ts";
+import { MOKA_SOURCE_SPECS } from "../collector/adapters/moka-official-careers.ts";
 import { GENERIC_POLICY_SPECS } from "../collector/adapters/policy-generic-specs.ts";
 import { FIXED_POLICY_SPECS } from "../collector/adapters/policy-fixed-specs.ts";
 import { createCareerAdapters } from "../collector/index.ts";
@@ -80,11 +81,12 @@ test("注册表只构造已启用来源，job 与 policy 分离且不发起网�
       "didi-official-careers",
       "honor-official-careers",
       "cscec-official-careers",
+      ...MOKA_SOURCE_SPECS.map((spec) => spec.sourceKey),
       ...FEISHU_SOURCE_SPECS.map((spec) => spec.sourceKey),
       ...ZHIYE_SOURCE_SPECS.filter((spec) => !ZHIYE_DISABLED_SOURCE_KEYS.has(spec.sourceKey)).map((spec) => spec.sourceKey),
     ],
   );
-  assert.equal(set.jobs.length, 1226);
+  assert.equal(set.jobs.length, 1642);
   assert.deepEqual(
     set.policies.map((adapter) => adapter.definition.source_key),
     [
@@ -107,7 +109,7 @@ test("zhiye 源的入口与展示名均取自 ZHIYE_SOURCE_SPECS", () => {
   const set = createCareerAdapters(fakeTransport([]));
   const byKey = new Map(set.jobs.map((adapter) => [adapter.definition.source_key, adapter.definition]));
 
-  assert.equal(ZHIYE_SOURCE_SPECS.length, 984);
+  assert.equal(ZHIYE_SOURCE_SPECS.length, 986);
   for (const spec of ZHIYE_SOURCE_SPECS) {
     const reference = ZHIYE_SOURCES.find((item) => item.source_key === spec.sourceKey);
     assert.ok(reference, `ZHIYE_SOURCES 缺少 ${spec.sourceKey}`);

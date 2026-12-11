@@ -1,0 +1,14 @@
+{
+  "sample_id": "58ec65c5d33b35b8",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#64c07ad1213fc2c6",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "58ec65c5d33b35b8442c25b5dead700e3252465c7b8da2e8396f3d88e68a995a",
+  "captured_at": "2026-12-11T08:19:07.008Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "yutong-moka-careers/samples/list-5.json"
+}

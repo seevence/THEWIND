@@ -1,0 +1,14 @@
+{
+  "sample_id": "51d89ac168e0b7d6",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#db5ffb5d9e8f7be5",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "51d89ac168e0b7d602ab40711ed85bfa1631cf27a0f0050d437f9c176e44bdd4",
+  "captured_at": "2026-12-11T07:48:15.513Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "metax-tech-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "1bf4dc4ce27e8775",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e2249319bfd30b3b",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "1bf4dc4ce27e87751e1b8c3621197514ce7999d1c2f01ee9163cf3c9ec23d9c2",
+  "captured_at": "2026-12-11T08:38:11.314Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "startorus-moka-careers/samples/list-2.json"
+}

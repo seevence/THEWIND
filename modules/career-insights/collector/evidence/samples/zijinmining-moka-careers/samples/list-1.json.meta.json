@@ -1,0 +1,14 @@
+{
+  "sample_id": "738757f238cbcb89",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#82e22a60639b469e",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "738757f238cbcb89ae21cb50e86987de38e537e649e70561294204d513bf353d",
+  "captured_at": "2026-12-11T07:55:28.618Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "zijinmining-moka-careers/samples/list-1.json"
+}

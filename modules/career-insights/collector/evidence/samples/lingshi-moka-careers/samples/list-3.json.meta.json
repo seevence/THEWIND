@@ -1,0 +1,14 @@
+{
+  "sample_id": "03ad4a731b1693a4",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#439cebab6ec3de91",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "03ad4a731b1693a4619dbd9e2e28ad4a1348e1bf345d1257883be8b6ff9be377",
+  "captured_at": "2026-12-11T07:53:15.380Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "lingshi-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "24d96a51a450aad7",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e7f815d1d9b625df",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "24d96a51a450aad75ecae22492248d17eec0ba1c6578aeee3594bbceed01e981",
+  "captured_at": "2026-12-11T08:21:20.232Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "xmbankonline-moka-careers/samples/list-5.json"
+}

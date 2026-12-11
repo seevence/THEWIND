@@ -1,0 +1,14 @@
+{
+  "sample_id": "9aba42521d6212ad",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#35e195e730ddda67",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "9aba42521d6212adedf02250c2479ff98e6e1616d0337039c834afadc86459a7",
+  "captured_at": "2026-12-11T08:36:53.723Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "longda-moka-careers/samples/list-5.json"
+}

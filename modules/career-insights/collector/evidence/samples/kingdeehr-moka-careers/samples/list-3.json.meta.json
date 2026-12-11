@@ -1,0 +1,14 @@
+{
+  "sample_id": "a1889f7df80f0850",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c71ae79eda51cd94",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "a1889f7df80f0850188c2c3cd60ad7cc75fa535a2b4cdb6a3835b32e223349a2",
+  "captured_at": "2026-12-11T08:10:58.053Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "kingdeehr-moka-careers/samples/list-3.json"
+}

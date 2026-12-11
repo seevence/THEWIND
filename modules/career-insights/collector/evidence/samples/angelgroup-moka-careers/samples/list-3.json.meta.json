@@ -1,0 +1,14 @@
+{
+  "sample_id": "5dd51bd39a617f72",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#07271cc6d148303a",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "5dd51bd39a617f72575737f21f1082dcdb610318e5e83aa997eaf16aaac340cc",
+  "captured_at": "2026-12-11T08:16:36.188Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "angelgroup-moka-careers/samples/list-3.json"
+}

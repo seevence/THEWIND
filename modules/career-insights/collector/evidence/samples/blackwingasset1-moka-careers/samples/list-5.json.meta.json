@@ -1,0 +1,14 @@
+{
+  "sample_id": "168f7b63be409377",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#1233638f8cd94073",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "168f7b63be40937783f778dd6cc025745a0f6ae943664a1eee7d058136c33f4e",
+  "captured_at": "2026-12-11T08:34:35.582Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "blackwingasset1-moka-careers/samples/list-5.json"
+}

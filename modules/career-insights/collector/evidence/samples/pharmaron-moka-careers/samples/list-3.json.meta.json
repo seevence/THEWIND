@@ -1,0 +1,14 @@
+{
+  "sample_id": "19f2bf282f452b31",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#cc684b0c1757ec45",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "19f2bf282f452b3163d6f7bb6e1a41fed8a75b40eae75230043a094d8dbe250b",
+  "captured_at": "2026-12-11T08:12:32.830Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "pharmaron-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "a0747581225bc8d7",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#77c2aab9b85ba234",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "a0747581225bc8d798b1e4730162092187d1b3d2c17f1c3b67e3ea6984c9c602",
+  "captured_at": "2026-12-11T07:51:18.035Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "hithium-moka-careers/samples/list-2.json"
+}

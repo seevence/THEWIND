@@ -1,0 +1,14 @@
+{
+  "sample_id": "05494979af1c3305",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#950d1357788d8118",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "05494979af1c33050ef39a2d38347ef1f50ef6eaa50434321ccd9a2c864a8df1",
+  "captured_at": "2026-12-11T08:00:39.566Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "shanbay-moka-careers/samples/list-5.json"
+}

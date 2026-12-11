@@ -1,0 +1,14 @@
+{
+  "sample_id": "bd98e24945c069e2",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#6f62caca8813a8ec",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "bd98e24945c069e2811508c32122f516214dae57b02ce4220d800e7a42dc440a",
+  "captured_at": "2026-12-11T08:25:07.327Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "zensemi-moka-careers/samples/list-3.json"
+}

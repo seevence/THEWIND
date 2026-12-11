@@ -1,0 +1,14 @@
+{
+  "sample_id": "42b50888581c69bd",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#94051f4952ea03f0",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "42b50888581c69bd138ddeec49540c7dca783fcce73b83f7a09f8aed1a34ec7f",
+  "captured_at": "2026-12-11T08:15:14.621Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "weixinggroup-moka-careers/samples/list-3.json"
+}

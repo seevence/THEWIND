@@ -1,5 +1,5 @@
 import type { DegreeLevel, EmploymentType, PolicyJobLinkStatusV1, RoleFamily, StudentFriendly } from "@aihot/career-insights/contracts";
-import { FEISHU_SPEC_ROWS, ZHIYE_SPEC_ROWS } from "../data/source-specs.ts";
+import { FEISHU_SPEC_ROWS, MOKA_SPEC_ROWS, ZHIYE_SPEC_ROWS } from "../data/source-specs.ts";
 
 const SAFE_EXTERNAL_URL = /^https?:\/\//i;
 
@@ -166,6 +166,7 @@ const OTHER_SOURCE_LABELS: Readonly<Record<string, string>> = {
 export const CAREER_SOURCE_LABELS: Readonly<Record<string, string>> = {
   ...Object.fromEntries(ZHIYE_SPEC_ROWS.map(([tenant, , label]) => [`${tenant}-official-careers`, label])),
   ...Object.fromEntries(FEISHU_SPEC_ROWS.map(([tenant, , label]) => [`${tenant}-feishu-careers`, label])),
+  ...Object.fromEntries(MOKA_SPEC_ROWS.map(([tenant, , , , label]) => [`${tenant}-moka-careers`, label])),
   ...OTHER_SOURCE_LABELS,
 };
 export function careerSourceLabel(sourceKey: string): string {

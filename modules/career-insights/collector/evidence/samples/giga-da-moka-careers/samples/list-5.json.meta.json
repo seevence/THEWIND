@@ -1,0 +1,14 @@
+{
+  "sample_id": "5c4b817c98329365",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#a7696a6a6cf4818e",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "5c4b817c9832936596ccc22873af98edb611b1ae7e82f6a82075278b56584f12",
+  "captured_at": "2026-12-11T08:39:51.300Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "giga-da-moka-careers/samples/list-5.json"
+}

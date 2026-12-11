@@ -1,0 +1,14 @@
+{
+  "sample_id": "0fb640e96ad8f3ec",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d4869c034037fa0c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "0fb640e96ad8f3ecbb60b6a522ef58734a51b3e28991584b5e40f276e79f82e0",
+  "captured_at": "2026-12-11T08:43:23.212Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "korrun-moka-careers/samples/list-3.json"
+}

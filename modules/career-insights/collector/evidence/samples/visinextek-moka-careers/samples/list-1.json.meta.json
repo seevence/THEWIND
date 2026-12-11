@@ -1,0 +1,14 @@
+{
+  "sample_id": "6e1563e8b14bc4f4",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#b3af52e590a2476c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "6e1563e8b14bc4f46c2a95af2ecb7e5fd0cd0034e3b6a1a9503b452ea6814325",
+  "captured_at": "2026-12-11T08:19:46.424Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "visinextek-moka-careers/samples/list-1.json"
+}

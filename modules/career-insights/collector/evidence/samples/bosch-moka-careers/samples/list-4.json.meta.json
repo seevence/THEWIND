@@ -1,0 +1,14 @@
+{
+  "sample_id": "32874ef6460ed81a",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#486bcdea608904ca",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "32874ef6460ed81a57d9e0c7008e60e510f0a50e768d2016a7a1ac3297322744",
+  "captured_at": "2026-12-11T07:55:17.806Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "bosch-moka-careers/samples/list-4.json"
+}

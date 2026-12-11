@@ -1,0 +1,14 @@
+{
+  "sample_id": "e65e4cb7c50489ba",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#56ee925ee5d263eb",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "e65e4cb7c50489bad596baf5c982b4dec726ffef17fdd862764d822213642da7",
+  "captured_at": "2026-12-11T07:55:45.255Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "weilandalu-moka-careers/samples/list-3.json"
+}

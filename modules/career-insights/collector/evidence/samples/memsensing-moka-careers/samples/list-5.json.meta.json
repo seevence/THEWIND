@@ -1,0 +1,14 @@
+{
+  "sample_id": "776015dbd1f57176",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#48a1d4895ccab47d",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "776015dbd1f571769ceccfd6704cb2323c794bbb44fa65bb0bd4fb37705b0d2d",
+  "captured_at": "2026-12-11T08:36:02.839Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "memsensing-moka-careers/samples/list-5.json"
+}

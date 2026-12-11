@@ -1,0 +1,14 @@
+{
+  "sample_id": "383badd1f6b10c34",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#7394e1b87c9c66ee",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "383badd1f6b10c34fb15a26af2dfb1fdad932660030fa6af0e3a933214fe85c9",
+  "captured_at": "2026-12-11T08:17:52.050Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "anlogic-moka-careers/samples/list-5.json"
+}

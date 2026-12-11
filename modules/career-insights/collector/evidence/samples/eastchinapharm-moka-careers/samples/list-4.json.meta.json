@@ -1,0 +1,14 @@
+{
+  "sample_id": "0aa2b8f5f9ab6224",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#502b7b9204139b06",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "0aa2b8f5f9ab62247022160039554e6720c760e3ebd77ef2ad32647166ec979f",
+  "captured_at": "2026-12-11T08:13:27.692Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "eastchinapharm-moka-careers/samples/list-4.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "4363758e020aa1c5",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#988dab5d4a5dfec5",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "4363758e020aa1c5df92bb72b955113eed2af27024dc9a73224f6f8f72df9501",
+  "captured_at": "2026-12-11T08:13:58.406Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "semitronix-moka-careers/samples/list-4.json"
+}

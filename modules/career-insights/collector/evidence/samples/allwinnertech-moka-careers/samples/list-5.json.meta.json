@@ -1,0 +1,14 @@
+{
+  "sample_id": "bbfb35f9da1dd2d9",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#fe2dc4bbfadeba57",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "bbfb35f9da1dd2d9baa64ce5257288ef4d46a5bf4be6b572e69f53392e62ecf2",
+  "captured_at": "2026-12-11T08:39:13.909Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "allwinnertech-moka-careers/samples/list-5.json"
+}

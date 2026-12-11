@@ -1,0 +1,14 @@
+{
+  "sample_id": "6896dfc700260f4f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#f08e7d5762697355",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "6896dfc700260f4f43a28629374e29e200d52b39368a58f36e1c541b39adb11a",
+  "captured_at": "2026-12-11T08:39:38.896Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "ricore-moka-careers/samples/list-1.json"
+}

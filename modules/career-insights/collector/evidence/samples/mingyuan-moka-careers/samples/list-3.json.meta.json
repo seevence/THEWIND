@@ -1,0 +1,14 @@
+{
+  "sample_id": "47fc9f4762651832",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c514eb36155d9427",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "47fc9f4762651832cd584d0dc8f3497a92cd32f57301cb0d8f9c3e5f10ee9039",
+  "captured_at": "2026-12-11T08:01:43.042Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "mingyuan-moka-careers/samples/list-3.json"
+}

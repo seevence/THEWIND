@@ -1,0 +1,14 @@
+{
+  "sample_id": "920d463b2b451519",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e268190f1a4e78b0",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "920d463b2b4515196ce15055706e8aef95c97875a83d772012e9c885ac4278e8",
+  "captured_at": "2026-12-11T08:19:26.712Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "nvidia-moka-careers/samples/list-3.json"
+}

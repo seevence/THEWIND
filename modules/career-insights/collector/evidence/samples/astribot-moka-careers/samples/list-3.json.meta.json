@@ -1,0 +1,14 @@
+{
+  "sample_id": "16d58fc189d03908",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#653d0d9ab4664630",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "16d58fc189d03908d727d05a6e6e4815669d5e3a58837fd8254b2a90b521d92a",
+  "captured_at": "2026-12-11T07:57:19.136Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "astribot-moka-careers/samples/list-3.json"
+}

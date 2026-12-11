@@ -1,0 +1,14 @@
+{
+  "sample_id": "a8703f1b59d97370",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#456f79e889bf190c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "a8703f1b59d973708cc2c958a4837557a94dffa4f5b2f396a9ae0eb4d31e7d55",
+  "captured_at": "2026-12-11T07:55:49.897Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "lingjuninvest-moka-careers/samples/list-1.json"
+}

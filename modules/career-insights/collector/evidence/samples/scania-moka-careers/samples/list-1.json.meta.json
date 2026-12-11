@@ -1,0 +1,14 @@
+{
+  "sample_id": "c55791987e68e927",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e2a6296f05b0aaa1",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "c55791987e68e92755bec87c679a78da66f996ee7be9588ee341d9ab7730a104",
+  "captured_at": "2026-12-11T08:33:29.568Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "scania-moka-careers/samples/list-1.json"
+}

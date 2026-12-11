@@ -1,0 +1,14 @@
+{
+  "sample_id": "9835716069778e68",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#829b50797c22e527",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "9835716069778e686e20e9a452c75725d4026c1aa269008941470ece33858a33",
+  "captured_at": "2026-12-11T07:47:26.141Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "lkcoffee-moka-careers/samples/list-5.json"
+}

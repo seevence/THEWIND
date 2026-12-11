@@ -1,0 +1,14 @@
+{
+  "sample_id": "cdb33ddee5a24962",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#1bb4dd69f4a34237",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "cdb33ddee5a2496244d88c60d4e725ea72454183c69374ec1cdfe3cb8447d033",
+  "captured_at": "2026-12-11T08:12:38.941Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "cowarobot-moka-careers/samples/list-2.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "e89dd931036a3a83",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e49d6dfd7ddb5a48",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "e89dd931036a3a83167d48cdd8673b69f39326293e1ec00e4d34f90434fde785",
+  "captured_at": "2026-12-11T08:31:55.018Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "newgrand-moka-careers/samples/list-4.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "fad67fde2c9894da",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#cd15f69fa377ec55",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "fad67fde2c9894daee169a49b6fbe3aceabfbb1b054d79cc40e22a2d5aa79349",
+  "captured_at": "2026-12-11T08:13:21.116Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "faurecia-moka-careers/samples/list-5.json"
+}

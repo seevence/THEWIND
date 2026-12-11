@@ -1,0 +1,14 @@
+{
+  "sample_id": "b10b32a60a65ff6d",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4b356fe05120c2f8",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "b10b32a60a65ff6d5a742d640bf66ba6afeb3abe862ec278262cdc4c360dcf1e",
+  "captured_at": "2026-12-11T08:33:25.651Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "baolong-moka-careers/samples/list-4.json"
+}

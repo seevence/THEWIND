@@ -1,0 +1,14 @@
+{
+  "sample_id": "3fa667343897f9c8",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#8ee39f3286f36a71",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "3fa667343897f9c8f6bd47fc18cb7d2c94f412a2fb9b69e3f19eb6339580ae59",
+  "captured_at": "2026-12-11T08:22:52.651Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "garena-moka-careers/samples/list-2.json"
+}

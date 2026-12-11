@@ -1,0 +1,14 @@
+{
+  "sample_id": "0005e9cd0d94e1aa",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d228ce78052c8a77",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "0005e9cd0d94e1aafe930485665440d8705c23435c2c34b752cd2e147e84cfed",
+  "captured_at": "2026-12-11T08:24:10.013Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "bayer-moka-careers/samples/list-4.json"
+}

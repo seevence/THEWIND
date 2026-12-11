@@ -1,0 +1,14 @@
+{
+  "sample_id": "bbe0394756f0d562",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#ba6c4caca5850048",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "bbe0394756f0d56241fd58a1695bdae0e3ec6f27e03528af523dc100bf72b3ea",
+  "captured_at": "2026-12-11T07:59:57.072Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "galasports-moka-careers/samples/list-5.json"
+}

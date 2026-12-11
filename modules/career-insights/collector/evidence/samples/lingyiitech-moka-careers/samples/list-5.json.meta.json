@@ -1,0 +1,14 @@
+{
+  "sample_id": "57e570e8536c3c1b",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#597ef55e3b9e206c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "57e570e8536c3c1b751941baae241b21df8a5e5b63b1530039ea8ccdd1563ebd",
+  "captured_at": "2026-12-11T08:20:36.199Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "lingyiitech-moka-careers/samples/list-5.json"
+}

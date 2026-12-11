@@ -1,0 +1,14 @@
+{
+  "sample_id": "d71403de058d704c",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#2f12a12ed0647c20",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "d71403de058d704cf9a9d8398dc93ff24746f311608bfa41c79c3f0c81efe926",
+  "captured_at": "2026-12-11T08:12:52.718Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "guming-moka-careers/samples/list-1.json"
+}

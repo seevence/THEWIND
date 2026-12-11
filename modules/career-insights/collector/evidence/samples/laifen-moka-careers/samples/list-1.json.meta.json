@@ -1,0 +1,14 @@
+{
+  "sample_id": "a7896bce92dc029b",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#579ae30bcf690a2d",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "a7896bce92dc029b272671a405f89d9ca6f4859cb93bea5df676985acb7eac96",
+  "captured_at": "2026-12-11T08:26:26.517Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "laifen-moka-careers/samples/list-1.json"
+}

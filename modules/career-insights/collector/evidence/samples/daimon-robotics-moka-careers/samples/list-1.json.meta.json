@@ -1,0 +1,14 @@
+{
+  "sample_id": "75ee206197102c97",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#303078f1da2b7d0f",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "75ee206197102c9764883f7df91fb274deda64cfcc0185d3fec4c9b449807227",
+  "captured_at": "2026-12-11T08:37:33.161Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "daimon-robotics-moka-careers/samples/list-1.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "f5eb28822a1c4c8f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#5e4d5e1dca0c2046",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "f5eb28822a1c4c8fc67561f4f0e1fc55b781a42ad1bdfc5bd2113c419c6aba17",
+  "captured_at": "2026-12-11T08:01:06.093Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "hfc-foods-moka-careers/samples/list-3.json"
+}

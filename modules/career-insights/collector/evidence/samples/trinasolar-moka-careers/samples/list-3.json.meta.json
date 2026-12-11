@@ -1,0 +1,14 @@
+{
+  "sample_id": "2608bec727508c10",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4acaa9015c14b6c8",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "2608bec727508c100c04fb973546855116bfc1f73abcf42add7039ff5b5eade6",
+  "captured_at": "2026-12-11T08:19:41.361Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "trinasolar-moka-careers/samples/list-3.json"
+}

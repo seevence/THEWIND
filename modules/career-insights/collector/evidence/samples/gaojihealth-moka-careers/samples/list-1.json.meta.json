@@ -1,0 +1,14 @@
+{
+  "sample_id": "8437e71c3a262c84",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4d551f34155a82ad",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "8437e71c3a262c8435c77c2db10a0384739b38ef46d30a885c59f1ceba43279c",
+  "captured_at": "2026-12-11T08:29:55.598Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "gaojihealth-moka-careers/samples/list-1.json"
+}

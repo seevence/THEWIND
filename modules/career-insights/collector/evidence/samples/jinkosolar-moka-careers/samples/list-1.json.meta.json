@@ -1,0 +1,14 @@
+{
+  "sample_id": "1fe417154fde3584",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#5ae1809f4f61b38d",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "1fe417154fde3584bb3f7e581422a89c0f46aeb907581b6b2cdf00cc1f562a68",
+  "captured_at": "2026-12-11T08:26:04.196Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "jinkosolar-moka-careers/samples/list-1.json"
+}

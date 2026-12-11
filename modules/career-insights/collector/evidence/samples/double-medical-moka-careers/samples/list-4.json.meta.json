@@ -1,0 +1,14 @@
+{
+  "sample_id": "d39ff262b2e8c720",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#6735dd1da9e24f33",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "d39ff262b2e8c7203f71f9aeeb1aa1aa2437675d075bb7caad8762c2d1322eca",
+  "captured_at": "2026-12-11T08:26:59.385Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "double-medical-moka-careers/samples/list-4.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "ec52c348996e440a",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4564f2bc43eb259b",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "ec52c348996e440a88b10f39330b0a410477cf7edbce69f0d68c4faf088ab5af",
+  "captured_at": "2026-12-11T08:02:21.220Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "tuiquan-moka-careers/samples/list-4.json"
+}

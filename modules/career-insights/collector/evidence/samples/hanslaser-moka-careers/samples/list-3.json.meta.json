@@ -1,0 +1,14 @@
+{
+  "sample_id": "f4ee5ec60bb495eb",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#fb50a71dc244b392",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "f4ee5ec60bb495ebb39162cf44e4327e5e5c1c28773d15baa9bd0a0ccb20ec5e",
+  "captured_at": "2026-12-11T08:17:57.046Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "hanslaser-moka-careers/samples/list-3.json"
+}

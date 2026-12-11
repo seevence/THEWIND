@@ -1,0 +1,14 @@
+{
+  "sample_id": "04b515fba9a3527f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d77cbf8dabf65962",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "04b515fba9a3527fe2c64df984569f0fd079ed09d13724d5441cdbaee8e43ea7",
+  "captured_at": "2026-12-11T07:52:24.407Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "grgbanking-moka-careers/samples/list-2.json"
+}

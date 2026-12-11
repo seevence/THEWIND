@@ -1,0 +1,14 @@
+{
+  "sample_id": "8be90c0b9de2e2bd",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#7793bbd95b456ef8",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "8be90c0b9de2e2bd796a711686fc9acbcd13432dc0739368382dd6ccc69ab677",
+  "captured_at": "2026-12-11T08:44:15.790Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "yunhonggroup-moka-careers/samples/list-3.json"
+}

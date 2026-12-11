@@ -1,0 +1,14 @@
+{
+  "sample_id": "972971794f1123f9",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#0e2fc95ec43edf20",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "972971794f1123f96a884f118d4155d937a5704bed3d4db56ccb74425e38887d",
+  "captured_at": "2026-12-11T07:53:29.402Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "sunnyoptical-moka-careers/samples/list-3.json"
+}

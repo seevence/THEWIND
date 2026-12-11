@@ -1,0 +1,14 @@
+{
+  "sample_id": "24e7fa133180409f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#eb4eeaef9e6eab9e",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "24e7fa133180409f182ee6cca3b92da30cdaa4086cfdf14497086cc268318717",
+  "captured_at": "2026-12-11T07:50:27.969Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "wxautowell-moka-careers/samples/list-3.json"
+}

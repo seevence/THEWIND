@@ -1,0 +1,14 @@
+{
+  "sample_id": "8e8f513c4651663e",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4294e229ab499f90",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "8e8f513c4651663e0b001260b2f4b5be85d6e99b234ca9a7d465a2c3eb97abca",
+  "captured_at": "2026-12-11T08:23:58.109Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "microcure-moka-careers/samples/list-1.json"
+}

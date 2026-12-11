@@ -1,0 +1,14 @@
+{
+  "sample_id": "499ce13d03438c8e",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#f081149ecfa1265d",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "499ce13d03438c8e7b55c6cf2cc7885632844bf3b16610ec0b9a745a98673f5e",
+  "captured_at": "2026-12-11T08:19:16.932Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "zhishenkeji-moka-careers/samples/list-1.json"
+}
