@@ -1,0 +1,14 @@
+{
+  "sample_id": "3ecc12ca60f2a604",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#985cfd6201853236",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "3ecc12ca60f2a6048585c7d5d73b6d7ce99205f19d9643e7ff5d22cf0e4f5e8e",
+  "captured_at": "2026-12-11T07:57:39.378Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "armchina-moka-careers/samples/list-1.json"
+}

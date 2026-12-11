@@ -1,0 +1,14 @@
+{
+  "sample_id": "adb11a69552b0ece",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#50c0abbcc2fdee33",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "adb11a69552b0ece327a1107cfc1d60bd13287a882eb5efb42ecef0e9a6e7628",
+  "captured_at": "2026-12-11T08:12:17.760Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "longcheer-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "aaab17462b452d67",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#3098acdd2b2dfd8c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "aaab17462b452d67c834e21788f72d57a0cb0e6552e49bb3c3be19805eed494d",
+  "captured_at": "2026-12-11T08:41:40.456Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "tdmarco-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "990e47588ed4691f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#0de4c54ae00a234d",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "990e47588ed4691f785831c858248711d2e7ec87b27e87f17d52d4c3d0fbf56d",
+  "captured_at": "2026-12-11T08:28:06.742Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "kendallsquarecap-moka-careers/samples/list-3.json"
+}

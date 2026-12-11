@@ -1,0 +1,15 @@
+{
+  "sample_id": "b0b88453a864dd8b",
+  "request_key": "POST https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b0b88453a864dd8b6ecfd4d97d08171e30f56307386b9b642058f0bf668835c6",
+  "captured_at": "2026-12-11T07:09:27.891Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dartrich-official-careers/samples/list-1.json"
+}

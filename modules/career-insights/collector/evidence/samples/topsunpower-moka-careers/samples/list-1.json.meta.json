@@ -1,0 +1,14 @@
+{
+  "sample_id": "cd63936dfce17dd9",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e92ff522020b5c7d",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "cd63936dfce17dd948c4330bafe766546f2045e3ebc9c268d0db14d39bad3054",
+  "captured_at": "2026-12-11T11:22:11.568Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "topsunpower-moka-careers/samples/list-1.json"
+}

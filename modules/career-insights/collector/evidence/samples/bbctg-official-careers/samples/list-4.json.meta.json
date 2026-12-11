@@ -1,0 +1,15 @@
+{
+  "sample_id": "2db2c1550ae9122a",
+  "request_key": "POST https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList#8d26adfeefef8ee5",
+  "request_url": "https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2db2c1550ae9122a0e94fec2e4036a2b73c5f483b2afdbdd9517b1226ae25c1d",
+  "captured_at": "2026-12-11T07:06:58.842Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "bbctg-official-careers/samples/list-4.json"
+}

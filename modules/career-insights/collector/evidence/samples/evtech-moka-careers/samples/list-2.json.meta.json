@@ -1,0 +1,14 @@
+{
+  "sample_id": "e8677d3f670a7754",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c0d6dd33e92b465a",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "e8677d3f670a77542440d2563b256e28fba6bcb37f9f4c0e07b6fc29add581cc",
+  "captured_at": "2026-12-11T07:56:19.559Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "evtech-moka-careers/samples/list-2.json"
+}

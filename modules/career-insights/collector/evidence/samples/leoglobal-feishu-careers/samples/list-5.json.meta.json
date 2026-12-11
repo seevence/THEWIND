@@ -1,0 +1,14 @@
+{
+  "sample_id": "de32b9e81d08b93c",
+  "request_key": "POST https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#67659371a69e7507",
+  "request_url": "https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "de32b9e81d08b93c568685a78481707c53e183af0fa4ef7f4356218210965975",
+  "captured_at": "2026-12-11T07:12:47.412Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "leoglobal-feishu-careers/samples/list-5.json"
+}

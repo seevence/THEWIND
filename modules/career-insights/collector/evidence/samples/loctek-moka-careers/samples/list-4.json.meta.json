@@ -1,0 +1,14 @@
+{
+  "sample_id": "e0d22d585e298757",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#07a55f4179797167",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "e0d22d585e298757ed63e938c1295dc11759deecdfe01da290ccf3b87c174c1b",
+  "captured_at": "2026-12-11T07:58:04.208Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "loctek-moka-careers/samples/list-4.json"
+}

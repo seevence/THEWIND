@@ -1,0 +1,15 @@
+{
+  "sample_id": "fc704b435ad7541d",
+  "request_key": "POST https://butsd.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://butsd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://butsd.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fc704b435ad7541d00ae99c3dd2cbe5739344140415fa766322b089dc8999357",
+  "captured_at": "2026-12-11T07:11:29.564Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "butsd-official-careers/samples/list-3.json"
+}

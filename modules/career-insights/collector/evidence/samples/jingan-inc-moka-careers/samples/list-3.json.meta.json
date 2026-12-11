@@ -1,0 +1,14 @@
+{
+  "sample_id": "06e5d825297f0343",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#cba8371c0c0c3717",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "06e5d825297f0343a219cfb06a45a64ec074070250462973ebd3ee6e93c77bc6",
+  "captured_at": "2026-12-11T08:28:28.625Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "jingan-inc-moka-careers/samples/list-3.json"
+}

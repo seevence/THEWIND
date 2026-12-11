@@ -1,0 +1,14 @@
+{
+  "sample_id": "da81ec8d38ab6aef",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4f610016c98a7241",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "da81ec8d38ab6aefe72b4aad47441d2eb4fef0d58937f8b9e232ee462d16c2fa",
+  "captured_at": "2026-12-11T11:23:14.134Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "geekvape-moka-careers/samples/list-1.json"
+}

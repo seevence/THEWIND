@@ -1,0 +1,14 @@
+{
+  "sample_id": "0cf6b0a7509d4ed0",
+  "request_key": "POST https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#5c07662701bcafe1",
+  "request_url": "https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "final_url": "https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "0cf6b0a7509d4ed013e938d3b3b46d19c4d6fefb96d84840630c956023d2b47e",
+  "captured_at": "2026-12-11T07:11:56.900Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "asensing-feishu-careers/samples/list-2.json"
+}

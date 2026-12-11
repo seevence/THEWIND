@@ -1,0 +1,14 @@
+{
+  "sample_id": "f94b5ab03802154e",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#a04d2837493eb303",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "f94b5ab03802154e591851a1ed2eaa6335090928a34fa4d447ce04105de4fc88",
+  "captured_at": "2026-12-11T11:22:44.437Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "honganrobots-moka-careers/samples/list-2.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "257fd89137a0868f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#6ba979f0935da076",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "257fd89137a0868f9cd1ac38ab055bd3ea2f292a1abb432eab73b152052471de",
+  "captured_at": "2026-12-11T08:00:58.320Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "atlascopcogroup-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "e5e4dc0a94c70f61",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e728ac9b66e13a8c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "e5e4dc0a94c70f6124d062c1c691e0d23e50e7b622e45dfc62b9b0a62f8aa17a",
+  "captured_at": "2026-12-11T08:28:55.816Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "sixiecapital-moka-careers/samples/list-1.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "4f0bc2b258829446",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#ad9c7f2081471cb1",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "4f0bc2b2588294464de4ffe128d3fdeb1ef86cf5932704fd60ca25f0d64120b2",
+  "captured_at": "2026-12-11T07:54:03.274Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "wynca-moka-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "bcba447193143bc1",
+  "request_key": "POST https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+  "request_url": "https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bcba447193143bc1a62630b29e603f294da1af835c641b19ac46c64be93f7062",
+  "captured_at": "2026-12-11T07:07:37.404Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "xlmec-official-careers/samples/list-4.json"
+}

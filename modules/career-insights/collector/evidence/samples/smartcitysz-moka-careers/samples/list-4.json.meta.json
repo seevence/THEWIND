@@ -1,0 +1,14 @@
+{
+  "sample_id": "d824a89a92f8c956",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#b946b0a943e95140",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "d824a89a92f8c956cbe5c6f2430420c8435f2fa920003ef80d9b0d5f6ad9da4c",
+  "captured_at": "2026-12-11T08:18:42.921Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "smartcitysz-moka-careers/samples/list-4.json"
+}

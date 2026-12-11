@@ -1,0 +1,15 @@
+{
+  "sample_id": "b68626d171919be7",
+  "request_key": "POST https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b68626d171919be798cc3e3113d05fc946a2740996f3b367f078aec441784045",
+  "captured_at": "2026-12-11T07:10:52.181Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "icfcc-official-careers/samples/list-3.json"
+}

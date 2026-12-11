@@ -1,0 +1,15 @@
+{
+  "sample_id": "403e79ecb02284d1",
+  "request_key": "POST https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList#687f60b645617a4a",
+  "request_url": "https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "403e79ecb02284d11d57be8ac11bc1b4bc3d699852a44d6414f4cdf84420edd6",
+  "captured_at": "2026-12-11T07:07:17.877Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "weimeizi-official-careers/samples/list-1.json"
+}

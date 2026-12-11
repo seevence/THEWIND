@@ -1,0 +1,14 @@
+{
+  "sample_id": "7ca1f54bef96ef06",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#ca21377863736176",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "7ca1f54bef96ef06f8f4aec16d3043ee61672ca9118f4e8aba94fe796bb24a13",
+  "captured_at": "2026-12-11T08:26:16.684Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "baai-moka-careers/samples/list-5.json"
+}

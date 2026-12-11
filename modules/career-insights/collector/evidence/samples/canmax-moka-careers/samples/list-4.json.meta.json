@@ -1,0 +1,14 @@
+{
+  "sample_id": "cc62a665b89d02c6",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#48b718e6e16dea09",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "cc62a665b89d02c6996634a37d284501f78801959b9a6a196f8afc97b7b1f831",
+  "captured_at": "2026-12-11T08:23:02.427Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "canmax-moka-careers/samples/list-4.json"
+}

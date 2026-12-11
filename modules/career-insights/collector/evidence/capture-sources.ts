@@ -33,6 +33,15 @@ import {
   parseFeishuListLenient,
 } from "../adapters/feishu-official-careers.ts";
 import type { FeishuSourceSpec } from "../adapters/feishu-official-careers.ts";
+import {
+  MOKA_COLLECTOR_VERSION,
+  MOKA_LIST_PATH,
+  MOKA_PAGE_SIZE,
+  MOKA_SOURCE_SPECS,
+  buildMokaListBody,
+  parseMokaListLenient,
+} from "../adapters/moka-official-careers.ts";
+import type { MokaSourceSpec } from "../adapters/moka-official-careers.ts";
 import { ConfigError, EmptyResultError } from "../fetch/errors.ts";
 import { HttpTransport } from "../fetch/http-transport.ts";
 import { computeRequestKey } from "../fetch/replay-transport.ts";
@@ -51,6 +60,7 @@ const ZHIYE_PAGE_SIZE = 20;
 const ZHIYE_PAGE_COUNT = 5;
 const FEISHU_PAGE_SIZE = 20;
 const FEISHU_PAGE_COUNT = 5;
+const MOKA_PAGE_COUNT = 5;
 const HUNAN_RSJ_DETAIL_COUNT = 2;
 // hunan-rsj 适配器未导出采集器版本常量，证据元信息沿用政策源基线。
 const HUNAN_RSJ_COLLECTOR_VERSION = "collector/0.1.0";
@@ -445,6 +455,94 @@ async function captureFeishuSource(
   return { source_key: spec.sourceKey, kind: "job", sample_count: samples.length, samples };
 }
 
+async function probeMokaCount(
+  transport: FetchTransport,
+  listUrl: string,
+  spec: MokaSourceSpec,
+  log: CaptureLog,
+): Promise<number | null> {
+  try {
+    const response = await transport.fetchPage(
+      createPageRequest({
+        url: listUrl,
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        pageTimeoutMs: PAGE_TIMEOUT_MS,
+        sourceKey: spec.sourceKey,
+        body: JSON.stringify(buildMokaListBody(spec, 0, MOKA_PAGE_SIZE)),
+      }),
+    );
+    return parseMokaListLenient(response.body, spec).total;
+  } catch (error) {
+    if (error instanceof EmptyResultError) {
+      return 0;
+    }
+    log.gaps.push(`${spec.sourceKey} 在招数探测失败：${messageOf(error)}`);
+    return null;
+  }
+}
+
+async function captureMokaSource(
+  store: SampleStore,
+  transport: FetchTransport,
+  spec: MokaSourceSpec,
+  log: CaptureLog,
+  claimedByBody: Map<string, string>,
+): Promise<ManifestSource | null> {
+  const listUrl = `https://app.mokahr.com${MOKA_LIST_PATH}`;
+  const headers = { "content-type": "application/json", accept: "application/json" };
+  const seenBodies = new Map<string, string>();
+  const samples: ManifestSampleRef[] = [];
+  await sleep(REQUEST_INTERVAL_MS);
+  const count = await probeMokaCount(transport, listUrl, spec, log);
+  // 稀疏源按实测总数收缩 pageSize/pageCount（与 zhiye 的 planZhiyePageSize 同口径），
+  // 否则 total 小于一页时只能拿到 1 份样本，配额会判缺口。
+  const pageSize =
+    count === null
+      ? MOKA_PAGE_SIZE
+      : Math.min(MOKA_PAGE_SIZE, Math.max(1, Math.ceil(count / MOKA_PAGE_COUNT)));
+  const pageCount =
+    count === null
+      ? MOKA_PAGE_COUNT
+      : Math.min(MOKA_PAGE_COUNT, Math.max(1, Math.ceil(count / pageSize)));
+  for (let pageIndex = 0; pageIndex < pageCount; pageIndex += 1) {
+    await sleep(REQUEST_INTERVAL_MS);
+    try {
+      const result = await capture(
+        store,
+        transport,
+        {
+          url: listUrl,
+          method: "POST",
+          headers,
+          body: JSON.stringify(buildMokaListBody(spec, pageIndex * pageSize, pageSize)),
+          sourceKey: spec.sourceKey,
+          extractionRef: `list-${pageIndex + 1}`,
+          bodyFile: `${spec.sourceKey}/samples/list-${pageIndex + 1}.json`,
+          collectorVersion: MOKA_COLLECTOR_VERSION,
+        },
+        log,
+        seenBodies,
+        claimedByBody,
+      );
+      if (result !== null) {
+        samples.push(result.ref);
+      }
+    } catch (error) {
+      log.gaps.push(`${spec.sourceKey} PageIndex=${pageIndex} PageSize=${pageSize}: ${messageOf(error)}`);
+    }
+  }
+  if (samples.length === 0) {
+    log.gaps.push(`${spec.sourceKey}: 未取得任何列表样本，证据缺口`);
+    return null;
+  }
+  const required = Math.min(MOKA_PAGE_COUNT, Math.max(1, spec.sparseJobCount ?? count ?? MOKA_PAGE_COUNT));
+  if (samples.length < required) {
+    log.gaps.push(`${spec.sourceKey}: 仅取得 ${samples.length}/${required} 份列表样本，证据缺口`);
+  }
+  return { source_key: spec.sourceKey, kind: "job", sample_count: samples.length, samples };
+}
+
 async function captureHunanRsjPolicy(
   store: SampleStore,
   transport: FetchTransport,
@@ -665,6 +763,16 @@ async function main(): Promise<void> {
       continue;
     }
     const source = await captureFeishuSource(store, transport, spec, log, claimedByBody);
+    if (source !== null) {
+      captured.push(source);
+    }
+  }
+
+  for (const spec of MOKA_SOURCE_SPECS) {
+    if (only !== null && !only.has(spec.sourceKey)) {
+      continue;
+    }
+    const source = await captureMokaSource(store, transport, spec, log, claimedByBody);
     if (source !== null) {
       captured.push(source);
     }

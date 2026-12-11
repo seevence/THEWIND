@@ -1,0 +1,15 @@
+{
+  "sample_id": "19903f4d7c2e5310",
+  "request_key": "POST https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+  "request_url": "https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "19903f4d7c2e531089323fa13a9e94d41147dfac59eff83b409b43b7da3c6e54",
+  "captured_at": "2026-12-11T07:11:09.288Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "aispeech-official-careers/samples/list-5.json"
+}

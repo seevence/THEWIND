@@ -1,0 +1,14 @@
+{
+  "sample_id": "c65163991e5c0a05",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#181290f70020b9ea",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "c65163991e5c0a0565a43bb96caa3c8c202cd1230c8f285363bc8d1f754999d7",
+  "captured_at": "2026-12-11T07:47:48.821Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "sino-life-moka-careers/samples/list-5.json"
+}

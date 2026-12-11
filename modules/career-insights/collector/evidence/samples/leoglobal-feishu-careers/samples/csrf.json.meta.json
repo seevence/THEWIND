@@ -1,0 +1,14 @@
+{
+  "sample_id": "e076588f5caf8b72",
+  "request_key": "POST https://leoglobal.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://leoglobal.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://leoglobal.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e076588f5caf8b7253e3be1089add262f632a239a9275945fb90cd6db0677c25",
+  "captured_at": "2026-12-11T07:12:37.711Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "leoglobal-feishu-careers/samples/csrf.json"
+}

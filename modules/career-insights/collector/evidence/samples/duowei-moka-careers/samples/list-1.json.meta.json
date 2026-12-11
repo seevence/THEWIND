@@ -1,0 +1,14 @@
+{
+  "sample_id": "07caf25f41a0b2c9",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#523310791ad23db4",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "07caf25f41a0b2c98c4690f978d3df668448b0472c23c626acf9577d5ef27edc",
+  "captured_at": "2026-12-11T07:52:44.771Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "duowei-moka-careers/samples/list-1.json"
+}

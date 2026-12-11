@@ -1,0 +1,14 @@
+{
+  "sample_id": "10178bf6c96fb732",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#afd90747b27215e6",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "10178bf6c96fb732490be52eca1713547a5e806accaa193623243defc954e318",
+  "captured_at": "2026-12-11T08:40:45.355Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "avicsec-moka-careers/samples/list-1.json"
+}

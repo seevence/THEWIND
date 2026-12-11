@@ -1,0 +1,14 @@
+{
+  "sample_id": "6da6fbf548f701e7",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d32a62ca0a0f7c9c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "6da6fbf548f701e70a1c8c65384ae07ffd9a558c878ad6d6226c43587e9286cd",
+  "captured_at": "2026-12-11T07:52:10.931Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "hrmedical-moka-careers/samples/list-3.json"
+}

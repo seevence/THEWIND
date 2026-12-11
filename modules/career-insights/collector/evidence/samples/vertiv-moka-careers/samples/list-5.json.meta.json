@@ -1,0 +1,14 @@
+{
+  "sample_id": "e481b34907309f9f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#eb783a34a1a9963f",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "e481b34907309f9fe995200c731b705c78f88d02c8fd72cd900a74ac4134aa9a",
+  "captured_at": "2026-12-11T07:56:01.746Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "vertiv-moka-careers/samples/list-5.json"
+}

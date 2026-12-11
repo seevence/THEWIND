@@ -1,0 +1,14 @@
+{
+  "sample_id": "c06752a9a55c9246",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#a3dec36a58afad3e",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "c06752a9a55c9246006ab68eb31d6d37526ae7c5da0b15bd36b0cf1d072c6e28",
+  "captured_at": "2026-12-11T08:14:44.606Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "cambricon-moka-careers/samples/list-4.json"
+}

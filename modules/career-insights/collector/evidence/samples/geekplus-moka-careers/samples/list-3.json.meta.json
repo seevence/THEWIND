@@ -1,0 +1,14 @@
+{
+  "sample_id": "5c616fab22b689b3",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#6d8820904a1f05ed",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "5c616fab22b689b359dba28569390ec8c3228dbcc417c9131ad73ab7530b08a8",
+  "captured_at": "2026-12-11T07:48:01.282Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "geekplus-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "46bace0dcd13bb58",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#7bb457d60d02b793",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "46bace0dcd13bb589bce20350f652263f418ed3b7e1791036dc9ecf8502755c0",
+  "captured_at": "2026-12-11T07:50:01.272Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "hoymiles-moka-careers/samples/list-5.json"
+}

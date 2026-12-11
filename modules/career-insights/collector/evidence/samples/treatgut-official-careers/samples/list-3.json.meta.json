@@ -1,0 +1,15 @@
+{
+  "sample_id": "172b6cd2a5f83496",
+  "request_key": "POST https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList#7f25ff3c4b555e2d",
+  "request_url": "https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "172b6cd2a5f83496b826a0a6545e3b8a372b57f4cd465a0ba9dcda9a4b95790c",
+  "captured_at": "2026-12-11T07:06:34.353Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "treatgut-official-careers/samples/list-3.json"
+}

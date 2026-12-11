@@ -1,0 +1,14 @@
+{
+  "sample_id": "dc78f33839cd7dad",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#9c5a8bd8db89431a",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "dc78f33839cd7dad2e6211982f8b70d5a811f8bd56fdbf3c941ffd5bc808aa75",
+  "captured_at": "2026-12-11T08:20:04.720Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "lygend-moka-careers/samples/list-4.json"
+}

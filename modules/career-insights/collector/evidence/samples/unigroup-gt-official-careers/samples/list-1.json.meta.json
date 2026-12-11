@@ -1,0 +1,15 @@
+{
+  "sample_id": "1e460bdc19a4c0ad",
+  "request_key": "POST https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+  "request_url": "https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1e460bdc19a4c0ad71cb19f5ea4448171a08020965b2423b69defc3e4b54d4d6",
+  "captured_at": "2026-12-11T07:09:57.692Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "unigroup-gt-official-careers/samples/list-1.json"
+}

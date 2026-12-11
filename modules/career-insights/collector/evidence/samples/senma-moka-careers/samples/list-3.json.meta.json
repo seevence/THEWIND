@@ -1,0 +1,14 @@
+{
+  "sample_id": "636d150a0d10d323",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d77186fdcd68f1a0",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "636d150a0d10d323f3f106bf929b263d2972b163fae407020036a6266a272a40",
+  "captured_at": "2026-12-11T07:51:48.726Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "senma-moka-careers/samples/list-3.json"
+}

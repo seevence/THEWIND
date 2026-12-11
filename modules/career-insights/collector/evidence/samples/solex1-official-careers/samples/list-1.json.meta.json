@@ -1,0 +1,15 @@
+{
+  "sample_id": "bc276da3d45b4cbd",
+  "request_key": "POST https://solex1.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://solex1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://solex1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bc276da3d45b4cbdeb60a6c6c921ec165b799f0503511e5ce157a0a1f77b57c0",
+  "captured_at": "2026-12-11T07:10:57.327Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "solex1-official-careers/samples/list-1.json"
+}

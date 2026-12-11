@@ -1,0 +1,14 @@
+{
+  "sample_id": "5a0403192d043a2f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#639988628533ea26",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "5a0403192d043a2f25f84f834af4bf50bdace3c1281bd15483adadd635ba1edd",
+  "captured_at": "2026-12-11T07:51:42.748Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "beigene-moka-careers/samples/list-4.json"
+}

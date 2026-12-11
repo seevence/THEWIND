@@ -1,0 +1,14 @@
+{
+  "sample_id": "cc4d4650d816a5aa",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#5749e9e7b9fc0bb5",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "cc4d4650d816a5aa26a4db05e795ddad1ac9869950189ae0bdd8c982d0da85d6",
+  "captured_at": "2026-12-11T08:37:07.241Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "sunteng-moka-careers/samples/list-4.json"
+}

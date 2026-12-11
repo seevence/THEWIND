@@ -1,0 +1,14 @@
+{
+  "sample_id": "b09c8a3b8f050537",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#511d307b72e050d7",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "b09c8a3b8f050537b6bb08ffd54223a5e26ddf776bc9f39bbe9edf3755df2164",
+  "captured_at": "2026-12-11T08:15:34.538Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "brosmed-moka-careers/samples/list-1.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "364915b48e1c9c4f",
+  "request_key": "POST https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList#46a0cabfefc5a765",
+  "request_url": "https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "364915b48e1c9c4f1204d04f4e5711cb8f856be67a24b82be13e07fa4f0b2781",
+  "captured_at": "2026-12-11T07:06:17.209Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "thupdi1-official-careers/samples/list-2.json"
+}

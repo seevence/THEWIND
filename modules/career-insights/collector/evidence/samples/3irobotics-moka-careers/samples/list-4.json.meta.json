@@ -1,0 +1,14 @@
+{
+  "sample_id": "1d4682f2230aa25c",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#17150236acf43c8a",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "1d4682f2230aa25c4134592d173579ead21b96d6e2f5e13d0d02d762ab3408d6",
+  "captured_at": "2026-12-11T07:49:30.758Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "3irobotics-moka-careers/samples/list-4.json"
+}

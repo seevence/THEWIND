@@ -1,0 +1,14 @@
+{
+  "sample_id": "7cf5336eac25fdb3",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#354f4f30ef90e6eb",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "7cf5336eac25fdb33316e51df4ca893ef8296e3a7afa40324c73a78e1bb3888c",
+  "captured_at": "2026-12-11T07:54:19.745Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "jiuzhoupharma-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "8a299578b4a61d54",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#ae2977080b7cfb13",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "8a299578b4a61d54fc42d7e211ff5f0cebcf200c75df2759194c7a353d8f485e",
+  "captured_at": "2026-12-11T08:41:30.492Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "kedachina-moka-careers/samples/list-1.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "8097dc9d61a96d1f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#f6340290d3afce5e",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "8097dc9d61a96d1f9538aae1a8b1c5cc5edf6b8a43c742d43b2c8fe3f387706d",
+  "captured_at": "2026-12-11T08:43:07.589Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "morimatsu-jmh-moka-careers/samples/list-2.json"
+}

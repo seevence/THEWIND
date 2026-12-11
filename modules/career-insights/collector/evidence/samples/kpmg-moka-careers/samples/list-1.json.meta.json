@@ -1,0 +1,14 @@
+{
+  "sample_id": "52b6e83d22173e1b",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#cf33729d4a942a2c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "52b6e83d22173e1bb19f03b5be2cb168f95b3c467d39a2781276bc4b6db881c0",
+  "captured_at": "2026-12-11T07:46:41.907Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "kpmg-moka-careers/samples/list-1.json"
+}

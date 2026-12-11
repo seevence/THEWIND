@@ -1,0 +1,14 @@
+{
+  "sample_id": "af137d65f1e00c05",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#fb02fe5d048a50b1",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "af137d65f1e00c054491ad96c4345bda70d98ac4e84dc0983a08bd00fe13b25b",
+  "captured_at": "2026-12-11T08:14:28.474Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "robosense-moka-careers/samples/list-3.json"
+}

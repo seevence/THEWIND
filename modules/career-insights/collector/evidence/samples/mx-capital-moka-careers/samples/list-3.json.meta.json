@@ -1,0 +1,14 @@
+{
+  "sample_id": "d828465709d2d763",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#0fd4b96257544de8",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "d828465709d2d7632ed45e21173d1c07508c512910257d39819bad62f1206823",
+  "captured_at": "2026-12-11T08:41:48.051Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "mx-capital-moka-careers/samples/list-3.json"
+}

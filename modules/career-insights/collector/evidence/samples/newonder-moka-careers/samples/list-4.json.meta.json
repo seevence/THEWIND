@@ -1,0 +1,14 @@
+{
+  "sample_id": "eaada8363eb0f8e9",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#1e3f49ca512b50ab",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "eaada8363eb0f8e9e485256f3b644e2bbe5034da3f649294325c453e3abd1013",
+  "captured_at": "2026-12-11T08:39:20.258Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "newonder-moka-careers/samples/list-4.json"
+}

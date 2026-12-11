@@ -1,0 +1,14 @@
+{
+  "sample_id": "c96fbb1c824dbe7b",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#15e3f9e9ebaa8936",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "c96fbb1c824dbe7b913bf142b7e782d2447f9b12e56e6120d6255d8f8636ade4",
+  "captured_at": "2026-12-11T08:30:37.457Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "amec-moka-careers/samples/list-1.json"
+}

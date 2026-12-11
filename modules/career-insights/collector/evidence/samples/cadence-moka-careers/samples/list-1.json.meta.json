@@ -1,0 +1,14 @@
+{
+  "sample_id": "144ab24cda281794",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#86aeab5b3b3c6249",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "144ab24cda28179420caa1a919e6f558561a9be8a35be5f5046d7f73e226553e",
+  "captured_at": "2026-12-11T08:34:38.255Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "cadence-moka-careers/samples/list-1.json"
+}

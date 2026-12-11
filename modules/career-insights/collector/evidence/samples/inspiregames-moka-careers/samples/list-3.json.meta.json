@@ -1,0 +1,14 @@
+{
+  "sample_id": "044905865b44391c",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#82db7c1a3d64b4b8",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "044905865b44391cae0f5cc53bd565644351dd48f5bbdeb20a5a7565831c7f6b",
+  "captured_at": "2026-12-11T08:24:23.427Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "inspiregames-moka-careers/samples/list-3.json"
+}

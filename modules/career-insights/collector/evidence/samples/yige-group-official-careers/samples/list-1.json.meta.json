@@ -1,0 +1,15 @@
+{
+  "sample_id": "bdd9dd6b4d1fd202",
+  "request_key": "POST https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "bdd9dd6b4d1fd20287a21abfeb1f4b16947438440fc788b631d4be0db6f03d89",
+  "captured_at": "2026-12-11T07:08:34.668Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yige-group-official-careers/samples/list-1.json"
+}

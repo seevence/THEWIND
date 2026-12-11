@@ -1,0 +1,14 @@
+{
+  "sample_id": "6b6dfaa2a9ad3f4c",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#6fc9334fe39db19a",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "6b6dfaa2a9ad3f4cbdb7b3c1a8c66de1f97fc9db87fa6e4e052cc278a2da5dfc",
+  "captured_at": "2026-12-11T08:36:27.207Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "tianyancapital-moka-careers/samples/list-1.json"
+}

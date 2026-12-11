@@ -1,0 +1,14 @@
+{
+  "sample_id": "c804a23bc2c144b2",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#40f92aaeed42ccd3",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "c804a23bc2c144b281956c8108a2e8db4392a1dd25ac4c4ef8ea2113408686f7",
+  "captured_at": "2026-12-11T08:33:53.400Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "fii-foxconn-moka-careers/samples/list-1.json"
+}

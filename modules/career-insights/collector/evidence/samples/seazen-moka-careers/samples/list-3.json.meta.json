@@ -1,0 +1,14 @@
+{
+  "sample_id": "421869e38b2f50c4",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#45f316073dd1b46c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "421869e38b2f50c4c45edc86de5a3f1768121f793c3e2a085a93a87aeecfbafd",
+  "captured_at": "2026-12-11T08:37:20.714Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "seazen-moka-careers/samples/list-3.json"
+}

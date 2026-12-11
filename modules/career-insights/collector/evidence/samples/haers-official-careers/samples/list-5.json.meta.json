@@ -1,0 +1,15 @@
+{
+  "sample_id": "69abf0de6f4bd182",
+  "request_key": "POST https://haers.zhiye.com/api/Jobad/GetJobAdPageList#d08c1089bfe061ff",
+  "request_url": "https://haers.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://haers.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "69abf0de6f4bd18252c0b78528e4ec0f99dd068030068f64c18ed1ebfdab2c77",
+  "captured_at": "2026-12-11T07:07:30.658Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "haers-official-careers/samples/list-5.json"
+}

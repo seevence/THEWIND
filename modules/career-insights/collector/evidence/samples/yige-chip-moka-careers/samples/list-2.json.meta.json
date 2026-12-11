@@ -1,0 +1,14 @@
+{
+  "sample_id": "bec73b8d0682d2e2",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#dc77159709e16b47",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "bec73b8d0682d2e2bdb9e3ad6e3419bd8dd1e7767dd06d9c1b18c00d49915945",
+  "captured_at": "2026-12-11T07:57:25.262Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "yige-chip-moka-careers/samples/list-2.json"
+}

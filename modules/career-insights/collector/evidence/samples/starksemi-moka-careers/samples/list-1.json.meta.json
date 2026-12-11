@@ -1,0 +1,14 @@
+{
+  "sample_id": "8969c8cc5400fcb0",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#320c75070d14a71d",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "8969c8cc5400fcb0fb14e9d86ff120869e04bb8e4fe2d464c7c18ba71a624f7d",
+  "captured_at": "2026-12-11T08:01:25.912Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "starksemi-moka-careers/samples/list-1.json"
+}

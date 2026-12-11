@@ -1,0 +1,14 @@
+{
+  "sample_id": "5fc27f83e0297d22",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#81100dd9c4bf452c",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "5fc27f83e0297d221134730ea5025cf28406bdd871115cbb9378f2c59caba888",
+  "captured_at": "2026-12-11T08:26:01.529Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "botanee-moka-careers/samples/list-5.json"
+}

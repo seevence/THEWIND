@@ -1,0 +1,14 @@
+{
+  "sample_id": "7ee3a29d52dd41af",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#a0d41005448cfe27",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "7ee3a29d52dd41af0120681cf839cf4ec890f28d563fb3c177db0ba2cec6ce4d",
+  "captured_at": "2026-12-11T08:18:13.288Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "fresenius-moka-careers/samples/list-4.json"
+}

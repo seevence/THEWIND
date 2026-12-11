@@ -1,0 +1,14 @@
+{
+  "sample_id": "5eb027ef42e60d73",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#df1206a2dffa83de",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "5eb027ef42e60d734dfa71dcdc16898454235f926005be33d5a5831196409781",
+  "captured_at": "2026-12-11T08:44:03.847Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "gehc-moka-careers/samples/list-5.json"
+}

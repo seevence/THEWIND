@@ -1,0 +1,14 @@
+{
+  "sample_id": "22c96ffdad64f14b",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#4a25c2499a8aaba6",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "22c96ffdad64f14b5e2adf365da0ca14d2ff22fc8598ec0414f0e1c08ca784aa",
+  "captured_at": "2026-12-11T11:22:02.520Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "sunlord-moka-careers/samples/list-3.json"
+}

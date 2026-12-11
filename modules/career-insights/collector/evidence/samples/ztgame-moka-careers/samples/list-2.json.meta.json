@@ -1,0 +1,14 @@
+{
+  "sample_id": "5eac396ec050ef79",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#1160e363fff93752",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "5eac396ec050ef7906742e770df3d7acd635b9e90347168f04401b742875bd0d",
+  "captured_at": "2026-12-11T08:22:15.559Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "ztgame-moka-careers/samples/list-2.json"
+}

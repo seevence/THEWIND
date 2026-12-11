@@ -1,0 +1,14 @@
+{
+  "sample_id": "2b19395ca65bf91e",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d612c37422d9ad7a",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "2b19395ca65bf91ee993ce4d12b66d7d2bc0c01ef1f96e0a91e039023ac1efd5",
+  "captured_at": "2026-12-11T08:15:23.265Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "solaxpower-moka-careers/samples/list-4.json"
+}

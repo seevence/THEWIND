@@ -1,0 +1,14 @@
+{
+  "sample_id": "928d5dbf1b578938",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#13bc897ae3758126",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "928d5dbf1b578938349a9ff83caa59e1ff3058a625f4e3073c4437590a1d9a90",
+  "captured_at": "2026-12-11T08:36:16.244Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "coolermaster-moka-careers/samples/list-4.json"
+}

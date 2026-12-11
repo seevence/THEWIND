@@ -1,0 +1,15 @@
+{
+  "sample_id": "259a3026ba32cb70",
+  "request_key": "POST https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+  "request_url": "https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "259a3026ba32cb70dc3de57cbe1085eef46926618bc6c34c5e7995e98e265657",
+  "captured_at": "2026-12-11T07:05:56.688Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jlcehr-official-careers/samples/list-4.json"
+}

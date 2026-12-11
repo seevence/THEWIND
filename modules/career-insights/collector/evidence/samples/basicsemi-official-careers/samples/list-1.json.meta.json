@@ -1,0 +1,15 @@
+{
+  "sample_id": "cae46f593de6c893",
+  "request_key": "POST https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "cae46f593de6c89398307ed836d12c5e232af1bbc70e10f435eb9f7e998719a9",
+  "captured_at": "2026-12-11T07:10:35.490Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "basicsemi-official-careers/samples/list-1.json"
+}

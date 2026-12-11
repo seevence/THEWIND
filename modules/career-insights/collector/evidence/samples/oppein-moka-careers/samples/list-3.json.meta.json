@@ -1,0 +1,14 @@
+{
+  "sample_id": "ced15a634c41e74e",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#55080a5b4a626ee0",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "ced15a634c41e74e09202582ff4bd559a218be7efd733b7e7c7a6dfdaf3c6eef",
+  "captured_at": "2026-12-11T08:30:54.173Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "oppein-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "169a30fbbcac3af0",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#fd306058bd580f0d",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "169a30fbbcac3af0b58f409fe8a4486c92ac557edb577dc6d4f3c0a796ba31cc",
+  "captured_at": "2026-12-11T08:34:00.673Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "eaton-moka-careers/samples/list-1.json"
+}

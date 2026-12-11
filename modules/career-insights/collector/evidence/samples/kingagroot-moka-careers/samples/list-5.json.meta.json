@@ -1,0 +1,14 @@
+{
+  "sample_id": "2d66af5c3a46347d",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#974f9134903e7b16",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "2d66af5c3a46347dfab80ded927fee88b5d69b6294e0d78c56c31ba27d8fadee",
+  "captured_at": "2026-12-11T07:49:09.783Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "kingagroot-moka-careers/samples/list-5.json"
+}

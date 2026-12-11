@@ -1,0 +1,14 @@
+{
+  "sample_id": "04740f957836e8b7",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#377a9c9df031c0cf",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "04740f957836e8b7ceec0b6e710756d1e4ddf009cff9de1327c31f0498c3e6db",
+  "captured_at": "2026-12-11T08:31:47.773Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "medbanks-moka-careers/samples/list-4.json"
+}

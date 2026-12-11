@@ -1,0 +1,14 @@
+{
+  "sample_id": "8cced45e1325dcb5",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#7f5cac927e0bb05a",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "8cced45e1325dcb58da6ed952ba6002cadb727bfadb2cb08d37852f718cacf83",
+  "captured_at": "2026-12-11T07:58:12.009Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "prosper-moka-careers/samples/list-4.json"
+}

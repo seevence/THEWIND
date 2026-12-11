@@ -1,0 +1,14 @@
+{
+  "sample_id": "33416543328f98ea",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#d68a40026139c059",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "33416543328f98ea7b473cac23a56666fcc873843713b344511cb6372d594d60",
+  "captured_at": "2026-12-11T08:19:10.900Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "glliyuan-moka-careers/samples/list-2.json"
+}

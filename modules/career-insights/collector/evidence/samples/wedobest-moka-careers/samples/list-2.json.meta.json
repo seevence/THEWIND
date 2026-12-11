@@ -1,0 +1,14 @@
+{
+  "sample_id": "f26d32b0875ed9e5",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#0edf048448089c16",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "f26d32b0875ed9e510c24ad8690005cff91879a88dd7dc64bf100e697df02884",
+  "captured_at": "2026-12-11T08:37:27.003Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "wedobest-moka-careers/samples/list-2.json"
+}

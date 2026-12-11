@@ -1,0 +1,14 @@
+{
+  "sample_id": "d0853a886751331c",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#456a52b35420cbe3",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "d0853a886751331c24a0fbfad22889c7066b3332fd5ed551f64c12dd3827251d",
+  "captured_at": "2026-12-11T08:26:52.114Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-4",
+  "sanitized": true,
+  "body_file": "synland-moka-careers/samples/list-4.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "bb9b7d6013aff17d",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#b7a79ffdc2552a34",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "bb9b7d6013aff17de8e963ab8e7db4c64a32a908270cad26f96501f578d3ebfb",
+  "captured_at": "2026-12-11T11:22:25.061Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "fairlandgroup-moka-careers/samples/list-2.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "da206cd62cf02fa6",
+  "request_key": "POST https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+  "request_url": "https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "da206cd62cf02fa6579265b1ac2c4631bace3b578aeee2c94cb1b8206d22aa36",
+  "captured_at": "2026-12-11T07:07:58.818Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "shimaowy-official-careers/samples/list-3.json"
+}

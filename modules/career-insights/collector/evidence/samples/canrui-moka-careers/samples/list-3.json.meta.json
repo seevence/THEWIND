@@ -1,0 +1,14 @@
+{
+  "sample_id": "7e4135b39cc36daf",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#dc07c190f9b97278",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "7e4135b39cc36dafc45e77500d406a2bf281fc82047bec1969b03039fbb26218",
+  "captured_at": "2026-12-11T08:34:25.137Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "canrui-moka-careers/samples/list-3.json"
+}

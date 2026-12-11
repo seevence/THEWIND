@@ -1,0 +1,14 @@
+{
+  "sample_id": "03ccf4136d93b79d",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#680d81a5b1bec74d",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "03ccf4136d93b79d65f4edf327d0c454537b74277f2a6060b87340ad099be68f",
+  "captured_at": "2026-12-11T07:55:00.049Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "cyou-inc-moka-careers/samples/list-1.json"
+}

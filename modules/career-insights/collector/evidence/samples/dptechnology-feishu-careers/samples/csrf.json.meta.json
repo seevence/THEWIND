@@ -1,0 +1,14 @@
+{
+  "sample_id": "83d9db88447210f5",
+  "request_key": "POST https://dptechnology.jobs.feishu.cn/api/v1/csrf/token",
+  "request_url": "https://dptechnology.jobs.feishu.cn/api/v1/csrf/token",
+  "final_url": "https://dptechnology.jobs.feishu.cn/api/v1/csrf/token",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "83d9db88447210f51ba703e16f5094d5110854cc6c54d9dd7fa2fe1480286675",
+  "captured_at": "2026-12-11T07:11:40.713Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "csrf",
+  "sanitized": true,
+  "body_file": "dptechnology-feishu-careers/samples/csrf.json"
+}

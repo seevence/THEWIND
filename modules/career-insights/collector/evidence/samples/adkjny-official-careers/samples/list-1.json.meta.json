@@ -1,0 +1,15 @@
+{
+  "sample_id": "f60819796964f249",
+  "request_key": "POST https://adkjny.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://adkjny.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://adkjny.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f60819796964f24948d9803bfa4168a1c9a3bda2330d135f66272adea1e7cce3",
+  "captured_at": "2026-12-11T08:03:35.974Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "adkjny-official-careers/samples/list-1.json"
+}

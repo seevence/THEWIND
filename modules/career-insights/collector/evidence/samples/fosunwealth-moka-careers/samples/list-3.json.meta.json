@@ -1,0 +1,14 @@
+{
+  "sample_id": "954234c48d3ac004",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#5a3119a393c41208",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "954234c48d3ac004670d573be26cc72de7f09b04471c34eb980aeb78c0c7fd86",
+  "captured_at": "2026-12-11T08:35:45.991Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "fosunwealth-moka-careers/samples/list-3.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "47046af4192f72e5",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#1f0ccb4c27491a3f",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "47046af4192f72e5e48e21f0b3cbbcfbe786f5cd59f75b2a43767c9cb65c5a3c",
+  "captured_at": "2026-12-11T08:41:22.844Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "lowpowersemi-moka-careers/samples/list-1.json"
+}

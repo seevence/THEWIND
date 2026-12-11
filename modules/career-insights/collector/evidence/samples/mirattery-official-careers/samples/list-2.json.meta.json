@@ -1,0 +1,15 @@
+{
+  "sample_id": "e1e99472cbcce470",
+  "request_key": "POST https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "e1e99472cbcce470605dc58e24451ffc6b5869e7d14bebc8d6ee6dd882f364ee",
+  "captured_at": "2026-12-11T07:09:13.887Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "mirattery-official-careers/samples/list-2.json"
+}

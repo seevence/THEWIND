@@ -1,0 +1,14 @@
+{
+  "sample_id": "ae113e22eb5d33f7",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#88f510af3daf678f",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "ae113e22eb5d33f77b93ac6f4515054dff76c554bbb36aaa7587d7a3acd068cc",
+  "captured_at": "2026-12-11T08:21:32.284Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "sonoscape-moka-careers/samples/list-3.json"
+}

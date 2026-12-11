@@ -1,0 +1,14 @@
+{
+  "sample_id": "8fb5e92c70f0c63c",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#bc7d0e70cf1dfacf",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "8fb5e92c70f0c63c6396b1b5899184144b453e108644cafeb89088379330c6b7",
+  "captured_at": "2026-12-11T08:29:30.964Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "genrixbio-moka-careers/samples/list-5.json"
+}

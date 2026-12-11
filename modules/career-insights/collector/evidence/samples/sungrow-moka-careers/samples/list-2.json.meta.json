@@ -1,0 +1,14 @@
+{
+  "sample_id": "50c10e1f54be221f",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#397f6c4a36b7a1cf",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "50c10e1f54be221fd1759743b1245d1d9d9d2e5e0e8ea6c04388efc9bad72b18",
+  "captured_at": "2026-12-11T08:11:53.151Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "sungrow-moka-careers/samples/list-2.json"
+}

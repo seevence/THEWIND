@@ -1,0 +1,15 @@
+{
+  "sample_id": "7d68838cac6f2605",
+  "request_key": "POST https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "7d68838cac6f2605e26175aab16273921e9b03c93b5b3cb45b88e942d557411a",
+  "captured_at": "2026-12-11T07:10:31.599Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "tospolighting3-official-careers/samples/list-4.json"
+}

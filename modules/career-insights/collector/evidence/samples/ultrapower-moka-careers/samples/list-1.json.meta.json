@@ -1,0 +1,14 @@
+{
+  "sample_id": "3ac4c68d374dedb7",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#c2ae6c6b95d7d353",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "3ac4c68d374dedb7e3fc5732cbbb0bedd8daf50bba2dc2d3e8144bcf23e8f018",
+  "captured_at": "2026-12-11T11:22:05.116Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-1",
+  "sanitized": true,
+  "body_file": "ultrapower-moka-careers/samples/list-1.json"
+}

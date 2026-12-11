@@ -1,0 +1,15 @@
+{
+  "sample_id": "b2c526620101b68c",
+  "request_key": "POST https://duxact.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://duxact.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://duxact.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "b2c526620101b68c6d3b0c71818e7af0c3d7289bfab4154989aeae7ce4cf2f77",
+  "captured_at": "2026-12-11T07:10:14.395Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "duxact-official-careers/samples/list-2.json"
+}

@@ -1,0 +1,14 @@
+{
+  "sample_id": "5f165ff48f4dd53c",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#e5d9960bde23e5c4",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "5f165ff48f4dd53c1f0e5639cb488789166806ce3087a938f863fdcbe18b68a1",
+  "captured_at": "2026-12-11T08:38:29.730Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-5",
+  "sanitized": true,
+  "body_file": "njskyworth-moka-careers/samples/list-5.json"
+}

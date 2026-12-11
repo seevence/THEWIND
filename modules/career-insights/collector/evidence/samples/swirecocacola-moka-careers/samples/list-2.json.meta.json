@@ -1,0 +1,14 @@
+{
+  "sample_id": "006ce6f738ed9a16",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#a1bdb3db9901500f",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "006ce6f738ed9a16839eaea2eeb14953c5e6da23dba282be51681fe97b5305f8",
+  "captured_at": "2026-12-11T08:27:58.148Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-2",
+  "sanitized": true,
+  "body_file": "swirecocacola-moka-careers/samples/list-2.json"
+}

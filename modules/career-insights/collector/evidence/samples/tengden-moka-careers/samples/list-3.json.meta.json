@@ -1,0 +1,14 @@
+{
+  "sample_id": "7d578c5507b78b00",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#f50ee049e018631a",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "7d578c5507b78b00e0cec3cf75013fad9b681e118e46aacda4eb6b7c2bec4d6d",
+  "captured_at": "2026-12-11T07:53:44.129Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "tengden-moka-careers/samples/list-3.json"
+}

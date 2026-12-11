@@ -29,7 +29,7 @@ background and cached, so pages never call a model.
 
 ## Data sources & license
 
-- Jobs (1,166 enabled sources; three registered sources are disabled: Alibaba returns 403 without auth, ByteDance needs a client-side signature, GHNY's upstream portal is offline): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
+- Jobs (1,660 enabled sources; three registered sources are disabled: Alibaba returns 403 without auth, ByteDance needs a client-side signature, GHNY's upstream portal is offline): official career sites of Tencent, Meituan, Baidu, Huawei, NetEase, Didi, HONOR and China State
   Construction, plus iFLYTEK, Dahua, Inovance, Sunwoda, BOE, Sugon, H3C, Mindray, United Imaging, INVT, SANY,
   Venustech, Xinje, Roborock, Dreame, AAC Technologies, Piotech, SIASUN, EFORT, Hopewind, SofarSolar, Deye,
   Chipone, Mornsun and Unitree, and 27 new companies (public pages, linked back):
@@ -64,10 +64,16 @@ background and cached, so pages never call a model.
     Innosilicon, BESI Semiconductor (屹唐半导体), BPSemi, Centec, SMEE, CFMEE, Fullsemi, CALB, Kaijin, Pudu Robotics,
     Jouav, Lyncon, Kingsoft Cloud, BJSASC, Samsung China, Cnsszn, T-Ray, CIQTEK, Shanghai Sansi, Yaskawa China,
     Dongfeng Nissan, Raytrontek and Luxshare Tech;
-- Feishu Hire portals (224 sources): public Feishu Hire (ATS-X) job JSON with an anonymous CSRF token — no signature,
+- Feishu Hire portals (235 sources): public Feishu Hire (ATS-X) job JSON with an anonymous CSRF token — no signature,
   no CAPTCHA, no reverse engineering. Companies include NIO, Li Auto, XPENG, J&T Express, Haidilao, Poizon, Dongchedi,
   Qunar, Bambu Lab, AGIBOT, ModelBest, Shengshu, AsiaInfo Security, Nations Technologies, AlphaESS and 36 more
   (full list in `FEISHU_SOURCE_SPECS`);
+- Moka portals (434 sources): public Moka JSON behind an AES-128-CBC envelope (key delivered with each response
+  in `necromancer`, IV from the portal `aesIv`), with per-job detail calls when the list omits descriptions.
+  Companies include Geely, Hengrui Pharma, Tesla, China Resources Land, CATL, Dongfeng Motor, Anta, Yuchai,
+  Shokz, Sanhua, KPMG, Volkswagen China, Sanechips, ZTE, Huahong, East Money, Fude Life, SmartSens, Geek+,
+  Xinye Tech, MetaX, TAL, Kehua, China Railway Construction Bridge Bureau, Easpring, Zuoyebang, Envision,
+  Kingsoft Office, Hoymiles, Jointown, Voyah, Huaqin, Autowell, Enflame, Biren, Arm China and Tuya;
 - Policies (42 sources): public documents from the Chinese government portal, NDRC (including its Planning Department
   and national special-plan catalogue), Ministry of Education, the MOHRSS "China Employment Network", Ministry of
   Finance, SASAC, Beijing and Guangdong government portals, and provincial/municipal human-resources, social-security

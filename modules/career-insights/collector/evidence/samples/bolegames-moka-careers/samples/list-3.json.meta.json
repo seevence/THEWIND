@@ -1,0 +1,14 @@
+{
+  "sample_id": "d4dfb7bb1064309a",
+  "request_key": "POST https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2#83134235808e0fbd",
+  "request_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "final_url": "https://app.mokahr.com/api/outer/ats-apply/website/jobs/v2",
+  "http_status": 200,
+  "content_type": "application/json;charset=UTF-8",
+  "body_sha256": "d4dfb7bb1064309a5348eba541003afb36e2b4b5a2ba4c485093e98e84f1dfa4",
+  "captured_at": "2026-12-11T08:00:09.226Z",
+  "collector_version": "collector/0.1.0",
+  "extraction_ref": "list-3",
+  "sanitized": true,
+  "body_file": "bolegames-moka-careers/samples/list-3.json"
+}
