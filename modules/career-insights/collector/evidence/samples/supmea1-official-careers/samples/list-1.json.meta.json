@@ -1,0 +1,15 @@
+{
+  "sample_id": "1e3c12c2168a44c6",
+  "request_key": "POST https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+  "request_url": "https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "1e3c12c2168a44c668a0dc4ac261082e59a9e084ded9447be037c37f049efb4d",
+  "captured_at": "2026-12-11T07:07:41.062Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "supmea1-official-careers/samples/list-1.json"
+}

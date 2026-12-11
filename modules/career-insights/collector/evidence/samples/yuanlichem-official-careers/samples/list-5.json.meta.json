@@ -1,0 +1,15 @@
+{
+  "sample_id": "2ecf79e4b0212a3c",
+  "request_key": "POST https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList#3f005769534d5e1d",
+  "request_url": "https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2ecf79e4b0212a3c8d86c246db4b8a53d79889d0e0f1255a26c344d116b45905",
+  "captured_at": "2026-12-11T07:08:09.159Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "yuanlichem-official-careers/samples/list-5.json"
+}

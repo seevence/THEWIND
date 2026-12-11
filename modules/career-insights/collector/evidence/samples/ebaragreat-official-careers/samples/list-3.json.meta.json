@@ -1,0 +1,15 @@
+{
+  "sample_id": "792f3f68caede597",
+  "request_key": "POST https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+  "request_url": "https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "792f3f68caede597285acdabfdb745a291acbc869a22958e82ad25aadd36a6dc",
+  "captured_at": "2026-12-11T07:11:21.999Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ebaragreat-official-careers/samples/list-3.json"
+}

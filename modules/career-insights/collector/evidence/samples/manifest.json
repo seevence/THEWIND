@@ -1,11 +1,22 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-07T13:37:17.777Z",
+  "generated_at": "2026-12-11T07:14:03.255Z",
   "capture_notes": [
     "note: hwatsing/amphenol/sosen 在招各 1 条（Count=1），各落盘 1 份数据页正文；空页响应与其他源字节相同，受 sample_id 全局唯一约束已跨源去重，配额 required=min(5,1)=1，无缺口。",
     "note: 运行期采集记录（打码 note 与缺口 gap）以 run: 前缀追加到本字段，并同时写 stderr；--only 重抓只替换 run: 条目，规格性说明保留。",
     "note: 稀疏源配额按 min(5, max(1, Count)) 计算（risen 4→4、apsystems 1→1、benq 3→3），不再按 Count+1 计，避免把跨源去重后的空页算成缺份。",
-    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。"
+    "note: 常态采集的 warnings（post_date_int_timestamp 误报、已完成的真实个人数据打码）与缺口 gap 均同时写入本字段和 stderr，warnings 不影响退出码；只有缺口才非零退出。",
+    "run: note: ecidi-official-careers/samples/list-1.json: sanitized=true（redacted:email=4）",
+    "run: note: ecidi-official-careers/samples/list-1.json: 正文与 hdec-official-careers 的样本字节相同（sample_id 需全局唯一），已跳过落盘",
+    "run: note: ecidi-official-careers/samples/list-2.json: sanitized=true（redacted:email=7,contact=1）",
+    "run: note: ecidi-official-careers/samples/list-2.json: 正文与 hdec-official-careers 的样本字节相同（sample_id 需全局唯一），已跳过落盘",
+    "run: note: ecidi-official-careers/samples/list-3.json: sanitized=false（false_positive:post_date_int_timestamp）",
+    "run: note: ecidi-official-careers/samples/list-3.json: 正文与 hdec-official-careers 的样本字节相同（sample_id 需全局唯一），已跳过落盘",
+    "run: note: ecidi-official-careers/samples/list-4.json: sanitized=false（false_positive:post_date_int_timestamp）",
+    "run: note: ecidi-official-careers/samples/list-4.json: 正文与 hdec-official-careers 的样本字节相同（sample_id 需全局唯一），已跳过落盘",
+    "run: note: ecidi-official-careers/samples/list-5.json: sanitized=false（false_positive:post_date_int_timestamp）",
+    "run: note: ecidi-official-careers/samples/list-5.json: 正文与 hdec-official-careers 的样本字节相同（sample_id 需全局唯一），已跳过落盘",
+    "run: gap: ecidi-official-careers: 未取得任何列表样本，证据缺口"
   ],
   "sources": [
     {
@@ -62774,6 +62785,3225 @@
           "extraction_ref": "list-5",
           "body_file": "dedao-feishu-careers/samples/list-5.json",
           "body_sha256": "69505c356fe0f431543aef82a136dade99b529a2307ea8ccb7aea55d0338a941"
+        }
+      ]
+    },
+    {
+      "source_key": "starbucks-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "1885c929b534cb5a",
+          "request_key": "POST https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList#4d51bc56e71a03a6",
+          "request_url": "https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:19.384Z",
+          "extraction_ref": "list-1",
+          "body_file": "starbucks-official-careers/samples/list-1.json",
+          "body_sha256": "1885c929b534cb5adf77e16f22d82a0a9bb84402370339ff366ee4730db5d461"
+        },
+        {
+          "sample_id": "e79e8da5f78dfdab",
+          "request_key": "POST https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+          "request_url": "https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:20.589Z",
+          "extraction_ref": "list-2",
+          "body_file": "starbucks-official-careers/samples/list-2.json",
+          "body_sha256": "e79e8da5f78dfdab82e5a48d23d449f7606b34b0e9255877558e1a703e5e93c4"
+        },
+        {
+          "sample_id": "5f652cff9456acdf",
+          "request_key": "POST https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+          "request_url": "https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:21.899Z",
+          "extraction_ref": "list-3",
+          "body_file": "starbucks-official-careers/samples/list-3.json",
+          "body_sha256": "5f652cff9456acdff7308f11aba7c0e0404d02d5bfb8bbfe8f06eb1000b26cab"
+        },
+        {
+          "sample_id": "5d4a99b5a3b6259b",
+          "request_key": "POST https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+          "request_url": "https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:23.263Z",
+          "extraction_ref": "list-4",
+          "body_file": "starbucks-official-careers/samples/list-4.json",
+          "body_sha256": "5d4a99b5a3b6259b2b431d8ef0e0ce4f33582c94b4303fc75477df19251a5d42"
+        },
+        {
+          "sample_id": "49bc0ce8fe0db5fb",
+          "request_key": "POST https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+          "request_url": "https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:24.612Z",
+          "extraction_ref": "list-5",
+          "body_file": "starbucks-official-careers/samples/list-5.json",
+          "body_sha256": "49bc0ce8fe0db5fbdd9f592d6da506d63ef03895ea282fb3724b5543fca26455"
+        }
+      ]
+    },
+    {
+      "source_key": "xdf-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "64db59806c1da285",
+          "request_key": "POST https://xdf.zhiye.com/api/Jobad/GetJobAdPageList#4d51bc56e71a03a6",
+          "request_url": "https://xdf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:27.725Z",
+          "extraction_ref": "list-1",
+          "body_file": "xdf-official-careers/samples/list-1.json",
+          "body_sha256": "64db59806c1da2851aa0cc8afd7fd26e7c961380d75ef78a2595d4a05a68823b"
+        },
+        {
+          "sample_id": "513aba914bdc41f1",
+          "request_key": "POST https://xdf.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+          "request_url": "https://xdf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:28.878Z",
+          "extraction_ref": "list-2",
+          "body_file": "xdf-official-careers/samples/list-2.json",
+          "body_sha256": "513aba914bdc41f1ac114f582a4d54d24e1684279d01e6561dd9c60e0c86c524"
+        },
+        {
+          "sample_id": "95d68609c251470f",
+          "request_key": "POST https://xdf.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+          "request_url": "https://xdf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:30.030Z",
+          "extraction_ref": "list-3",
+          "body_file": "xdf-official-careers/samples/list-3.json",
+          "body_sha256": "95d68609c251470f056a487bf0942f0d2caf2efee45cf6c531103a772c447a25"
+        },
+        {
+          "sample_id": "7f6a10558c6717fa",
+          "request_key": "POST https://xdf.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+          "request_url": "https://xdf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:31.357Z",
+          "extraction_ref": "list-4",
+          "body_file": "xdf-official-careers/samples/list-4.json",
+          "body_sha256": "7f6a10558c6717fa3f4150c1a892124077590183e1e0503a595bef1f776a35c8"
+        },
+        {
+          "sample_id": "4d7dce4db7c719bd",
+          "request_key": "POST https://xdf.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+          "request_url": "https://xdf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:32.578Z",
+          "extraction_ref": "list-5",
+          "body_file": "xdf-official-careers/samples/list-5.json",
+          "body_sha256": "4d7dce4db7c719bd1c38bf6ce17bf8989402f52bae26d271b6abf8f82e1253a0"
+        }
+      ]
+    },
+    {
+      "source_key": "obiosh-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "ee67fc27cfa8295f",
+          "request_key": "POST https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList#4d51bc56e71a03a6",
+          "request_url": "https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:35.266Z",
+          "extraction_ref": "list-1",
+          "body_file": "obiosh-official-careers/samples/list-1.json",
+          "body_sha256": "ee67fc27cfa8295fe00b72b006112640cf45707468a167cccf962fdbcfdecc3b"
+        },
+        {
+          "sample_id": "6adba5cf54b86128",
+          "request_key": "POST https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+          "request_url": "https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:36.602Z",
+          "extraction_ref": "list-2",
+          "body_file": "obiosh-official-careers/samples/list-2.json",
+          "body_sha256": "6adba5cf54b86128c5b3458b9f35370f5e1218c10269b9d7da814ad18c140bdf"
+        },
+        {
+          "sample_id": "628583fb8bffb932",
+          "request_key": "POST https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+          "request_url": "https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:38.038Z",
+          "extraction_ref": "list-3",
+          "body_file": "obiosh-official-careers/samples/list-3.json",
+          "body_sha256": "628583fb8bffb932387662e94369edf25436ab25e7942dc2a8386322cb014fca"
+        },
+        {
+          "sample_id": "913580c73953dd96",
+          "request_key": "POST https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+          "request_url": "https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:39.321Z",
+          "extraction_ref": "list-4",
+          "body_file": "obiosh-official-careers/samples/list-4.json",
+          "body_sha256": "913580c73953dd964a27c80011cc1e270eb88073269deb1882807a724ae7be08"
+        },
+        {
+          "sample_id": "5c8085be0e8c82d5",
+          "request_key": "POST https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+          "request_url": "https://obiosh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:41.150Z",
+          "extraction_ref": "list-5",
+          "body_file": "obiosh-official-careers/samples/list-5.json",
+          "body_sha256": "5c8085be0e8c82d5d5f46e86770d7cc15960599bdd4f0fda07cc43c99ccee576"
+        }
+      ]
+    },
+    {
+      "source_key": "gangyan1-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "5a7dd218c455e968",
+          "request_key": "POST https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList#4d51bc56e71a03a6",
+          "request_url": "https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:43.802Z",
+          "extraction_ref": "list-1",
+          "body_file": "gangyan1-official-careers/samples/list-1.json",
+          "body_sha256": "5a7dd218c455e9680b0248be906f0220e99f1e9d08157f9dc211b68ca5292b67"
+        },
+        {
+          "sample_id": "acc57771fcecbd00",
+          "request_key": "POST https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+          "request_url": "https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:45.061Z",
+          "extraction_ref": "list-2",
+          "body_file": "gangyan1-official-careers/samples/list-2.json",
+          "body_sha256": "acc57771fcecbd00f02029b2277f871b00af5bc8d61755896cf550392e351da2"
+        },
+        {
+          "sample_id": "ac4167a57b16a72c",
+          "request_key": "POST https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+          "request_url": "https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:46.323Z",
+          "extraction_ref": "list-3",
+          "body_file": "gangyan1-official-careers/samples/list-3.json",
+          "body_sha256": "ac4167a57b16a72c4b69106d9375e270e503ccaec17586ccda681a8f8cdfd817"
+        },
+        {
+          "sample_id": "d6734d5821d0d4f2",
+          "request_key": "POST https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+          "request_url": "https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:47.557Z",
+          "extraction_ref": "list-4",
+          "body_file": "gangyan1-official-careers/samples/list-4.json",
+          "body_sha256": "d6734d5821d0d4f29f3ae5e70dcfb04d90889ba1f0b460254c51aeb882a5f05f"
+        },
+        {
+          "sample_id": "4d83ab708a0e4b1a",
+          "request_key": "POST https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+          "request_url": "https://gangyan1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:48.879Z",
+          "extraction_ref": "list-5",
+          "body_file": "gangyan1-official-careers/samples/list-5.json",
+          "body_sha256": "4d83ab708a0e4b1a8b29c98721c66b63458809f0b12118fcfd8eed6ce35e2b36"
+        }
+      ]
+    },
+    {
+      "source_key": "jlcehr-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "352d1fbe72404dd6",
+          "request_key": "POST https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList#4d51bc56e71a03a6",
+          "request_url": "https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:52.925Z",
+          "extraction_ref": "list-1",
+          "body_file": "jlcehr-official-careers/samples/list-1.json",
+          "body_sha256": "352d1fbe72404dd6b3b33c2346cef0c7656fdc91ca307fbae05ebe70fd88adb0"
+        },
+        {
+          "sample_id": "1098ee74a98faa87",
+          "request_key": "POST https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList#eef126edab5fad8d",
+          "request_url": "https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:54.142Z",
+          "extraction_ref": "list-2",
+          "body_file": "jlcehr-official-careers/samples/list-2.json",
+          "body_sha256": "1098ee74a98faa871d5f5905d9f834883a6587eb9d63686fc15474cc2503e1cb"
+        },
+        {
+          "sample_id": "e0c6ef87645b2675",
+          "request_key": "POST https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+          "request_url": "https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:55.432Z",
+          "extraction_ref": "list-3",
+          "body_file": "jlcehr-official-careers/samples/list-3.json",
+          "body_sha256": "e0c6ef87645b2675de13ad61dc4a799870f2da3fc86a86c3d5a836e238526bae"
+        },
+        {
+          "sample_id": "259a3026ba32cb70",
+          "request_key": "POST https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList#d98d7f62b5dc00c4",
+          "request_url": "https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:56.688Z",
+          "extraction_ref": "list-4",
+          "body_file": "jlcehr-official-careers/samples/list-4.json",
+          "body_sha256": "259a3026ba32cb70dc3de57cbe1085eef46926618bc6c34c5e7995e98e265657"
+        },
+        {
+          "sample_id": "255a5b48ed194c5a",
+          "request_key": "POST https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList#0fa5cb23a9469291",
+          "request_url": "https://jlcehr.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:05:57.882Z",
+          "extraction_ref": "list-5",
+          "body_file": "jlcehr-official-careers/samples/list-5.json",
+          "body_sha256": "255a5b48ed194c5a1e35d7039817efc61979674ba6f32ad3a0b63ed92e5d6a66"
+        }
+      ]
+    },
+    {
+      "source_key": "medkeyclinical1-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "befaf202b9431e48",
+          "request_key": "POST https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList#04b874ebc1aa2222",
+          "request_url": "https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:00.415Z",
+          "extraction_ref": "list-1",
+          "body_file": "medkeyclinical1-official-careers/samples/list-1.json",
+          "body_sha256": "befaf202b9431e48fc61314e8addfb17ffeb3af56d65769401812ae694649115"
+        },
+        {
+          "sample_id": "9bc4d3710f75cb36",
+          "request_key": "POST https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList#47a399bd14ee7c43",
+          "request_url": "https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:01.668Z",
+          "extraction_ref": "list-2",
+          "body_file": "medkeyclinical1-official-careers/samples/list-2.json",
+          "body_sha256": "9bc4d3710f75cb36e8a7f90a2c8831c5d3514a16f43b6ce0628713bc9e6635e9"
+        },
+        {
+          "sample_id": "f41440bc25a8adee",
+          "request_key": "POST https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList#ade587f2ffea0bce",
+          "request_url": "https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:02.924Z",
+          "extraction_ref": "list-3",
+          "body_file": "medkeyclinical1-official-careers/samples/list-3.json",
+          "body_sha256": "f41440bc25a8adee5e18342312212a878a5bf0dc74cc70abe38a9d17ded5b336"
+        },
+        {
+          "sample_id": "fa55401b15307d35",
+          "request_key": "POST https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList#f73eded52f92b0ae",
+          "request_url": "https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:04.246Z",
+          "extraction_ref": "list-4",
+          "body_file": "medkeyclinical1-official-careers/samples/list-4.json",
+          "body_sha256": "fa55401b15307d355d49f80ed770fcb50a98e7162c9eef07d997067dd74d87b8"
+        },
+        {
+          "sample_id": "e26ad0e003b1bff0",
+          "request_key": "POST https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList#c93bf12b49ad41f5",
+          "request_url": "https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:05.554Z",
+          "extraction_ref": "list-5",
+          "body_file": "medkeyclinical1-official-careers/samples/list-5.json",
+          "body_sha256": "e26ad0e003b1bff04326d81fb7ce7e781fcaa83921f353403332f7c4477b0123"
+        }
+      ]
+    },
+    {
+      "source_key": "jiaoyinguoji-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "327cdd9214de2f88",
+          "request_key": "POST https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList#6a312334c4af3ba0",
+          "request_url": "https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:08.052Z",
+          "extraction_ref": "list-1",
+          "body_file": "jiaoyinguoji-official-careers/samples/list-1.json",
+          "body_sha256": "327cdd9214de2f88cadb371dadc2e14bf2aea2985a455ff08e37878553202c54"
+        },
+        {
+          "sample_id": "367a884acf84c0a5",
+          "request_key": "POST https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList#46a0cabfefc5a765",
+          "request_url": "https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:09.360Z",
+          "extraction_ref": "list-2",
+          "body_file": "jiaoyinguoji-official-careers/samples/list-2.json",
+          "body_sha256": "367a884acf84c0a53bc227b787f87eda4ae189e3c8df96799954de69415dcbf8"
+        },
+        {
+          "sample_id": "32309eb7009e447c",
+          "request_key": "POST https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList#55c32db057a9c033",
+          "request_url": "https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:10.806Z",
+          "extraction_ref": "list-3",
+          "body_file": "jiaoyinguoji-official-careers/samples/list-3.json",
+          "body_sha256": "32309eb7009e447c484987851a9a4f96197670093dae29129a107430f316119e"
+        },
+        {
+          "sample_id": "e6e4487b5a8e0cae",
+          "request_key": "POST https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList#f54cd903b827c92b",
+          "request_url": "https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:12.029Z",
+          "extraction_ref": "list-4",
+          "body_file": "jiaoyinguoji-official-careers/samples/list-4.json",
+          "body_sha256": "e6e4487b5a8e0caee15e152990d3d7f90ffa57e3d4c15aba4fc389ea3a6a0220"
+        },
+        {
+          "sample_id": "628217e2d7d12a49",
+          "request_key": "POST https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList#5851a60b66f7ea4f",
+          "request_url": "https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:13.218Z",
+          "extraction_ref": "list-5",
+          "body_file": "jiaoyinguoji-official-careers/samples/list-5.json",
+          "body_sha256": "628217e2d7d12a49e8dfcbe220794947f2dc7958b05b587e0c9f2f9b39a07a08"
+        }
+      ]
+    },
+    {
+      "source_key": "thupdi1-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "09712e1ef0a2ef9b",
+          "request_key": "POST https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList#6a312334c4af3ba0",
+          "request_url": "https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:16.006Z",
+          "extraction_ref": "list-1",
+          "body_file": "thupdi1-official-careers/samples/list-1.json",
+          "body_sha256": "09712e1ef0a2ef9b7d38d0fb2fb7bc6a9728f5bab46c291e3decfcfa75275d38"
+        },
+        {
+          "sample_id": "364915b48e1c9c4f",
+          "request_key": "POST https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList#46a0cabfefc5a765",
+          "request_url": "https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:17.209Z",
+          "extraction_ref": "list-2",
+          "body_file": "thupdi1-official-careers/samples/list-2.json",
+          "body_sha256": "364915b48e1c9c4f1204d04f4e5711cb8f856be67a24b82be13e07fa4f0b2781"
+        },
+        {
+          "sample_id": "a248a6cc450da44a",
+          "request_key": "POST https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList#55c32db057a9c033",
+          "request_url": "https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:18.448Z",
+          "extraction_ref": "list-3",
+          "body_file": "thupdi1-official-careers/samples/list-3.json",
+          "body_sha256": "a248a6cc450da44aeb408915f9e6827813adac188b9e33f16d1cad0677285ab2"
+        },
+        {
+          "sample_id": "a1fde607938af294",
+          "request_key": "POST https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList#f54cd903b827c92b",
+          "request_url": "https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:19.618Z",
+          "extraction_ref": "list-4",
+          "body_file": "thupdi1-official-careers/samples/list-4.json",
+          "body_sha256": "a1fde607938af29497c41c543aab2d823644bf5eca7a9a29b4c3af256ffd2a3a"
+        },
+        {
+          "sample_id": "f8ffd95592d1316b",
+          "request_key": "POST https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList#5851a60b66f7ea4f",
+          "request_url": "https://thupdi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:20.838Z",
+          "extraction_ref": "list-5",
+          "body_file": "thupdi1-official-careers/samples/list-5.json",
+          "body_sha256": "f8ffd95592d1316b200485ac31221fa7c1327584b0d86a942ea5d58f11089ea9"
+        }
+      ]
+    },
+    {
+      "source_key": "cixin-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "88ef31f04cfb7a54",
+          "request_key": "POST https://cixin.zhiye.com/api/Jobad/GetJobAdPageList#ebea0f1c548e1265",
+          "request_url": "https://cixin.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:23.642Z",
+          "extraction_ref": "list-1",
+          "body_file": "cixin-official-careers/samples/list-1.json",
+          "body_sha256": "88ef31f04cfb7a542632bdadd05aba53f9acb062a2c0fb58fcc3fca15090891b"
+        },
+        {
+          "sample_id": "022b27182556d87e",
+          "request_key": "POST https://cixin.zhiye.com/api/Jobad/GetJobAdPageList#a5bc8696d69287f7",
+          "request_url": "https://cixin.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:24.900Z",
+          "extraction_ref": "list-2",
+          "body_file": "cixin-official-careers/samples/list-2.json",
+          "body_sha256": "022b27182556d87eac2c7d9a2a99a74bb32f22a7f827973f2b75e6c8684058fc"
+        },
+        {
+          "sample_id": "21ba37c5e527f336",
+          "request_key": "POST https://cixin.zhiye.com/api/Jobad/GetJobAdPageList#0722c642a91614a5",
+          "request_url": "https://cixin.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:26.224Z",
+          "extraction_ref": "list-3",
+          "body_file": "cixin-official-careers/samples/list-3.json",
+          "body_sha256": "21ba37c5e527f336e87b5417c994202d3afe0c9dfc411960d1ba7ba2f46356b4"
+        },
+        {
+          "sample_id": "f9556c01c12d862d",
+          "request_key": "POST https://cixin.zhiye.com/api/Jobad/GetJobAdPageList#9c0244c5b0bd11e5",
+          "request_url": "https://cixin.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:27.473Z",
+          "extraction_ref": "list-4",
+          "body_file": "cixin-official-careers/samples/list-4.json",
+          "body_sha256": "f9556c01c12d862d32633282afa0d3a35d553e00ed062c58f1ef0b8783e611c0"
+        },
+        {
+          "sample_id": "1a9e96747444135f",
+          "request_key": "POST https://cixin.zhiye.com/api/Jobad/GetJobAdPageList#4f2547bf50b88d50",
+          "request_url": "https://cixin.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:28.687Z",
+          "extraction_ref": "list-5",
+          "body_file": "cixin-official-careers/samples/list-5.json",
+          "body_sha256": "1a9e96747444135f381b0815966656e407b694774381fca6f598d23aca98ecf7"
+        }
+      ]
+    },
+    {
+      "source_key": "treatgut-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "ca42e7f0af435a58",
+          "request_key": "POST https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList#e8654261d04515b1",
+          "request_url": "https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:31.681Z",
+          "extraction_ref": "list-1",
+          "body_file": "treatgut-official-careers/samples/list-1.json",
+          "body_sha256": "ca42e7f0af435a582d4f39c79c2afe275163ae516ca50aa3455ca7f49c86d68d"
+        },
+        {
+          "sample_id": "ef39d29493e2d95e",
+          "request_key": "POST https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList#c8da36a6fe85a9e3",
+          "request_url": "https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:32.955Z",
+          "extraction_ref": "list-2",
+          "body_file": "treatgut-official-careers/samples/list-2.json",
+          "body_sha256": "ef39d29493e2d95ec4fc1a7ea3a274363c7378175ae8841c53920a56d5663f04"
+        },
+        {
+          "sample_id": "172b6cd2a5f83496",
+          "request_key": "POST https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList#7f25ff3c4b555e2d",
+          "request_url": "https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:34.353Z",
+          "extraction_ref": "list-3",
+          "body_file": "treatgut-official-careers/samples/list-3.json",
+          "body_sha256": "172b6cd2a5f83496b826a0a6545e3b8a372b57f4cd465a0ba9dcda9a4b95790c"
+        },
+        {
+          "sample_id": "7be233879cc5a991",
+          "request_key": "POST https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList#f35c656394940c82",
+          "request_url": "https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:35.583Z",
+          "extraction_ref": "list-4",
+          "body_file": "treatgut-official-careers/samples/list-4.json",
+          "body_sha256": "7be233879cc5a991fdba1ec180aff66c2f9753b6f36eb673cecb84b250aabc48"
+        },
+        {
+          "sample_id": "229752e62b4cd404",
+          "request_key": "POST https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList#cbe70e973b96c409",
+          "request_url": "https://treatgut.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:36.746Z",
+          "extraction_ref": "list-5",
+          "body_file": "treatgut-official-careers/samples/list-5.json",
+          "body_sha256": "229752e62b4cd40484400e5d716d8896f16851fb5622f99526bbbafa073d079e"
+        }
+      ]
+    },
+    {
+      "source_key": "sunwave-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "31e308dd7187e5a2",
+          "request_key": "POST https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList#e8654261d04515b1",
+          "request_url": "https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:40.626Z",
+          "extraction_ref": "list-1",
+          "body_file": "sunwave-official-careers/samples/list-1.json",
+          "body_sha256": "31e308dd7187e5a21ac980d1290f282df847bbc326a5ef8954f9ba2260759c73"
+        },
+        {
+          "sample_id": "4a59ed703bcd55fe",
+          "request_key": "POST https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList#c8da36a6fe85a9e3",
+          "request_url": "https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:41.817Z",
+          "extraction_ref": "list-2",
+          "body_file": "sunwave-official-careers/samples/list-2.json",
+          "body_sha256": "4a59ed703bcd55fed64e447e1de4e427d78fb303acf4a73c2f74b5b11bd4225a"
+        },
+        {
+          "sample_id": "186c3183c6656555",
+          "request_key": "POST https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList#7f25ff3c4b555e2d",
+          "request_url": "https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:42.981Z",
+          "extraction_ref": "list-3",
+          "body_file": "sunwave-official-careers/samples/list-3.json",
+          "body_sha256": "186c3183c6656555412318e4e2daec79dca280c6285f2be8fdcf33466f071db0"
+        },
+        {
+          "sample_id": "080e147e2187404c",
+          "request_key": "POST https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList#f35c656394940c82",
+          "request_url": "https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:44.201Z",
+          "extraction_ref": "list-4",
+          "body_file": "sunwave-official-careers/samples/list-4.json",
+          "body_sha256": "080e147e2187404c3964a75943c9fde1b4192e77e026aa03b020da93a336a024"
+        },
+        {
+          "sample_id": "f685fbb8a85bc0ee",
+          "request_key": "POST https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList#cbe70e973b96c409",
+          "request_url": "https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:45.391Z",
+          "extraction_ref": "list-5",
+          "body_file": "sunwave-official-careers/samples/list-5.json",
+          "body_sha256": "f685fbb8a85bc0ee104c7f03b1a1fc3d5096ca057a60a689591e2c7ca142d578"
+        }
+      ]
+    },
+    {
+      "source_key": "ctf-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "847e02d21e4ac6e2",
+          "request_key": "POST https://ctf.zhiye.com/api/Jobad/GetJobAdPageList#a410e33463645b58",
+          "request_url": "https://ctf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:47.994Z",
+          "extraction_ref": "list-1",
+          "body_file": "ctf-official-careers/samples/list-1.json",
+          "body_sha256": "847e02d21e4ac6e2766aab8c137a7ece7d5751402c093d8e19a181722856387c"
+        },
+        {
+          "sample_id": "33d27b60cf602e62",
+          "request_key": "POST https://ctf.zhiye.com/api/Jobad/GetJobAdPageList#83b5c79698ed7f09",
+          "request_url": "https://ctf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:49.147Z",
+          "extraction_ref": "list-2",
+          "body_file": "ctf-official-careers/samples/list-2.json",
+          "body_sha256": "33d27b60cf602e62908582c5f75ab5fcd20c9b9e2a1dac25e56ffcbcad348aef"
+        },
+        {
+          "sample_id": "1d82978a72bd15c4",
+          "request_key": "POST https://ctf.zhiye.com/api/Jobad/GetJobAdPageList#a71d91b7237d48c6",
+          "request_url": "https://ctf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:50.319Z",
+          "extraction_ref": "list-3",
+          "body_file": "ctf-official-careers/samples/list-3.json",
+          "body_sha256": "1d82978a72bd15c49aefa69001db58bbab7b12abb02a201a8ea7afdc70bf2240"
+        },
+        {
+          "sample_id": "0cc9f75a330e2124",
+          "request_key": "POST https://ctf.zhiye.com/api/Jobad/GetJobAdPageList#8d26adfeefef8ee5",
+          "request_url": "https://ctf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:51.496Z",
+          "extraction_ref": "list-4",
+          "body_file": "ctf-official-careers/samples/list-4.json",
+          "body_sha256": "0cc9f75a330e2124697c2ad7f5db552559ec8aa8dd872ca82b508d3b10a4e0bf"
+        },
+        {
+          "sample_id": "91bb517bafb2287e",
+          "request_key": "POST https://ctf.zhiye.com/api/Jobad/GetJobAdPageList#12909e1c78ebf994",
+          "request_url": "https://ctf.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:52.673Z",
+          "extraction_ref": "list-5",
+          "body_file": "ctf-official-careers/samples/list-5.json",
+          "body_sha256": "91bb517bafb2287e31057a231e3f6a16868a03ff0180bb7bd9b1c0b8b574935b"
+        }
+      ]
+    },
+    {
+      "source_key": "bbctg-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "a1e84c58e7cd3ba4",
+          "request_key": "POST https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList#a410e33463645b58",
+          "request_url": "https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:55.344Z",
+          "extraction_ref": "list-1",
+          "body_file": "bbctg-official-careers/samples/list-1.json",
+          "body_sha256": "a1e84c58e7cd3ba4eccdb89bb465db410f9b4864adca9ff6ea07a23784f88640"
+        },
+        {
+          "sample_id": "53dcd46639a2953c",
+          "request_key": "POST https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList#83b5c79698ed7f09",
+          "request_url": "https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:56.502Z",
+          "extraction_ref": "list-2",
+          "body_file": "bbctg-official-careers/samples/list-2.json",
+          "body_sha256": "53dcd46639a2953c762c14a9e3e8424900b2905ca304b0f9958bd89b53a1a454"
+        },
+        {
+          "sample_id": "5a77849117cdc456",
+          "request_key": "POST https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList#a71d91b7237d48c6",
+          "request_url": "https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:57.674Z",
+          "extraction_ref": "list-3",
+          "body_file": "bbctg-official-careers/samples/list-3.json",
+          "body_sha256": "5a77849117cdc456128fc035cc7e2e5867f0e13aa25f239219cce3bd1cd5dc7f"
+        },
+        {
+          "sample_id": "2db2c1550ae9122a",
+          "request_key": "POST https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList#8d26adfeefef8ee5",
+          "request_url": "https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:06:58.842Z",
+          "extraction_ref": "list-4",
+          "body_file": "bbctg-official-careers/samples/list-4.json",
+          "body_sha256": "2db2c1550ae9122a0e94fec2e4036a2b73c5f483b2afdbdd9517b1226ae25c1d"
+        },
+        {
+          "sample_id": "e99fe4d8fa09cf4e",
+          "request_key": "POST https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList#12909e1c78ebf994",
+          "request_url": "https://bbctg.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:00.013Z",
+          "extraction_ref": "list-5",
+          "body_file": "bbctg-official-careers/samples/list-5.json",
+          "body_sha256": "e99fe4d8fa09cf4e5c4f293ad122e99581e59e68242e02ded8b9ae535b508189"
+        }
+      ]
+    },
+    {
+      "source_key": "felicitysolar-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "e6e09c108aa4fdd2",
+          "request_key": "POST https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList#746a3df2ed790c18",
+          "request_url": "https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:02.632Z",
+          "extraction_ref": "list-1",
+          "body_file": "felicitysolar-official-careers/samples/list-1.json",
+          "body_sha256": "e6e09c108aa4fdd2048522ce3f4d68a4f6dd11a54c1e21bde2465f54e3bf6b76"
+        },
+        {
+          "sample_id": "167fad61d9024fc5",
+          "request_key": "POST https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList#80ae64aa32e77605",
+          "request_url": "https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:03.754Z",
+          "extraction_ref": "list-2",
+          "body_file": "felicitysolar-official-careers/samples/list-2.json",
+          "body_sha256": "167fad61d9024fc5346f32e59ddca15883e4ff20496f6a5ce5f008f2acc798f3"
+        },
+        {
+          "sample_id": "5c27a83910c6811b",
+          "request_key": "POST https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList#80c4bdd9608d4575",
+          "request_url": "https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:05.221Z",
+          "extraction_ref": "list-3",
+          "body_file": "felicitysolar-official-careers/samples/list-3.json",
+          "body_sha256": "5c27a83910c6811bb4d7263252c444f52a604d1c14cffaf5c7f1e6e6e2751eff"
+        },
+        {
+          "sample_id": "eaaa8872a37c1be3",
+          "request_key": "POST https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList#eb4175bdf3a11f7e",
+          "request_url": "https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:06.489Z",
+          "extraction_ref": "list-4",
+          "body_file": "felicitysolar-official-careers/samples/list-4.json",
+          "body_sha256": "eaaa8872a37c1be3289ff2439378e954132759782d863be08b0bc96761b2e9b8"
+        },
+        {
+          "sample_id": "3f6f76b1de59ede6",
+          "request_key": "POST https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList#aa4a0f06fe2fe97f",
+          "request_url": "https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:07.674Z",
+          "extraction_ref": "list-5",
+          "body_file": "felicitysolar-official-careers/samples/list-5.json",
+          "body_sha256": "3f6f76b1de59ede6ac9b6bae1bc79445b184960dccd6607bd9915555a2e85533"
+        }
+      ]
+    },
+    {
+      "source_key": "thdk-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "2e6fd3d312eb753d",
+          "request_key": "POST https://thdk.zhiye.com/api/Jobad/GetJobAdPageList#746a3df2ed790c18",
+          "request_url": "https://thdk.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:10.472Z",
+          "extraction_ref": "list-1",
+          "body_file": "thdk-official-careers/samples/list-1.json",
+          "body_sha256": "2e6fd3d312eb753d1db68a6981797f9240261fbe7ee8302248b5a4cebacf2944"
+        },
+        {
+          "sample_id": "710d442477b2151b",
+          "request_key": "POST https://thdk.zhiye.com/api/Jobad/GetJobAdPageList#80ae64aa32e77605",
+          "request_url": "https://thdk.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:11.625Z",
+          "extraction_ref": "list-2",
+          "body_file": "thdk-official-careers/samples/list-2.json",
+          "body_sha256": "710d442477b2151b23495d68fd22331c58c179282f482c60217d2136bbdf5364"
+        },
+        {
+          "sample_id": "326cd7cf52b102c8",
+          "request_key": "POST https://thdk.zhiye.com/api/Jobad/GetJobAdPageList#80c4bdd9608d4575",
+          "request_url": "https://thdk.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:12.834Z",
+          "extraction_ref": "list-3",
+          "body_file": "thdk-official-careers/samples/list-3.json",
+          "body_sha256": "326cd7cf52b102c80b72c556062d42fd1e4ceb278b0799876b2697b036b9a26f"
+        },
+        {
+          "sample_id": "ddd1dc703da58a2c",
+          "request_key": "POST https://thdk.zhiye.com/api/Jobad/GetJobAdPageList#eb4175bdf3a11f7e",
+          "request_url": "https://thdk.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:14.066Z",
+          "extraction_ref": "list-4",
+          "body_file": "thdk-official-careers/samples/list-4.json",
+          "body_sha256": "ddd1dc703da58a2cf4d6cb24f3a0c9813ef9209a0ea6196fa758c0ba84dd183d"
+        },
+        {
+          "sample_id": "0ffb1706c944bc3f",
+          "request_key": "POST https://thdk.zhiye.com/api/Jobad/GetJobAdPageList#aa4a0f06fe2fe97f",
+          "request_url": "https://thdk.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:15.267Z",
+          "extraction_ref": "list-5",
+          "body_file": "thdk-official-careers/samples/list-5.json",
+          "body_sha256": "0ffb1706c944bc3fb70d4a9444d1d5bfd52bb366dc5d3e26ff97fcea0ff130cd"
+        }
+      ]
+    },
+    {
+      "source_key": "weimeizi-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "403e79ecb02284d1",
+          "request_key": "POST https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList#687f60b645617a4a",
+          "request_url": "https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:17.877Z",
+          "extraction_ref": "list-1",
+          "body_file": "weimeizi-official-careers/samples/list-1.json",
+          "body_sha256": "403e79ecb02284d11d57be8ac11bc1b4bc3d699852a44d6414f4cdf84420edd6"
+        },
+        {
+          "sample_id": "5b4cde9afb16c17e",
+          "request_key": "POST https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList#e5c81b01bfdd4f20",
+          "request_url": "https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:19.108Z",
+          "extraction_ref": "list-2",
+          "body_file": "weimeizi-official-careers/samples/list-2.json",
+          "body_sha256": "5b4cde9afb16c17ee9b158aff225e404b3f50f8c51ce9eede26136af1e631cdd"
+        },
+        {
+          "sample_id": "33d3947a04063980",
+          "request_key": "POST https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList#14051421d212947d",
+          "request_url": "https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:20.291Z",
+          "extraction_ref": "list-3",
+          "body_file": "weimeizi-official-careers/samples/list-3.json",
+          "body_sha256": "33d3947a0406398078d1ac3b9b3b49bb0a0cd918d186ac54db271c69b91d1a9b"
+        },
+        {
+          "sample_id": "3ccde9f807371d7c",
+          "request_key": "POST https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList#cd2b8dd81699b7df",
+          "request_url": "https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:21.552Z",
+          "extraction_ref": "list-4",
+          "body_file": "weimeizi-official-careers/samples/list-4.json",
+          "body_sha256": "3ccde9f807371d7cf0aca852c9e9e0d28143d0628ccadbcda67f010cdda5b9df"
+        },
+        {
+          "sample_id": "4249796bb98fb4a2",
+          "request_key": "POST https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList#989d936862858f96",
+          "request_url": "https://weimeizi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:23.027Z",
+          "extraction_ref": "list-5",
+          "body_file": "weimeizi-official-careers/samples/list-5.json",
+          "body_sha256": "4249796bb98fb4a252bf1a46c62346dca8f4ca0993b991e934ceb343066854ee"
+        }
+      ]
+    },
+    {
+      "source_key": "haers-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "7f8c92ee615e4a3f",
+          "request_key": "POST https://haers.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+          "request_url": "https://haers.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:25.926Z",
+          "extraction_ref": "list-1",
+          "body_file": "haers-official-careers/samples/list-1.json",
+          "body_sha256": "7f8c92ee615e4a3f1f0accb52cc6127bd3c40cab25b1e7a8e2311e0894738646"
+        },
+        {
+          "sample_id": "1597931b2e3c44f0",
+          "request_key": "POST https://haers.zhiye.com/api/Jobad/GetJobAdPageList#f0ef0cf705b8dd57",
+          "request_url": "https://haers.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:27.070Z",
+          "extraction_ref": "list-2",
+          "body_file": "haers-official-careers/samples/list-2.json",
+          "body_sha256": "1597931b2e3c44f052e2a07ff1ccda00c08b752d79c9e742fa7dce0081c8ff7a"
+        },
+        {
+          "sample_id": "fafa855543e36b5f",
+          "request_key": "POST https://haers.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+          "request_url": "https://haers.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:28.225Z",
+          "extraction_ref": "list-3",
+          "body_file": "haers-official-careers/samples/list-3.json",
+          "body_sha256": "fafa855543e36b5f05a587b3ce2b7cc27e7cb89e252661c460d52ca5075175a3"
+        },
+        {
+          "sample_id": "2d5abd7d57c9335e",
+          "request_key": "POST https://haers.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+          "request_url": "https://haers.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:29.439Z",
+          "extraction_ref": "list-4",
+          "body_file": "haers-official-careers/samples/list-4.json",
+          "body_sha256": "2d5abd7d57c9335e05dff810b5d0abbbc38df7527f7173be948365fff353a6f1"
+        },
+        {
+          "sample_id": "69abf0de6f4bd182",
+          "request_key": "POST https://haers.zhiye.com/api/Jobad/GetJobAdPageList#d08c1089bfe061ff",
+          "request_url": "https://haers.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:30.658Z",
+          "extraction_ref": "list-5",
+          "body_file": "haers-official-careers/samples/list-5.json",
+          "body_sha256": "69abf0de6f4bd18252c0b78528e4ec0f99dd068030068f64c18ed1ebfdab2c77"
+        }
+      ]
+    },
+    {
+      "source_key": "xlmec-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "fbf088ba60c02466",
+          "request_key": "POST https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+          "request_url": "https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:33.947Z",
+          "extraction_ref": "list-1",
+          "body_file": "xlmec-official-careers/samples/list-1.json",
+          "body_sha256": "fbf088ba60c024666722f5ca3940054b04446b63fb89ee842acd161744bb2ec9"
+        },
+        {
+          "sample_id": "9cd3344a17ebf9dc",
+          "request_key": "POST https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList#f0ef0cf705b8dd57",
+          "request_url": "https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:35.081Z",
+          "extraction_ref": "list-2",
+          "body_file": "xlmec-official-careers/samples/list-2.json",
+          "body_sha256": "9cd3344a17ebf9dcb0813e64803ac6d0ec72365ff29d9af54d47e58f7cc4fc76"
+        },
+        {
+          "sample_id": "39d2eaaa1c9997e8",
+          "request_key": "POST https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+          "request_url": "https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:36.230Z",
+          "extraction_ref": "list-3",
+          "body_file": "xlmec-official-careers/samples/list-3.json",
+          "body_sha256": "39d2eaaa1c9997e8530a4dbd34360fddc5870d8c78c7439f3055ee10e2c73f34"
+        },
+        {
+          "sample_id": "bcba447193143bc1",
+          "request_key": "POST https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+          "request_url": "https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:37.404Z",
+          "extraction_ref": "list-4",
+          "body_file": "xlmec-official-careers/samples/list-4.json",
+          "body_sha256": "bcba447193143bc1a62630b29e603f294da1af835c641b19ac46c64be93f7062"
+        },
+        {
+          "sample_id": "144ff0fd8363f0b0",
+          "request_key": "POST https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList#d08c1089bfe061ff",
+          "request_url": "https://xlmec.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:38.531Z",
+          "extraction_ref": "list-5",
+          "body_file": "xlmec-official-careers/samples/list-5.json",
+          "body_sha256": "144ff0fd8363f0b08a4ffd98fa29a00a2c2eb7f226d3edf2c5e51c6db5bc4ba6"
+        }
+      ]
+    },
+    {
+      "source_key": "supmea1-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "1e3c12c2168a44c6",
+          "request_key": "POST https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+          "request_url": "https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:41.062Z",
+          "extraction_ref": "list-1",
+          "body_file": "supmea1-official-careers/samples/list-1.json",
+          "body_sha256": "1e3c12c2168a44c668a0dc4ac261082e59a9e084ded9447be037c37f049efb4d"
+        },
+        {
+          "sample_id": "f96e085520c7f412",
+          "request_key": "POST https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList#f0ef0cf705b8dd57",
+          "request_url": "https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:42.183Z",
+          "extraction_ref": "list-2",
+          "body_file": "supmea1-official-careers/samples/list-2.json",
+          "body_sha256": "f96e085520c7f412d317e716c3128fd56abd838f2b8bf5e1a6b89bc65215e332"
+        },
+        {
+          "sample_id": "22c94b61b1d34ef5",
+          "request_key": "POST https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+          "request_url": "https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:43.341Z",
+          "extraction_ref": "list-3",
+          "body_file": "supmea1-official-careers/samples/list-3.json",
+          "body_sha256": "22c94b61b1d34ef5651ea585b2e5952d6c3a2bd91409827fae2e631799a36c56"
+        },
+        {
+          "sample_id": "e21d2fa919d835bd",
+          "request_key": "POST https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+          "request_url": "https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:44.512Z",
+          "extraction_ref": "list-4",
+          "body_file": "supmea1-official-careers/samples/list-4.json",
+          "body_sha256": "e21d2fa919d835bd8b7e5cb2d8e626f16137876e70a647eb24a36f2e9812c239"
+        },
+        {
+          "sample_id": "a6a3b2e3eef115f8",
+          "request_key": "POST https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList#d08c1089bfe061ff",
+          "request_url": "https://supmea1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:45.694Z",
+          "extraction_ref": "list-5",
+          "body_file": "supmea1-official-careers/samples/list-5.json",
+          "body_sha256": "a6a3b2e3eef115f89c1cf0752c6102df64525c6d72a59d684e4bb1ab205bec42"
+        }
+      ]
+    },
+    {
+      "source_key": "bozhon4-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "08369fa2753b2682",
+          "request_key": "POST https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList#bec9cc01998f3fba",
+          "request_url": "https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:48.417Z",
+          "extraction_ref": "list-1",
+          "body_file": "bozhon4-official-careers/samples/list-1.json",
+          "body_sha256": "08369fa2753b2682397488a14bad2a18c3119e9d79441cbcaa61e84fb234c33e"
+        },
+        {
+          "sample_id": "45e1aed5626e8478",
+          "request_key": "POST https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList#f0ef0cf705b8dd57",
+          "request_url": "https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:49.615Z",
+          "extraction_ref": "list-2",
+          "body_file": "bozhon4-official-careers/samples/list-2.json",
+          "body_sha256": "45e1aed5626e8478104259caa31210e4de81bb4fb4a4bea5956267bfa0423619"
+        },
+        {
+          "sample_id": "227e402749a58c36",
+          "request_key": "POST https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList#372b57067309eb96",
+          "request_url": "https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:50.938Z",
+          "extraction_ref": "list-3",
+          "body_file": "bozhon4-official-careers/samples/list-3.json",
+          "body_sha256": "227e402749a58c368ef2aca2d6743f56afcfed2eae09a338f0cbb05ad4739fdb"
+        },
+        {
+          "sample_id": "34939694d983941c",
+          "request_key": "POST https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList#29ea329c45de1d13",
+          "request_url": "https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:52.187Z",
+          "extraction_ref": "list-4",
+          "body_file": "bozhon4-official-careers/samples/list-4.json",
+          "body_sha256": "34939694d983941c832db5e58c7f1d84df46345b74efd9f4550504d0165e398d"
+        },
+        {
+          "sample_id": "41a5e24ba5fd6745",
+          "request_key": "POST https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList#d08c1089bfe061ff",
+          "request_url": "https://bozhon4.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:53.405Z",
+          "extraction_ref": "list-5",
+          "body_file": "bozhon4-official-careers/samples/list-5.json",
+          "body_sha256": "41a5e24ba5fd67451d51349dd508cb064c1973d304968bf55c775d7624539eda"
+        }
+      ]
+    },
+    {
+      "source_key": "shimaowy-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "b67fa631f0572432",
+          "request_key": "POST https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList#0bdf817751575fdc",
+          "request_url": "https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:56.563Z",
+          "extraction_ref": "list-1",
+          "body_file": "shimaowy-official-careers/samples/list-1.json",
+          "body_sha256": "b67fa631f0572432537d44e5c8cec5c5ca43f0bcf3b1e86a9946b60d62143517"
+        },
+        {
+          "sample_id": "43cfec2864376462",
+          "request_key": "POST https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList#742117cf0ded6dd4",
+          "request_url": "https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:57.717Z",
+          "extraction_ref": "list-2",
+          "body_file": "shimaowy-official-careers/samples/list-2.json",
+          "body_sha256": "43cfec2864376462f77d42865bcd734b5e2c1ffd540fd3acc3d51a6b39396103"
+        },
+        {
+          "sample_id": "da206cd62cf02fa6",
+          "request_key": "POST https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+          "request_url": "https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:58.818Z",
+          "extraction_ref": "list-3",
+          "body_file": "shimaowy-official-careers/samples/list-3.json",
+          "body_sha256": "da206cd62cf02fa6579265b1ac2c4631bace3b578aeee2c94cb1b8206d22aa36"
+        },
+        {
+          "sample_id": "5e276635d909840d",
+          "request_key": "POST https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+          "request_url": "https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:07:59.955Z",
+          "extraction_ref": "list-4",
+          "body_file": "shimaowy-official-careers/samples/list-4.json",
+          "body_sha256": "5e276635d909840d64e077b9bca211eeb416e95eb83e73ef3a3c084c69505193"
+        },
+        {
+          "sample_id": "823c4c42729eb23e",
+          "request_key": "POST https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList#3f005769534d5e1d",
+          "request_url": "https://shimaowy.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:01.095Z",
+          "extraction_ref": "list-5",
+          "body_file": "shimaowy-official-careers/samples/list-5.json",
+          "body_sha256": "823c4c42729eb23ef4ac87afd1abd046c8094b7a92eb5ae3e0be1672ed8d9e2b"
+        }
+      ]
+    },
+    {
+      "source_key": "yuanlichem-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "fa334460ecec181e",
+          "request_key": "POST https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList#0bdf817751575fdc",
+          "request_url": "https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:03.845Z",
+          "extraction_ref": "list-1",
+          "body_file": "yuanlichem-official-careers/samples/list-1.json",
+          "body_sha256": "fa334460ecec181e18f2b0dd3d662d28191c6078fe89e8dc66ff5de76735b113"
+        },
+        {
+          "sample_id": "96d77b2f2620021e",
+          "request_key": "POST https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList#742117cf0ded6dd4",
+          "request_url": "https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:05.574Z",
+          "extraction_ref": "list-2",
+          "body_file": "yuanlichem-official-careers/samples/list-2.json",
+          "body_sha256": "96d77b2f2620021ef99fe84bab788665e45d5d6fdcf2658bc84b07b5e647c6d8"
+        },
+        {
+          "sample_id": "557a62b9b462fc14",
+          "request_key": "POST https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList#6f3215d0ceabbd81",
+          "request_url": "https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:06.717Z",
+          "extraction_ref": "list-3",
+          "body_file": "yuanlichem-official-careers/samples/list-3.json",
+          "body_sha256": "557a62b9b462fc143489fbb63a21252ddbd18cfde23685ed23bd2dc4a9a62861"
+        },
+        {
+          "sample_id": "2bae2924f63c8a63",
+          "request_key": "POST https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList#09b88c7a821c07ac",
+          "request_url": "https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:07.930Z",
+          "extraction_ref": "list-4",
+          "body_file": "yuanlichem-official-careers/samples/list-4.json",
+          "body_sha256": "2bae2924f63c8a63a8e28cb9780e35cdb1af04ad6c651f0740418699530de52d"
+        },
+        {
+          "sample_id": "2ecf79e4b0212a3c",
+          "request_key": "POST https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList#3f005769534d5e1d",
+          "request_url": "https://yuanlichem.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:09.159Z",
+          "extraction_ref": "list-5",
+          "body_file": "yuanlichem-official-careers/samples/list-5.json",
+          "body_sha256": "2ecf79e4b0212a3c8d86c246db4b8a53d79889d0e0f1255a26c344d116b45905"
+        }
+      ]
+    },
+    {
+      "source_key": "mobvista-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "0e295e8dad8e89f7",
+          "request_key": "POST https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+          "request_url": "https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:12.040Z",
+          "extraction_ref": "list-1",
+          "body_file": "mobvista-official-careers/samples/list-1.json",
+          "body_sha256": "0e295e8dad8e89f7e24763ab0e576aa49c1dc9074733f4c71fffcbe500a57948"
+        },
+        {
+          "sample_id": "c225dfc2d87469d3",
+          "request_key": "POST https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+          "request_url": "https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:13.179Z",
+          "extraction_ref": "list-2",
+          "body_file": "mobvista-official-careers/samples/list-2.json",
+          "body_sha256": "c225dfc2d87469d3f74477e389a4512599e25d9d3be821ab859fffb5eec82345"
+        },
+        {
+          "sample_id": "087df9022c354b52",
+          "request_key": "POST https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList#6f45bd533c3501ec",
+          "request_url": "https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:14.381Z",
+          "extraction_ref": "list-3",
+          "body_file": "mobvista-official-careers/samples/list-3.json",
+          "body_sha256": "087df9022c354b526844c0fdeeb92a7fdf43a220bdda5b814886dbd735d9d5ce"
+        },
+        {
+          "sample_id": "bd1d73993eac94ab",
+          "request_key": "POST https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+          "request_url": "https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:15.619Z",
+          "extraction_ref": "list-4",
+          "body_file": "mobvista-official-careers/samples/list-4.json",
+          "body_sha256": "bd1d73993eac94ab5156851e240af2291307321da75f341a87aff8dc8242c186"
+        },
+        {
+          "sample_id": "0c82718a353e1068",
+          "request_key": "POST https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList#d0fb873fcbbd0be2",
+          "request_url": "https://mobvista.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:16.751Z",
+          "extraction_ref": "list-5",
+          "body_file": "mobvista-official-careers/samples/list-5.json",
+          "body_sha256": "0c82718a353e1068be3d6e202f708e318c33b42c89352b59fa642683e6882fd5"
+        }
+      ]
+    },
+    {
+      "source_key": "btrchina-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "06d1419ad0468e95",
+          "request_key": "POST https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+          "request_url": "https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:19.409Z",
+          "extraction_ref": "list-1",
+          "body_file": "btrchina-official-careers/samples/list-1.json",
+          "body_sha256": "06d1419ad0468e9537cc6b0b3339926ea6676d235ea9a7b5a14660df727eb679"
+        },
+        {
+          "sample_id": "ecc9a1c50132df5d",
+          "request_key": "POST https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+          "request_url": "https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:20.567Z",
+          "extraction_ref": "list-2",
+          "body_file": "btrchina-official-careers/samples/list-2.json",
+          "body_sha256": "ecc9a1c50132df5dfe9994c8038ed2017a2b8ed84a808acc04ef0d6ca4534fb1"
+        },
+        {
+          "sample_id": "2d8f538ab6a7f646",
+          "request_key": "POST https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList#6f45bd533c3501ec",
+          "request_url": "https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:21.709Z",
+          "extraction_ref": "list-3",
+          "body_file": "btrchina-official-careers/samples/list-3.json",
+          "body_sha256": "2d8f538ab6a7f646694c0c314cdc146c14c790cf6ca88b7e2a298d777730b5d5"
+        },
+        {
+          "sample_id": "a07246ce2243c138",
+          "request_key": "POST https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+          "request_url": "https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:22.909Z",
+          "extraction_ref": "list-4",
+          "body_file": "btrchina-official-careers/samples/list-4.json",
+          "body_sha256": "a07246ce2243c1386cad9892e3ae109cf75cce1c3c1c9e9686f2c75a93078cee"
+        },
+        {
+          "sample_id": "75882358c95c6b44",
+          "request_key": "POST https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList#d0fb873fcbbd0be2",
+          "request_url": "https://btrchina.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:24.056Z",
+          "extraction_ref": "list-5",
+          "body_file": "btrchina-official-careers/samples/list-5.json",
+          "body_sha256": "75882358c95c6b441125e07a74451901e1cbd13a70a394b65b381b52c38803d4"
+        }
+      ]
+    },
+    {
+      "source_key": "orienspace-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "dd48429ea442895c",
+          "request_key": "POST https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList#c481a3a54054ef7b",
+          "request_url": "https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:26.879Z",
+          "extraction_ref": "list-1",
+          "body_file": "orienspace-official-careers/samples/list-1.json",
+          "body_sha256": "dd48429ea442895c3d40569b5849e38b2cf19869938a3bc5ff35e7f8315ae6b7"
+        },
+        {
+          "sample_id": "5f54f85002e1c66e",
+          "request_key": "POST https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList#2e77e18c8d6d3f01",
+          "request_url": "https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:28.144Z",
+          "extraction_ref": "list-2",
+          "body_file": "orienspace-official-careers/samples/list-2.json",
+          "body_sha256": "5f54f85002e1c66ee74ff8332981cf53815c20aae24a2cd4b54546918384fc03"
+        },
+        {
+          "sample_id": "a615f12e9ab81bc7",
+          "request_key": "POST https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList#6f45bd533c3501ec",
+          "request_url": "https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:29.329Z",
+          "extraction_ref": "list-3",
+          "body_file": "orienspace-official-careers/samples/list-3.json",
+          "body_sha256": "a615f12e9ab81bc7c46af77afa168eb97a934cd9e75664da4954479484074572"
+        },
+        {
+          "sample_id": "567be6e83c172f27",
+          "request_key": "POST https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList#b0202cb8ed7d8d4d",
+          "request_url": "https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:30.662Z",
+          "extraction_ref": "list-4",
+          "body_file": "orienspace-official-careers/samples/list-4.json",
+          "body_sha256": "567be6e83c172f27f9d68497fdb8295d3f77f68475489176450271b63e789494"
+        },
+        {
+          "sample_id": "32a8c558787819c5",
+          "request_key": "POST https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList#d0fb873fcbbd0be2",
+          "request_url": "https://orienspace.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:31.891Z",
+          "extraction_ref": "list-5",
+          "body_file": "orienspace-official-careers/samples/list-5.json",
+          "body_sha256": "32a8c558787819c5bd9a3df233634d2acb777b9ff806f70073742eb6fd67aa06"
+        }
+      ]
+    },
+    {
+      "source_key": "yige-group-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "bdd9dd6b4d1fd202",
+          "request_key": "POST https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+          "request_url": "https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:34.668Z",
+          "extraction_ref": "list-1",
+          "body_file": "yige-group-official-careers/samples/list-1.json",
+          "body_sha256": "bdd9dd6b4d1fd20287a21abfeb1f4b16947438440fc788b631d4be0db6f03d89"
+        },
+        {
+          "sample_id": "6785f468823b9098",
+          "request_key": "POST https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+          "request_url": "https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:35.770Z",
+          "extraction_ref": "list-2",
+          "body_file": "yige-group-official-careers/samples/list-2.json",
+          "body_sha256": "6785f468823b90988ef4da5fabbf4419ef4362e54a2b746fbcdbf2dbc356348d"
+        },
+        {
+          "sample_id": "fb02517a3584ad37",
+          "request_key": "POST https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+          "request_url": "https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:36.890Z",
+          "extraction_ref": "list-3",
+          "body_file": "yige-group-official-careers/samples/list-3.json",
+          "body_sha256": "fb02517a3584ad373a640c7685e6e0f717143642618f8a34437fa4aa2794a97f"
+        },
+        {
+          "sample_id": "347179c221d2ff8b",
+          "request_key": "POST https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+          "request_url": "https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:38.035Z",
+          "extraction_ref": "list-4",
+          "body_file": "yige-group-official-careers/samples/list-4.json",
+          "body_sha256": "347179c221d2ff8b0883046e470001f1f1b709a291986ac63504fe35b9b37676"
+        },
+        {
+          "sample_id": "b5b23fe28b0c862b",
+          "request_key": "POST https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList#29ecc37376898db7",
+          "request_url": "https://yige-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:39.176Z",
+          "extraction_ref": "list-5",
+          "body_file": "yige-group-official-careers/samples/list-5.json",
+          "body_sha256": "b5b23fe28b0c862b29068573cd6b1baba0fd2392b4044b1ccac025a729f94081"
+        }
+      ]
+    },
+    {
+      "source_key": "bshzccl-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "c4f91eefc9818e06",
+          "request_key": "POST https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+          "request_url": "https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:49.960Z",
+          "extraction_ref": "list-1",
+          "body_file": "bshzccl-official-careers/samples/list-1.json",
+          "body_sha256": "c4f91eefc9818e06f0c38cbb7ee5ce5991e40ca5c9c380aad1c0dcd893c08c18"
+        },
+        {
+          "sample_id": "cdc88a1208bd8993",
+          "request_key": "POST https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+          "request_url": "https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:51.083Z",
+          "extraction_ref": "list-2",
+          "body_file": "bshzccl-official-careers/samples/list-2.json",
+          "body_sha256": "cdc88a1208bd8993cbcceaa430f4b23e3ddc4f6bda454b416c506e82c409100a"
+        },
+        {
+          "sample_id": "4f77290c49e16eef",
+          "request_key": "POST https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+          "request_url": "https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:52.214Z",
+          "extraction_ref": "list-3",
+          "body_file": "bshzccl-official-careers/samples/list-3.json",
+          "body_sha256": "4f77290c49e16eef7123d2de138e840e0fde40754c6ebfbfc63ea2b73b2b565b"
+        },
+        {
+          "sample_id": "ec876b27321dc94a",
+          "request_key": "POST https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+          "request_url": "https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:53.395Z",
+          "extraction_ref": "list-4",
+          "body_file": "bshzccl-official-careers/samples/list-4.json",
+          "body_sha256": "ec876b27321dc94a1565e62fdd2a68bbb225b969570048cdcf20d0134675c543"
+        },
+        {
+          "sample_id": "3537889239fa72d8",
+          "request_key": "POST https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList#29ecc37376898db7",
+          "request_url": "https://bshzccl.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:54.538Z",
+          "extraction_ref": "list-5",
+          "body_file": "bshzccl-official-careers/samples/list-5.json",
+          "body_sha256": "3537889239fa72d87b7302e8ccae2c58da9360f4e924684e796559ab09b740f0"
+        }
+      ]
+    },
+    {
+      "source_key": "istar-group-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "5b132ed19b4b5c4c",
+          "request_key": "POST https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+          "request_url": "https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:57.609Z",
+          "extraction_ref": "list-1",
+          "body_file": "istar-group-official-careers/samples/list-1.json",
+          "body_sha256": "5b132ed19b4b5c4ca8b5fe3cd7871eaffae1610ca38cc463ab484acaaacc9427"
+        },
+        {
+          "sample_id": "d04c38f1471482c7",
+          "request_key": "POST https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+          "request_url": "https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:58.734Z",
+          "extraction_ref": "list-2",
+          "body_file": "istar-group-official-careers/samples/list-2.json",
+          "body_sha256": "d04c38f1471482c79a961eeaa17b7a632ca82f9f5c302ff270f6b62797c33093"
+        },
+        {
+          "sample_id": "fbba9e4a6f9426f8",
+          "request_key": "POST https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+          "request_url": "https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:08:59.954Z",
+          "extraction_ref": "list-3",
+          "body_file": "istar-group-official-careers/samples/list-3.json",
+          "body_sha256": "fbba9e4a6f9426f826b17a805acae7c04b1b230bddac0ef7bb51443faf453797"
+        },
+        {
+          "sample_id": "f45118b2a4229cbc",
+          "request_key": "POST https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+          "request_url": "https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:01.086Z",
+          "extraction_ref": "list-4",
+          "body_file": "istar-group-official-careers/samples/list-4.json",
+          "body_sha256": "f45118b2a4229cbc275b53145f9db9e58c1ffd2a151e58d6e04fa38d402ff9b0"
+        },
+        {
+          "sample_id": "b85790df4225f607",
+          "request_key": "POST https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList#29ecc37376898db7",
+          "request_url": "https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:02.212Z",
+          "extraction_ref": "list-5",
+          "body_file": "istar-group-official-careers/samples/list-5.json",
+          "body_sha256": "b85790df4225f607da2865a0e4f99caf25e202515f38f5ccfefb0df541bfcb55"
+        }
+      ]
+    },
+    {
+      "source_key": "shichuangcc-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "58538b0086f01d79",
+          "request_key": "POST https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+          "request_url": "https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:05.171Z",
+          "extraction_ref": "list-1",
+          "body_file": "shichuangcc-official-careers/samples/list-1.json",
+          "body_sha256": "58538b0086f01d79f986a113e2e517b23bd8a9f6564d5be2289e428f9a5a83ad"
+        },
+        {
+          "sample_id": "d134c3480d88da6e",
+          "request_key": "POST https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList#5a00bec6b0b16754",
+          "request_url": "https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:06.321Z",
+          "extraction_ref": "list-2",
+          "body_file": "shichuangcc-official-careers/samples/list-2.json",
+          "body_sha256": "d134c3480d88da6e808e7c6fbae0c309a836f6435faf6374030f817105df1d17"
+        },
+        {
+          "sample_id": "565d8c17f3dec64c",
+          "request_key": "POST https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList#1d5ec9b32ee125ef",
+          "request_url": "https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:07.449Z",
+          "extraction_ref": "list-3",
+          "body_file": "shichuangcc-official-careers/samples/list-3.json",
+          "body_sha256": "565d8c17f3dec64cdd59b226331ebcf4fd22453c46b1caed6a487da24a2b7834"
+        },
+        {
+          "sample_id": "0bc0cbacb4bc9405",
+          "request_key": "POST https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList#d5bc520d10ed7cd2",
+          "request_url": "https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:08.653Z",
+          "extraction_ref": "list-4",
+          "body_file": "shichuangcc-official-careers/samples/list-4.json",
+          "body_sha256": "0bc0cbacb4bc9405eb243d0dc72f16bfad23102d67c93f9ca7e860a8c3df7fd3"
+        },
+        {
+          "sample_id": "0670fde177457250",
+          "request_key": "POST https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList#29ecc37376898db7",
+          "request_url": "https://shichuangcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:09.791Z",
+          "extraction_ref": "list-5",
+          "body_file": "shichuangcc-official-careers/samples/list-5.json",
+          "body_sha256": "0670fde1774572508fe5a575d240dec827d4afd7e4e7a0b7a2b26678a94ce187"
+        }
+      ]
+    },
+    {
+      "source_key": "mirattery-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "6db8c5a9904315b0",
+          "request_key": "POST https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+          "request_url": "https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:12.756Z",
+          "extraction_ref": "list-1",
+          "body_file": "mirattery-official-careers/samples/list-1.json",
+          "body_sha256": "6db8c5a9904315b050afc20b910e404be05010c63f363dec60f24f02c108b2fd"
+        },
+        {
+          "sample_id": "e1e99472cbcce470",
+          "request_key": "POST https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+          "request_url": "https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:13.887Z",
+          "extraction_ref": "list-2",
+          "body_file": "mirattery-official-careers/samples/list-2.json",
+          "body_sha256": "e1e99472cbcce470605dc58e24451ffc6b5869e7d14bebc8d6ee6dd882f364ee"
+        },
+        {
+          "sample_id": "4ca3942053b62776",
+          "request_key": "POST https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+          "request_url": "https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:15.016Z",
+          "extraction_ref": "list-3",
+          "body_file": "mirattery-official-careers/samples/list-3.json",
+          "body_sha256": "4ca3942053b62776887be7e3b82cb8c83d6f82880d2183af69ec82b2135776f4"
+        },
+        {
+          "sample_id": "e6b020e62b31aca2",
+          "request_key": "POST https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+          "request_url": "https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:16.132Z",
+          "extraction_ref": "list-4",
+          "body_file": "mirattery-official-careers/samples/list-4.json",
+          "body_sha256": "e6b020e62b31aca238c6cc7c9a8998871a7e65a7b882aaa3176f67c6598855c6"
+        },
+        {
+          "sample_id": "0c9eee66f33a4921",
+          "request_key": "POST https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+          "request_url": "https://mirattery.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:17.264Z",
+          "extraction_ref": "list-5",
+          "body_file": "mirattery-official-careers/samples/list-5.json",
+          "body_sha256": "0c9eee66f33a492172aaabd0bd65b77a22cc74f39245f96aa8b296ff71351c66"
+        }
+      ]
+    },
+    {
+      "source_key": "dida-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "edf859b4211a2a53",
+          "request_key": "POST https://dida.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+          "request_url": "https://dida.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:20.328Z",
+          "extraction_ref": "list-1",
+          "body_file": "dida-official-careers/samples/list-1.json",
+          "body_sha256": "edf859b4211a2a5351075650ff425956af29198451e52b1bf3f0c2c9bd48760f"
+        },
+        {
+          "sample_id": "abde95ee838370f0",
+          "request_key": "POST https://dida.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+          "request_url": "https://dida.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:21.560Z",
+          "extraction_ref": "list-2",
+          "body_file": "dida-official-careers/samples/list-2.json",
+          "body_sha256": "abde95ee838370f0055fcb402788db60c195ea99f6d822b2b17c6a17c150693b"
+        },
+        {
+          "sample_id": "b7d16b0bb8efb5c3",
+          "request_key": "POST https://dida.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+          "request_url": "https://dida.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:22.784Z",
+          "extraction_ref": "list-3",
+          "body_file": "dida-official-careers/samples/list-3.json",
+          "body_sha256": "b7d16b0bb8efb5c3121e84c21c7f78c54ade28ca4d7592f47d0e17f94484fdff"
+        },
+        {
+          "sample_id": "d8f7cdcde56177c5",
+          "request_key": "POST https://dida.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+          "request_url": "https://dida.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:23.920Z",
+          "extraction_ref": "list-4",
+          "body_file": "dida-official-careers/samples/list-4.json",
+          "body_sha256": "d8f7cdcde56177c5bfc576db09688ea9887622163ebdb2ead9692da7fe6eb9d4"
+        },
+        {
+          "sample_id": "2f46060536e7b079",
+          "request_key": "POST https://dida.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+          "request_url": "https://dida.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:25.145Z",
+          "extraction_ref": "list-5",
+          "body_file": "dida-official-careers/samples/list-5.json",
+          "body_sha256": "2f46060536e7b0793ee6efb5cf5c72b8190fb911d0ab2bb3181fe1e25912c72e"
+        }
+      ]
+    },
+    {
+      "source_key": "dartrich-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "b0b88453a864dd8b",
+          "request_key": "POST https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+          "request_url": "https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:27.891Z",
+          "extraction_ref": "list-1",
+          "body_file": "dartrich-official-careers/samples/list-1.json",
+          "body_sha256": "b0b88453a864dd8b6ecfd4d97d08171e30f56307386b9b642058f0bf668835c6"
+        },
+        {
+          "sample_id": "3e4002984d3ee36e",
+          "request_key": "POST https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+          "request_url": "https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:29.027Z",
+          "extraction_ref": "list-2",
+          "body_file": "dartrich-official-careers/samples/list-2.json",
+          "body_sha256": "3e4002984d3ee36e9449e4341cce103e2d7f03897af6c03a2124b8e10f538439"
+        },
+        {
+          "sample_id": "412a58cb1ff72135",
+          "request_key": "POST https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+          "request_url": "https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:30.155Z",
+          "extraction_ref": "list-3",
+          "body_file": "dartrich-official-careers/samples/list-3.json",
+          "body_sha256": "412a58cb1ff72135056ce34c325243f6ab6ade541bb533d6474f0f9dc5aaed2c"
+        },
+        {
+          "sample_id": "e0401215285a9bbc",
+          "request_key": "POST https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+          "request_url": "https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:31.281Z",
+          "extraction_ref": "list-4",
+          "body_file": "dartrich-official-careers/samples/list-4.json",
+          "body_sha256": "e0401215285a9bbc1ac93e0ca62bf9771bad6dd0161a7f195283b84b336d6804"
+        },
+        {
+          "sample_id": "bb4930974cc01ce3",
+          "request_key": "POST https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+          "request_url": "https://dartrich.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:32.440Z",
+          "extraction_ref": "list-5",
+          "body_file": "dartrich-official-careers/samples/list-5.json",
+          "body_sha256": "bb4930974cc01ce39879e1adc883ad8a9cba5ea70ce354153fb022abdf160361"
+        }
+      ]
+    },
+    {
+      "source_key": "desaydc-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "9dc25afe3a371dfe",
+          "request_key": "POST https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+          "request_url": "https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:35.082Z",
+          "extraction_ref": "list-1",
+          "body_file": "desaydc-official-careers/samples/list-1.json",
+          "body_sha256": "9dc25afe3a371dfe6eb98c88d15e95cce21296794e00b98f1594e2041e60c1f4"
+        },
+        {
+          "sample_id": "26fb3f16e4e63db2",
+          "request_key": "POST https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+          "request_url": "https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:36.254Z",
+          "extraction_ref": "list-2",
+          "body_file": "desaydc-official-careers/samples/list-2.json",
+          "body_sha256": "26fb3f16e4e63db208491f6d5280a3615f060f2e87fe0c2cf6568f108225d9ce"
+        },
+        {
+          "sample_id": "a9c22b5288b569dc",
+          "request_key": "POST https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+          "request_url": "https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:37.440Z",
+          "extraction_ref": "list-3",
+          "body_file": "desaydc-official-careers/samples/list-3.json",
+          "body_sha256": "a9c22b5288b569dc3a1ac1e044a3ee4fa79e44a12e55b2125f21f12aae350472"
+        },
+        {
+          "sample_id": "6f08757447885cbc",
+          "request_key": "POST https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+          "request_url": "https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:38.567Z",
+          "extraction_ref": "list-4",
+          "body_file": "desaydc-official-careers/samples/list-4.json",
+          "body_sha256": "6f08757447885cbc07bcdb4f8bd91e77162c5ee529cd89f73c536ca2f2d651ba"
+        },
+        {
+          "sample_id": "5227a40fe07e98ad",
+          "request_key": "POST https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+          "request_url": "https://desaydc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:39.701Z",
+          "extraction_ref": "list-5",
+          "body_file": "desaydc-official-careers/samples/list-5.json",
+          "body_sha256": "5227a40fe07e98ad3d3f37184688b849b7b28d6fcdf839ea5ab2f42f523e7de7"
+        }
+      ]
+    },
+    {
+      "source_key": "cfit-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "021e0443ddca30b8",
+          "request_key": "POST https://cfit.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+          "request_url": "https://cfit.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:42.481Z",
+          "extraction_ref": "list-1",
+          "body_file": "cfit-official-careers/samples/list-1.json",
+          "body_sha256": "021e0443ddca30b814c8b7e1f5f9fb5c5567a6831de9918207455849d4697b1e"
+        },
+        {
+          "sample_id": "02acb64fbbd0c02a",
+          "request_key": "POST https://cfit.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+          "request_url": "https://cfit.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:43.672Z",
+          "extraction_ref": "list-2",
+          "body_file": "cfit-official-careers/samples/list-2.json",
+          "body_sha256": "02acb64fbbd0c02a37852b952405b266d19bd485982d226e26afcfd81cbcd883"
+        },
+        {
+          "sample_id": "b815f92e53f9c307",
+          "request_key": "POST https://cfit.zhiye.com/api/Jobad/GetJobAdPageList#b77b67b243e5ed0b",
+          "request_url": "https://cfit.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:44.801Z",
+          "extraction_ref": "list-3",
+          "body_file": "cfit-official-careers/samples/list-3.json",
+          "body_sha256": "b815f92e53f9c30797942f85a7658d37f40fec64dab64388b9b43f390fb144e0"
+        },
+        {
+          "sample_id": "91485c3c53fa12a5",
+          "request_key": "POST https://cfit.zhiye.com/api/Jobad/GetJobAdPageList#1f124a0f49142d91",
+          "request_url": "https://cfit.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:46.030Z",
+          "extraction_ref": "list-4",
+          "body_file": "cfit-official-careers/samples/list-4.json",
+          "body_sha256": "91485c3c53fa12a595874f626cb69cc44b8f4a0f60f841c0fdcc5abe530eb99d"
+        },
+        {
+          "sample_id": "42335cf57ef6fa11",
+          "request_key": "POST https://cfit.zhiye.com/api/Jobad/GetJobAdPageList#a269b5d17b6eb196",
+          "request_url": "https://cfit.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:47.172Z",
+          "extraction_ref": "list-5",
+          "body_file": "cfit-official-careers/samples/list-5.json",
+          "body_sha256": "42335cf57ef6fa11faa079e4bf3407d0fb49b1c684ed8c492dddc5954123b7f4"
+        }
+      ]
+    },
+    {
+      "source_key": "ideacome1-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "29b9973a25554cde",
+          "request_key": "POST https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+          "request_url": "https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:49.836Z",
+          "extraction_ref": "list-1",
+          "body_file": "ideacome1-official-careers/samples/list-1.json",
+          "body_sha256": "29b9973a25554cde2b417a9ea5bb1bd682e2bf8e0febdb86ce5edb4c52c6f0d0"
+        },
+        {
+          "sample_id": "23091f7737f92044",
+          "request_key": "POST https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+          "request_url": "https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:51.155Z",
+          "extraction_ref": "list-2",
+          "body_file": "ideacome1-official-careers/samples/list-2.json",
+          "body_sha256": "23091f7737f9204477518f58a301199ec1f2187dac6395fbbe5d9053c0224b3b"
+        },
+        {
+          "sample_id": "dfb46785d1265040",
+          "request_key": "POST https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+          "request_url": "https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:52.318Z",
+          "extraction_ref": "list-3",
+          "body_file": "ideacome1-official-careers/samples/list-3.json",
+          "body_sha256": "dfb46785d12650404fb0bfdcbd7ffc3c8b6b2f74e038c0f28d0c7560e7bd870a"
+        },
+        {
+          "sample_id": "08ca3346b63e72b5",
+          "request_key": "POST https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+          "request_url": "https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:53.609Z",
+          "extraction_ref": "list-4",
+          "body_file": "ideacome1-official-careers/samples/list-4.json",
+          "body_sha256": "08ca3346b63e72b54146cec3cd9da522cddcc61e1d2803cf20550b4d59584bef"
+        },
+        {
+          "sample_id": "20cec58ec5dbb722",
+          "request_key": "POST https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+          "request_url": "https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:54.940Z",
+          "extraction_ref": "list-5",
+          "body_file": "ideacome1-official-careers/samples/list-5.json",
+          "body_sha256": "20cec58ec5dbb72217f84dc1fc0bbe252903e60ee7708655bba08d775929c214"
+        }
+      ]
+    },
+    {
+      "source_key": "unigroup-gt-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "1e460bdc19a4c0ad",
+          "request_key": "POST https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+          "request_url": "https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:57.692Z",
+          "extraction_ref": "list-1",
+          "body_file": "unigroup-gt-official-careers/samples/list-1.json",
+          "body_sha256": "1e460bdc19a4c0ad71cb19f5ea4448171a08020965b2423b69defc3e4b54d4d6"
+        },
+        {
+          "sample_id": "e945714fe0b4f3d4",
+          "request_key": "POST https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+          "request_url": "https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:09:59.425Z",
+          "extraction_ref": "list-2",
+          "body_file": "unigroup-gt-official-careers/samples/list-2.json",
+          "body_sha256": "e945714fe0b4f3d4519686f1bdeb1ccd61a1063f72ac4a81a6e2c02607a64f30"
+        },
+        {
+          "sample_id": "2b34c6795233efa1",
+          "request_key": "POST https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+          "request_url": "https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:00.575Z",
+          "extraction_ref": "list-3",
+          "body_file": "unigroup-gt-official-careers/samples/list-3.json",
+          "body_sha256": "2b34c6795233efa16286e6157eadfa80c9c9ce38f7ebd15569747311fb29b22e"
+        },
+        {
+          "sample_id": "5070a0d478e37329",
+          "request_key": "POST https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+          "request_url": "https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:01.697Z",
+          "extraction_ref": "list-4",
+          "body_file": "unigroup-gt-official-careers/samples/list-4.json",
+          "body_sha256": "5070a0d478e37329392c3b35e90bc27a3b73d3548ccb14325d88b5a8b0ede789"
+        },
+        {
+          "sample_id": "cdbfe7d785cf1506",
+          "request_key": "POST https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+          "request_url": "https://unigroup-gt.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:02.823Z",
+          "extraction_ref": "list-5",
+          "body_file": "unigroup-gt-official-careers/samples/list-5.json",
+          "body_sha256": "cdbfe7d785cf15060a27148115029f349c8c8ecbedb1fefa01778e27149d9596"
+        }
+      ]
+    },
+    {
+      "source_key": "xmjunyi1-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "cbeb089b35f72e4d",
+          "request_key": "POST https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+          "request_url": "https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:05.661Z",
+          "extraction_ref": "list-1",
+          "body_file": "xmjunyi1-official-careers/samples/list-1.json",
+          "body_sha256": "cbeb089b35f72e4da5d6626323652e9b7324fbfda7a967e1f2c6bc313f417b65"
+        },
+        {
+          "sample_id": "00abeaa509e959df",
+          "request_key": "POST https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+          "request_url": "https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:06.773Z",
+          "extraction_ref": "list-2",
+          "body_file": "xmjunyi1-official-careers/samples/list-2.json",
+          "body_sha256": "00abeaa509e959df0e5785a0ac281c09f695feb56702aa4f938eaf434050e3c8"
+        },
+        {
+          "sample_id": "fa3b50b47638dafc",
+          "request_key": "POST https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+          "request_url": "https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:07.943Z",
+          "extraction_ref": "list-3",
+          "body_file": "xmjunyi1-official-careers/samples/list-3.json",
+          "body_sha256": "fa3b50b47638dafc34bcb22e7defdc6f6e8dd7e724278d72288cb085222702bf"
+        },
+        {
+          "sample_id": "ce3ea8c945c79375",
+          "request_key": "POST https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+          "request_url": "https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:09.172Z",
+          "extraction_ref": "list-4",
+          "body_file": "xmjunyi1-official-careers/samples/list-4.json",
+          "body_sha256": "ce3ea8c945c7937526ffb37befe3912f784c235c862f3748f834e0bbaae789a5"
+        },
+        {
+          "sample_id": "680911f762308d1a",
+          "request_key": "POST https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+          "request_url": "https://xmjunyi1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:10.402Z",
+          "extraction_ref": "list-5",
+          "body_file": "xmjunyi1-official-careers/samples/list-5.json",
+          "body_sha256": "680911f762308d1a8cf4d8086a219cb3436e882ef46e0e4bdcb92a60d4b3c554"
+        }
+      ]
+    },
+    {
+      "source_key": "duxact-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "ade457174e35cd13",
+          "request_key": "POST https://duxact.zhiye.com/api/Jobad/GetJobAdPageList#288d757d33e72fad",
+          "request_url": "https://duxact.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:13.211Z",
+          "extraction_ref": "list-1",
+          "body_file": "duxact-official-careers/samples/list-1.json",
+          "body_sha256": "ade457174e35cd133be562ec8e9a5f50baa12c0e2272136b351bd531a1482d4f"
+        },
+        {
+          "sample_id": "b2c526620101b68c",
+          "request_key": "POST https://duxact.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+          "request_url": "https://duxact.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:14.395Z",
+          "extraction_ref": "list-2",
+          "body_file": "duxact-official-careers/samples/list-2.json",
+          "body_sha256": "b2c526620101b68c6d3b0c71818e7af0c3d7289bfab4154989aeae7ce4cf2f77"
+        },
+        {
+          "sample_id": "64eec395bef82a05",
+          "request_key": "POST https://duxact.zhiye.com/api/Jobad/GetJobAdPageList#807bbba6e70a1dec",
+          "request_url": "https://duxact.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:15.624Z",
+          "extraction_ref": "list-3",
+          "body_file": "duxact-official-careers/samples/list-3.json",
+          "body_sha256": "64eec395bef82a052b6b9e730c65c608c0d9ed506c2b945027817ec9e7831514"
+        },
+        {
+          "sample_id": "a003a22d203d02cf",
+          "request_key": "POST https://duxact.zhiye.com/api/Jobad/GetJobAdPageList#d88718769784a869",
+          "request_url": "https://duxact.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:16.852Z",
+          "extraction_ref": "list-4",
+          "body_file": "duxact-official-careers/samples/list-4.json",
+          "body_sha256": "a003a22d203d02cf1449d4688f6e4802767adcda5409ef3ea54a5131e236a026"
+        },
+        {
+          "sample_id": "db50f402683c9a56",
+          "request_key": "POST https://duxact.zhiye.com/api/Jobad/GetJobAdPageList#8f1e5eb22da0f63e",
+          "request_url": "https://duxact.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:17.979Z",
+          "extraction_ref": "list-5",
+          "body_file": "duxact-official-careers/samples/list-5.json",
+          "body_sha256": "db50f402683c9a569c17277134022483e838763d1de3c4a9d69669feb8431e57"
+        }
+      ]
+    },
+    {
+      "source_key": "ellassay-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "2764bf7f82d8d745",
+          "request_key": "POST https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:20.749Z",
+          "extraction_ref": "list-1",
+          "body_file": "ellassay-official-careers/samples/list-1.json",
+          "body_sha256": "2764bf7f82d8d745f062e0834c732fe12ee74e2ef76bb6df0450ddf07b52e60f"
+        },
+        {
+          "sample_id": "e46d169e8bcfa328",
+          "request_key": "POST https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:21.876Z",
+          "extraction_ref": "list-2",
+          "body_file": "ellassay-official-careers/samples/list-2.json",
+          "body_sha256": "e46d169e8bcfa328df9ec93c2a15d3b63db16eeddf438c59d7e2ee3eb79eca90"
+        },
+        {
+          "sample_id": "2f15506bc1f207b3",
+          "request_key": "POST https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:22.996Z",
+          "extraction_ref": "list-3",
+          "body_file": "ellassay-official-careers/samples/list-3.json",
+          "body_sha256": "2f15506bc1f207b3371e104c5a52994c494b406fc0e9c55da0d4c26d3bb86f7b"
+        },
+        {
+          "sample_id": "ce662ab26c5d9d96",
+          "request_key": "POST https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:24.123Z",
+          "extraction_ref": "list-4",
+          "body_file": "ellassay-official-careers/samples/list-4.json",
+          "body_sha256": "ce662ab26c5d9d9649484f6a52a76a0107676110dac0a4adeb229a344baca36e"
+        },
+        {
+          "sample_id": "86704774544f14d3",
+          "request_key": "POST https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:25.351Z",
+          "extraction_ref": "list-5",
+          "body_file": "ellassay-official-careers/samples/list-5.json",
+          "body_sha256": "86704774544f14d3d3d6dd589d012affbd348a0c952ab96b4b8dcb55a38c2867"
+        }
+      ]
+    },
+    {
+      "source_key": "tospolighting3-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "87882d0ee37d448d",
+          "request_key": "POST https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:28.117Z",
+          "extraction_ref": "list-1",
+          "body_file": "tospolighting3-official-careers/samples/list-1.json",
+          "body_sha256": "87882d0ee37d448df24a4eadeaffd090faa0e543b8a44faaf0a8cd8148fee4d6"
+        },
+        {
+          "sample_id": "fa2de6e66ca55dc4",
+          "request_key": "POST https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:29.250Z",
+          "extraction_ref": "list-2",
+          "body_file": "tospolighting3-official-careers/samples/list-2.json",
+          "body_sha256": "fa2de6e66ca55dc4bd44e25a9f185f5b865ab703514eb744c1ce01897661897b"
+        },
+        {
+          "sample_id": "96f7f31054419aaf",
+          "request_key": "POST https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:30.378Z",
+          "extraction_ref": "list-3",
+          "body_file": "tospolighting3-official-careers/samples/list-3.json",
+          "body_sha256": "96f7f31054419aaf3a3116c92a4c66d4e69fd265b3a94e9fd3d1deef57666086"
+        },
+        {
+          "sample_id": "7d68838cac6f2605",
+          "request_key": "POST https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:31.599Z",
+          "extraction_ref": "list-4",
+          "body_file": "tospolighting3-official-careers/samples/list-4.json",
+          "body_sha256": "7d68838cac6f2605e26175aab16273921e9b03c93b5b3cb45b88e942d557411a"
+        },
+        {
+          "sample_id": "ae38f295b2117766",
+          "request_key": "POST https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://tospolighting3.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:32.725Z",
+          "extraction_ref": "list-5",
+          "body_file": "tospolighting3-official-careers/samples/list-5.json",
+          "body_sha256": "ae38f295b21177665ae5c7f2090b8e74990f8a28c8ed4bb621a607cffde6b2cb"
+        }
+      ]
+    },
+    {
+      "source_key": "basicsemi-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "cae46f593de6c893",
+          "request_key": "POST https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:35.490Z",
+          "extraction_ref": "list-1",
+          "body_file": "basicsemi-official-careers/samples/list-1.json",
+          "body_sha256": "cae46f593de6c89398307ed836d12c5e232af1bbc70e10f435eb9f7e998719a9"
+        },
+        {
+          "sample_id": "cc6bf71a9a2bd5c6",
+          "request_key": "POST https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:36.675Z",
+          "extraction_ref": "list-2",
+          "body_file": "basicsemi-official-careers/samples/list-2.json",
+          "body_sha256": "cc6bf71a9a2bd5c6a5b0faa6ba280ff8e19ebebc548b40b768c049089f750462"
+        },
+        {
+          "sample_id": "22471f7c855683fd",
+          "request_key": "POST https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:37.859Z",
+          "extraction_ref": "list-3",
+          "body_file": "basicsemi-official-careers/samples/list-3.json",
+          "body_sha256": "22471f7c855683fd80e122ac6c0f8610de7a770711fac6c3b0626eb1446c0873"
+        },
+        {
+          "sample_id": "ff5978fa1a30593c",
+          "request_key": "POST https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:39.024Z",
+          "extraction_ref": "list-4",
+          "body_file": "basicsemi-official-careers/samples/list-4.json",
+          "body_sha256": "ff5978fa1a30593c76b038bd230427ce6365e2eac04399602169ce3c7773c0de"
+        },
+        {
+          "sample_id": "d3e91fd3c2fe2e36",
+          "request_key": "POST https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://basicsemi.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:40.154Z",
+          "extraction_ref": "list-5",
+          "body_file": "basicsemi-official-careers/samples/list-5.json",
+          "body_sha256": "d3e91fd3c2fe2e36780e705b51b282d4c1b0a46d026ff679ca51977f522e0d88"
+        }
+      ]
+    },
+    {
+      "source_key": "cnoocshell-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "1d1ffca68e4dc522",
+          "request_key": "POST https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:42.658Z",
+          "extraction_ref": "list-1",
+          "body_file": "cnoocshell-official-careers/samples/list-1.json",
+          "body_sha256": "1d1ffca68e4dc522be1e1f7882622e3b7f33543cf20eb6751cf07a0aaa8ef9b5"
+        },
+        {
+          "sample_id": "fc70e5cf09c57fc3",
+          "request_key": "POST https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:43.870Z",
+          "extraction_ref": "list-2",
+          "body_file": "cnoocshell-official-careers/samples/list-2.json",
+          "body_sha256": "fc70e5cf09c57fc3d8893e163be5918f7139556502e5593c99ae92cd7e82c937"
+        },
+        {
+          "sample_id": "7c7ccc17d8cdbede",
+          "request_key": "POST https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:45.022Z",
+          "extraction_ref": "list-3",
+          "body_file": "cnoocshell-official-careers/samples/list-3.json",
+          "body_sha256": "7c7ccc17d8cdbede9bc6c6b80595369dc4ba5c808c40e0a0b663d8ca7ff925f7"
+        },
+        {
+          "sample_id": "ed88a983a3f76877",
+          "request_key": "POST https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:46.148Z",
+          "extraction_ref": "list-4",
+          "body_file": "cnoocshell-official-careers/samples/list-4.json",
+          "body_sha256": "ed88a983a3f768779900da7a7d3cecb421090b32bd1b64b4d23e7d75b5e7754b"
+        },
+        {
+          "sample_id": "743a49163c23a8c9",
+          "request_key": "POST https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://cnoocshell.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:47.271Z",
+          "extraction_ref": "list-5",
+          "body_file": "cnoocshell-official-careers/samples/list-5.json",
+          "body_sha256": "743a49163c23a8c91bd34e808478b417cfd078bbe7868db9ebb6054aa7628c46"
+        }
+      ]
+    },
+    {
+      "source_key": "icfcc-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "d2df1965884f39ef",
+          "request_key": "POST https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:49.922Z",
+          "extraction_ref": "list-1",
+          "body_file": "icfcc-official-careers/samples/list-1.json",
+          "body_sha256": "d2df1965884f39efe5580690ae9a1ddb90ae92a2e65e8bd54bfee78e788b1309"
+        },
+        {
+          "sample_id": "3ad2afa01e744701",
+          "request_key": "POST https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:51.037Z",
+          "extraction_ref": "list-2",
+          "body_file": "icfcc-official-careers/samples/list-2.json",
+          "body_sha256": "3ad2afa01e744701baaf0270611b9ad535a7b0d0288eab48fb22c8ddefb5c796"
+        },
+        {
+          "sample_id": "b68626d171919be7",
+          "request_key": "POST https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:52.181Z",
+          "extraction_ref": "list-3",
+          "body_file": "icfcc-official-careers/samples/list-3.json",
+          "body_sha256": "b68626d171919be798cc3e3113d05fc946a2740996f3b367f078aec441784045"
+        },
+        {
+          "sample_id": "ab62420f9f20bb16",
+          "request_key": "POST https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:53.310Z",
+          "extraction_ref": "list-4",
+          "body_file": "icfcc-official-careers/samples/list-4.json",
+          "body_sha256": "ab62420f9f20bb16cfb87a683bb1f48cca07f91731caaf3dd73c632c49dad988"
+        },
+        {
+          "sample_id": "f5d55edab937d4ca",
+          "request_key": "POST https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://icfcc.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:54.434Z",
+          "extraction_ref": "list-5",
+          "body_file": "icfcc-official-careers/samples/list-5.json",
+          "body_sha256": "f5d55edab937d4cad51aeabd5390a7687919b0604e407b08bda3fbb623b22947"
+        }
+      ]
+    },
+    {
+      "source_key": "solex1-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "bc276da3d45b4cbd",
+          "request_key": "POST https://solex1.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://solex1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:57.327Z",
+          "extraction_ref": "list-1",
+          "body_file": "solex1-official-careers/samples/list-1.json",
+          "body_sha256": "bc276da3d45b4cbdeb60a6c6c921ec165b799f0503511e5ce157a0a1f77b57c0"
+        },
+        {
+          "sample_id": "b7b5dfa6bff06e57",
+          "request_key": "POST https://solex1.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://solex1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:58.519Z",
+          "extraction_ref": "list-2",
+          "body_file": "solex1-official-careers/samples/list-2.json",
+          "body_sha256": "b7b5dfa6bff06e57cc9e5dfbdfa7cc05e9689fb9d8ad063d503a59f373dadd0f"
+        },
+        {
+          "sample_id": "4fe09bca3b2e11fd",
+          "request_key": "POST https://solex1.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://solex1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:10:59.657Z",
+          "extraction_ref": "list-3",
+          "body_file": "solex1-official-careers/samples/list-3.json",
+          "body_sha256": "4fe09bca3b2e11fdb0a423f5836ebd81bcf9aacb8281804cfd943e9765ed0c1b"
+        },
+        {
+          "sample_id": "6aec886dc3344efb",
+          "request_key": "POST https://solex1.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://solex1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:00.776Z",
+          "extraction_ref": "list-4",
+          "body_file": "solex1-official-careers/samples/list-4.json",
+          "body_sha256": "6aec886dc3344efbd6d6ae630cdc591aa519301bbb2e30db9a0bf8ec00b03576"
+        },
+        {
+          "sample_id": "36982cda8fd585b0",
+          "request_key": "POST https://solex1.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://solex1.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:01.888Z",
+          "extraction_ref": "list-5",
+          "body_file": "solex1-official-careers/samples/list-5.json",
+          "body_sha256": "36982cda8fd585b0b957f6d28dc2f313f9ce069cb4ee81089c9d817d81524000"
+        }
+      ]
+    },
+    {
+      "source_key": "aispeech-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "bc515ca93992ad74",
+          "request_key": "POST https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:04.571Z",
+          "extraction_ref": "list-1",
+          "body_file": "aispeech-official-careers/samples/list-1.json",
+          "body_sha256": "bc515ca93992ad748e2256a73340076fb539966d8651ff986cedadcf6b9ead28"
+        },
+        {
+          "sample_id": "19473670796fd079",
+          "request_key": "POST https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:05.800Z",
+          "extraction_ref": "list-2",
+          "body_file": "aispeech-official-careers/samples/list-2.json",
+          "body_sha256": "19473670796fd079102b9c24926c3b1a69f28a40a341681d20a85df515cd408e"
+        },
+        {
+          "sample_id": "b63de210f2a26695",
+          "request_key": "POST https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:06.938Z",
+          "extraction_ref": "list-3",
+          "body_file": "aispeech-official-careers/samples/list-3.json",
+          "body_sha256": "b63de210f2a266954cbfaef22d7c124d5ebd7fb71108c291a02b160420f43ef3"
+        },
+        {
+          "sample_id": "ff341f31d66a4d44",
+          "request_key": "POST https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:08.156Z",
+          "extraction_ref": "list-4",
+          "body_file": "aispeech-official-careers/samples/list-4.json",
+          "body_sha256": "ff341f31d66a4d444a397a63312499793c82b5504c12c7ae5b31fa7fdf02d25b"
+        },
+        {
+          "sample_id": "19903f4d7c2e5310",
+          "request_key": "POST https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://aispeech.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:09.288Z",
+          "extraction_ref": "list-5",
+          "body_file": "aispeech-official-careers/samples/list-5.json",
+          "body_sha256": "19903f4d7c2e531089323fa13a9e94d41147dfac59eff83b409b43b7da3c6e54"
+        }
+      ]
+    },
+    {
+      "source_key": "qzh-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "513389500b15563b",
+          "request_key": "POST https://qzh.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://qzh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:12.037Z",
+          "extraction_ref": "list-1",
+          "body_file": "qzh-official-careers/samples/list-1.json",
+          "body_sha256": "513389500b15563b6a4983148ace7ab8571cf438327ec8e1a037623b634c733b"
+        },
+        {
+          "sample_id": "617d1c46383ef6c5",
+          "request_key": "POST https://qzh.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://qzh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:13.145Z",
+          "extraction_ref": "list-2",
+          "body_file": "qzh-official-careers/samples/list-2.json",
+          "body_sha256": "617d1c46383ef6c5692cb3abb088b426a9d074063afc5d4fd774b0673e603c34"
+        },
+        {
+          "sample_id": "df484f1c8c1672d7",
+          "request_key": "POST https://qzh.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://qzh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:14.299Z",
+          "extraction_ref": "list-3",
+          "body_file": "qzh-official-careers/samples/list-3.json",
+          "body_sha256": "df484f1c8c1672d7d142010bba8a5430bde303e2b2f13c0f0175e9d9b9316c09"
+        },
+        {
+          "sample_id": "23874b4dc52d8b48",
+          "request_key": "POST https://qzh.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://qzh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:15.631Z",
+          "extraction_ref": "list-4",
+          "body_file": "qzh-official-careers/samples/list-4.json",
+          "body_sha256": "23874b4dc52d8b481b63ab594a84fc363489bcd4cc415a7f6b101142325f7ade"
+        },
+        {
+          "sample_id": "cbd084bc8a7f452e",
+          "request_key": "POST https://qzh.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://qzh.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:16.860Z",
+          "extraction_ref": "list-5",
+          "body_file": "qzh-official-careers/samples/list-5.json",
+          "body_sha256": "cbd084bc8a7f452e3d6acd8361ac826ecb25280a8e6422419db705e3e63a8c71"
+        }
+      ]
+    },
+    {
+      "source_key": "ebaragreat-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "cb3d7e710ab68023",
+          "request_key": "POST https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:19.727Z",
+          "extraction_ref": "list-1",
+          "body_file": "ebaragreat-official-careers/samples/list-1.json",
+          "body_sha256": "cb3d7e710ab68023a3451962b6c342a11fa0693c55e2d99de1fa486500a2a702"
+        },
+        {
+          "sample_id": "ca65ab803ae7a6df",
+          "request_key": "POST https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:20.859Z",
+          "extraction_ref": "list-2",
+          "body_file": "ebaragreat-official-careers/samples/list-2.json",
+          "body_sha256": "ca65ab803ae7a6df078192e4ea58ae095c3303c6970a07ebef8783e8de2e3a72"
+        },
+        {
+          "sample_id": "792f3f68caede597",
+          "request_key": "POST https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:21.999Z",
+          "extraction_ref": "list-3",
+          "body_file": "ebaragreat-official-careers/samples/list-3.json",
+          "body_sha256": "792f3f68caede597285acdabfdb745a291acbc869a22958e82ad25aadd36a6dc"
+        },
+        {
+          "sample_id": "36d006b08836d063",
+          "request_key": "POST https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:23.219Z",
+          "extraction_ref": "list-4",
+          "body_file": "ebaragreat-official-careers/samples/list-4.json",
+          "body_sha256": "36d006b08836d06305c291bd0ed9f5c2a807617b5f1941468f226cddd24bb5cb"
+        },
+        {
+          "sample_id": "dfb848d6c99fdff6",
+          "request_key": "POST https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://ebaragreat.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:24.438Z",
+          "extraction_ref": "list-5",
+          "body_file": "ebaragreat-official-careers/samples/list-5.json",
+          "body_sha256": "dfb848d6c99fdff659772f25632fc50e4c8f75cc8cf4eed997aa8c0d9bd84e8b"
+        }
+      ]
+    },
+    {
+      "source_key": "butsd-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "89677877db077b0d",
+          "request_key": "POST https://butsd.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://butsd.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:27.202Z",
+          "extraction_ref": "list-1",
+          "body_file": "butsd-official-careers/samples/list-1.json",
+          "body_sha256": "89677877db077b0d93fcf6ecf30f2df4ae17995aac940467612dd8b02666fb8b"
+        },
+        {
+          "sample_id": "e64575c0641207ba",
+          "request_key": "POST https://butsd.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://butsd.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:28.431Z",
+          "extraction_ref": "list-2",
+          "body_file": "butsd-official-careers/samples/list-2.json",
+          "body_sha256": "e64575c0641207bad5c04bb5f2348d1d31afdf895aec011ea458146d8dd34106"
+        },
+        {
+          "sample_id": "fc704b435ad7541d",
+          "request_key": "POST https://butsd.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://butsd.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:29.564Z",
+          "extraction_ref": "list-3",
+          "body_file": "butsd-official-careers/samples/list-3.json",
+          "body_sha256": "fc704b435ad7541d00ae99c3dd2cbe5739344140415fa766322b089dc8999357"
+        },
+        {
+          "sample_id": "ffb909aa9aa4adca",
+          "request_key": "POST https://butsd.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://butsd.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:30.786Z",
+          "extraction_ref": "list-4",
+          "body_file": "butsd-official-careers/samples/list-4.json",
+          "body_sha256": "ffb909aa9aa4adca1f88d2c96625650fc1a648592c8e393b407b51028a4bea16"
+        },
+        {
+          "sample_id": "de9cb1158ef93530",
+          "request_key": "POST https://butsd.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://butsd.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:31.885Z",
+          "extraction_ref": "list-5",
+          "body_file": "butsd-official-careers/samples/list-5.json",
+          "body_sha256": "de9cb1158ef93530cf8a6b8c1d6a1400fd840bf1c9bcae1cf89bed7a0ce475e8"
+        }
+      ]
+    },
+    {
+      "source_key": "hpreal-official-careers",
+      "kind": "job",
+      "sample_count": 5,
+      "samples": [
+        {
+          "sample_id": "68b919db3344315c",
+          "request_key": "POST https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+          "request_url": "https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:34.683Z",
+          "extraction_ref": "list-1",
+          "body_file": "hpreal-official-careers/samples/list-1.json",
+          "body_sha256": "68b919db3344315c86d75364640ca9ba3c66cc7d7c859bdf89e6b092d9addfd6"
+        },
+        {
+          "sample_id": "d215f90e1777d0a8",
+          "request_key": "POST https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList#7466e7b94e39be67",
+          "request_url": "https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:35.815Z",
+          "extraction_ref": "list-2",
+          "body_file": "hpreal-official-careers/samples/list-2.json",
+          "body_sha256": "d215f90e1777d0a8c1a18077e57e70eca5029a9e72e7d1373e0e604c6316efd0"
+        },
+        {
+          "sample_id": "b478b627e53a2cc3",
+          "request_key": "POST https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList#0361a007360ad0e1",
+          "request_url": "https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:36.956Z",
+          "extraction_ref": "list-3",
+          "body_file": "hpreal-official-careers/samples/list-3.json",
+          "body_sha256": "b478b627e53a2cc3f8ea8e60f308b1148aba9f686b1ac7e59fe2121aa2f7195b"
+        },
+        {
+          "sample_id": "11e9dce4a8d8d4b9",
+          "request_key": "POST https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+          "request_url": "https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:38.159Z",
+          "extraction_ref": "list-4",
+          "body_file": "hpreal-official-careers/samples/list-4.json",
+          "body_sha256": "11e9dce4a8d8d4b91a0a510c4188d9f538a6cde42f437ee0b1a7233de1b5b239"
+        },
+        {
+          "sample_id": "991e3ff941f3afa7",
+          "request_key": "POST https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList#8d90de41d7d86695",
+          "request_url": "https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList",
+          "captured_at": "2026-12-11T07:11:39.287Z",
+          "extraction_ref": "list-5",
+          "body_file": "hpreal-official-careers/samples/list-5.json",
+          "body_sha256": "991e3ff941f3afa7e36b733d624c25e4764e5e58224deecd645b8579a5a2b6d7"
+        }
+      ]
+    },
+    {
+      "source_key": "dptechnology-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "83d9db88447210f5",
+          "request_key": "POST https://dptechnology.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://dptechnology.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:11:40.713Z",
+          "extraction_ref": "csrf",
+          "body_file": "dptechnology-feishu-careers/samples/csrf.json",
+          "body_sha256": "83d9db88447210f51ba703e16f5094d5110854cc6c54d9dd7fa2fe1480286675"
+        },
+        {
+          "sample_id": "0e1b3ae4f406178b",
+          "request_key": "POST https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#989f4edccf4f1e65",
+          "request_url": "https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:11:43.064Z",
+          "extraction_ref": "list-1",
+          "body_file": "dptechnology-feishu-careers/samples/list-1.json",
+          "body_sha256": "0e1b3ae4f406178b52d91ebd187861be6e964551438f275cda77d6a233bcf8a6"
+        },
+        {
+          "sample_id": "3340829eb29ca88e",
+          "request_key": "POST https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#d78895c2a30d8146",
+          "request_url": "https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:11:44.730Z",
+          "extraction_ref": "list-2",
+          "body_file": "dptechnology-feishu-careers/samples/list-2.json",
+          "body_sha256": "3340829eb29ca88e03ad37fa589fc82d8a41bc9de005236ef68e60f627e4045c"
+        },
+        {
+          "sample_id": "a9310a0d1cefe56d",
+          "request_key": "POST https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#c82bd62ac578afe6",
+          "request_url": "https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:11:46.440Z",
+          "extraction_ref": "list-3",
+          "body_file": "dptechnology-feishu-careers/samples/list-3.json",
+          "body_sha256": "a9310a0d1cefe56d28013593b50d1b3ddc18e8ec48c39d978e5ee074a12c7552"
+        },
+        {
+          "sample_id": "8981239fe44b62ef",
+          "request_key": "POST https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#eafac152a1469893",
+          "request_url": "https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:11:48.622Z",
+          "extraction_ref": "list-4",
+          "body_file": "dptechnology-feishu-careers/samples/list-4.json",
+          "body_sha256": "8981239fe44b62ef6c5eb72733439e68f3b99a72eb431002c78482fe61a45793"
+        },
+        {
+          "sample_id": "bbccc0a3770f6cae",
+          "request_key": "POST https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#853fef25251aa501",
+          "request_url": "https://dptechnology.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=20&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:11:50.307Z",
+          "extraction_ref": "list-5",
+          "body_file": "dptechnology-feishu-careers/samples/list-5.json",
+          "body_sha256": "bbccc0a3770f6caeff8a31fea8a2ba9f44adc83a5c24294aa98e87bd947e28d7"
+        }
+      ]
+    },
+    {
+      "source_key": "asensing-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "aa4a6c69837bd8a3",
+          "request_key": "POST https://asensing.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://asensing.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:11:52.091Z",
+          "extraction_ref": "csrf",
+          "body_file": "asensing-feishu-careers/samples/csrf.json",
+          "body_sha256": "aa4a6c69837bd8a3cc1d5a9524d73f7897c9509d27604ae02a44411f7ca71465"
+        },
+        {
+          "sample_id": "59d2a03cee1cfea8",
+          "request_key": "POST https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#a7aaedad11042ece",
+          "request_url": "https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:11:55.078Z",
+          "extraction_ref": "list-1",
+          "body_file": "asensing-feishu-careers/samples/list-1.json",
+          "body_sha256": "59d2a03cee1cfea854e71c562ac01ceebe47cd0102ce3befd215711e93b9c33b"
+        },
+        {
+          "sample_id": "0cf6b0a7509d4ed0",
+          "request_key": "POST https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#5c07662701bcafe1",
+          "request_url": "https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:11:56.900Z",
+          "extraction_ref": "list-2",
+          "body_file": "asensing-feishu-careers/samples/list-2.json",
+          "body_sha256": "0cf6b0a7509d4ed013e938d3b3b46d19c4d6fefb96d84840630c956023d2b47e"
+        },
+        {
+          "sample_id": "70e8e6c2141fc49e",
+          "request_key": "POST https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#1530b8633241796a",
+          "request_url": "https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:11:58.624Z",
+          "extraction_ref": "list-3",
+          "body_file": "asensing-feishu-careers/samples/list-3.json",
+          "body_sha256": "70e8e6c2141fc49e644228b4da36b3412cb203020d512688f52a2148a6a44267"
+        },
+        {
+          "sample_id": "9e9ee6e8ed74f6be",
+          "request_key": "POST https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#d85a15bef17e1161",
+          "request_url": "https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:00.383Z",
+          "extraction_ref": "list-4",
+          "body_file": "asensing-feishu-careers/samples/list-4.json",
+          "body_sha256": "9e9ee6e8ed74f6be148849d6cc4d9416fef8c95b179550f771f647a95e8de1c6"
+        },
+        {
+          "sample_id": "6daee164e3a94a07",
+          "request_key": "POST https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#34153405e980465c",
+          "request_url": "https://asensing.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=11&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:02.848Z",
+          "extraction_ref": "list-5",
+          "body_file": "asensing-feishu-careers/samples/list-5.json",
+          "body_sha256": "6daee164e3a94a0702e3be5c9175090693a91ba5324d593be606422c067d9d9a"
+        }
+      ]
+    },
+    {
+      "source_key": "ecartech-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "9ca3319797aa9356",
+          "request_key": "POST https://ecartech.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://ecartech.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:12:04.271Z",
+          "extraction_ref": "csrf",
+          "body_file": "ecartech-feishu-careers/samples/csrf.json",
+          "body_sha256": "9ca3319797aa93567e0ed8e1109e35ccd7581f6fbcc09dcfb5beec499b32ec8b"
+        },
+        {
+          "sample_id": "4d0ddfec16212357",
+          "request_key": "POST https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#9c4f9d0ca13c1059",
+          "request_url": "https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:06.584Z",
+          "extraction_ref": "list-1",
+          "body_file": "ecartech-feishu-careers/samples/list-1.json",
+          "body_sha256": "4d0ddfec16212357a77ffb910df217fd93d3b2153211c09179309e05593951c9"
+        },
+        {
+          "sample_id": "dd3c50a71e4542bb",
+          "request_key": "POST https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#42601c96c1dc9a0f",
+          "request_url": "https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:08.234Z",
+          "extraction_ref": "list-2",
+          "body_file": "ecartech-feishu-careers/samples/list-2.json",
+          "body_sha256": "dd3c50a71e4542bb74bd5c7bf66c561246d00a3c1a822ac8685c94dabbd29dd3"
+        },
+        {
+          "sample_id": "e6ea3188e6bb601e",
+          "request_key": "POST https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#eddd35cdf50c23e9",
+          "request_url": "https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:09.969Z",
+          "extraction_ref": "list-3",
+          "body_file": "ecartech-feishu-careers/samples/list-3.json",
+          "body_sha256": "e6ea3188e6bb601efa6299b349bd8c1bafef5823e777f4a41260ec5d1aa98be3"
+        },
+        {
+          "sample_id": "bf2f9573d4679b04",
+          "request_key": "POST https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#80d3de10baf88b0c",
+          "request_url": "https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:12.055Z",
+          "extraction_ref": "list-4",
+          "body_file": "ecartech-feishu-careers/samples/list-4.json",
+          "body_sha256": "bf2f9573d4679b04984558b0c5efe335f90f82ddc737a618583b12a7195a5de2"
+        },
+        {
+          "sample_id": "1bca3cbc29264044",
+          "request_key": "POST https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#ac8234ea1b14f8d4",
+          "request_url": "https://ecartech.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:13.706Z",
+          "extraction_ref": "list-5",
+          "body_file": "ecartech-feishu-careers/samples/list-5.json",
+          "body_sha256": "1bca3cbc29264044ad86cacc182145218518a8039472968716b2ec92d306dcbb"
+        }
+      ]
+    },
+    {
+      "source_key": "ooia5293gn-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "15c663a4c8f2b887",
+          "request_key": "POST https://ooia5293gn.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://ooia5293gn.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:12:15.227Z",
+          "extraction_ref": "csrf",
+          "body_file": "ooia5293gn-feishu-careers/samples/csrf.json",
+          "body_sha256": "15c663a4c8f2b887bd37a36eee1cbc7641ce55c6b3c477142a95310b1552b5a8"
+        },
+        {
+          "sample_id": "9e333f3894899303",
+          "request_key": "POST https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#9c4f9d0ca13c1059",
+          "request_url": "https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:17.881Z",
+          "extraction_ref": "list-1",
+          "body_file": "ooia5293gn-feishu-careers/samples/list-1.json",
+          "body_sha256": "9e333f3894899303689084ea80a3cad76aab4ce8c2d408cb66592e266027e261"
+        },
+        {
+          "sample_id": "18a3965723bf1ad3",
+          "request_key": "POST https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#42601c96c1dc9a0f",
+          "request_url": "https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:19.589Z",
+          "extraction_ref": "list-2",
+          "body_file": "ooia5293gn-feishu-careers/samples/list-2.json",
+          "body_sha256": "18a3965723bf1ad3c20b2f3507d5852bc256cc19ddd433ee643601ccda6a59d7"
+        },
+        {
+          "sample_id": "7e81d8c8fc30890e",
+          "request_key": "POST https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#eddd35cdf50c23e9",
+          "request_url": "https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:21.542Z",
+          "extraction_ref": "list-3",
+          "body_file": "ooia5293gn-feishu-careers/samples/list-3.json",
+          "body_sha256": "7e81d8c8fc30890e3360aec3f425d1e9bced2fd4aa5a86cb1a22b5c2401951b4"
+        },
+        {
+          "sample_id": "676f5e47aebcdcb2",
+          "request_key": "POST https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#80d3de10baf88b0c",
+          "request_url": "https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:23.221Z",
+          "extraction_ref": "list-4",
+          "body_file": "ooia5293gn-feishu-careers/samples/list-4.json",
+          "body_sha256": "676f5e47aebcdcb2e1068f03c8fea22a966b7f06fc91b4f9fdf89fca26639380"
+        },
+        {
+          "sample_id": "c46610e9aed32a76",
+          "request_key": "POST https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#ac8234ea1b14f8d4",
+          "request_url": "https://ooia5293gn.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=10&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:25.093Z",
+          "extraction_ref": "list-5",
+          "body_file": "ooia5293gn-feishu-careers/samples/list-5.json",
+          "body_sha256": "c46610e9aed32a76856724d7f6ef7c10209081f3cc748a345f219656b7ccf240"
+        }
+      ]
+    },
+    {
+      "source_key": "taichuai-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "b0d47cb0fcf55ddb",
+          "request_key": "POST https://taichuai.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://taichuai.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:12:26.708Z",
+          "extraction_ref": "csrf",
+          "body_file": "taichuai-feishu-careers/samples/csrf.json",
+          "body_sha256": "b0d47cb0fcf55ddb5bffb50431104879dbbfc7fea3a21e49e7af5d3aa15b2364"
+        },
+        {
+          "sample_id": "8794ce5fbd323b52",
+          "request_key": "POST https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#299bcd239b85c691",
+          "request_url": "https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:29.026Z",
+          "extraction_ref": "list-1",
+          "body_file": "taichuai-feishu-careers/samples/list-1.json",
+          "body_sha256": "8794ce5fbd323b52836c8caf82b884767754124b10d6bd6d9fa41210850285e3"
+        },
+        {
+          "sample_id": "a8c92c26bd0d99d9",
+          "request_key": "POST https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#f357d3b278f2e2e8",
+          "request_url": "https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:30.548Z",
+          "extraction_ref": "list-2",
+          "body_file": "taichuai-feishu-careers/samples/list-2.json",
+          "body_sha256": "a8c92c26bd0d99d94890d8222c068c63bc1c9633ccad5e075ffe095da5291200"
+        },
+        {
+          "sample_id": "15db1bf5fd2f63ae",
+          "request_key": "POST https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#0b007db878526cd3",
+          "request_url": "https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:32.278Z",
+          "extraction_ref": "list-3",
+          "body_file": "taichuai-feishu-careers/samples/list-3.json",
+          "body_sha256": "15db1bf5fd2f63aef78668f7612f41cef986740c25d2215c6ce3756b46e4e239"
+        },
+        {
+          "sample_id": "1a3fd327cd294afd",
+          "request_key": "POST https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#8bb6e16826c0e2c1",
+          "request_url": "https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:33.826Z",
+          "extraction_ref": "list-4",
+          "body_file": "taichuai-feishu-careers/samples/list-4.json",
+          "body_sha256": "1a3fd327cd294afdecc694b951236550004fd1f719b05a5ac281b95291c70ada"
+        },
+        {
+          "sample_id": "a8fb7fe3a959307f",
+          "request_key": "POST https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#67659371a69e7507",
+          "request_url": "https://taichuai.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:36.221Z",
+          "extraction_ref": "list-5",
+          "body_file": "taichuai-feishu-careers/samples/list-5.json",
+          "body_sha256": "a8fb7fe3a959307fad6021c059f3891ed7efce5301152520fcf016baff50f3e0"
+        }
+      ]
+    },
+    {
+      "source_key": "leoglobal-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "e076588f5caf8b72",
+          "request_key": "POST https://leoglobal.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://leoglobal.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:12:37.711Z",
+          "extraction_ref": "csrf",
+          "body_file": "leoglobal-feishu-careers/samples/csrf.json",
+          "body_sha256": "e076588f5caf8b7253e3be1089add262f632a239a9275945fb90cd6db0677c25"
+        },
+        {
+          "sample_id": "ae6190156d1a6784",
+          "request_key": "POST https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#299bcd239b85c691",
+          "request_url": "https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:40.624Z",
+          "extraction_ref": "list-1",
+          "body_file": "leoglobal-feishu-careers/samples/list-1.json",
+          "body_sha256": "ae6190156d1a6784cb48529f37ed6ea9a78ffa35bb6990ca6369a3d3875f203e"
+        },
+        {
+          "sample_id": "9715d37ce3339de3",
+          "request_key": "POST https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#f357d3b278f2e2e8",
+          "request_url": "https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:42.264Z",
+          "extraction_ref": "list-2",
+          "body_file": "leoglobal-feishu-careers/samples/list-2.json",
+          "body_sha256": "9715d37ce3339de302bc61e5a872ddcae612c0e82da4e0030a64f796672ea8f2"
+        },
+        {
+          "sample_id": "303173fb27ea114d",
+          "request_key": "POST https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#0b007db878526cd3",
+          "request_url": "https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:43.920Z",
+          "extraction_ref": "list-3",
+          "body_file": "leoglobal-feishu-careers/samples/list-3.json",
+          "body_sha256": "303173fb27ea114d0a7092cd2db79a20103c12cfcef5f8967ca33d4dfa72bd37"
+        },
+        {
+          "sample_id": "ae6f3473c7ee67eb",
+          "request_key": "POST https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#8bb6e16826c0e2c1",
+          "request_url": "https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:45.644Z",
+          "extraction_ref": "list-4",
+          "body_file": "leoglobal-feishu-careers/samples/list-4.json",
+          "body_sha256": "ae6f3473c7ee67eb91adfa09e9844861f8dc52d496f86155702ca41f4a7520c9"
+        },
+        {
+          "sample_id": "de32b9e81d08b93c",
+          "request_key": "POST https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#67659371a69e7507",
+          "request_url": "https://leoglobal.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=9&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:47.412Z",
+          "extraction_ref": "list-5",
+          "body_file": "leoglobal-feishu-careers/samples/list-5.json",
+          "body_sha256": "de32b9e81d08b93c568685a78481707c53e183af0fa4ef7f4356218210965975"
+        }
+      ]
+    },
+    {
+      "source_key": "jcn5rd2idtlk-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "490cb90aa2fb0c25",
+          "request_key": "POST https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:12:48.918Z",
+          "extraction_ref": "csrf",
+          "body_file": "jcn5rd2idtlk-feishu-careers/samples/csrf.json",
+          "body_sha256": "490cb90aa2fb0c251951f31e10554bbfa24b91cc525f981443507ef18dd11a74"
+        },
+        {
+          "sample_id": "08e5948d738a57a5",
+          "request_key": "POST https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#48764eeb53cb0871",
+          "request_url": "https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:51.188Z",
+          "extraction_ref": "list-1",
+          "body_file": "jcn5rd2idtlk-feishu-careers/samples/list-1.json",
+          "body_sha256": "08e5948d738a57a592dc1f0ec49114b22312a2670a3e99513dfae0547e040d1d"
+        },
+        {
+          "sample_id": "bfbf85b4099cbf64",
+          "request_key": "POST https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#b2874f5c20b0286f",
+          "request_url": "https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:52.913Z",
+          "extraction_ref": "list-2",
+          "body_file": "jcn5rd2idtlk-feishu-careers/samples/list-2.json",
+          "body_sha256": "bfbf85b4099cbf643e0e839a98e731cd09f1844740d167303582c89e6886a996"
+        },
+        {
+          "sample_id": "ededf319b0f218cc",
+          "request_key": "POST https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#59f5a4507b568757",
+          "request_url": "https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:54.492Z",
+          "extraction_ref": "list-3",
+          "body_file": "jcn5rd2idtlk-feishu-careers/samples/list-3.json",
+          "body_sha256": "ededf319b0f218ccec1beb5c065fda5c25ea723c2d5d310798594ba242059590"
+        },
+        {
+          "sample_id": "cba84fa40ac065cd",
+          "request_key": "POST https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#61206f5ccfccb5fe",
+          "request_url": "https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:57.190Z",
+          "extraction_ref": "list-4",
+          "body_file": "jcn5rd2idtlk-feishu-careers/samples/list-4.json",
+          "body_sha256": "cba84fa40ac065cd9ec5b3922153d3cc1a92e63f13bfd65df5c5159d11824dc9"
+        },
+        {
+          "sample_id": "8868b3ca4c4f5d37",
+          "request_key": "POST https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#9bfe7fd23e753166",
+          "request_url": "https://jcn5rd2idtlk.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=4&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:12:58.803Z",
+          "extraction_ref": "list-5",
+          "body_file": "jcn5rd2idtlk-feishu-careers/samples/list-5.json",
+          "body_sha256": "8868b3ca4c4f5d37297ac7495c3c52f8b0474e92f0f8292bd77e111af9ac7df1"
+        }
+      ]
+    },
+    {
+      "source_key": "qcnaaemidt0k-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "49871164ef96e229",
+          "request_key": "POST https://qcnaaemidt0k.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://qcnaaemidt0k.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:13:00.741Z",
+          "extraction_ref": "csrf",
+          "body_file": "qcnaaemidt0k-feishu-careers/samples/csrf.json",
+          "body_sha256": "49871164ef96e229d0013d13ac72b896e608dcae1d2c08f8cf9b9bda529dffa9"
+        },
+        {
+          "sample_id": "33897e4e150ced35",
+          "request_key": "POST https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#bc90f6f6a891e325",
+          "request_url": "https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:03.012Z",
+          "extraction_ref": "list-1",
+          "body_file": "qcnaaemidt0k-feishu-careers/samples/list-1.json",
+          "body_sha256": "33897e4e150ced350f869ef553a5d3e3b4a94f171cbd83a9ca72c348c9236a0e"
+        },
+        {
+          "sample_id": "a9530babfb61fb22",
+          "request_key": "POST https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#b3ec29efe3407ae7",
+          "request_url": "https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:04.799Z",
+          "extraction_ref": "list-2",
+          "body_file": "qcnaaemidt0k-feishu-careers/samples/list-2.json",
+          "body_sha256": "a9530babfb61fb22911436029761b8114561cef057d927496c2ed797cbdd9c75"
+        },
+        {
+          "sample_id": "308565fb480c229f",
+          "request_key": "POST https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#08c3002ed652bde9",
+          "request_url": "https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:06.532Z",
+          "extraction_ref": "list-3",
+          "body_file": "qcnaaemidt0k-feishu-careers/samples/list-3.json",
+          "body_sha256": "308565fb480c229f9b6ba4206d77776c09d78c7e52fabd442c2c33880156350d"
+        },
+        {
+          "sample_id": "e3e47a18facacf40",
+          "request_key": "POST https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#588df442a2d03be5",
+          "request_url": "https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:08.310Z",
+          "extraction_ref": "list-4",
+          "body_file": "qcnaaemidt0k-feishu-careers/samples/list-4.json",
+          "body_sha256": "e3e47a18facacf40ffc93f60ccc652613f2048d35d7a56c1d1342ec2d6cb71bc"
+        },
+        {
+          "sample_id": "a2e908f8bedfb056",
+          "request_key": "POST https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#5362da9397ef80db",
+          "request_url": "https://qcnaaemidt0k.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:09.819Z",
+          "extraction_ref": "list-5",
+          "body_file": "qcnaaemidt0k-feishu-careers/samples/list-5.json",
+          "body_sha256": "a2e908f8bedfb056d61652c8e3cc1a6b27060f25cc4df0a543d8d646e12514e8"
+        }
+      ]
+    },
+    {
+      "source_key": "yesmro101-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "18b0e11b3eb60cf8",
+          "request_key": "POST https://yesmro101.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://yesmro101.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:13:11.286Z",
+          "extraction_ref": "csrf",
+          "body_file": "yesmro101-feishu-careers/samples/csrf.json",
+          "body_sha256": "18b0e11b3eb60cf83794f090e49ededbdc831941747c44deb4ce900d860ee1c0"
+        },
+        {
+          "sample_id": "deaafe80921e6a4a",
+          "request_key": "POST https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#bc90f6f6a891e325",
+          "request_url": "https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:13.512Z",
+          "extraction_ref": "list-1",
+          "body_file": "yesmro101-feishu-careers/samples/list-1.json",
+          "body_sha256": "deaafe80921e6a4ae0c4a66668abc37466e624b3a5ba774ec6ed8c991e988094"
+        },
+        {
+          "sample_id": "39fb1179d76ebfe2",
+          "request_key": "POST https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#b3ec29efe3407ae7",
+          "request_url": "https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:15.159Z",
+          "extraction_ref": "list-2",
+          "body_file": "yesmro101-feishu-careers/samples/list-2.json",
+          "body_sha256": "39fb1179d76ebfe275ab9c39900bd8da5d407e4132bc75321f25232edb1255e6"
+        },
+        {
+          "sample_id": "9f97f680660f1146",
+          "request_key": "POST https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#08c3002ed652bde9",
+          "request_url": "https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:16.901Z",
+          "extraction_ref": "list-3",
+          "body_file": "yesmro101-feishu-careers/samples/list-3.json",
+          "body_sha256": "9f97f680660f114608a09f26e57cc51a63a115aa12f517e2cfc263c6f7451478"
+        },
+        {
+          "sample_id": "60087ce341ffca8a",
+          "request_key": "POST https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#588df442a2d03be5",
+          "request_url": "https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:18.498Z",
+          "extraction_ref": "list-4",
+          "body_file": "yesmro101-feishu-careers/samples/list-4.json",
+          "body_sha256": "60087ce341ffca8a9049a65e57907cea34865c255deb72261a55c9d6c2a91233"
+        },
+        {
+          "sample_id": "68533f75bb6f8c62",
+          "request_key": "POST https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#5362da9397ef80db",
+          "request_url": "https://yesmro101.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:20.142Z",
+          "extraction_ref": "list-5",
+          "body_file": "yesmro101-feishu-careers/samples/list-5.json",
+          "body_sha256": "68533f75bb6f8c629bdf2f6b69bc2194f65167bb5c7234a231fe48fc8c106309"
+        }
+      ]
+    },
+    {
+      "source_key": "rqqz60wjqs6-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "dee17190ff0733e5",
+          "request_key": "POST https://rqqz60wjqs6.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://rqqz60wjqs6.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:13:21.639Z",
+          "extraction_ref": "csrf",
+          "body_file": "rqqz60wjqs6-feishu-careers/samples/csrf.json",
+          "body_sha256": "dee17190ff0733e5cebcb7e5ac5b5be41733522d664eeb0f7d2a91ec67e91aee"
+        },
+        {
+          "sample_id": "3942e158bd19405e",
+          "request_key": "POST https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#bc90f6f6a891e325",
+          "request_url": "https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:24.139Z",
+          "extraction_ref": "list-1",
+          "body_file": "rqqz60wjqs6-feishu-careers/samples/list-1.json",
+          "body_sha256": "3942e158bd19405ebda81aa752d78750c3a1a90b093273d7197b048aa1bd39dc"
+        },
+        {
+          "sample_id": "7b024bce78c75f03",
+          "request_key": "POST https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#b3ec29efe3407ae7",
+          "request_url": "https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:26.192Z",
+          "extraction_ref": "list-2",
+          "body_file": "rqqz60wjqs6-feishu-careers/samples/list-2.json",
+          "body_sha256": "7b024bce78c75f034529361db7435c37928098a258f75f2fec1cb872a416b68a"
+        },
+        {
+          "sample_id": "20346c78b6ae165b",
+          "request_key": "POST https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#08c3002ed652bde9",
+          "request_url": "https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:29.085Z",
+          "extraction_ref": "list-3",
+          "body_file": "rqqz60wjqs6-feishu-careers/samples/list-3.json",
+          "body_sha256": "20346c78b6ae165bdbc832a40b090a68a279a6596d411bc612f881ba55d6965d"
+        },
+        {
+          "sample_id": "8e52419b0c3f3d09",
+          "request_key": "POST https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#588df442a2d03be5",
+          "request_url": "https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:30.580Z",
+          "extraction_ref": "list-4",
+          "body_file": "rqqz60wjqs6-feishu-careers/samples/list-4.json",
+          "body_sha256": "8e52419b0c3f3d09958afe98566db85699f59b2f14049d7a5b81386793ef51fd"
+        },
+        {
+          "sample_id": "31cc92ee4fd58557",
+          "request_key": "POST https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#5362da9397ef80db",
+          "request_url": "https://rqqz60wjqs6.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=2&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:32.424Z",
+          "extraction_ref": "list-5",
+          "body_file": "rqqz60wjqs6-feishu-careers/samples/list-5.json",
+          "body_sha256": "31cc92ee4fd58557b4b91f4847b838c05ad30ab19b1d22a2345f7aeb0d77e227"
+        }
+      ]
+    },
+    {
+      "source_key": "s3pizr7e60-feishu-careers",
+      "kind": "job",
+      "sample_count": 6,
+      "samples": [
+        {
+          "sample_id": "34acec8c8636ac18",
+          "request_key": "POST https://s3pizr7e60.jobs.feishu.cn/api/v1/csrf/token",
+          "request_url": "https://s3pizr7e60.jobs.feishu.cn/api/v1/csrf/token",
+          "captured_at": "2026-12-11T07:13:33.747Z",
+          "extraction_ref": "csrf",
+          "body_file": "s3pizr7e60-feishu-careers/samples/csrf.json",
+          "body_sha256": "34acec8c8636ac1851a2df4c392ceba20dcd49a1a96e463a76d735428276ca69"
+        },
+        {
+          "sample_id": "70941476edd5c6cf",
+          "request_key": "POST https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e8157a931dcad345",
+          "request_url": "https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:36.027Z",
+          "extraction_ref": "list-1",
+          "body_file": "s3pizr7e60-feishu-careers/samples/list-1.json",
+          "body_sha256": "70941476edd5c6cf1eb2958bfc6df4090499c786bc171ad46685a29ec65aaffd"
+        },
+        {
+          "sample_id": "dcc6fe3ee56d9d83",
+          "request_key": "POST https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#863914e08ec64215",
+          "request_url": "https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:37.568Z",
+          "extraction_ref": "list-2",
+          "body_file": "s3pizr7e60-feishu-careers/samples/list-2.json",
+          "body_sha256": "dcc6fe3ee56d9d8317bfd4e0bc7ca379b38ed008c0b5317f8eec1aaf0adbcd05"
+        },
+        {
+          "sample_id": "8b27fd849df94388",
+          "request_key": "POST https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#0614c0673b82bc63",
+          "request_url": "https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:39.797Z",
+          "extraction_ref": "list-3",
+          "body_file": "s3pizr7e60-feishu-careers/samples/list-3.json",
+          "body_sha256": "8b27fd849df94388565d5a5c388252647dab51c941c8801b9d1be36c857483ad"
+        },
+        {
+          "sample_id": "71cf444a44cdb090",
+          "request_key": "POST https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#369f2147826fb9d5",
+          "request_url": "https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:41.388Z",
+          "extraction_ref": "list-4",
+          "body_file": "s3pizr7e60-feishu-careers/samples/list-4.json",
+          "body_sha256": "71cf444a44cdb090dd04fac1474a57366895876f1624a668cdd8225d033657d6"
+        },
+        {
+          "sample_id": "d4e006a529cc598b",
+          "request_key": "POST https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1#e5612c15bc71d83d",
+          "request_url": "https://s3pizr7e60.jobs.feishu.cn/api/v1/search/job/posts?keyword=&limit=1&offset=0&job_category_id_list=&tag_id_list=&location_code_list=&subject_id_list=&recruitment_id_list=&portal_type=6&job_function_id_list=&storefront_id_list=&portal_entrance=1",
+          "captured_at": "2026-12-11T07:13:43.105Z",
+          "extraction_ref": "list-5",
+          "body_file": "s3pizr7e60-feishu-careers/samples/list-5.json",
+          "body_sha256": "d4e006a529cc598bebac449614bc24c49156b5570c6c202814c2b38f8cd77aef"
         }
       ]
     }

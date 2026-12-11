@@ -1,0 +1,15 @@
+{
+  "sample_id": "23091f7737f92044",
+  "request_key": "POST https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList#799f98514519eac7",
+  "request_url": "https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ideacome1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "23091f7737f9204477518f58a301199ec1f2187dac6395fbbe5d9053c0224b3b",
+  "captured_at": "2026-12-11T07:09:51.155Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ideacome1-official-careers/samples/list-2.json"
+}

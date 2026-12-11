@@ -1,0 +1,15 @@
+{
+  "sample_id": "02acb64fbbd0c02a",
+  "request_key": "POST https://cfit.zhiye.com/api/Jobad/GetJobAdPageList#d81b6765281718e2",
+  "request_url": "https://cfit.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cfit.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "02acb64fbbd0c02a37852b952405b266d19bd485982d226e26afcfd81cbcd883",
+  "captured_at": "2026-12-11T07:09:43.672Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-2",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cfit-official-careers/samples/list-2.json"
+}

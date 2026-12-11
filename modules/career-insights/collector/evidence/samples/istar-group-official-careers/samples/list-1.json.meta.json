@@ -1,0 +1,15 @@
+{
+  "sample_id": "5b132ed19b4b5c4c",
+  "request_key": "POST https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList#3134587b131ab3f5",
+  "request_url": "https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://istar-group.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5b132ed19b4b5c4ca8b5fe3cd7871eaffae1610ca38cc463ab484acaaacc9427",
+  "captured_at": "2026-12-11T07:08:57.609Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "istar-group-official-careers/samples/list-1.json"
+}

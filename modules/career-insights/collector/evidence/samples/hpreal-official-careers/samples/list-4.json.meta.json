@@ -1,0 +1,15 @@
+{
+  "sample_id": "11e9dce4a8d8d4b9",
+  "request_key": "POST https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList#6e8d1c71bf23d498",
+  "request_url": "https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://hpreal.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "11e9dce4a8d8d4b91a0a510c4188d9f538a6cde42f437ee0b1a7233de1b5b239",
+  "captured_at": "2026-12-11T07:11:38.159Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "hpreal-official-careers/samples/list-4.json"
+}

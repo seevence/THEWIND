@@ -22,7 +22,7 @@ import { ZHIYE_SPEC_ROWS, ZHIYE_SPEC_EXTRAS } from "../../data/source-specs.ts";
 /**
  * 北森 zhiye 平台社招列表适配器。
  *
- * 935 家企业共用同一套公开 JSON 接口（匿名可用、无 Cookie / Token / 签名）：
+ * 984 家企业共用同一套公开 JSON 接口（匿名可用、无 Cookie / Token / 签名）：
  * `POST https://<tenant>.zhiye.com/api/Jobad/GetJobAdPageList`，社招 = `Category: ["1"]`。
  * 列表条目已含职责（`Duty`）、要求（`Require`）、城市（`LocNames`）、发布时间（`PostDate`），
  * 因此单页只发一次请求，不逐条取详情。平台未提供稳定的单条职位详情 URL，

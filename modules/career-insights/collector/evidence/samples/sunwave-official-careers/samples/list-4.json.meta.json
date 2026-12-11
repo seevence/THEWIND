@@ -1,0 +1,15 @@
+{
+  "sample_id": "080e147e2187404c",
+  "request_key": "POST https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList#f35c656394940c82",
+  "request_url": "https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://sunwave.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "080e147e2187404c3964a75943c9fde1b4192e77e026aa03b020da93a336a024",
+  "captured_at": "2026-12-11T07:06:44.201Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "sunwave-official-careers/samples/list-4.json"
+}

@@ -1,0 +1,15 @@
+{
+  "sample_id": "fa55401b15307d35",
+  "request_key": "POST https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList#f73eded52f92b0ae",
+  "request_url": "https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://medkeyclinical1.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "fa55401b15307d355d49f80ed770fcb50a98e7162c9eef07d997067dd74d87b8",
+  "captured_at": "2026-12-11T07:06:04.246Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "medkeyclinical1-official-careers/samples/list-4.json"
+}

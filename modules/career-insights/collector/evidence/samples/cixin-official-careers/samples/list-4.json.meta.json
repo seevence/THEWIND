@@ -1,0 +1,15 @@
+{
+  "sample_id": "f9556c01c12d862d",
+  "request_key": "POST https://cixin.zhiye.com/api/Jobad/GetJobAdPageList#9c0244c5b0bd11e5",
+  "request_url": "https://cixin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://cixin.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "f9556c01c12d862d32633282afa0d3a35d553e00ed062c58f1ef0b8783e611c0",
+  "captured_at": "2026-12-11T07:06:27.473Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-4",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "cixin-official-careers/samples/list-4.json"
+}

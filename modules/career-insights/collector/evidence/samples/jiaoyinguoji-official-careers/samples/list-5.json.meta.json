@@ -1,0 +1,15 @@
+{
+  "sample_id": "628217e2d7d12a49",
+  "request_key": "POST https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList#5851a60b66f7ea4f",
+  "request_url": "https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://jiaoyinguoji.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "628217e2d7d12a49e8dfcbe220794947f2dc7958b05b587e0c9f2f9b39a07a08",
+  "captured_at": "2026-12-11T07:06:13.218Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "jiaoyinguoji-official-careers/samples/list-5.json"
+}

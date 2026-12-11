@@ -1,0 +1,15 @@
+{
+  "sample_id": "3f6f76b1de59ede6",
+  "request_key": "POST https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList#aa4a0f06fe2fe97f",
+  "request_url": "https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://felicitysolar.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "3f6f76b1de59ede6ac9b6bae1bc79445b184960dccd6607bd9915555a2e85533",
+  "captured_at": "2026-12-11T07:07:07.674Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-5",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "felicitysolar-official-careers/samples/list-5.json"
+}

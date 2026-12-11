@@ -1,0 +1,15 @@
+{
+  "sample_id": "513389500b15563b",
+  "request_key": "POST https://qzh.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://qzh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://qzh.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "513389500b15563b6a4983148ace7ab8571cf438327ec8e1a037623b634c733b",
+  "captured_at": "2026-12-11T07:11:12.037Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "qzh-official-careers/samples/list-1.json"
+}

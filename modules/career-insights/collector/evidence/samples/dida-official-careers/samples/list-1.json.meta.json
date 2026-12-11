@@ -1,0 +1,15 @@
+{
+  "sample_id": "edf859b4211a2a53",
+  "request_key": "POST https://dida.zhiye.com/api/Jobad/GetJobAdPageList#ede66efe0b3ed4af",
+  "request_url": "https://dida.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://dida.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "edf859b4211a2a5351075650ff425956af29198451e52b1bf3f0c2c9bd48760f",
+  "captured_at": "2026-12-11T07:09:20.328Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "dida-official-careers/samples/list-1.json"
+}

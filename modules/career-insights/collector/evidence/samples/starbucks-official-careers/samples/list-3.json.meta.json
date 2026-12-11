@@ -1,0 +1,15 @@
+{
+  "sample_id": "5f652cff9456acdf",
+  "request_key": "POST https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList#c2228277e3243e0e",
+  "request_url": "https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://starbucks.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "5f652cff9456acdff7308f11aba7c0e0404d02d5bfb8bbfe8f06eb1000b26cab",
+  "captured_at": "2026-12-11T07:05:21.899Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-3",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "starbucks-official-careers/samples/list-3.json"
+}

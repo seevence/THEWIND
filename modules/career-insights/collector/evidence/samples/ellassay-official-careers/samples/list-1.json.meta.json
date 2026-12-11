@@ -1,0 +1,15 @@
+{
+  "sample_id": "2764bf7f82d8d745",
+  "request_key": "POST https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList#7863c993ea6de28e",
+  "request_url": "https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList",
+  "final_url": "https://ellassay.zhiye.com/api/Jobad/GetJobAdPageList",
+  "http_status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "body_sha256": "2764bf7f82d8d745f062e0834c732fe12ee74e2ef76bb6df0450ddf07b52e60f",
+  "captured_at": "2026-12-11T07:10:20.749Z",
+  "collector_version": "collector/0.2.0",
+  "extraction_ref": "list-1",
+  "sanitized": false,
+  "sanitize_note": "false_positive:post_date_int_timestamp",
+  "body_file": "ellassay-official-careers/samples/list-1.json"
+}
